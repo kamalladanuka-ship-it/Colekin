@@ -784,9 +784,9 @@
     var stageRules = document.getElementById("stageRules");
     if(stageRules){
       var rulesText = {
-        1: "Aturan Grup — bikin grupmu, pilih namamu di HP ini, atur challenge & taruhan, lalu kirim kode/link ke gengmu. Satu HP, satu grup aktif.",
-        2: "Aturan Misi — satu misi sehari buat semua anggota. Beres = check-in. Belum beres kelihatan dan bisa dicolek. Streak bisa putus kalau bolong.",
-        3: "Aturan Kabar — semua hasil terbuka buat grup: rekap challenge, daftar anggota, papan skor, aktivitas. Yang rajin naik, yang bolos kena sorot."
+        1: "Aturan Grup — gas bikin gengmu sendiri: tentuin namamu, atur challenge + taruhan lucu, terus lempar link-nya ke grup chat. Temenmu tinggal klik, langsung masuk. No install, no ribet.",
+        2: "Aturan Misi — satu hari, satu misi, jalan bareng semua. Beres? Check-in, streak aman. Belum beres? Kelihatan di depan semua orang — siap-siap dicolek. Bolong sehari, nyeselnya seminggu.",
+        3: "Aturan Kabar — semua orang ketahuan di sini: yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet. Mau namamu di atas? Gas, jangan bolong."
       };
       stageRules.hidden = !(stage >= 1 && stage <= 3);
       if(rulesText[stage]) stageRules.textContent = rulesText[stage];
