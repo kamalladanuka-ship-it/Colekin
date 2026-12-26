@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.35 | ✅ LIVE — merged via PR #28 (copy aturan Gen Z balik, label tanpa kata harfiah) |
-| `index.html` v0.36 "Grup Dibagi Tiga" | v0.36 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.36 | ✅ LIVE — merged via PR #29 (Grup 3 kotak + heading 20px + deskripsi) |
+| `index.html` v0.37 "Grup Tiga Kartu" | v0.37 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -237,7 +237,14 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Deskripsi singkat di bawah judul bagian**: Challenge & taruhan ("Pilih durasi challenge-nya dan tentuin taruhan lucu buat yang bolos. Taruhan tampil di kartu Misi dan jadi bahan sorotan pas rekap keluar.") dan Duel antar grup ("Tantang grup lain pakai kode grup mereka. Dua grup jalanin challenge bareng — yang streak-nya putus duluan, kalah.").
 - **Tiga kotak bagian** (`.groupsecbox`: border 2px, radius 18px, padding 14px, latar soft) di dalam Grup Aktif: **(1) Grup Aktif** (label grup, nama, kode hitam, tombol Salin/Uundang/Keluar, identitas + hint) dibungkus `<div class="groupsecbox">` baru; **(2) Challenge & taruhan** dan **(3) Duel antar grup** — details yang ada diberi class yang sama sehingga jadi kotak utuh (border solid menggantikan garis putus atas bawaan details, judul summary 16px). Masih satu menu/kartu Grup yang nyambung lewat gap flex 12px antar kotak; isi tiap kotak flex column gap 10px margin dinolkan agar presisi seragam. Perilaku buka/tutup details & semua handler tidak berubah.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.36)
+## v0.37 "Grup Tiga Kartu" — yang berubah (feedback owner: pisah bagian Grup kayak modelan Rekap/Kabar — kartu sendiri-sendiri, bukan gabung satu kartu)
+
+- **Grup Aktif dipecah jadi 3 kartu `peekcard` terpisah** persis pola Kabar (header `peekhead`: judul 22px + teaser + chevron, isi di `peekbody`): **Grup Aktif** (`#groupActiveCard`, terbuka default, teaser "Kode grup buat ngundang teman") · **Challenge & taruhan** (`#challengeCard`, teaser "Durasi & taruhan lucu buat yang bolos") · **Duel antar grup** (`#duelDetails`, id dipertahankan, teaser "Lawan grup lain, adu konsisten"). Kartu form buat/masuk grup (`#groupCard`) tetap kartu sendiri di atasnya. Elemen `<details>` lama dihapus total (handler `.peekhead` generik yang sudah ada menangani buka/tutup); deskripsi singkat tetap di dalam peekbody. Kotak-dalam-kartu v0.36 (`.groupsecbox`) & CSS-nya dibuang.
+- **Visibility JS diselaraskan**: `applyStage` kini juga mengatur `#groupActiveCard`/`#challengeCard` (`stage 1 + ada grup`) dan `#duelDetails` (`+ mode synced`); `renderGroupPanel` men-toggle ketiga kartu (`none || stage!==1`) dan setter duel menghormati stage — perilaku strict-stage & demo-mode tetap sama. `#groupErrorActive` pindah ke dalam kartu Grup Aktif. Isi form/ids semua dipertahankan.
+
+- **Semua penjelasan dipendekin + persuasif Gen Z**: hint form grup ("Bikin geng baru, sebar link-nya ke grup chat. Udah punya kode? Gas masuk.") · hint identitas ("…nyamar jadi dia di HP ini") · deskripsi Challenge ("…Yang bolos siap-siap jadi sorotan pas rekap keluar") · deskripsi Duel ("Masukin kode grup lawan. Dua grup adu streak bareng — yang putus duluan, kalah") · hint duelNone ("…gas duel") · teaser kartu: Grup "Kode buat narik teman masuk", Challenge "Yang bolos siap-siap traktir", Duel "Adu streak lawan grup sebelah". Tanpa kata harfiah "GEN Z" di UI (aturan v0.35 tetap).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.37)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -247,8 +254,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.36 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.36 di HP asli** (hard-refresh): menu Grup isinya tiga kotak berbeda yang jelas — Grup Aktif, Challenge & taruhan, Duel antar grup — tetap dalam satu kartu yang nyambung; heading ketiga bagiannya 20px.
+1. **Merge v0.37 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.37 di HP asli** (hard-refresh): menu Grup sekarang tiga kartu terpisah persis Kabar — Grup Aktif (terbuka), Challenge & taruhan, Duel antar grup (tap judul buat buka/tutup).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

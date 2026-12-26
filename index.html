@@ -157,8 +157,7 @@
   a.secondary{display:inline-flex;align-items:center;justify-content:center;text-align:center}
   .minirow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .minirow>*{text-align:center;justify-content:center;min-height:44px}
-  details{margin-top:14px;border-top:2px dashed #14231A33;padding-top:12px}
-  summary{font-weight:900;cursor:pointer}
+  /* details/summary diganti peekcard (v0.37) */
   .level-hot{color:var(--danger);font-weight:900}
   .serverstatus{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;border:var(--border);border-radius:999px;padding:6px 11px;background:#fff}
   .serverstatus.ok{background:#DFF7E3}
@@ -430,16 +429,7 @@
   #createForm .tmpllabel,#challengeForm .tmpllabel{margin-top:6px}
   .sendbtn .wa-logo{color:currentColor}
   #refreshStateBtn{width:auto;margin-top:0}
-  /* v0.34 pembagian Grup Aktif: Grup Aktif | Challenge & taruhan | Duel antar grup */
-  #groupActive:not([hidden]){display:flex;flex-direction:column;gap:12px}
-  #groupActive>*{margin-top:0!important;margin-bottom:0!important}
-  /* v0.36 tiga bagian berbeda di Grup Aktif: Grup Aktif | Challenge & taruhan | Duel antar grup */
-  .groupsecbox{border:2px solid var(--border);border-radius:18px;padding:14px;background:var(--soft)}
-  details.groupsecbox{border-top:2px solid var(--border);margin-top:0}
-  #groupActive .groupsecbox{display:flex;flex-direction:column;gap:10px}
-  #groupActive .groupsecbox>*{margin-top:0!important;margin-bottom:0!important}
-  details.groupsecbox>summary{font-size:20px}
-  .groupsecbox .secTitle{font-size:20px;color:var(--ink)}
+  /* v0.37 Grup Aktif, Challenge & taruhan, Duel = kartu peekcard terpisah kayak Kabar */
 </style>
 </head>
 <body>
@@ -455,7 +445,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.36 · GRUP DIBAGI TIGA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.37 · GRUP TIGA KARTU · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -501,7 +491,7 @@
     <div id="groupNone">
       <div class="label">Masuk grup</div>
       <h2>Mulai dari grupmu</h2>
-      <p class="hint">Bikin grup baru lalu kirim link/kodenya ke teman, atau masuk pakai kode yang dikasih teman.</p>
+      <p class="hint">Bikin geng baru, sebar link-nya ke grup chat. Udah punya kode? Gas masuk.</p>
 
       <form class="stack" id="createForm">
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
@@ -561,9 +551,11 @@
       <p class="error" id="groupError" role="alert"></p>
     </div>
 
-    <div id="groupActive" hidden>
-      <div class="groupsecbox">
-      <div class="label secTitle">Grup aktif</div>
+  </section>
+
+  <section class="card peekcard open" id="groupActiveCard" aria-label="Grup aktif" hidden>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Grup aktif</span><span class="peekteaser">Kode buat narik teman masuk</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
       <h2 id="groupNameTitle">Grup Colekin</h2>
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="code" id="groupCodeBig">------</div>
@@ -575,12 +567,16 @@
       <label class="identityLabel">Saya di HP ini
         <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
       </label>
-      <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau ganti identitas di HP ini (mode prototipe).</p>
+      <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau nyamar jadi dia di HP ini. (Mode prototipe.)</p>
       <p class="hint" id="syncStatus" style="margin-bottom:0">Sync aktif — perubahan teman muncul otomatis tiap beberapa detik.</p>
-      </div>
-      <details class="groupsecbox" id="challengeDetails">
-        <summary>Challenge &amp; taruhan</summary>
-        <p class="hint">Pilih durasi challenge-nya dan tentuin taruhan lucu buat yang bolos. Taruhan tampil di kartu Misi dan jadi bahan sorotan pas rekap keluar.</p>
+      <p class="error" id="groupErrorActive" role="alert"></p>
+    </div>
+  </section>
+
+  <section class="card peekcard" id="challengeCard" aria-label="Challenge dan taruhan" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser">Yang bolos siap-siap traktir</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
+        <p class="hint">Pilih durasinya, tentuin taruhan lucunya. Yang bolos siap-siap jadi sorotan pas rekap keluar.</p>
         <form class="stack" id="challengeForm">
           <input type="hidden" id="challengeDaysSelect" value="7">
           <div class="tmpllabel">DURASI CHALLENGE:</div>
@@ -607,12 +603,15 @@
           </div>
           <button class="secondary" type="submit">Simpan challenge</button>
         </form>
-      </details>
-      <details class="groupsecbox" id="duelDetails">
-        <summary>Duel antar grup</summary>
-        <p class="hint">Tantang grup lain pakai kode grup mereka. Dua grup jalanin challenge bareng — yang streak-nya putus duluan, kalah.</p>
+    </div>
+  </section>
+
+  <section class="card peekcard" id="duelDetails" aria-label="Duel antar grup" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Duel antar grup</span><span class="peekteaser">Adu streak lawan grup sebelah</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
+        <p class="hint">Masukin kode grup lawan. Dua grup adu streak bareng — yang putus duluan, kalah.</p>
         <div id="duelNone">
-          <p class="hint" style="margin-top:10px">Pasangkan grup ini lawan satu grup lain. Kode lawan ada di halaman grup mereka. Durasi &amp; tanggal mulai dikunci sama buat dua-duanya.</p>
+          <p class="hint" style="margin-top:10px">Durasi &amp; tanggal mulai dikunci sama buat dua grup. Tinggal masukin kode lawan, gas duel.</p>
           <form class="stack" id="duelForm">
             <input type="text" id="duelCodeInput" class="codeinput" maxlength="6" placeholder="KODE LAWAN" aria-label="Kode grup lawan" autocomplete="off">
             <select id="duelDaysSelect" aria-label="Durasi duel">
@@ -628,8 +627,6 @@
           <p class="hint" id="duelStatusText" style="margin-top:10px;font-weight:800;color:var(--ink)"></p>
           <button type="button" class="secondary" id="unduelBtn">Akhiri duel</button>
         </div>
-      </details>
-      <p class="error" id="groupErrorActive" role="alert"></p>
     </div>
   </section>
 
@@ -807,6 +804,12 @@
     }
     if(heroCta) heroCta.hidden = !(stage === 1 && !hasGroup);
     if(groupCard) groupCard.hidden = stage !== 1;
+    ["groupActiveCard","challengeCard"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.hidden = !(hasGroup && stage === 1);
+    });
+    var duelCard = document.getElementById("duelDetails");
+    if(duelCard) duelCard.hidden = !(hasGroup && stage === 1 && mode === "synced");
     if(missionCard) missionCard.hidden = !(hasGroup && stage === 2);
     ["recapCard","membersCard","boardCard","logCard"].forEach(function(id){
       var el = document.getElementById(id);
@@ -1234,7 +1237,9 @@
     var none = mode === "none";
     document.getElementById("heroCta").hidden = !none || stage !== 1;
     document.getElementById("groupNone").hidden = !none;
-    document.getElementById("groupActive").hidden = none;
+    ["groupActiveCard","challengeCard","duelDetails"].forEach(function(id){
+      document.getElementById(id).hidden = none || stage !== 1;
+    });
     ["missionCard","recapCard","membersCard","boardCard","logCard"].forEach(function(id){
       document.getElementById(id).hidden = none;
     });
@@ -1259,7 +1264,7 @@
       syncEditorChips();
     }
     var duelDetails = document.getElementById("duelDetails");
-    duelDetails.hidden = mode !== "synced";
+    duelDetails.hidden = !(mode === "synced" && stage === 1);
     if(mode === "synced"){
       var hasDuel = !!st.duel;
       document.getElementById("duelNone").hidden = hasDuel;
