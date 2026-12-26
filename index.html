@@ -98,7 +98,7 @@
   .avatar{
     width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:var(--border);margin-top:1px;
     display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;cursor:pointer;
-    background:#FFD166;color:#14231A;user-select:none;
+    background:#FFC078;color:#14231A;user-select:none;
   }
   .member.done .avatar{background:var(--lime)}
   .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -303,9 +303,9 @@
   main:not([data-stage="0"]) .bgfx i,main:not([data-stage="0"]) .bgfx b{display:none}
   .bglayer{position:absolute;inset:-12% -18%;opacity:0;transition:opacity .8s ease;pointer-events:none}
   main[data-stage="1"] .bgl-grup,main[data-stage="2"] .bgl-misi,main[data-stage="3"] .bgl-kabar{opacity:1}
-  .bgl-grup{background:radial-gradient(620px 420px at 12% 8%,rgba(255,107,53,.30),transparent 62%),radial-gradient(520px 520px at 92% 28%,rgba(255,183,3,.20),transparent 62%),radial-gradient(720px 520px at 50% 112%,rgba(255,107,53,.16),transparent 62%);animation:bgSlideX 14s ease-in-out infinite alternate}
-  .bgl-misi{background:radial-gradient(560px 460px at 85% 12%,rgba(215,232,92,.42),transparent 62%),radial-gradient(640px 520px at 8% 45%,rgba(143,200,74,.26),transparent 62%),radial-gradient(560px 440px at 55% 105%,rgba(31,122,77,.18),transparent 62%);animation:bgSlideY 9s ease-in-out infinite alternate}
-  .bgl-kabar{background:radial-gradient(540px 420px at 15% 15%,rgba(255,107,53,.32),transparent 62%),radial-gradient(540px 460px at 88% 40%,rgba(215,232,92,.40),transparent 62%),radial-gradient(620px 520px at 45% 108%,rgba(31,122,77,.20),transparent 62%);animation:bgZoom 11s ease-in-out infinite alternate}
+  .bgl-grup{background:radial-gradient(620px 420px at 12% 8%,rgba(255,107,53,.30),transparent 62%),radial-gradient(520px 520px at 92% 28%,rgba(255,232,214,.60),transparent 62%),radial-gradient(720px 520px at 50% 112%,rgba(255,107,53,.16),transparent 62%);animation:bgSlideX 14s ease-in-out infinite alternate}
+  .bgl-misi{background:radial-gradient(560px 460px at 85% 12%,rgba(215,232,92,.20),transparent 62%),radial-gradient(640px 520px at 8% 45%,rgba(31,122,77,.14),transparent 62%),radial-gradient(560px 440px at 55% 105%,rgba(255,232,214,.45),transparent 62%);animation:bgSlideY 9s ease-in-out infinite alternate}
+  .bgl-kabar{background:radial-gradient(540px 420px at 15% 15%,rgba(255,107,53,.30),transparent 62%),radial-gradient(540px 460px at 88% 40%,rgba(215,232,92,.22),transparent 62%),radial-gradient(620px 520px at 45% 108%,rgba(31,122,77,.16),transparent 62%);animation:bgZoom 11s ease-in-out infinite alternate}
   @keyframes bgSlideX{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
   @keyframes bgSlideY{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
   @keyframes bgZoom{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.05)}}
@@ -341,7 +341,7 @@
   @keyframes bgBlobC{from{transform:translate(0,0) scale(1);border-radius:50%}to{transform:translate(50px,40px) scale(1.25);border-radius:38% 62% 55% 45%/60% 38% 62% 40%}}
   .bgfx[data-scene="1"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
   .bgfx[data-scene="2"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#E7F26D,transparent 65%)}
-  .bgfx[data-scene="3"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FFD166,transparent 65%)}
+  .bgfx[data-scene="3"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FFC078,transparent 65%)}
   .bgfx[data-scene="4"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#8CE99A,transparent 65%)}
   .bgfx[data-scene="5"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
   .bgfx .w1{animation:bgBounce 3.2s ease-in-out infinite}
@@ -815,7 +815,7 @@
   "use strict";
   var LOCAL_KEY = "colekin_v01";
   var SESSION_KEY = "colekin_v02_session";
-  var COLORS = ["#FFD166","#8CE99A","#FFAFCC","#A5D8FF","#FFC078","#B2F2BB"];
+  var COLORS = ["#FF6B35","#E7F26D","#FFC078","#FFE8D6","#8CE99A","#B2F2BB"];
   var memoryLocal = null;
   var memorySession = null;
 
@@ -1284,7 +1284,7 @@
     if(!el || !el.getBoundingClientRect) return;
     var r = el.getBoundingClientRect();
     var cx = r.left + r.width/2, cy = r.top + r.height/2;
-    var cols = ["#FF6B35","#E7F26D","#FFD166","#8CE99A"];
+    var cols = ["#FF6B35","#E7F26D","#FFC078","#8CE99A"];
     for(var i=0;i<14;i++){
       var s = document.createElement("span");
       s.className = "burst";
