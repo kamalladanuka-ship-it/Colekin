@@ -404,6 +404,10 @@
   .schedrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
   .when-input{border:var(--border);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;font-weight:700;background:var(--card);color:var(--ink);flex:1 1 180px;min-width:0}
   .streakcd.sched{background:var(--card)}
+
+  /* v0.24 logo brand di iconrow + menu Kabar */
+  .iconrow .iconbtn svg{width:22px;height:22px}
+  .wa-logo{color:#25D366}
 </style>
 </head>
 <body>
@@ -419,7 +423,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.23 · MENU ICON MINIMALIS + JADWAL MISI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.24 · LOGO BRAND + MENU KABAR · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -431,7 +435,7 @@
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
     <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
     <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
-    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Hasil</span></div>
+    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span></div>
   </nav>
 
   <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
@@ -470,16 +474,20 @@
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
         <input type="text" id="creatorNameInput" maxlength="24" placeholder="Nama kamu… mis. Raka" aria-label="Nama kamu untuk grup baru">
         <input type="text" id="createMissionInput" maxlength="80" value="Gerak 15 menit" aria-label="Misi pertama">
-        <div class="tmpllabel">PILIH GERAKNYA:</div>
+        <div class="tmpllabel">PILIH KEGIATANNYA:</div>
         <div class="chips movechips" style="margin-top:2px">
-          <button type="button" class="chip movechip" data-move="Jalan kaki 15 menit">Jalan kaki</button>
-          <button type="button" class="chip movechip" data-move="Lari 15 menit">Lari</button>
-          <button type="button" class="chip movechip" data-move="Plank 1 menit x3">Plank</button>
-          <button type="button" class="chip movechip" data-move="Push-up 20x">Push-up</button>
+          <button type="button" class="chip movechip" data-move="Jalan kaki 15 menit">Jalan Santai</button>
+          <button type="button" class="chip movechip" data-move="Lari 15 menit">Lari Dulu Yuk</button>
+          <button type="button" class="chip movechip" data-move="Plank 1 menit x3">Plank Challenge</button>
+          <button type="button" class="chip movechip" data-move="Push-up 20x">Push-up Gas</button>
           <button type="button" class="chip movechip" data-move="Stretching 10 menit">Stretching</button>
-          <button type="button" class="chip movechip" data-move="Naik tangga 5 menit">Naik tangga</button>
-          <button type="button" class="chip movechip" data-move="Senam 15 menit">Senam</button>
-          <button type="button" class="chip movechip" data-move="Lompat tali 5 menit">Lompat tali</button>
+          <button type="button" class="chip movechip" data-move="Naik tangga 5 menit">Naik Tangga</button>
+          <button type="button" class="chip movechip" data-move="Senam 15 menit">Senam Bareng</button>
+          <button type="button" class="chip movechip" data-move="Lompat tali 5 menit">Lompat Tali</button>
+          <button type="button" class="chip movechip" data-move="Nongki bareng 1 jam">Nongki Bareng</button>
+          <button type="button" class="chip movechip" data-move="Jalan sore bareng">Jalan Sore</button>
+          <button type="button" class="chip movechip" data-move="Olahraga bareng">Olahraga Rame-Rame</button>
+          <button type="button" class="chip movechip" data-move="Belajar fokus 25 menit">Fokus 25 Menit</button>
         </div>
         <select id="createChallengeDays" aria-label="Durasi challenge">
           <option value="7" selected>Challenge 7 hari</option>
@@ -578,11 +586,11 @@
     <div class="duel" id="duelBanner" hidden></div>
     <div class="iconrow" aria-label="Aksi cepat">
       <button type="button" class="iconbtn" id="randomMissionBtn" aria-label="Misi random" title="Misi random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h6"/><path d="m18 3 4 3-4 3"/><path d="M2 6h4l2.5 3"/><path d="m18 15 4 3-4 3"/><path d="m11.5 9.5 2 2.5"/></svg></button>
-      <a class="iconbtn icon-wa" id="shareWaBtn" href="#" target="_blank" rel="noopener" aria-label="Share ke WA" title="Share ke WA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></a>
-      <a class="iconbtn icon-wa" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener" aria-label="Colek via WA" title="Colek via WA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></a>
+      <a class="iconbtn icon-wa" id="shareWaBtn" href="#" target="_blank" rel="noopener" aria-label="Share ke WA" title="Share ke WA"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <a class="iconbtn icon-wa" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener" aria-label="Colek via WA" title="Colek via WA"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
       <button type="button" class="iconbtn" id="copyResultBtn" aria-label="Salin hasil" title="Salin hasil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button>
       <button type="button" class="iconbtn" id="storyBtn" aria-label="Story mingguan 9:16" title="Story mingguan 9:16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></button>
-      <button type="button" class="iconbtn" id="storyShareBtn" aria-label="Story ke IG/TikTok" title="Story ke IG/TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
+      <button type="button" class="iconbtn" id="storyShareBtn" aria-label="Story ke IG/TikTok" title="Story ke IG/TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="url(#igGrad)"/><rect x="7" y="7" width="10" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.1" cy="6.9" r="1.2" fill="#fff"/></svg></button>
       <button type="button" class="iconbtn" id="storyCopyBtn" aria-label="Salin gambar" title="Salin gambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
       <a class="iconbtn" id="storyDlBtn" href="#" download="colekin-story.png" aria-label="Unduh story" title="Unduh story" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a>
     </div>
@@ -630,7 +638,7 @@
       </div>
   </section>
 
-  <section class="card peekcard" id="membersCard" aria-label="Anggota" hidden>
+  <section class="card peekcard open" id="membersCard" aria-label="Anggota" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Siapa aja hari ini?</span><span class="peekteaser">Ada yang belum gerak nih… siapa?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
     <p class="hint">Tombol oranye buat nyolek yang belum beres. Tap avatar buat ganti identitas “saya” di HP ini.</p>
