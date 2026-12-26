@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.20 | ✅ LIVE — merged via PR #13 (share IG/TikTok + ajakan FOMO) |
-| `index.html` v0.21 "Salin Gambar Story" | v0.21 | 🔶 Selesai dibangun & dites lokal, langsung digas merge |
+| `index.html` di `main` (live) | v0.21 | ✅ LIVE — merged via PR #14 (salin gambar story) |
+| `index.html` v0.22 "Animasi Demo Baru + Icon SVG" | v0.22 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -121,17 +121,23 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 
 - Tombol **Salin gambar** (`#storyCopyBtn`) di baris share kartu misi: membuat canvas story 9:16 lalu menyalin PNG-nya ke clipboard (`navigator.clipboard.write` + `ClipboardItem`) — meniru tombol "Salin gambar" di share sheet Android pada screenshot owner. Hasil salinan bisa langsung ditempel ke Story IG/TikTok atau chat WA. Browser tanpa dukungan ClipboardItem jatuh ke unduh PNG + toast instruksi. Pembagian via share sheet file (`#storyShareBtn`, v0.20) tidak berubah.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.21)
+## v0.22 "Animasi Demo Baru + Icon SVG" — yang berubah (feedback screenshot v0.20 owner)
+
+- **Telunjuk dihapus**: emoji 👆 pengetuk badge Dicolek + ring ripple-nya dibuang dari markup & CSS. Penggantinya di kartu demo: baris anggota masuk bergantian tiap ganti scene (`rowIn` stagger 90ms), progress bar transisi mulus 0,8s, badge Dicolek pulse lembut (`softPulse`) dengan dot putih CSS (bukan emoji 📣).
+- **Icon emot diganti SVG elegan**: daftar values memakai icon garis SVG (flame, megaphone, trophy — stroke currentColor, kelas `vicon`). Emot di UI dibersihkan: ⏰ pada countdown, 🚀 pada toast, 📣 pada tombol colek balik & badge Dicolek. Teks pesan WA/FOMO tetap apa adanya (itu isi copy, bukan icon UI).
+- Screenshot owner masih badge v0.20 (cache browser) — bukan bug deploy.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.22)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 4 cek marker v0.21 PASS (badge v0.21, tombol Salin gambar, `ClipboardItem`/`clipboard.write`, share sheet utuh).
-- Harness DOM (Node, tanpa browser): **50/50 PASS** — 49 cek sebelumnya + 1 cek tombol Salin gambar ada di DOM.
+- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.22 PASS (badge v0.22, telunjuk hilang, animasi `rowIn`/`softPulse`, 3 icon SVG `vicon`, emot UI bersih).
+- Harness DOM (Node, tanpa browser): **51/51 PASS** — 50 cek sebelumnya (cek tap-hand diganti jadi "pergi") + cek badge Dicolek bersih.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.21 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.21 di HP asli** (masuk grup, kartu misi): "Story ke IG/TikTok" membuka share sheet Android berisi gambar story; "Salin gambar" menyalin PNG story untuk ditempel langsung ke IG/TikTok/WA.
+1. **Merge v0.22 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.22 di HP asli** (hard-refresh dulu kalau badge masih lama): kartu demo tanpa telunjuk — baris masuk bergantian halus tiap scene, badge Dicolek dot putih + pulse lembut; icon daftar values sekarang SVG garis oranye.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
