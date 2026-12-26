@@ -1465,41 +1465,41 @@
     var out = [];
     var w = sorted[0];
     out.push(pick([
-      "👑 " + w.member.name + ": fix paling rajin segrup — nggak ada lawan, nggak ada obat!",
-      "👑 " + w.member.name + ": streak-nya paling waras segrup. Telak, nggak pakai debat.",
-      "👑 " + w.member.name + ": hadir terus tanpa drama. Juara ini mah.",
-      "👑 " + w.member.name + ": bosnya streak segrup. Sisanya masih magang."
+      "" + w.member.name + ": fix paling rajin segrup — nggak ada lawan, nggak ada obat!",
+      "" + w.member.name + ": streak-nya paling waras segrup. Telak, nggak pakai debat.",
+      "" + w.member.name + ": hadir terus tanpa drama. Juara ini mah.",
+      "" + w.member.name + ": bosnya streak segrup. Sisanya masih magang."
     ], seedOf(w) + gseed));
     if(n > 2){
       var ru = sorted[1];
       out.push(pick([
-        "🥈 " + ru.member.name + ": runner-up setia — selangkah lagi nyalip. Gas besok!",
-        "🥈 " + ru.member.name + ": hampir juara, kurang dikit doang. Jangan kendor.",
-        "🥈 " + ru.member.name + ": nyaris di puncak. Besok gas lagi, siapa tahu nyalip!"
+        "" + ru.member.name + ": runner-up setia — selangkah lagi nyalip. Gas besok!",
+        "" + ru.member.name + ": hampir juara, kurang dikit doang. Jangan kendor.",
+        "" + ru.member.name + ": nyaris di puncak. Besok gas lagi, siapa tahu nyalip!"
       ], seedOf(ru) + gseed));
     }
     for(var i = 2; i < n - 1; i++){
       var m = sorted[i];
       if(i === n - 2 && n > 2){
-        out.push("😬 " + m.member.name + ": selamat, kamu bukan yang paling lelet. Ada yang lebih… bawah.");
+        out.push("" + m.member.name + ": selamat, kamu bukan yang paling lelet. Ada yang lebih… bawah.");
       } else {
         out.push(pick([
-          "😌 " + m.member.name + ": tim aman — nggak juara, nggak kena sorot. Santai dulu ya?",
-          "😐 " + m.member.name + ": posisi tengah yang elegan. Nggak dipuji, hampir dicolek.",
-          "😌 " + m.member.name + ": angin sepoi-sepoi di tengah klasemen. Damai banget ya."
+          "" + m.member.name + ": tim aman — nggak juara, nggak kena sorot. Santai dulu ya?",
+          "" + m.member.name + ": posisi tengah yang elegan. Nggak dipuji, hampir dicolek.",
+          "" + m.member.name + ": angin sepoi-sepoi di tengah klasemen. Damai banget ya."
         ], seedOf(m) + gseed));
       }
     }
     if(n > 1){
       var last = sorted[n-1];
       var roast = pick([
-        "🐌 " + last.member.name + ": paling lelet segrup — siput aja ngalah. Traktir adalah jalan ninja-mu.",
-        "🐌 " + last.member.name + ": check-in itu mitos buat dia. Ya udah, taruhan menanti~",
-        "🐌 " + last.member.name + ": streak bolong semua. Tenang, ini rekap penuh kasih sayang (plus sorotan).",
-        "🐌 " + last.member.name + ": hadirnya langka kayak gerhana. Traktir jadi obatnya.",
-        "🐌 " + last.member.name + ": definisi 'besok aja lah'. Ya udah, besoknya bayar taruhan."
+        "" + last.member.name + ": paling lelet segrup — siput aja ngalah. Traktir adalah jalan ninja-mu.",
+        "" + last.member.name + ": check-in itu mitos buat dia. Ya udah, taruhan menanti~",
+        "" + last.member.name + ": streak bolong semua. Tenang, ini rekap penuh kasih sayang (plus sorotan).",
+        "" + last.member.name + ": hadirnya langka kayak gerhana. Traktir jadi obatnya.",
+        "" + last.member.name + ": definisi 'besok aja lah'. Ya udah, besoknya bayar taruhan."
       ], seedOf(last) + gseed);
-      if(st && st.punishment) roast += " 🧾 Jatahnya: " + st.punishment + " — jangan kabur ya.";
+      if(st && st.punishment) roast += " Jatahnya: " + st.punishment + " — jangan kabur ya.";
       out.push(roast);
     }
     return out;
@@ -1585,9 +1585,9 @@
     var sorted = rows.slice().sort(function(a,b){ return b.completed-a.completed || b.pct-a.pct; });
     var top = sorted[0] || null;
     var low = sorted.length > 1 ? sorted[sorted.length-1] : null;
-    var lines = ["🔥 Grup " + groupLabel(st) + " lagi panas minggu ini!"];
+    var lines = ["Grup " + groupLabel(st) + " lagi panas minggu ini!"];
     if(top) lines.push("Paling rajin: " + top.member.name + " (" + top.completed + "/7 hari).");
-    if(low) lines.push("Paling bolong: " + low.member.name + " (" + low.completed + "/7) — berani ngalahin mereka? 😏");
+    if(low) lines.push("Paling bolong: " + low.member.name + " (" + low.completed + "/7) — berani ngalahin mereka?");
     lines.push("Gabung dan rebut posisi mereka, gratis:");
     if(link) lines.push(link + (groupCode ? " (kode " + groupCode + ")" : ""));
     return lines.join("\n");
@@ -1742,9 +1742,9 @@
     roundRectPath(ctx, 90, ay, 900, 178, 24); ctx.stroke();
     ctx.fillStyle = "#14231A";
     ctx.font = "800 34px system-ui, sans-serif";
-    ctx.fillText("🔥 Streak terpanjang: " + shortName(streakChamp ? streakChamp.name : "-", 15) + " (" + (streakChamp ? (streakChamp.bestStreak||0) : 0) + " hari)", 124, ay+56);
+    ctx.fillText("Streak terpanjang: " + shortName(streakChamp ? streakChamp.name : "-", 15) + " (" + (streakChamp ? (streakChamp.bestStreak||0) : 0) + " hari)", 124, ay+56);
     ctx.fillText("📣 Paling dicolek: " + shortName(r.mostPoked ? r.mostPoked.name : "-", 15) + " (" + (r.mostPoked ? (r.mostPoked.pokes||0) : 0) + "×)", 124, ay+112);
-    var lazyLine = r.rows.length > 1 ? ("🐌 Paling lelet: " + shortName(r.lowest.member.name, 12) + " (" + r.lowest.pct + "%)" + ((st.punishment && r.lowest) ? " · 🧾 kandidat traktir" : "")) : "🐌 Paling lelet: belum ada lawan";
+    var lazyLine = r.rows.length > 1 ? ("Paling lelet: " + shortName(r.lowest.member.name, 12) + " (" + r.lowest.pct + "%)" + ((st.punishment && r.lowest) ? " · kandidat traktir" : "")) : "Paling lelet: belum ada lawan";
     ctx.font = "800 30px system-ui, sans-serif";
     ctx.fillText(lazyLine, 124, ay+168);
     ctx.font = "800 34px system-ui, sans-serif";
