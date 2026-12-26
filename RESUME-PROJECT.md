@@ -9,10 +9,17 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.40 | ✅ LIVE — merged via PR #33 (kartu kosong fix + TARUHAN SI LELET + ceng-cengan rekap) |
-| `index.html` v0.41 "Tanda 7 Hari" | v0.41 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
-| `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
+| `index.html` di `main` (live) | v0.41 | ✅ LIVE — merged via PR #34 (tanda 7 hari + Sekali acara + fix navigasi Misi) |
+| `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
+| `server.js` (mirror lokal Node) | v0.5.6 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
+
+## ⏰ PENGINGAT — sebelum production/rilis: staging preview (permintaan owner, 27 Des: "entar lu ingetin gua")
+
+- **Jangan langsung produksi tanpa staging.** Rencana owner: fitur baru/bugfix dites dulu sama owner + orang terdekat di preview sebelum rilis — biar revisi bolak-balik muternya di staging, bukan di produksi (pelajaran dari revisi mikro pasca-merge v0.34–v0.40).
+- Siapin: blok `[env.preview]` di `wrangler.toml` (KV namespace terpisah khusus preview) + aktifkan **Workers Builds preview deployments** untuk branch arena/PR di dashboard Cloudflare (sekali klik, owner yang lakuin — agent dari sandbox nggak punya akses dashboard). Agent WAJIB mengingatkan owner soal ini begitu obrolan masuk ke "produksi/rilis/v1".
+- Terkait aturan tetap: **jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
 ## v0.7 "Alur Gas" (onboarding bertahap) — yang berubah
 
@@ -268,7 +275,16 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Bugfix navigasi Misi mental balik ke Kabar** (laporan owner: dari Kabar tekan Misi nggak bisa): auto-pindah stage 2→3 yang tadinya nempel di `applyStage` (jalan tiap refresh/polling, jadi Misi mental balik terus begitu hari ini sudah beres) dipindah ke titik sukses check-in sendiri di `toggleMember` — sekarang hanya sekali tepat setelah check-in sendiri berhasil saat sedang di Misi; setelah itu Misi bebas dibuka lagi kapan pun dari stepper walau hari ini sudah beres (termasuk buat batalin check-in).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.41)
+## v0.42 "Tanda Check-in" — yang berubah (feedback owner: jumlah tanda riwayat ngikutin durasi challenge; tanda centang cukup glyph aja tanpa kotak)
+
+- **Tanda riwayat tetap 7 hari (hitungan minggu)**: owner mutusin balik ke 7 terakhir apa pun durasi challenge-nya (1/3/7/14/30) — pola mingguan paling gampang dibaca sekali lirih dan baris anggota selalu ringkas; total per durasi tetap ada di kartu Rekap. `historyDots` menggambar 7 hari terakhir mundur dari hari ini dengan glyph polos; hari sebelum `startDate` abu redup "·" (belum mulai) supaya tidak terlihat bolos.
+- **Glyph polos tanpa kotak**: kotak 23px dihapus — tanda sekarang glyph teks: ✓ hijau (beres), ✗ merah (bolos), · abu (belum mulai), • hari ini belum beres; ring lime tetap menandai hari ini. Label dinamis "N hari terakhir · ✓ beres · ✗ bolos". Tanpa kotak, 7 tanda glyph selalu muat rapi sebaris di baris anggota.
+
+- **Presisi layout kartu anggota "Siapa aja hari ini?"** (feedback owner: rapihin sepresisi mungkin): baris anggota sekarang rata atas (avatar 46px sejajar nama, bukan ngambang tengah), kolom nama flex vertikal gap 3px seragam, pill status + badge dibungkus baris flex `.badges` anti-wrap (status tidak wrap di tengah kata lagi), kolom aksi `.memberActions` 104px dengan tombol selebar kolom & tinggi minimum sama (Colek/WA/Beresh/Diri Sendiri sejajar rapi menggantikan inline-style lama), dan label riwayat jadi baris sendiri di bawah glyph (bukan nyelip melipat di sampingnya) — semua hook JS (`data-poke`, `data-identity`, `data-row`) tidak berubah.
+
+- **Core "saling ngingetin" ditonjolkan lagi dari sisi penerima** (feedback owner: fitur colek/ngingetin terasa nggak ditonjolin): kartu Misi kini punya bar pengingat `.pokeRemind` oranye di atas tombol check-in — muncul otomatis saat "saya" sudah kena colek hari ini dan belum beres, teksnya menyebut jumlah colek + levelnya ("Kamu udah dicolek 3x (Panik) — ada yang nungguin kamu beres. Gas sekarang!"). Sisi pengirim tidak berubah (tombol Colek per anggota di Kabar, seksi ING...TEMEN + "Colek balik" di Misi, hook landing sudah ada dari dulu).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.42)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -278,8 +294,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.41 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.41 di HP asli** (hard-refresh): di kartu "Siapa aja hari ini?" riwayat 7 hari terakhir sekarang kotak bertanda ✓ hijau / ✗ merah / ring hari ini, bukan lingkaran 0 lagi.
+1. **Merge v0.42 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.42 di HP asli** (hard-refresh): di "Siapa aja hari ini?" tanda riwayat paten 7 hari terakhir (glyph ✓/✗ polos tanpa kotak) dan layout kartu anggota presisi (avatar rata atas, badge sebaris, kolom aksi sejajar).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

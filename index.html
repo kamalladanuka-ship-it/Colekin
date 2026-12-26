@@ -89,23 +89,23 @@
   .identityLabel select{width:100%;margin-top:6px}
   ul{list-style:none;margin:0;padding:0}
   .member{
-    display:flex;align-items:center;gap:12px;padding:12px;border:2px solid #14231A22;
+    display:flex;align-items:flex-start;gap:12px;padding:12px;border:2px solid #14231A22;
     border-radius:16px;margin-bottom:10px;background:var(--card);position:relative;
   }
   .member.done{border-color:var(--ink);background:var(--soft)}
   .member.shake{animation:shake .35s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .avatar{
-    width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:var(--border);
-    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;cursor:pointer;
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:var(--border);margin-top:1px;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;cursor:pointer;
     background:#FFD166;color:#14231A;user-select:none;
   }
   .member.done .avatar{background:var(--lime)}
-  .who{flex:1;min-width:0}
+  .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .name{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meta{font-size:12px;color:var(--muted);font-weight:700}
+  .meta{font-size:12px;color:var(--muted);font-weight:700;line-height:1.35}
   .status{
-    display:inline-block;margin-top:3px;font-size:12px;font-weight:900;border-radius:999px;
+    display:inline-block;font-size:12px;font-weight:900;border-radius:999px;white-space:nowrap;
     padding:3px 9px;border:2px solid var(--ink);background:#fff;
   }
   .member.done .status{background:var(--green);color:#fff}
@@ -119,6 +119,13 @@
   }
   .poke:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   .poke[disabled]{background:#CBD5CE;color:#5B6B60;cursor:default;box-shadow:none}
+  /* v0.42 presisi kartu anggota: badge sebaris rapi + kolom aksi sejajar penuh */
+  .badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .badges .pill{white-space:nowrap}
+  .memberActions{display:flex;flex-direction:column;gap:8px;flex:0 0 104px}
+  .memberActions>*{box-sizing:border-box;width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center}
+  .memberActions .poke{font-size:13px;padding:9px 6px;white-space:nowrap}
+  .memberActions .wa{display:flex;font-size:13px;padding:9px 6px}
   .board li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed #14231A33;font-weight:800}
   .board li:last-child{border-bottom:none}
   .rank{width:28px;height:28px;border-radius:50%;border:var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--lime);flex:0 0 28px}
@@ -145,6 +152,8 @@
   }
   .challenge b{color:var(--lime)}
   .punishment{font-size:13px;font-weight:800;color:var(--orange);margin-top:8px}
+  .pokeRemind{border:2px solid var(--ink);background:#FFE8D6;border-radius:16px;padding:10px 12px;font-weight:800;font-size:14px;color:#14231A;box-shadow:3px 3px 0 var(--ink)}
+  :root[data-theme="dark"] .pokeRemind{background:#3A2A1A;color:#FFE8D6}
   .pill{
     display:inline-block;margin:4px 4px 0 0;font-size:11px;font-weight:900;letter-spacing:.02em;
     border:2px solid var(--ink);border-radius:999px;padding:2px 8px;background:#fff;
@@ -173,13 +182,13 @@
     margin-top:12px;font-weight:800;font-size:14px;
   }
   .spotlight b{color:var(--orange)}
-  .dots{display:flex;gap:4px;margin-top:8px;align-items:center}
-  .dot{width:23px;height:23px;border-radius:8px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;line-height:1;color:var(--ink)}
-  .dot.on{background:var(--green);color:#fff}
-  .dot.miss{background:#FFE3E3;border-color:var(--danger);color:var(--danger)}
-  .dot.pre{background:var(--soft);border-color:#CBD5CE;color:var(--muted)}
+  .dots{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+  .dot{font-size:14px;font-weight:900;line-height:1;color:var(--ink);padding:1px 2px;border-radius:999px}
+  .dot.on{color:var(--green)}
+  .dot.miss{color:var(--danger)}
+  .dot.pre{color:var(--muted)}
   .dot.today{box-shadow:0 0 0 2px var(--lime)}
-  .dots .dotlabel{font-size:11px;color:var(--muted);font-weight:800;margin-left:5px}
+  .dotlabel{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:800}
   .tmpllabel{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--muted);margin-top:4px}
   .duel{
     background:var(--lime);border:var(--border);border-radius:16px;padding:12px 14px;
@@ -461,7 +470,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.41 · TANDA 7 HARI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.42 · TANDA CHECK-IN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -659,6 +668,9 @@
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Streak berakhir dalam …</div>
     <div class="streakcd sched" id="schedLine" role="status" hidden></div>
+    <div class="pokeRemind" id="pokeRemind" hidden>
+      <span id="pokeRemindText">Kamu udah dicolek — gas beresin sekarang!</span>
+    </div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
     <div class="challenge" id="challengeBanner" hidden></div>
@@ -1372,7 +1384,7 @@
     var hist = Array.isArray(m.history) ? m.history : [];
     var t = todayJakarta();
     var started = (st && st.challengeDays && st.startDate) ? st.startDate : "";
-    return '<div class="dots" aria-label="Riwayat 7 hari terakhir">'
+    return '<div class="dots" aria-label="Riwayat check-in">'
       + last7Dates().map(function(d){
           var on = hist.indexOf(d) >= 0;
           var isToday = (d === t);
@@ -1385,7 +1397,7 @@
           if(isToday) cls += " today";
           return '<span class="'+cls+'" title="'+esc(d + " — " + note)+'" aria-label="'+esc(d + " " + note)+'">'+glyph+'</span>';
         }).join("")
-      + '<span class="dotlabel">7 hari terakhir · ✓ beres · ✗ bolos</span></div>';
+      + '</div><div class="dotlabel">7 hari terakhir · ✓ beres · ✗ bolos</div>';
   }
   function pendingMembers(st){
     return (st.members||[]).filter(function(m){ return !m.done; });
@@ -1826,6 +1838,16 @@
       }
     }
 
+    var pokeRemind = document.getElementById("pokeRemind");
+    if(pokeRemind){
+      var kenaColek = self && !self.done && (self.pokes||0) > 0;
+      pokeRemind.hidden = !kenaColek;
+      if(kenaColek){
+        document.getElementById("pokeRemindText").textContent =
+          "Kamu udah dicolek " + self.pokes + "x (" + pokeLevelName(self.pokes) + ") — ada yang nungguin kamu beres. Gas sekarang!";
+      }
+    }
+
     var pbBtn = document.getElementById("pokeBackBtn");
     if(pbBtn){
       var pend = pendingMembers(st).filter(function(m){ return m.id !== myId; });
@@ -1873,8 +1895,8 @@
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(i)+'">'+esc(initials(m.name))+'</div>'
         + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
         + '<div class="meta">'+m.points+' poin · streak '+m.streak+' hari · beres '+(m.totalCheckins||0)+'x · dicolek '+m.pokes+'x</div>'
-        + stLabel + badges + historyDots(m, st) + '</div>'
-        + '<div style="display:flex;gap:8px;flex:0 0 auto">'+actions+'</div>'
+        + '<div class="badges">' + stLabel + badges + '</div>' + historyDots(m, st) + '</div>'
+        + '<div class="memberActions">'+actions+'</div>'
         + '</li>';
     }).join("");
 
