@@ -216,6 +216,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - `border-top` dashed di label kelompok kartu Misi (`#missionCard .tmpllabel`) dikembalikan (2px dashed + padding-top 14px, warna gelap tetap via rule dark yang ada). Ritme gap 14px flex tetap jalan — garisnya sekarang duduk di tengah ritme yang sama, bukan jarak dobel.
 - **Copy aturan main ditulis ulang persuasif Gen Z** (`rulesText` di `applyStage`): Grup "gas bikin gengmu sendiri… No install, no ribet." · Misi "satu hari, satu misi… Bolong sehari, nyeselnya seminggu." · Kabar "yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet."
+- **Strip aturan menempel di atas isi kartunya** (klarifikasi owner: Kabar di atas Rekap): elemen `#stageRules` dipindah `applyStage` ke awal kartu menu aktif — Grup ke atas `groupCard`, Misi ke atas peekbody `missionCard`, Kabar ke atas peekbody `recapCard` (fallback ke kartu Anggota kalau rekap sembunyi tanpa challenge).
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.33)
 
@@ -228,7 +229,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## Pending / next step
 
 1. **Merge v0.33 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.33 di HP asli** (hard-refresh): garis putus-putus pemisah kembali di label kelompok kartu Misi (PILIH KEGIATAN / ACARANYA KAPAN / INGETIN TEMEN), seragam dengan menu lain; strip aturan main bunyinya persuasif Gen Z di ketiga menu.
+2. **Cek visual v0.33 di HP asli** (hard-refresh): garis putus-putus pemisah kembali di label kelompok kartu Misi (PILIH KEGIATAN / ACARANYA KAPAN / INGETIN TEMEN), seragam dengan menu lain; strip aturan main persuasif Gen Z menempel di atas isi kartu tiap menu (Kabar tepat di atas Rekap).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
