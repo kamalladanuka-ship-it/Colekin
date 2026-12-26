@@ -130,7 +130,7 @@
   .ghost:active{background:var(--soft)}
   #toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:20;
-    background:#14231A;color:#FFF6E9;font-weight:900;font-size:14px;padding:12px 18px;border-radius:999px;
+    background:#14231A;color:#FFF6E9;font-weight:900;font-size:14px;padding:12px 18px;border-radius:18px;
     border:2px solid #FFF6E9;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center;
     transition:transform .25s ease;pointer-events:none;
   }
@@ -411,6 +411,8 @@
 
   /* v0.26 tambahan: chip kegiatan aktif + kilat field saat template dipakai */
   .chip.active{background:var(--orange);color:#fff}
+  .chips.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chips.grid2 .chip{text-align:center}
   .flash{animation:fieldFlash 1.1s ease}
   @keyframes fieldFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0)}30%{box-shadow:0 0 0 3px rgba(255,107,53,.55)}}
   @media (prefers-reduced-motion: reduce){.flash{animation:none}}
@@ -480,15 +482,14 @@
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
         <input type="text" id="creatorNameInput" maxlength="24" placeholder="Nama kamu… mis. Raka" aria-label="Nama kamu untuk grup baru">
         <div class="tmpllabel">MALAS MIKIR? PAKAI TEMPLATE:</div>
-        <div class="chips" id="templateChips" style="margin-top:2px">
+        <div class="chips grid2" id="templateChips" style="margin-top:2px">
           <button type="button" class="chip" data-tname="Kos Anti Mager" data-tmission="Beresin kamar + gerak 15 menit" data-tdays="7" data-tpunish="yang nggak beresin kamar traktir kopi">Kos Anti Mager</button>
           <button type="button" class="chip" data-tname="Skripsi Dicolek" data-tmission="Belajar fokus 25 menit" data-tdays="30" data-tpunish="yang bolos posting story">Skripsi Dicolek</button>
           <button type="button" class="chip" data-tname="Lari Pagi Club" data-tmission="Lari 15 menit" data-tdays="14" data-tpunish="yang kesiangan bikin sarapan">Lari Pagi Club</button>
           <button type="button" class="chip" data-tname="Seminggu Tanpa Scroll" data-tmission="Tanpa scroll 1 jam" data-tdays="7" data-tpunish="yang ketahuan scroll traktir camilan">Seminggu Tanpa Scroll</button>
         </div>
-        <input type="text" id="createMissionInput" maxlength="80" value="Gerak 15 menit" aria-label="Misi pertama">
         <div class="tmpllabel">PILIH KEGIATANNYA:</div>
-        <div class="chips movechips" style="margin-top:2px">
+        <div class="chips movechips grid2" style="margin-top:2px">
           <button type="button" class="chip movechip" data-move="Jalan kaki 15 menit">Jalan Santai</button>
           <button type="button" class="chip movechip" data-move="Lari 15 menit">Lari Dulu Yuk</button>
           <button type="button" class="chip movechip" data-move="Plank 1 menit x3">Plank Challenge</button>
@@ -504,13 +505,16 @@
           <button type="button" class="chip movechip" data-move="Beresin kamar + gerak 15 menit">Beresin Kamar</button>
           <button type="button" class="chip movechip" data-move="Tanpa scroll 1 jam">Tanpa Scroll</button>
         </div>
-        <select id="createChallengeDays" aria-label="Durasi challenge">
-          <option value="7" selected>Challenge 7 hari</option>
-          <option value="30">Challenge 30 hari</option>
-          <option value="3">Challenge 3 hari</option>
-          <option value="14">Challenge 14 hari</option>
-          <option value="0">Tanpa challenge</option>
-        </select>
+        <input type="text" id="createMissionInput" maxlength="80" value="Gerak 15 menit" placeholder="Misi pertama… klik chip di atas atau ketik sendiri" aria-label="Misi pertama">
+        <div class="tmpllabel">DURASI CHALLENGE:</div>
+        <input type="hidden" id="createChallengeDays" value="7">
+        <div class="chips" id="createDayChips" style="margin-top:2px">
+          <button type="button" class="chip daychip" data-days="3">3 hari</button>
+          <button type="button" class="chip daychip active" data-days="7">7 hari</button>
+          <button type="button" class="chip daychip" data-days="14">14 hari</button>
+          <button type="button" class="chip daychip" data-days="30">30 hari</button>
+          <button type="button" class="chip daychip" data-days="0">Tanpa challenge</button>
+        </div>
         <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Taruhan lucu… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
         <button class="primary wide" type="submit" style="margin-top:2px">Buat grup baru</button>
       </form>
@@ -2064,6 +2068,8 @@
         && ch.getAttribute("data-tpunish") === (punEl.value || ""));
       ch.classList.toggle("active", match);
     });
+    var dcs = document.querySelectorAll(".daychip");
+    if(dcs && dcs.forEach) dcs.forEach(function(ch){ ch.classList.toggle("active", !!(daysEl && ch.getAttribute("data-days") === String(daysEl.value || "7"))); });
   }
 
   document.getElementById("templateChips").addEventListener("click", function(e){
@@ -2118,6 +2124,14 @@
     if(window.scrollTo) window.scrollTo({top:0, behavior:"smooth"});
   });
   document.getElementById("createChallengeDays").addEventListener("change", function(){ syncPunishment("createPunishmentInput", "createChallengeDays"); syncCreateTemplateState(); });
+  document.getElementById("createDayChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".daychip") : null;
+    if(!b) return;
+    var inp = document.getElementById("createChallengeDays");
+    if(inp) inp.value = b.getAttribute("data-days") || "7";
+    syncPunishment("createPunishmentInput", "createChallengeDays");
+    syncCreateTemplateState();
+  });
   ["groupNameInput","createMissionInput","createPunishmentInput"].forEach(function(id){
     var el = document.getElementById(id);
     if(el && el.addEventListener) el.addEventListener("input", syncCreateTemplateState);

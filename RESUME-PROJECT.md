@@ -167,19 +167,23 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - Dari screenshot v0.27 owner: challenge 14 hari ✓, taruhan ✓, chip template nyala ✓, toast ✓ — tapi chip kegiatan yang cocok ("Lari Dulu Yuk") ada di atas layar sampai ke-crop, jadi dari sudut pandang pengguna sambungannya **tidak kelihatan**. Blok template dipindah dari bawah field taruhan ke **antara "Nama kamu" dan field misi**, jadi satu cluster: template → misi → chip kegiatan → challenge → taruhan.
 - **Klik template sekarang auto-scroll** (350ms) ke chip kegiatan yang menyala aktif (`scrollIntoView` block center) — pengguna langsung melihat bukti sambungannya tanpa scroll manual. Auto-focus lama ke field nama kamu diganti scroll ini (toast tetap mengingatkan "Tinggal isi nama kamu").
 - Scroll menghormati `prefers-reduced-motion` (behavior auto) dan dibungkus try/catch.
+- **Perapihan form grup** (screenshot owner 03:08, dropdown native nutupin layar): urutan form dibuat ngalir satu cluster — template → "PILIH KEGIATANNYA" → field misi → DURASI CHALLENGE → taruhan. Field misi dipindah ke bawah chip kegiatan (klik chip langsung kelihatan isinya di bawahnya).
+- **Durasi challenge bukan dropdown lagi**: `<select>` diganti chip 3/7/14/30 hari + Tanpa challenge (`.daychip`), nilainya disimpan di hidden `#createChallengeDays` supaya submit/syncPunishment/template-handler lama tetap jalan apa adanya. Chip durasi ikut nyala aktif tersinkron (`syncCreateTemplateState` + listener klik `.daychip`). Popup picker native Android yang nutupin setengah layar hilang.
+- Chip kegiatan (14) dan chip template jadi **grid 2 kolom rata** (`.chips.grid2`) — tidak lagi berhamburan 2-3 per baris acak.
+- Toast multi-baris sudutnya jadi kotak rapi 18px (sebelumnya kapsul 999px kelihatan kayak telur raksasa di layar sempit).
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.28)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
-- Server lokal (`node server.js`): 6 cek marker v0.28 PASS (badge, template di atas field misi, auto-scroll chip aktif, chip Lari Dulu Yuk, dropdown 14 hari, template Lari Pagi utuh). Cek urutan statis juga PASS (template sebelum field misi & taruhan).
+- Server lokal (`node server.js`): 8 cek marker v0.28 PASS (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
 - Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
 1. **Merge v0.28 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.28 di HP asli** (hard-refresh): klik tiap template — halaman langsung nge-scroll nunjukin chip kegiatan yang nyala oranye (buktinya kelihatan, bukan ke-crop), dropdown challenge & taruhan ikut terisi.
+2. **Cek visual v0.28 di HP asli** (hard-refresh): klik tiap template — halaman nge-scroll nunjukin chip kegiatan yang nyala oranye, chip durasi ikut nyala sesuai template (Lari Pagi Club = 14 hari), taruhan terisi. Form grup sekarang satu alur rapi tanpa dropdown native.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
