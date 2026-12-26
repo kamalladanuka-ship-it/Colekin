@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.38 | ✅ LIVE — merged via PR #31 (background beranimasi per menu) |
-| `index.html` v0.39 "Share Kode Grup" | v0.39 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.39 | ✅ LIVE — merged via PR #32 (tombol Share kode grup) |
+| `index.html` v0.40 "Kartu Kosong Dibuang" | v0.40 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -252,7 +252,15 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Tombol Share kecil di sebelah kode grup** (`.codeShareBtn`: pill secondary dengan ikon share SVG + teks "Share", padding 8×14px font 14px) dalam baris flex `.coderow` bersama kotak hitam kode. Tap → Web Share API (`navigator.share`, judul "Grup Colekin — {nama}", teks undangan berisi nama grup + kode + link undangan, url link) membuka share sheet HP; di browser tanpa share API, fallback menyalin teks undangan lengkap + toast. Hanya tampil di mode synced (sama seperti Salin link / Undang via WA) — di demo 1 HP tombol disembunyikan `renderGroupPanel`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.39)
+## v0.40 "Kartu Kosong Dibuang" — yang berubah (bugfix dari screenshot owner: kartu putih kosong di atas Grup Aktif)
+
+- **Label "TARUHAN LUCU" diganti "TARUHAN SI LELET"** (owner klarifikasi: ga hadir vs lelet dua hal beda — yang kena taruhan si paling lelet, ga hadir total itu kasus ekstremnya): semua tulisan user-facing ikut diganti konsisten — label ×2 (form grup + editor), placeholder ×3, hint wajib ×4, toast ×3, deskripsi kartu Challenge, strip aturan Grup, dan pesan error validasi. Isi chip saran taruhan tidak berubah.
+- **Akar masalah**: sejak v0.37 kartu form buat/masuk grup (`#groupCard`, isinya `#groupNone`) dipisah dari Grup Aktif, tapi `applyStage` hanya menyembunyikannya di luar stage 1 — saat HP sudah punya grup, isinya (form) disembunyikan `renderGroupPanel` sedangkan kartunya tetap tampil = kartu putih kosong. **Fix**: `#groupCard` kini disembunyikan juga saat `hasGroup` — di `applyStage` (`stage !== 1 || hasGroup`) dan di `renderGroupPanel` (`!none || stage !== 1`). Form buat grup tetap tampil normal saat belum ada grup.
+
+- **Ceng-cengan rekap** (ide owner): teks share rekap (WA/salin) dan kartu Rekap di Kabar kini punya baris per posisi dari helper `recapCalloutLines` — Juara dipuji ("fix paling rajin segrup…"), runner-up disemangati, yang tengah diatur (tim aman; kedua-terbawah "selamat, kamu bukan yang paling lelet"), paling lelet diroast fun ("siput aja ngalah…") + jatah taruhannya kalau grup punya taruhan. Pilihan kalimat deterministik per grup + per orang (seed gabungan `groupSeedOf`: nama grup + kode grup + startDate challenge, ditambah seed nama+% hadir) — tiap grup punya "rasa" ceng-cengannya sendiri tapi konsisten di grup yang sama; pool kalimat juga diperbanyak (juara 4, runner-up 3, tengah 3, roast lelet 6 + absen 3). Aman untuk grup 1-2 orang. Nada tetap nyindir-fun, bukan bully. Hook kalimatnya dipertegas ala Gen Z (no cap, fr, bestie, gas) dan roast terbawah bernuansa bolos/telat eksplisit ("Bolos adalah hobi utamanya", "telat terus, hadir kagak"). Dua hal dibedakan (klarifikasi owner): ga hadir sama sekali (0%, pool roast absen khusus) vs lelet (% hadir terendah tapi pernah hadir, pool roast lelet); telat check-in di hari yang sama tetap terhitung beres.
+- **Tanpa emoji di rekap** (feedback owner): semua emot prefix/suffix dibuang dari baris ceng-cengan, teks rekap mingguan (🔥/😏 lama), dan gambar rekap (🐌/🧾/🔥 lama di canvas) — kata-katanya tetap persis. (Emoji di data demo landing tidak disentuh.)
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.40)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -262,8 +270,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.39 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.39 di HP asli** (hard-refresh): di samping kode grup ada tombol Share kecil; tap membuka share sheet HP berisi link + kode (fallback: teks tersalin).
+1. **Merge v0.40 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.40 di HP asli** (hard-refresh): kartu putih kosong di atas Grup Aktif sudah hilang — strip aturan langsung diikuti kartu Grup Aktif.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
