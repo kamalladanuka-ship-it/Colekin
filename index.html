@@ -339,11 +339,6 @@
   .bgfx i:nth-child(2){animation:bgDrift2 22s ease-in-out infinite alternate}
   .bgfx i:nth-child(3){animation:bgDrift3 16s ease-in-out infinite alternate}
   .bgfx .bgword{box-shadow:none}
-  .word-in{display:inline-block;opacity:0;transform:translateY(8px);animation:wordIn .5s cubic-bezier(.2,.9,.3,1.15) forwards}
-  @keyframes wordIn{to{opacity:1;transform:none}}
-  .typing::after{content:"▌";color:var(--orange);animation:caretBlink .8s steps(1) infinite}
-  @keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
-  @media (prefers-reduced-motion: reduce){.word-in{animation:none;opacity:1;transform:none}.typing::after{animation:none;opacity:0}}
 
   /* v0.14 animasi colek (tap + ripple + poke chain) + reveal scroll + keterbacaan */
   .demo-row.poke{position:relative}
@@ -373,6 +368,11 @@
   .bgfx .w5{left:36%;animation-duration:9.5s;animation-delay:6.2s}
   @keyframes bgRise{0%{transform:translate3d(0,0,0) rotate(-2deg);opacity:0}10%{opacity:.95}88%{opacity:.95}100%{transform:translate3d(16px,-108vh,0) rotate(3deg);opacity:0}}
   @media (prefers-reduced-motion: reduce){.bgfx .bgword{animation:none;opacity:0}}
+
+  /* v0.16 typewriter dihapus: teks ganti langsung + fade lembut sekali */
+  .swap-in{animation:swapIn .32s ease both}
+  @keyframes swapIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.swap-in{animation:none}}
 </style>
 </head>
 <body>
@@ -388,7 +388,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.15 · COPY RAPI + BACKGROUND BARU · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.16 · TEKS LANGSUNG TANPA KETIK · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -711,25 +711,13 @@
   var demoIndex = 0;
   var reduceMotion = false;
   try{ reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
-  function setAnimatedText(el, text){
+  function setSwapText(el, text){
     if(!el) return;
-    if(reduceMotion){ el.textContent = text; return; }
-    el.textContent = "";
-    var words = String(text).split(/\s+/).filter(Boolean);
-    words.forEach(function(w, i){
-      var sp = document.createElement("span");
-      sp.className = "word-in";
-      sp.textContent = w;
-      sp.style.animationDelay = (i * 130) + "ms";
-      el.appendChild(sp);
-      if(i < words.length - 1){
-        if(document.createTextNode){ el.appendChild(document.createTextNode(" ")); }
-        else { sp.textContent = w + " "; }
-      }
-    });
-    el.classList.add("typing");
-    var total = Math.min(words.length * 185 + 500, 2600);
-    setTimeout(function(){ el.classList.remove("typing"); }, total);
+    el.textContent = text;
+    if(reduceMotion) return;
+    el.classList.remove("swap-in");
+    void el.offsetWidth;
+    el.classList.add("swap-in");
   }
 
   var revealEls = document.querySelectorAll(".reveal");
@@ -753,17 +741,17 @@
     var mission = document.getElementById("demoMission");
     var bar = document.getElementById("demoBar");
     var status = document.getElementById("demoStatus");
-    if(caption){ setAnimatedText(caption, sc.caption); }
+    if(caption){ setSwapText(caption, sc.caption); }
     if(title) title.textContent = sc.title;
     if(mission) mission.textContent = sc.mission;
     if(bar && bar.style) bar.style.width = sc.bar + "%";
     if(status) status.textContent = sc.status;
     var hookEl = document.getElementById("hookLine");
-    if(hookEl) setAnimatedText(hookEl, sc.hook);
+    if(hookEl) setSwapText(hookEl, sc.hook);
     var tagEl = document.getElementById("taglineText");
-    if(tagEl) setAnimatedText(tagEl, sc.tagline);
+    if(tagEl) setSwapText(tagEl, sc.tagline);
     var subEl = document.getElementById("subText");
-    if(subEl) setAnimatedText(subEl, sc.sub);
+    if(subEl) setSwapText(subEl, sc.sub);
     var bgEl = document.getElementById("bgfx");
     if(bgEl) bgEl.setAttribute("data-scene", String(idx % demoScenes.length));
     if(sc.bgWords){
