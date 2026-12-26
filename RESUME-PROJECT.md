@@ -254,6 +254,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## v0.40 "Kartu Kosong Dibuang" — yang berubah (bugfix dari screenshot owner: kartu putih kosong di atas Grup Aktif)
 
+- **Label "TARUHAN LUCU" diganti "UJI TARUHAN LU"** (ide owner, out-of-the-box): semua tulisan user-facing yang tadinya "taruhan lucu" ikut diganti konsisten — label ×2 (form grup + editor), placeholder ×3, hint wajib ×4, toast ×3, deskripsi kartu Challenge, strip aturan Grup, dan pesan error validasi. Isi chip saran taruhan tidak berubah.
 - **Akar masalah**: sejak v0.37 kartu form buat/masuk grup (`#groupCard`, isinya `#groupNone`) dipisah dari Grup Aktif, tapi `applyStage` hanya menyembunyikannya di luar stage 1 — saat HP sudah punya grup, isinya (form) disembunyikan `renderGroupPanel` sedangkan kartunya tetap tampil = kartu putih kosong. **Fix**: `#groupCard` kini disembunyikan juga saat `hasGroup` — di `applyStage` (`stage !== 1 || hasGroup`) dan di `renderGroupPanel` (`!none || stage !== 1`). Form buat grup tetap tampil normal saat belum ada grup.
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.40)
