@@ -43,7 +43,7 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Landing 3D**: preview demo dibungkus `.demo-stage` (perspective), miring halus mengikuti pointer (`rotateX/rotateY`) + efek shine sweep. Tetap dihormati untuk `prefers-reduced-motion`.
 - **Logo = home**: logo "Colekin" jadi `<button id="homeLogo">`, klik dari menu dalam mana pun balik ke landing (stage 0) + scroll ke atas.
 - **Dark mode**: toggle ikon bulan/matahari di samping step Menu (`#themeToggle`), persist di `colekin_theme`, default ikut `prefers-color-scheme`. Palet gelap lewat CSS variables + `color-scheme`.
-- Istilah "dicolok" = poke/colek: ngingetin member yang belum check-in, tombolnya mengirim link check-in ke WA orang itu.
+- Istilah "dicolek" = poke/colek: ngingetin member yang belum check-in, tombolnya mengirim link check-in ke WA orang itu.
 
 ## v0.10 "Poles Total" — yang berubah (feedback screenshot owner, 27 Des 2026)
 
@@ -59,21 +59,21 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 ## v0.11 "Copy Landing Dinamis" — yang berubah (feedback screenshot landing owner)
 
 - **Copy muter, bukan cuma caption**: `demoScenes` diperluas 3 → **6 scene**, dan tiap scene sekarang membawa `hook`, `tagline`, dan `sub` sendiri selain caption/title/mission/bar/rows. `renderDemoScene` memperbarui `#hookLine` (baris kedua H1), `#taglineText`, dan `#subText` di header — jadi kata-kata landing berganti tiap 3 detik khusus stage 0. Scene baru: Misi santai (Nongki), Duel antar grup, Anti bolos.
-- **"Dicolok" dibuat eksplisit di copy**: hook/sub memakai frasa seperti "Dicolok ke WA", "Dicoel sampai gerak", "siap dicolok" — artinya diingatkan/ditagih grup lewat tautan WA karena belum check-in, kebaca langsung dari kalimatnya tanpa nanya lagi. Bukan istilah fisik apa pun.
-- **Animasi kata melayang**: `.bgfx` ditambah 5 chip kata (check-in ✓, streak 🔥, dicolok 📣, nongki ☕, duel 🏆) dengan animasi `bgFloatUp` berurutan; mati untuk `prefers-reduced-motion`.
+- **"Dicolek" dibuat eksplisit di copy**: hook/sub memakai frasa seperti "Dicolek ke WA", "Dicolek sampai gerak", "siap dicolek" — artinya diingatkan/ditagih grup lewat tautan WA karena belum check-in, kebaca langsung dari kalimatnya tanpa nanya lagi. Bukan istilah fisik apa pun.
+- **Animasi kata melayang**: `.bgfx` ditambah 5 chip kata (check-in ✓, streak 🔥, dicolek 📣, nongki ☕, duel 🏆) dengan animasi `bgFloatUp` berurutan; mati untuk `prefers-reduced-motion`.
 - `worker.js` tetap v0.5.1, tidak ada perubahan API/logika grup.
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.11)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.11 PASS (badge v0.11, id `hookLine`/`taglineText`/`subText`, 5 bgword, hook awal "Dicolok ke WA", scene Nongki ada).
+- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.11 PASS (badge v0.11, id `hookLine`/`taglineText`/`subText`, 5 bgword, hook awal "Dicolek ke WA", scene Nongki ada).
 - Harness DOM (Node, tanpa browser): **40/40 PASS** — 22 cek stage + 11 cek demo/copy (termasuk hook, tagline, dan sub ikut muter ke scene 2) + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
 1. **Merge v0.11 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.11 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): hook, tagline, deskripsi, dan caption ikut berganti tiap 3 detik (6 scene); chip kata melayang di background; arti "dicolok" kebaca dari copy-nya sendiri.
+2. **Cek visual v0.11 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): hook, tagline, deskripsi, dan caption ikut berganti tiap 3 detik (6 scene); chip kata melayang di background; arti "dicolek" kebaca dari copy-nya sendiri.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
