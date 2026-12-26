@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.8 | ✅ LIVE — merged via PR #2, terverifikasi screenshot HP owner (preset misi satu grup, tombol WA proper, grup "teh talua ucok") |
-| `index.html` v0.9 "3D + Dark Mode + Icon Actions" | v0.9 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.9 | ✅ LIVE — merged via PR #3, terverifikasi screenshot HP owner (dark mode & icon actions jalan; palet dark dan beberapa posisi tombol dikritik owner) |
+| `index.html` v0.10 "Poles Total" | v0.10 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -45,17 +45,28 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Dark mode**: toggle ikon bulan/matahari di samping step Menu (`#themeToggle`), persist di `colekin_theme`, default ikut `prefers-color-scheme`. Palet gelap lewat CSS variables + `color-scheme`.
 - Istilah "dicolok" = poke/colek: ngingetin member yang belum check-in, tombolnya mengirim link check-in ke WA orang itu.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.9)
+## v0.10 "Poles Total" — yang berubah (feedback screenshot owner, 27 Des 2026)
+
+- **Landing**: foto stok dihapus (file `assets/result-preview.jpg` di-proof). Penggantinya animasi di belakang landing khusus stage 0: `.bgfx` berisi 3 orb blur yang drift + 1 ring dashed berputar, mati untuk `prefers-reduced-motion` dan meredup di dark.
+- **Toggle siang/malam pindah**: dari samping step Menu ke **kanan logo "Colekin"** (`.topbar` flex space-between di header).
+- **Icon actions grup**: diperkecil (42px), **transparan** (tanpa fill), rata **kanan** (`.group-actions`); warna tinggal di ikonnya (copy ink, WA hijau, keluar danger).
+- **Pilihan kegiatan sosial**: preset misi ditambah **Nongki bareng, Jalan sore, Olahraga bareng** (total 12, grid 2 kolom genap). Pool "Misi random" juga ditambah: nongki, jalan sore, ngopi santai tanpa scroll, olahraga bareng, quality time keluarga, masak bareng.
+- **"Buka menu lengkap" dihapus**: menu lengkap sekarang "halaman berikutnya" — step **Menu** di stepper bisa ditap saat stage ≥2 (class `available`), dan stage otomatis naik ke 3 setelah check-in pertama (member `done`) saat masih stage 2.
+- **Palet dark dirombak**: variabel gelap dibuat lebih netral/kalem (`--bg #101613`, `--card #1A221D`, `--border #37473D`). Perbaikan keterbacaan: judul peekcard pakai `var(--ink)` (sebelumnya hardcoded gelap → tak terlihat di dark), baris member mengikuti surface tema (nama terbaca lagi), huruf avatar selalu gelap di atas pastel, toast kontras tetap di kedua tema (bg `#14231A`, teks krem), badge dark pakai soft bukan lime.
+- **Foto hasil rekap asli**: kartu Rekap kini menampilkan **pratinjau PNG 1080×1440** dari data grup sendiri (fungsi digambar ulang jadi `buildRecapCanvas()`, dipakai untuk preview dan unduhan, dengan cache signature agar tidak digambar ulang tiap render). Canvas kini eksplisit menampilkan **"Paling lelet: X (NN%) · kandidat traktir"** selain "PALING RAJIN". Canva dicek 26 Des: status **disconnected**, jadi jalur canvas in-app yang dipakai (data selalu aktual per grup).
+- `worker.js` tetap v0.5.1; `server.js` tidak berubah di versi ini (static handler v0.9 tetap).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.10)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK, halaman tersaji dengan marker v0.9 (badge, `themeToggle`, `homeLogo`, `demoStage`, iconbtn), dan `GET /assets/result-preview.jpg` → **200 image/jpeg**.
-- Harness DOM (Node, tanpa browser): **37/37 PASS** — 22 cek stage v0.7 + 8 cek rotasi demo v0.8 + 7 cek v0.9 (theme light→dark tersimpan, logo home →stage 0, taruhan mati tanpa challenge di create & form aktif).
+- Server lokal (`node server.js`): `/api/health` OK dan 9 cek marker v0.10 PASS (badge v0.10, `.bgfx` ada, toggle tepat 1 dan di header sebelum stepper, tombol "Buka menu lengkap" hilang, foto stok hilang, pratinjau rekap ada, preset Nongki ada, `.group-actions` rata kanan).
+- Harness DOM (Node, tanpa browser): **37/37 PASS** — 22 cek stage (diperbarui: step Menu `available` di stage 2 → tap stepper naik ke stage 3) + 8 cek rotasi demo + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.9 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.9 di HP asli**: ikon aksi grup; grid preset misi + tombol "Buka menu lengkap" di bawah; foto hasil di landing (tab samaran buat stage 0); preview demo miring mengikuti sentuhan; toggle dark di samping Menu; tap logo balik landing; input taruhan mati saat "Tanpa challenge".
+1. **Merge v0.10 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.10 di HP asli** (tab samaran buat stage 0): animasi bergerak di belakang landing; toggle di kanan logo; ikon grup kecil transparan di kanan; preset ada Nongki/Jalan sore/Olahraga bareng; tanpa tombol "Buka menu lengkap" (tap step Menu / auto setelah check-in); dark mode semua teks terbaca; kartu Rekap menampilkan foto hasil dengan Paling Rajin & Paling Lelet.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

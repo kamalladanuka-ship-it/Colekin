@@ -13,9 +13,9 @@
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#0E1712; --ink:#F2F7EE; --card:#18251D; --surface2:#16231B; --orange:#FF7A45;
-    --green:#2FA866; --soft:#24352A; --lime:#D7E85C; --muted:#A9BCAE;
-    --danger:#FF8A80; --border:2px solid #D9E2D0; --shadow:4px 4px 0 rgba(0,0,0,.45);
+    --bg:#101613; --ink:#EDF3EC; --card:#1A221D; --surface2:#141B17; --orange:#FF7A45;
+    --green:#3DB371; --soft:#222E27; --lime:#D7E85C; --muted:#9DB0A2;
+    --danger:#FF9B8F; --border:2px solid #37473D; --shadow:4px 4px 0 rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -84,15 +84,15 @@
   ul{list-style:none;margin:0;padding:0}
   .member{
     display:flex;align-items:center;gap:12px;padding:12px;border:2px solid #14231A22;
-    border-radius:16px;margin-bottom:10px;background:#FFFCF5;position:relative;
+    border-radius:16px;margin-bottom:10px;background:var(--card);position:relative;
   }
-  .member.done{border-color:var(--ink);background:#EEF9EE}
+  .member.done{border-color:var(--ink);background:var(--soft)}
   .member.shake{animation:shake .35s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .avatar{
     width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:var(--border);
     display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;cursor:pointer;
-    background:#FFD166;user-select:none;
+    background:#FFD166;color:#14231A;user-select:none;
   }
   .member.done .avatar{background:var(--lime)}
   .who{flex:1;min-width:0}
@@ -127,8 +127,8 @@
   .ghost:active{background:var(--soft)}
   #toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:20;
-    background:var(--ink);color:#fff;font-weight:900;font-size:14px;padding:12px 18px;border-radius:999px;
-    border:2px solid #fff;box-shadow:0 8px 24px #14231A55;max-width:90vw;text-align:center;
+    background:#14231A;color:#FFF6E9;font-weight:900;font-size:14px;padding:12px 18px;border-radius:999px;
+    border:2px solid #FFF6E9;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center;
     transition:transform .25s ease;pointer-events:none;
   }
   #toast.show{transform:translate(-50%,0)}
@@ -186,8 +186,8 @@
   @media (max-width:380px){.logo{font-size:38px}.poke{padding:9px 11px}.code{font-size:29px}}
 
   .peekhead{width:100%;display:flex;align-items:center;gap:10px;background:none;border:none;padding:0;text-align:left;cursor:pointer;font:inherit}
-  .peekhead .ptitle{font-size:22px;font-weight:900;color:#14231A;line-height:1.15;display:block}
-  .peekhead .pchev{margin-left:auto;font-size:19px;font-weight:900;color:#FF6B35;border:2px solid #14231A;border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#FFFCF5;box-shadow:2px 2px 0 #14231A;flex:none;transition:transform .25s ease;padding-bottom:3px}
+  .peekhead .ptitle{font-size:22px;font-weight:900;color:var(--ink);line-height:1.15;display:block}
+  .peekhead .pchev{margin-left:auto;font-size:19px;font-weight:900;color:var(--orange);border:var(--border);border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--card);box-shadow:2px 2px 0 rgba(0,0,0,.35);flex:none;transition:transform .25s ease;padding-bottom:3px}
   .peekcard.open .pchev{transform:rotate(180deg)}
   .peekteaser{display:block;font-size:14px;color:#5b6b60;font-weight:700;margin-top:5px}
   .peekcard .peekbody{display:none;padding-top:12px}
@@ -237,46 +237,74 @@
   :root[data-theme="dark"] .bar, :root[data-theme="dark"] .step,
   :root[data-theme="dark"] .serverstatus, :root[data-theme="dark"] .demo-row,
   :root[data-theme="dark"] button.secondary, :root[data-theme="dark"] a.secondary,
-  :root[data-theme="dark"] .step .num{background:#1B2A21}
-  :root[data-theme="dark"] .badge{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .step .num{background:#222E27}
+  :root[data-theme="dark"] .badge{background:var(--soft);color:var(--ink);border:var(--border)}
   :root[data-theme="dark"] .demo-preview{background:var(--surface2)}
   :root[data-theme="dark"] .demo-preview::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 48%,transparent 62%)}
   :root[data-theme="dark"] .demo-row{border-color:#33473A}
   :root[data-theme="dark"] #missionCard .tmpllabel{border-top-color:#33473A}
-  :root[data-theme="dark"] .icon-leave{background:#3A201D}
+  :root[data-theme="dark"] .icon-leave{background:transparent}
   .theme-toggle{flex:0 0 48px;border:var(--border);border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);padding:0}
   .theme-toggle svg{width:22px;height:22px}
   .theme-toggle .icon-sun{display:none}
   :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
   :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .iconbtn{width:48px;height:48px;border-radius:14px;border:var(--border);box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:var(--lime);text-decoration:none;padding:0}
-  .iconbtn svg{width:23px;height:23px}
-  .iconbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-  .icon-wa{background:var(--green);color:#fff}
-  .icon-leave{background:#FFE0DB;color:var(--danger)}
+  .iconbtn{width:42px;height:42px;border-radius:12px;border:var(--border);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:transparent;text-decoration:none;padding:0}
+  .iconbtn svg{width:20px;height:20px}
+  .iconbtn:active{transform:translate(1px,1px)}
+  .icon-wa{color:var(--green);background:transparent}
+  .icon-copy{color:var(--ink);background:transparent}
+  .icon-leave{color:var(--danger);background:transparent}
+  .group-actions{justify-content:flex-end;margin-top:12px}
   .demo-stage{perspective:900px;margin:14px 0 4px;touch-action:pan-y}
   .demo-preview{animation:none;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease;will-change:transform;margin:0}
   .demo-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);animation:demoShine 4.5s ease-in-out infinite;pointer-events:none}
   @keyframes demoShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-  .result-shot{margin:16px 0 2px;transform:rotate(-1.2deg);transition:transform .3s ease}
-  .result-shot:hover{transform:rotate(0deg)}
-  .result-shot img{width:100%;display:block;border:var(--border);border-radius:18px;box-shadow:var(--shadow);background:var(--surface2)}
-  .result-shot figcaption{margin-top:9px;font-size:13px;font-weight:800;color:var(--muted);text-align:center}
   #missionCard .tmpllabel{margin-top:20px;padding-top:14px;border-top:2px dashed #14231A26}
   #presetChips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   #presetChips .chip{width:100%;text-align:center}
   @media (max-width:380px){#presetChips .chip{font-size:12px;padding:8px 6px}}
-  @media (prefers-reduced-motion: reduce){.demo-preview::after{animation:none}.result-shot{transform:none}}
+  @media (prefers-reduced-motion: reduce){.demo-preview::after{animation:none}}
+
+  /* v0.10 poles total */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .step.done,.step.active,.step.available{cursor:pointer}
+  .step.available{background:var(--soft)}
+  .bgfx{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+  .bgfx i{display:block;position:absolute;border-radius:50%;opacity:.5}
+  .bgfx i:nth-child(1){width:340px;height:340px;background:radial-gradient(circle at 32% 32%,#FF6B35,transparent 65%);top:-130px;right:-90px;animation:bgDrift1 16s ease-in-out infinite alternate}
+  .bgfx i:nth-child(2){width:300px;height:300px;background:radial-gradient(circle at 40% 40%,#E7F26D,transparent 65%);bottom:-110px;left:-90px;animation:bgDrift2 19s ease-in-out infinite alternate}
+  .bgfx i:nth-child(3){width:210px;height:210px;background:radial-gradient(circle at 40% 40%,#1F7A4D,transparent 65%);top:42%;left:-70px;animation:bgDrift3 13s ease-in-out infinite alternate}
+  .bgfx b{display:block;position:absolute;width:230px;height:230px;border:3px dashed rgba(31,122,77,.35);border-radius:50%;top:16%;right:8%;animation:bgSpin 28s linear infinite}
+  @keyframes bgDrift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,60px) scale(1.18)}}
+  @keyframes bgDrift2{from{transform:translate(0,0) scale(1.12)}to{transform:translate(60px,-50px) scale(.95)}}
+  @keyframes bgDrift3{from{transform:translate(0,0)}to{transform:translate(50px,40px)}}
+  @keyframes bgSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  main:not([data-stage="0"]) .bgfx{display:none}
+  :root[data-theme="dark"] .bgfx i{opacity:.26}
+  :root[data-theme="dark"] .bgfx b{border-color:rgba(215,232,92,.25)}
+  :root[data-theme="dark"] .member{background:var(--soft)}
+  :root[data-theme="dark"] .member.done{background:#26392C}
+  :root[data-theme="dark"] .ghost{border-color:#37473D}
+  .recap-preview{width:100%;display:block;border:var(--border);border-radius:16px;box-shadow:var(--shadow);margin-top:12px;background:#FFF3DF}
+  @media (prefers-reduced-motion: reduce){.bgfx i,.bgfx b{animation:none}}
 </style>
 </head>
 <body>
 <main class="phone" data-stage="0">
+  <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
   <header>
-    <button type="button" class="logo" id="homeLogo" aria-label="Colekin — kembali ke landing" title="Balik ke landing">Cole<span>kin</span></button>
+    <div class="topbar">
+      <button type="button" class="logo" id="homeLogo" aria-label="Colekin — kembali ke landing" title="Balik ke landing">Cole<span>kin</span></button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode siang/malam" title="Mode siang/malam">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
     <p class="tag">Alarm gampang dimatikan. Colekan temen, nggak.</p>
     <p class="sub">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolok.</p>
-    <span class="badge">PROTOTYPE v0.9 · LANDING 3D + DARK MODE + UI RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.10 · POLES TOTAL: ANIMASI LANDING + DARK RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -289,10 +317,6 @@
     <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
     <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
     <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Menu</span></div>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode siang/malam" title="Mode siang/malam">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </button>
   </nav>
 
   <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
@@ -319,10 +343,6 @@
       <li><b>📣 Colek yang bolos ke WA</b> Sekali tap, link check-in langsung terkirim ke HP mereka.</li>
       <li><b>🏆 Leaderboard + duel antar grup</b> Skor rata-rata kehadiran. Yang kalah? Traktir.</li>
     </ul>
-    <figure class="result-shot">
-      <img src="assets/result-preview.jpg" alt="Contoh foto hasil rekap Colekin: HP dengan skor 100% dan checklist anggota" loading="lazy">
-      <figcaption class="hint" style="margin:9px 0 0">Hasilnya bisa dibagikan ke story/WA — yang lain auto FOMO ikutan.</figcaption>
-    </figure>
   </section>
 
   <section class="card" id="groupCard" aria-label="Grup">
@@ -378,8 +398,8 @@
       <h2 id="groupNameTitle">Grup Colekin</h2>
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="code" id="groupCodeBig">------</div>
-      <div class="btnrow">
-        <button type="button" class="iconbtn" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="sr-only">Salin link undangan</span></button>
+      <div class="btnrow group-actions">
+        <button type="button" class="iconbtn icon-copy" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="sr-only">Salin link undangan</span></button>
         <a class="iconbtn icon-wa" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="sr-only">Undang via WA</span></a>
         <button type="button" class="iconbtn icon-leave" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="sr-only">Keluar grup</span></button>
       </div>
@@ -455,12 +475,14 @@
       <button type="button" class="chip" data-mission="Lari 15 menit">Lari</button>
       <button type="button" class="chip" data-mission="Plank 1 menit x3">Plank</button>
       <button type="button" class="chip" data-mission="Push-up 20x">Push-up</button>
+      <button type="button" class="chip" data-mission="Nongki bareng 1 jam">Nongki bareng</button>
+      <button type="button" class="chip" data-mission="Jalan sore bareng">Jalan sore</button>
+      <button type="button" class="chip" data-mission="Olahraga bareng">Olahraga bareng</button>
     </div>
     <form class="row" id="missionForm">
       <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
       <button class="primary" type="submit">Pakai</button>
     </form>
-    <button type="button" class="primary wide" id="openFullMenuBtn">Buka menu lengkap</button>
       </div>
   </section>
 
@@ -469,6 +491,8 @@
     <div class="peekbody">
     <h2 id="recapTitle">Rekap berjalan</h2>
     <div class="recapstats" id="recapBody"></div>
+    <img id="recapPreviewImg" class="recap-preview" alt="Pratinjau gambar rekap challenge — paling rajin dan paling lelet" hidden>
+    <p class="hint" id="recapPreviewNote" style="margin:8px 0 0" hidden>Foto hasil ini yang bisa dibagikan ke story/WA.</p>
     <div class="minirow">
       <a class="secondary" id="shareRecapWaBtn" href="#" target="_blank" rel="noopener">Share rekap WA</a>
       <button type="button" class="secondary" id="copyRecapBtn">Salin teks rekap</button>
@@ -557,14 +581,12 @@
     var landing = document.getElementById("landingCard");
     var stepper = document.getElementById("stepper");
     var heroCta = document.getElementById("heroCta");
-    var openFull = document.getElementById("openFullMenuBtn");
     var groupCard = document.getElementById("groupCard");
     var missionCard = document.getElementById("missionCard");
     var hasGroup = (mode === "synced" || mode === "local");
     if(landing) landing.hidden = stage !== 0;
     if(stepper) stepper.hidden = stage === 0;
     if(heroCta) heroCta.hidden = stage !== 1;
-    if(openFull) openFull.hidden = stage !== 2;
     if(groupCard) groupCard.hidden = stage === 0;
     if(missionCard) missionCard.hidden = !(hasGroup && stage >= 2);
     ["recapCard","membersCard","boardCard","logCard"].forEach(function(id){
@@ -577,12 +599,19 @@
       [1,2,3].forEach(function(n){
         var el = stepper.querySelector('.step[data-step="' + n + '"]');
         if(!el) return;
-        el.classList.remove("done","active","locked");
-        el.setAttribute("aria-disabled", stage < n ? "true" : "false");
+        el.classList.remove("done","active","locked","available");
+        var clickable = (n === 1) || (hasGroup && stage >= 2);
+        el.setAttribute("aria-disabled", clickable ? "false" : "true");
         if(stage > n) el.classList.add("done");
         else if(stage === n) el.classList.add("active");
+        else if(clickable) el.classList.add("available");
         else el.classList.add("locked");
       });
+    }
+    // v0.10: menu lengkap = halaman berikutnya, kebuka otomatis abis check-in pertama di stage 2.
+    if(stage === 2 && hasGroup){
+      var me = selfMember();
+      if(me && me.done) setStage(3);
     }
   }
 
@@ -1060,6 +1089,26 @@
     return s.length > n ? s.slice(0, Math.max(n-1,1)) + "…" : s;
   }
 
+  var lastRecapSig = "";
+  function refreshRecapPreview(st, r){
+    var img = document.getElementById("recapPreviewImg");
+    var note = document.getElementById("recapPreviewNote");
+    if(!img) return;
+    if(!st || !r){ img.hidden = true; if(note) note.hidden = true; lastRecapSig = ""; return; }
+    var sig = [st.challengeDays, st.startDate, st.challengeName, st.punishment, r.totalCompleted,
+      r.winner.member.id + ":" + r.winner.pct, r.lowest.member.id + ":" + r.lowest.pct,
+      r.mostPoked ? r.mostPoked.id + ":" + (r.mostPoked.pokes||0) : "-"].join("|");
+    if(sig === lastRecapSig && img.src) return;
+    try{
+      var c = buildRecapCanvas();
+      if(!c) return;
+      img.src = c.toDataURL("image/png");
+      img.hidden = false;
+      if(note) note.hidden = false;
+      lastRecapSig = sig;
+    }catch(e){}
+  }
+
   function renderRecap(st){
     var card = document.getElementById("recapCard");
     var r = recapStats(st);
@@ -1078,6 +1127,7 @@
     if(st.punishment) rowsHtml.push("<div>Taruhan: <b>" + esc(st.punishment) + "</b>" + (r.lowest ? " — kandidat kena: " + esc(r.lowest.member.name) : "") + "</div>");
     document.getElementById("recapBody").innerHTML = rowsHtml.join("");
     document.getElementById("shareRecapWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(recapText(st));
+    refreshRecapPreview(st, r);
   }
 
   function roundRectPath(ctx, x, y, w, h, r){
@@ -1090,15 +1140,17 @@
     ctx.closePath();
   }
 
-  function downloadRecapCard(){
+  function buildRecapCanvas(){
     var st = currentState();
     var r = recapStats(st);
-    if(!r) return;
+    if(!r) return null;
     var streakChamp = st.members.slice().sort(function(a,b){ return (b.bestStreak||0) - (a.bestStreak||0); })[0];
     var W = 1080, H = 1440;
     var canvas = document.createElement("canvas");
     canvas.width = W; canvas.height = H;
+    if(!canvas.getContext) return null;
     var ctx = canvas.getContext("2d");
+    if(!ctx) return null;
     ctx.fillStyle = "#FFF3DF"; ctx.fillRect(0,0,W,H);
     ctx.fillStyle = "rgba(255,107,53,.15)";
     ctx.beginPath(); ctx.arc(1020,40,310,0,Math.PI*2); ctx.fill();
@@ -1163,14 +1215,22 @@
     ctx.font = "800 34px system-ui, sans-serif";
     ctx.fillText("🔥 Streak terpanjang: " + shortName(streakChamp ? streakChamp.name : "-", 15) + " (" + (streakChamp ? (streakChamp.bestStreak||0) : 0) + " hari)", 124, ay+56);
     ctx.fillText("📣 Paling dicolok: " + shortName(r.mostPoked ? r.mostPoked.name : "-", 15) + " (" + (r.mostPoked ? (r.mostPoked.pokes||0) : 0) + "×)", 124, ay+112);
-    var loserLine = (st.punishment && r.lowest && r.rows.length > 1) ? ("🧾 Kandidat traktir: " + shortName(r.lowest.member.name, 15)) : "🧾 Kandidat traktir: belum ada";
-    ctx.fillText(loserLine, 124, ay+168);
+    var lazyLine = r.rows.length > 1 ? ("🐌 Paling lelet: " + shortName(r.lowest.member.name, 12) + " (" + r.lowest.pct + "%)" + ((st.punishment && r.lowest) ? " · 🧾 kandidat traktir" : "")) : "🐌 Paling lelet: belum ada lawan";
+    ctx.font = "800 30px system-ui, sans-serif";
+    ctx.fillText(lazyLine, 124, ay+168);
+    ctx.font = "800 34px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.font = "italic 800 34px system-ui, sans-serif";
     ctx.fillStyle = "#5b6b60";
     ctx.fillText("“Alarm gampang dimatikan. Colekan temen, nggak.”", 540, ay+252);
     ctx.font = "700 26px system-ui, sans-serif";
     ctx.fillText("colekin.kamalladanuka.workers.dev", 540, H-58);
+    return canvas;
+  }
+
+  function downloadRecapCard(){
+    var canvas = buildRecapCanvas();
+    if(!canvas) return;
     var a = document.createElement("a");
     a.download = "rekap-colekin.png";
     a.href = canvas.toDataURL("image/png");
@@ -1656,11 +1716,14 @@
   syncPunishment("createPunishmentInput", "createChallengeDays");
   syncPunishment("challengePunishmentInput", "challengeDaysSelect");
 
-  document.getElementById("openFullMenuBtn").addEventListener("click", function(){
-    setStage(3);
-    var el = document.getElementById("missionCard");
-    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
-    toast("Menu lengkap kebuka: rekap, anggota, papan skor, dan log.");
+  document.getElementById("stepper").addEventListener("click", function(e){
+    var s = e.target.closest ? e.target.closest("[data-step]") : null;
+    if(!s) return;
+    var n = parseInt(s.getAttribute("data-step"), 10) || 0;
+    var hasGroup = (mode === "synced" || mode === "local");
+    if(n === 1) setStage(1);
+    else if(n === 2 && hasGroup) setStage(2);
+    else if(n === 3 && hasGroup) setStage(3);
   });
 
   var RANDOM_MISSIONS = [
@@ -1678,7 +1741,13 @@
     "Stretching 10 menit",
     "Naik tangga 5 menit",
     "Lompat tali 5 menit",
-    "Bersepeda 15 menit"
+    "Bersepeda 15 menit",
+    "Nongki bareng 1 jam",
+    "Jalan sore bareng",
+    "Ngopi santai tanpa scroll",
+    "Olahraga bareng",
+    "Quality time sama keluarga",
+    "Masak bareng"
   ];
   document.getElementById("randomMissionBtn").addEventListener("click", function(){
     var st = currentState();
