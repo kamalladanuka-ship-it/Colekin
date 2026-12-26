@@ -284,7 +284,18 @@
   @keyframes bgDrift2{from{transform:translate(0,0) scale(1.12)}to{transform:translate(60px,-50px) scale(.95)}}
   @keyframes bgDrift3{from{transform:translate(0,0)}to{transform:translate(50px,40px)}}
   @keyframes bgSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-  main:not([data-stage="0"]) .bgfx{display:none}
+  /* v0.38 background beranimasi per menu: Grup hangat, Misi lime energik, Kabar ramai — animasi transform doang (tanpa blur), crossfade antar-menu */
+  main:not([data-stage="0"]) .bgfx i,main:not([data-stage="0"]) .bgfx b{display:none}
+  .bglayer{position:absolute;inset:-12% -18%;opacity:0;transition:opacity .8s ease;pointer-events:none}
+  main[data-stage="1"] .bgl-grup,main[data-stage="2"] .bgl-misi,main[data-stage="3"] .bgl-kabar{opacity:1}
+  .bgl-grup{background:radial-gradient(620px 420px at 12% 8%,rgba(255,107,53,.30),transparent 62%),radial-gradient(520px 520px at 92% 28%,rgba(255,183,3,.20),transparent 62%),radial-gradient(720px 520px at 50% 112%,rgba(255,107,53,.16),transparent 62%);animation:bgSlideX 14s ease-in-out infinite alternate}
+  .bgl-misi{background:radial-gradient(560px 460px at 85% 12%,rgba(215,232,92,.42),transparent 62%),radial-gradient(640px 520px at 8% 45%,rgba(143,200,74,.26),transparent 62%),radial-gradient(560px 440px at 55% 105%,rgba(31,122,77,.18),transparent 62%);animation:bgSlideY 9s ease-in-out infinite alternate}
+  .bgl-kabar{background:radial-gradient(540px 420px at 15% 15%,rgba(255,107,53,.32),transparent 62%),radial-gradient(540px 460px at 88% 40%,rgba(215,232,92,.40),transparent 62%),radial-gradient(620px 520px at 45% 108%,rgba(31,122,77,.20),transparent 62%);animation:bgZoom 11s ease-in-out infinite alternate}
+  @keyframes bgSlideX{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+  @keyframes bgSlideY{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
+  @keyframes bgZoom{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.05)}}
+  :root[data-theme="dark"] main[data-stage="1"] .bgl-grup,:root[data-theme="dark"] main[data-stage="2"] .bgl-misi,:root[data-theme="dark"] main[data-stage="3"] .bgl-kabar{opacity:.45}
+  @media (prefers-reduced-motion: reduce){.bglayer{animation:none}}
   :root[data-theme="dark"] .bgfx i{opacity:.26}
   :root[data-theme="dark"] .bgfx b{border-color:rgba(215,232,92,.25)}
   :root[data-theme="dark"] .member{background:var(--soft)}
@@ -434,7 +445,7 @@
 </head>
 <body>
 <main class="phone" data-stage="0">
-  <div class="bgfx" id="bgfx" data-scene="0" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div class="bgfx" id="bgfx" data-scene="0" aria-hidden="true"><i></i><i></i><i></i><b></b><span class="bglayer bgl-grup"></span><span class="bglayer bgl-misi"></span><span class="bglayer bgl-kabar"></span></div>
   <header>
     <div class="topbar">
       <button type="button" class="logo" id="homeLogo" aria-label="Colekin — kembali ke landing" title="Balik ke landing">Cole<span>kin</span></button>
@@ -445,7 +456,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.37 · GRUP TIGA KARTU · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.38 · BACKGROUND PER MENU · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
