@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.19 | ✅ LIVE — merged via PR #12 (gradient dinamis pelan) |
-| `index.html` v0.20 "Share IG/TikTok + Ajakan FOMO" | v0.20 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.20 | ✅ LIVE — merged via PR #13 (share IG/TikTok + ajakan FOMO) |
+| `index.html` v0.21 "Salin Gambar Story" | v0.21 | 🔶 Selesai dibangun & dites lokal, langsung digas merge |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -117,17 +117,21 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Ajakan FOMO** (`fomoText`): template dari data 7 hari terakhir — "Grup X lagi panas minggu ini!", paling rajin vs paling bolong ("berani ngalahin mereka?"), link grup + kode. Tombol **Salin ajakan FOMO** (`#fomoCopyBtn`) menyalinnya (clipboard API, fallback textarea+execCommand seperti handler salin lain) untuk ditempel ke caption/story.
 - Semua handler dibungkus try/catch dan menghormati user yang membatalkan share sheet (`AbortError` tidak memicu unduhan paksa).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.20)
+## v0.21 "Salin Gambar Story" — yang berubah (referensi screenshot share sheet Android owner)
+
+- Tombol **Salin gambar** (`#storyCopyBtn`) di baris share kartu misi: membuat canvas story 9:16 lalu menyalin PNG-nya ke clipboard (`navigator.clipboard.write` + `ClipboardItem`) — meniru tombol "Salin gambar" di share sheet Android pada screenshot owner. Hasil salinan bisa langsung ditempel ke Story IG/TikTok atau chat WA. Browser tanpa dukungan ClipboardItem jatuh ke unduh PNG + toast instruksi. Pembagian via share sheet file (`#storyShareBtn`, v0.20) tidak berubah.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.21)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.20 PASS (badge v0.20, tombol Story ke IG/TikTok, `fomoText`, Web Share API `canShare`/`share`, tombol Salin FOMO).
-- Harness DOM (Node, tanpa browser): **49/49 PASS** — 46 cek sebelumnya + 3 cek tombol share baru ada di DOM.
+- Server lokal (`node server.js`): `/api/health` OK dan 4 cek marker v0.21 PASS (badge v0.21, tombol Salin gambar, `ClipboardItem`/`clipboard.write`, share sheet utuh).
+- Harness DOM (Node, tanpa browser): **50/50 PASS** — 49 cek sebelumnya + 1 cek tombol Salin gambar ada di DOM.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.20 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.20 di HP asli** (masuk grup, kartu misi): tombol "Story ke IG/TikTok" membuka share sheet dengan gambar story (Android) atau mengunduh PNG; "Bagikan ajakan"/"Salin ajakan FOMO" membawa teks paling rajin vs paling bolong + link grup.
+1. **Merge v0.21 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.21 di HP asli** (masuk grup, kartu misi): "Story ke IG/TikTok" membuka share sheet Android berisi gambar story; "Salin gambar" menyalin PNG story untuk ditempel langsung ke IG/TikTok/WA.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
