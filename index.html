@@ -406,7 +406,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.19 · GRADIENT DINAMIS PELAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.20 · SHARE IG/TIKTOK + AJAKAN FOMO · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -571,6 +571,11 @@
     <div class="minirow" style="margin-top:8px">
       <button type="button" class="secondary" id="storyBtn">Story mingguan 9:16</button>
       <a class="secondary" id="storyDlBtn" href="#" download="colekin-story.png" hidden>Unduh story</a>
+    </div>
+    <div class="minirow" style="margin-top:8px">
+      <button type="button" class="secondary" id="storyShareBtn">Story ke IG/TikTok</button>
+      <button type="button" class="secondary" id="fomoShareBtn">Bagikan ajakan</button>
+      <button type="button" class="secondary" id="fomoCopyBtn">Salin ajakan FOMO</button>
     </div>
     <img id="storyPreviewImg" class="story-preview" alt="Pratinjau story mingguan Colekin 9:16" hidden>
     <div class="tmpllabel">PILIH MISI:</div>
@@ -1305,6 +1310,22 @@
     ctx.arcTo(x, y+h, x, y, r);
     ctx.arcTo(x, y, x+w, y, r);
     ctx.closePath();
+  }
+
+  function fomoText(st){
+    st = st || currentState();
+    var link = inviteLink();
+    var days = last7Dates();
+    var rows = attendanceRows(st, days[0], days[6], 7);
+    var sorted = rows.slice().sort(function(a,b){ return b.completed-a.completed || b.pct-a.pct; });
+    var top = sorted[0] || null;
+    var low = sorted.length > 1 ? sorted[sorted.length-1] : null;
+    var lines = ["🔥 Grup " + groupLabel(st) + " lagi panas minggu ini!"];
+    if(top) lines.push("Paling rajin: " + top.member.name + " (" + top.completed + "/7 hari).");
+    if(low) lines.push("Paling bolong: " + low.member.name + " (" + low.completed + "/7) — berani ngalahin mereka? 😏");
+    lines.push("Gabung dan rebut posisi mereka, gratis:");
+    if(link) lines.push(link + (groupCode ? " (kode " + groupCode + ")" : ""));
+    return lines.join("\n");
   }
 
   function buildStoryCanvas(){
@@ -2101,6 +2122,70 @@ document.getElementById("storyBtn").addEventListener("click", function(){
     if(dl){ dl.href = url; dl.hidden = false; }
     toast("Story 9:16 siap — tap Unduh story buat simpan ke HP.");
   }catch(e){ toast("Gagal membuat story. Coba lagi ya."); }
+});
+function copyTextCompat(text, doneMsg){
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      toast(doneMsg);
+    }catch(e){ toast("Gagal menyalin. Coba lagi ya."); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  }else{ fallback(); }
+}
+document.getElementById("storyShareBtn").addEventListener("click", function(){
+  var st = currentState();
+  var c = null;
+  try{ c = buildStoryCanvas(); }catch(e){}
+  if(!c){ toast("Story belum bisa dibuat — belum ada data grup."); return; }
+  var url = "";
+  try{ url = c.toDataURL("image/png"); }catch(e){}
+  var img = document.getElementById("storyPreviewImg");
+  var dl = document.getElementById("storyDlBtn");
+  if(img && url){ img.src = url; img.hidden = false; }
+  if(dl && url){ dl.href = url; dl.hidden = false; }
+  function fallbackDownload(){
+    if(dl && url){ try{ dl.click(); }catch(e){} }
+    toast("Story diunduh — upload ke Story IG/TikTok ya.");
+  }
+  function shareFail(err){
+    if(err && err.name === "AbortError") return;
+    fallbackDownload();
+  }
+  if(c.toBlob && navigator.canShare && navigator.share){
+    c.toBlob(function(blob){
+      if(!blob){ fallbackDownload(); return; }
+      var file = null;
+      try{ file = new File([blob], "colekin-story.png", {type:"image/png"}); }catch(e){}
+      var data = file ? {files:[file], title:"Colekin", text:fomoText(st)} : {title:"Colekin", text:fomoText(st)};
+      var can = false;
+      try{ can = navigator.canShare(data); }catch(e){}
+      if(can){
+        navigator.share(data).then(function(){ toast("Story lagi dibagikan 🚀"); }, shareFail);
+      }else{
+        navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan 🚀"); }, shareFail);
+      }
+    }, "image/png");
+  }else if(navigator.share){
+    navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan 🚀"); }, shareFail);
+  }else{ fallbackDownload(); }
+});
+document.getElementById("fomoShareBtn").addEventListener("click", async function(){
+  var text = fomoText(currentState());
+  if(navigator.share){
+    try{ await navigator.share({title:"Colekin", text:text}); toast("Ajakan lagi dibagikan 🚀"); }catch(e){}
+  }else{
+    copyTextCompat(text, "Ajakan FOMO tersalin — tempel ke story/caption IG, TikTok, atau WA.");
+  }
+});
+document.getElementById("fomoCopyBtn").addEventListener("click", function(){
+  copyTextCompat(fomoText(currentState()), "Ajakan FOMO tersalin — tempel ke story/caption IG, TikTok, atau WA.");
 });
 document.getElementById("copyRecapBtn").addEventListener("click", async function(){
     var text = recapText(currentState());

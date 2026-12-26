@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.18 | ✅ LIVE — merged via PR #11 (background teks dihapus, gradient statis) |
-| `index.html` v0.19 "Gradient Dinamis Pelan" | v0.19 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.19 | ✅ LIVE — merged via PR #12 (gradient dinamis pelan) |
+| `index.html` v0.20 "Share IG/TikTok + Ajakan FOMO" | v0.20 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -111,17 +111,23 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 
 - Gradient statis v0.18 dibuat bergerak sangat lambat: ketiga blob brand (oranye/hijau lembut/lime) drift 20/24/30 detik bolak-balik (`bgDrift1/2/3`, transform-only). Tetap tanpa teks, tanpa filter blur — hidup tapi tenang. `prefers-reduced-motion` mematikan drift.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.19)
+## v0.20 "Share IG/TikTok + Ajakan FOMO" — yang berubah (request owner)
+
+- **Share ke IG/TikTok**: IG/TikTok tidak punya intent URL untuk posting, jadi jalurnya Web Share API. Tombol **Story ke IG/TikTok** (`#storyShareBtn`) membuat canvas story 9:16 lalu membagikannya sebagai file lewat `navigator.share` + `navigator.canShare({files})` (muncul di share sheet Android: IG Story/TikTok/WA); kalau tidak didukung user, fallback unduh PNG + toast instruksi upload manual. Tombol **Bagikan ajakan** (`#fomoShareBtn`) membagikan teks FOMO lewat share sheet yang sama.
+- **Ajakan FOMO** (`fomoText`): template dari data 7 hari terakhir — "Grup X lagi panas minggu ini!", paling rajin vs paling bolong ("berani ngalahin mereka?"), link grup + kode. Tombol **Salin ajakan FOMO** (`#fomoCopyBtn`) menyalinnya (clipboard API, fallback textarea+execCommand seperti handler salin lain) untuk ditempel ke caption/story.
+- Semua handler dibungkus try/catch dan menghormati user yang membatalkan share sheet (`AbortError` tidak memicu unduhan paksa).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.20)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 4 cek marker v0.19 PASS (badge v0.19, drift 24/30/20s, tanpa teks/`bgWords`, gradient brand).
-- Harness DOM (Node, tanpa browser): **46/46 PASS** (harness v0.18 dipakai ulang — perubahan hanya CSS/badge).
+- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.20 PASS (badge v0.20, tombol Story ke IG/TikTok, `fomoText`, Web Share API `canShare`/`share`, tombol Salin FOMO).
+- Harness DOM (Node, tanpa browser): **49/49 PASS** — 46 cek sebelumnya + 3 cek tombol share baru ada di DOM.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.19 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.19 di HP asli** (tab samaran buat stage 0): gradient brand bergerak pelan sekali (drift 20–30 detik) — terasa hidup tapi tidak ganggu; tetap tanpa teks di background.
+1. **Merge v0.20 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.20 di HP asli** (masuk grup, kartu misi): tombol "Story ke IG/TikTok" membuka share sheet dengan gambar story (Android) atau mengunduh PNG; "Bagikan ajakan"/"Salin ajakan FOMO" membawa teks paling rajin vs paling bolong + link grup.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
