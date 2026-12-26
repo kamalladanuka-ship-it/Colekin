@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.32 | ✅ LIVE — merged via PR #25 (jarak presisi + editor challenge chip + WA monokrom) |
-| `index.html` v0.33 "Pemisah Seragam" | v0.33 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.33 | ✅ LIVE — merged via PR #26 (garis putus Misi kembali + copy strip + kode kotak hitam) |
+| `index.html` v0.34 "Copy Bersih, Grup Terbagi Rapi" | v0.34 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -219,7 +219,13 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Strip aturan menempel di atas isi kartunya** (klarifikasi owner: Kabar di atas Rekap): elemen `#stageRules` dipindah `applyStage` ke awal kartu menu aktif — Grup ke atas `groupCard`, Misi ke atas peekbody `missionCard`, Kabar ke atas peekbody `recapCard` (fallback ke kartu Anggota kalau rekap sembunyi tanpa challenge).
 - **Kode grup kebalik**: `.code` sekarang teks putih di kotak hitam tinta (#14231A, radius 16px, padding, rata tengah) — kode grup jadi fokus utama kartu Grup Aktif.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.33)
+## v0.34 "Copy Bersih, Grup Terbagi Rapi" — yang berubah (feedback owner lanjutan)
+
+- **Kata "GEN Z" dibuang dari UI** (label "TARUHAN LUCU GEN Z:" → "TARUHAN LUCU:" di form grup + editor challenge; isi saran chip taruhan tidak berubah) **dan copy aturan main ditulis ulang bersih** tanpa slang — tetap persuasif lewat konsekuensi yang jelas: Grup "buat grupmu, tentuin namamu… Satu HP untuk satu grup aktif" · Misi "Selesai? Check-in dan streak kamu aman… Satu hari terlewat, streak terputus" · Kabar "Yang paling rajin berada di puncak; yang paling sering bolos jadi sorotan".
+- **Kode grup balik ke posisi model sebelumnya** (rata kiri di bawah label KODE GRUP, `inline-block` ngepas teks) **ditambah kotak hitam membulat** di belakangnya — teks putih, padding disesuaikan letter-spacing.
+- **Isi Grup Aktif dibagi tiga blok jelas**: Grup Aktif (nama+kode+aksi+identitas) | Challenge & taruhan | Duel antar grup — sekarang satu kolom flex `gap:12px` dengan margin anak dinolkan; pemisah dashed bawaan `details` jadi pembagi antar blok yang seragam.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.34)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -229,8 +235,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.33 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.33 di HP asli** (hard-refresh): garis putus-putus pemisah kembali di label kelompok kartu Misi (PILIH KEGIATAN / ACARANYA KAPAN / INGETIN TEMEN), seragam dengan menu lain; strip aturan main persuasif Gen Z menempel di atas isi kartu tiap menu (Kabar tepat di atas Rekap).
+1. **Merge v0.34 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.34 di HP asli** (hard-refresh): label taruhan tanpa kata GEN Z; copy aturan main bersih tanpa slang; kode grup rata kiri dibungkus kotak hitam ngepas; Grup Aktif terbagi Grup Aktif | Challenge & taruhan | Duel antar grup dengan jarak seragam.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
