@@ -429,7 +429,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.27 · TEMPLATE CHALLENGE NYAMBUNG · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.28 · TEMPLATE NYAMBUNG KELIHATAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -479,6 +479,13 @@
       <form class="stack" id="createForm">
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
         <input type="text" id="creatorNameInput" maxlength="24" placeholder="Nama kamu… mis. Raka" aria-label="Nama kamu untuk grup baru">
+        <div class="tmpllabel">MALAS MIKIR? PAKAI TEMPLATE:</div>
+        <div class="chips" id="templateChips" style="margin-top:2px">
+          <button type="button" class="chip" data-tname="Kos Anti Mager" data-tmission="Beresin kamar + gerak 15 menit" data-tdays="7" data-tpunish="yang nggak beresin kamar traktir kopi">Kos Anti Mager</button>
+          <button type="button" class="chip" data-tname="Skripsi Dicolek" data-tmission="Belajar fokus 25 menit" data-tdays="30" data-tpunish="yang bolos posting story">Skripsi Dicolek</button>
+          <button type="button" class="chip" data-tname="Lari Pagi Club" data-tmission="Lari 15 menit" data-tdays="14" data-tpunish="yang kesiangan bikin sarapan">Lari Pagi Club</button>
+          <button type="button" class="chip" data-tname="Seminggu Tanpa Scroll" data-tmission="Tanpa scroll 1 jam" data-tdays="7" data-tpunish="yang ketahuan scroll traktir camilan">Seminggu Tanpa Scroll</button>
+        </div>
         <input type="text" id="createMissionInput" maxlength="80" value="Gerak 15 menit" aria-label="Misi pertama">
         <div class="tmpllabel">PILIH KEGIATANNYA:</div>
         <div class="chips movechips" style="margin-top:2px">
@@ -505,13 +512,6 @@
           <option value="0">Tanpa challenge</option>
         </select>
         <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Taruhan lucu… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
-        <div class="tmpllabel">MALAS MIKIR? PAKAI TEMPLATE:</div>
-        <div class="chips" id="templateChips" style="margin-top:2px">
-          <button type="button" class="chip" data-tname="Kos Anti Mager" data-tmission="Beresin kamar + gerak 15 menit" data-tdays="7" data-tpunish="yang nggak beresin kamar traktir kopi">Kos Anti Mager</button>
-          <button type="button" class="chip" data-tname="Skripsi Dicolek" data-tmission="Belajar fokus 25 menit" data-tdays="30" data-tpunish="yang bolos posting story">Skripsi Dicolek</button>
-          <button type="button" class="chip" data-tname="Lari Pagi Club" data-tmission="Lari 15 menit" data-tdays="14" data-tpunish="yang kesiangan bikin sarapan">Lari Pagi Club</button>
-          <button type="button" class="chip" data-tname="Seminggu Tanpa Scroll" data-tmission="Tanpa scroll 1 jam" data-tdays="7" data-tpunish="yang ketahuan scroll traktir camilan">Seminggu Tanpa Scroll</button>
-        </div>
         <button class="primary wide" type="submit" style="margin-top:2px">Buat grup baru</button>
       </form>
 
@@ -2081,9 +2081,16 @@
     });
     toast("Template “" + (b.getAttribute("data-tname") || "challenge") + "” kepakai: misi “" + (b.getAttribute("data-tmission") || "") + "”, challenge " + (b.getAttribute("data-tdays") || "7") + " hari, taruhan “" + (b.getAttribute("data-tpunish") || "") + "”. Tinggal isi nama kamu.");
     setTimeout(function(){
-      var el = document.getElementById("creatorNameInput");
-      if(el) el.focus({preventScroll:true});
-    }, 150);
+      try{
+        var act = null;
+        var mcs2 = document.querySelectorAll(".movechip");
+        if(mcs2 && mcs2.forEach) mcs2.forEach(function(ch){ if(!act && ch.classList && ch.classList.contains("active")) act = ch; });
+        if(act && act.scrollIntoView){
+          var smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          act.scrollIntoView({behavior: smooth ? "smooth" : "auto", block: "center"});
+        }
+      }catch(err){}
+    }, 350);
   });
 
   function focusGroupForm(inputId){

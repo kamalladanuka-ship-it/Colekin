@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.26 | ✅ LIVE — merged via PR #19 (stage terpisah grup/misi/kabar + template kilat field) |
-| `index.html` v0.27 "Template Challenge Nyambung" | v0.27 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.27 | ✅ LIVE — merged via PR #20 (template challenge nyambung: opsi 14 hari + misi = chip) |
+| `index.html` v0.28 "Template Nyambung Kelihatan" | v0.28 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -162,18 +162,24 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Label template = nama grup**: tombol "Tanpa Scroll" → "Seminggu Tanpa Scroll" (sama dengan nama grup yang terisi).
 - **Sinkron dua arah** (`syncCreateTemplateState`): klik template menandai chip template + chip kegiatan yang cocok; ngedit nama/misi/durasi/taruhan manual atau klik chip kegiatan ikut nge-update nyala keduanya (template hanya nyala kalau keempat field persis sama). Toast template sekarang merangkum isi: misi + challenge N hari + taruhan.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.27)
+## v0.28 "Template Nyambung Kelihatan" — yang berubah (screenshot owner 03:06: chip kegiatan Lari Dulu Yuk ke-crop di atas layar)
+
+- Dari screenshot v0.27 owner: challenge 14 hari ✓, taruhan ✓, chip template nyala ✓, toast ✓ — tapi chip kegiatan yang cocok ("Lari Dulu Yuk") ada di atas layar sampai ke-crop, jadi dari sudut pandang pengguna sambungannya **tidak kelihatan**. Blok template dipindah dari bawah field taruhan ke **antara "Nama kamu" dan field misi**, jadi satu cluster: template → misi → chip kegiatan → challenge → taruhan.
+- **Klik template sekarang auto-scroll** (350ms) ke chip kegiatan yang menyala aktif (`scrollIntoView` block center) — pengguna langsung melihat bukti sambungannya tanpa scroll manual. Auto-focus lama ke field nama kamu diganti scroll ini (toast tetap mengingatkan "Tinggal isi nama kamu").
+- Scroll menghormati `prefers-reduced-motion` (behavior auto) dan dibungkus try/catch.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.28)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
-- Server lokal (`node server.js`): 7 cek marker v0.27 PASS (badge, opsi 14 hari, chip baru, misi Lari Pagi, taruhan Kos, fungsi sync).
+- Server lokal (`node server.js`): 6 cek marker v0.28 PASS (badge, template di atas field misi, auto-scroll chip aktif, chip Lari Dulu Yuk, dropdown 14 hari, template Lari Pagi utuh). Cek urutan statis juga PASS (template sebelum field misi & taruhan).
 - Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.27 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.27 di HP asli** (hard-refresh): klik tiap template — dropdown challenge terisi sesuai template (termasuk Lari Pagi Club = 14 hari, taruhan nyala), chip kegiatan yang cocok ikut nyala oranye, toast merangkum misi+challenge+taruhan. Nggak ada lagi yang kosong/beda.
+1. **Merge v0.28 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.28 di HP asli** (hard-refresh): klik tiap template — halaman langsung nge-scroll nunjukin chip kegiatan yang nyala oranye (buktinya kelihatan, bukan ke-crop), dropdown challenge & taruhan ikut terisi.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
