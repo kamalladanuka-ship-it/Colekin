@@ -174,6 +174,15 @@
   @keyframes pulseGlow{0%,100%{box-shadow:3px 3px 0 var(--ink)}50%{box-shadow:3px 3px 0 var(--ink),0 0 0 6px #FF6B3555}}
   .primary.pulse{animation:pulseGlow 1.1s ease-in-out infinite}
   @media (max-width:380px){.logo{font-size:38px}.poke{padding:9px 11px}.code{font-size:29px}}
+
+  .peekhead{width:100%;display:flex;align-items:center;gap:10px;background:none;border:none;padding:0;text-align:left;cursor:pointer;font:inherit}
+  .peekhead .ptitle{font-size:22px;font-weight:900;color:#14231A;line-height:1.15;display:block}
+  .peekhead .pchev{margin-left:auto;font-size:19px;font-weight:900;color:#FF6B35;border:2px solid #14231A;border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#FFFCF5;box-shadow:2px 2px 0 #14231A;flex:none;transition:transform .25s ease;padding-bottom:3px}
+  .peekcard.open .pchev{transform:rotate(180deg)}
+  .peekteaser{display:block;font-size:14px;color:#5b6b60;font-weight:700;margin-top:5px}
+  .peekcard .peekbody{display:none;padding-top:12px}
+  .peekcard.open .peekbody{display:block;animation:peekIn .28s ease}
+  @keyframes peekIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -182,7 +191,7 @@
     <div class="logo">Cole<span>kin</span></div>
     <p class="tag">Alarm gampang dimatikan. Colekan temen, nggak.</p>
     <p class="sub">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolok.</p>
-    <span class="badge">PROTOTYPE v0.5 · HOOK MAX + DUEL · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.6 · UI KARTU + REKAP BARU · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -293,8 +302,9 @@
     </div>
   </section>
 
-  <section class="card" id="missionCard" aria-label="Misi hari ini" hidden>
-    <div class="label">Misi hari ini</div>
+  <section class="card peekcard open" id="missionCard" aria-label="Misi hari ini" hidden>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Misi hari ini</span><span class="peekteaser" id="missionTeaser">Udah beres berapa orang?</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
     <h1 id="missionTitle">…</h1>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
@@ -331,10 +341,12 @@
       <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
       <button class="primary" type="submit">Pakai</button>
     </form>
+      </div>
   </section>
 
-  <section class="card" id="recapCard" aria-label="Rekap challenge" hidden>
-    <div class="label">Rekap challenge</div>
+  <section class="card peekcard" id="recapCard" aria-label="Rekap challenge" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Rekap challenge</span><span class="peekteaser">Siapa juara? Siapa kandidat traktir?</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
     <h2 id="recapTitle">Rekap berjalan</h2>
     <div class="recapstats" id="recapBody"></div>
     <div class="minirow">
@@ -343,28 +355,35 @@
       <button type="button" class="secondary" id="downloadRecapBtn">Unduh kartu PNG</button>
     </div>
     <p class="hint" id="recapNote" style="margin:10px 0 0">Rekap dihitung dari history check-in selama periode challenge.</p>
+      </div>
   </section>
 
-  <section class="card" id="membersCard" aria-label="Anggota" hidden>
-    <h2>Siapa aja hari ini?</h2>
+  <section class="card peekcard" id="membersCard" aria-label="Anggota" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Siapa aja hari ini?</span><span class="peekteaser">Ada yang belum gerak nih… siapa?</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
     <p class="hint">Tombol oranye buat nyolek yang belum beres. Tap avatar buat ganti identitas “saya” di HP ini.</p>
     <ul id="members"></ul>
     <form class="row" id="memberForm">
       <input type="text" id="memberInput" maxlength="24" placeholder="Tambah anggota langsung…" aria-label="Nama anggota baru">
       <button class="primary" type="submit">Tambah</button>
     </form>
+      </div>
   </section>
 
-  <section class="card" id="boardCard" aria-label="Papan skor" hidden>
-    <h2>Papan skor</h2>
+  <section class="card peekcard" id="boardCard" aria-label="Papan skor" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Papan skor</span><span class="peekteaser">Siapa rajanya hari ini?</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
     <p class="hint">Check-in pertama dapet +10 poin. Yang rajin dicolok… ya dapat sorotan juga.</p>
     <ol class="board" id="board" style="list-style:none;margin:0;padding:0"></ol>
+      </div>
   </section>
 
-  <section class="card" id="logCard" aria-label="Aktivitas" hidden>
-    <h3>Aktivitas terakhir</h3>
+  <section class="card peekcard" id="logCard" aria-label="Aktivitas" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Aktivitas terakhir</span><span class="peekteaser">Barusan ngapain aja mereka?</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
     <ul class="log" id="logList"></ul>
     <button type="button" class="ghost" id="resetBtn">Reset grup</button>
+      </div>
   </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -819,42 +838,97 @@
     document.getElementById("shareRecapWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(recapText(st));
   }
 
+  function roundRectPath(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+
   function downloadRecapCard(){
     var st = currentState();
     var r = recapStats(st);
     if(!r) return;
+    var streakChamp = st.members.slice().sort(function(a,b){ return (b.bestStreak||0) - (a.bestStreak||0); })[0];
+    var W = 1080, H = 1440;
     var canvas = document.createElement("canvas");
-    canvas.width = 1080; canvas.height = 1080;
+    canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#FFF6E9"; ctx.fillRect(0,0,1080,1080);
-    ctx.strokeStyle = "#14231A"; ctx.lineWidth = 22; ctx.strokeRect(28,28,1024,1024);
-    ctx.textAlign = "center"; ctx.fillStyle = "#14231A";
-    ctx.font = "900 96px system-ui, sans-serif";
-    ctx.fillText("Colekin", 540, 158);
-    ctx.fillStyle = "#FF6B35";
-    ctx.font = "800 52px system-ui, sans-serif";
-    ctx.fillText(shortName(st.challengeName || "Challenge", 30), 540, 242);
+    ctx.fillStyle = "#FFF3DF"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "rgba(255,107,53,.15)";
+    ctx.beginPath(); ctx.arc(1020,40,310,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(127,184,107,.18)";
+    ctx.beginPath(); ctx.arc(30,1420,320,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#14231A"; ctx.lineWidth = 22; ctx.strokeRect(28,28,W-56,H-56);
+    ctx.textAlign = "left";
+    ctx.font = "900 92px system-ui, sans-serif";
+    var wCole = ctx.measureText("Cole").width;
+    ctx.fillStyle = "#14231A"; ctx.fillText("Cole", 90, 178);
+    ctx.fillStyle = "#FF6B35"; ctx.fillText("kin", 90+wCole, 178);
     ctx.fillStyle = "#14231A";
-    ctx.font = "900 66px system-ui, sans-serif";
-    ctx.fillText(shortName(r.winner.member.name, 18), 540, 360);
-    ctx.font = "700 42px system-ui, sans-serif";
-    ctx.fillText("hadir " + r.winner.completed + "/" + r.win.possible + " hari (" + r.winner.pct + "%)", 540, 422);
+    ctx.font = "800 32px system-ui, sans-serif";
+    ctx.fillText("CHALLENGE GRUP", 94, 230);
+    var chipText = shortName(st.challengeName || ("Challenge " + st.challengeDays + " hari"), 32);
+    ctx.font = "900 38px system-ui, sans-serif";
+    var chipW = Math.min(ctx.measureText(chipText).width + 56, 640);
+    ctx.fillStyle = "#14231A";
+    roundRectPath(ctx, 90, 262, chipW, 70, 35); ctx.fill();
+    ctx.fillStyle = "#FFF6E9";
+    ctx.fillText(chipText, 118, 310);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#5b6b60";
+    ctx.font = "700 28px system-ui, sans-serif";
+    ctx.fillText(r.win.start + " → " + r.win.end, 990, 310);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#FF6B35";
+    ctx.font = "900 34px system-ui, sans-serif";
+    ctx.fillText("★ PALING RAJIN", 94, 422);
+    ctx.fillStyle = "#14231A";
+    ctx.font = "900 104px system-ui, sans-serif";
+    ctx.fillText(shortName(r.winner.member.name, 16), 90, 532);
+    ctx.fillStyle = "#FF6B35";
+    ctx.font = "900 180px system-ui, sans-serif";
+    ctx.fillText(r.winner.pct + "%", 84, 722);
+    ctx.fillStyle = "#14231A";
+    ctx.font = "800 38px system-ui, sans-serif";
+    ctx.fillText("hadir " + r.winner.completed + "/" + r.win.possible + " hari" + (r.win.finished ? " — selesai, mantap!" : " — gas lagi besok!"), 92, 780);
     var top = r.sorted.slice(0,5);
+    var pitch = top.length ? Math.min(110, Math.floor(340 / top.length)) : 64;
+    var barH = Math.max(44, pitch - 22);
+    var by = 838;
     top.forEach(function(row, i){
-      var y = 500 + i*84;
-      ctx.textAlign = "left"; ctx.fillStyle = "#14231A";
-      ctx.font = "800 36px system-ui, sans-serif";
-      ctx.fillText(shortName(row.member.name, 16), 90, y + 34);
-      ctx.strokeStyle = "#14231A"; ctx.lineWidth = 5;
-      ctx.strokeRect(330, y, 560, 44);
-      ctx.fillStyle = "#E7F26D";
-      ctx.fillRect(330, y, Math.max(0, Math.min(560, 560*row.pct/100)), 44);
+      var y = by + i*pitch;
       ctx.fillStyle = "#14231A";
-      ctx.fillText(row.pct + "%", 915, y + 36);
-      ctx.textAlign = "center";
+      ctx.font = "800 34px system-ui, sans-serif";
+      ctx.fillText(shortName(row.member.name, 14), 94, y + barH - 8);
+      ctx.strokeStyle = "#14231A"; ctx.lineWidth = 5;
+      ctx.strokeRect(360, y, 460, barH);
+      ctx.fillStyle = i===0 ? "#FF6B35" : "#E7F26D";
+      ctx.fillRect(360, y, Math.max(0, Math.min(460, 460*row.pct/100)), barH);
+      ctx.fillStyle = "#14231A";
+      ctx.font = "900 34px system-ui, sans-serif";
+      ctx.fillText(row.pct + "%", 842, y + barH - 8);
     });
-    ctx.font = "700 34px system-ui, sans-serif";
-    ctx.fillText(r.win.finished ? "Challenge selesai — mantap!" : "Duel belum selesai. Gas lagi besok!", 540, 985);
+    var ay = by + top.length*pitch + 34;
+    ctx.fillStyle = "#FFFCF5";
+    roundRectPath(ctx, 90, ay, 900, 178, 24); ctx.fill();
+    ctx.strokeStyle = "#14231A"; ctx.lineWidth = 5;
+    roundRectPath(ctx, 90, ay, 900, 178, 24); ctx.stroke();
+    ctx.fillStyle = "#14231A";
+    ctx.font = "800 34px system-ui, sans-serif";
+    ctx.fillText("🔥 Streak terpanjang: " + shortName(streakChamp ? streakChamp.name : "-", 15) + " (" + (streakChamp ? (streakChamp.bestStreak||0) : 0) + " hari)", 124, ay+56);
+    ctx.fillText("📣 Paling dicolok: " + shortName(r.mostPoked ? r.mostPoked.name : "-", 15) + " (" + (r.mostPoked ? (r.mostPoked.pokes||0) : 0) + "×)", 124, ay+112);
+    var loserLine = (st.punishment && r.lowest && r.rows.length > 1) ? ("🧾 Kandidat traktir: " + shortName(r.lowest.member.name, 15)) : "🧾 Kandidat traktir: belum ada";
+    ctx.fillText(loserLine, 124, ay+168);
+    ctx.textAlign = "center";
+    ctx.font = "italic 800 34px system-ui, sans-serif";
+    ctx.fillStyle = "#5b6b60";
+    ctx.fillText("“Alarm gampang dimatikan. Colekan temen, nggak.”", 540, ay+252);
+    ctx.font = "700 26px system-ui, sans-serif";
+    ctx.fillText("colekin.kamalladanuka.workers.dev", 540, H-58);
     var a = document.createElement("a");
     a.download = "rekap-colekin.png";
     a.href = canvas.toDataURL("image/png");
@@ -874,6 +948,8 @@
     document.getElementById("missionStats").textContent = st.members.length
       ? (doneCount + " dari " + total + " orang udah beres (" + pct + "%)" + (doneCount===total ? " — semua beres. Mantap." : ""))
       : "Belum ada anggota.";
+    var mtEl = document.getElementById("missionTeaser");
+    if(mtEl) mtEl.textContent = st.members.length ? (doneCount + "/" + total + " beres hari ini" + (doneCount===total ? " — lengkap, mantap!" : " — yang lain kapan?")) : "Belum ada yang beres…";
     var chText = challengeDayText(st);
     var chEl = document.getElementById("challengeBanner");
     chEl.hidden = !chText;
@@ -1434,6 +1510,14 @@
     }
   });
   document.getElementById("downloadRecapBtn").addEventListener("click", downloadRecapCard);
+  document.querySelectorAll(".peekhead").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".peekcard");
+      if(!card) return;
+      var open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
 
   var resetArmed = false, resetTimer = null;
   document.getElementById("resetBtn").addEventListener("click", async function(){
