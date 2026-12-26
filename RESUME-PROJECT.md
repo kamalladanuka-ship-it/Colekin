@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.43 | ✅ LIVE — merged via PR #36 (tombol absen & colek jelas) |
-| `index.html` v0.44 "Logo Aplikasi & Api Tim" | v0.44 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.44 | ✅ LIVE — merged via PR #37 (logo aplikasi terpisah + api tim) |
+| `index.html` v0.45 "WA Hijau & Rekap Logo" | v0.45 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -290,8 +290,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Logo aplikasi terpisah di Misi** (koreksi owner: logonya aja, tulisannya dibuang): baris `.missionlogorow` sekarang **enam** ubin ikon tanpa teks dengan layout presisi — sebaris `nowrap` rata kanan, ubin tetap 44px gap 8px (≤380px ngecil seragam 38px gap 6px, glyph 22→20px): WA (`#shareWaBtn`, langsung `wa.me`), IG (`#shareIgBtn`, salin buat DM/story), TikTok (`#shareTiktokBtn`, salin buat caption/DM), Threads (`#shareThreadsBtn`, langsung `threads.net/intent/post`), X (`#shareXBtn`, langsung intent posting), share sistem (`#shareSocialBtn`, ikon panah-atas bersih buat aplikasi lain). Semua glyph brand monochrome ink di ubin `var(--card)`; ikon nodes lama juga diganti di tombol kode grup (`#shareCodeBtn`). IG/TikTok nyalin caption karena platformnya nggak punya link kirim teks.
 - **Api tim menyala ngikutin yang beres** (feedback owner: makin aktif semua tim, makin menyala streaknya): elemen `#teamFlame` (ikon api SVG + teks penyemangat) di bawah countdown streak Misi, levelnya dari proporsi beres hari ini — 0% padam/redup, 1–49% mulai nyala, 50–99% membara, 100% menyala penuh (api membesar + glow + flicker halus; animasi mati di `prefers-reduced-motion`). Teksnya ngasih hitungan beres + dorongan ("kejar yang belum!") biar semangat bareng.
+- **WA hijau utuh + Rekap semua logo** (feedback owner: logo WA yang warnanya cocok di latar putih & nggak kepotong; bagian Rekap Challenge semua jadi logo): glyph WA diganti versi bersih dengan padding viewBox (`-2 -2 28 28`), ubin 24px, warna resmi `#25D366` (`.waTile`) di Misi & tombol WA rekap — tepi logo nggak kepotong lagi. Semua tombol teks di kartu Rekap Challenge diganti ubin ikon presisi satu baris (kelas yang sama dengan baris share Misi): kirim rekap via WA, salin teks rekap, unduh kartu PNG, buat story, share story, salin gambar story, unduh story (`hidden` sampai story jadi, CSS `[hidden]` dikunci aman). Semua id & handler lama tetap.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.44)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.45)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -301,8 +302,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.44 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.44 di HP asli** (hard-refresh): label api tim di bawah countdown streak Misi berubah dari padam → mulai nyala → membara → menyala penuh seiring anggota check-in; enam logo aplikasi kecil (WA/IG/TikTok/Threads/X/share) di atas tombol "Salin link grup" terpisah sejajar presisi dalam satu baris — WA/Threads/X kebuka ke aplikasinya, IG/TikTok nyalin teks kabar misi.
+1. **Merge v0.45 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.45 di HP asli** (hard-refresh): logo WA di Misi & Rekap sekarang hijau resmi, utuh nggak kepotong di tepi ubin; semua tombol di kartu Rekap Challenge sudah logo/ikon tanpa teks (WA/salin/unduh/story/share/salin gambar/unduh story) dan tetap satu baris rapi.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
