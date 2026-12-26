@@ -183,15 +183,30 @@
   .peekcard .peekbody{display:none;padding-top:12px}
   .peekcard.open .peekbody{display:block;animation:peekIn .28s ease}
   @keyframes peekIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* v0.7 Alur Gas: stepper + landing */
+  .stepper{display:flex;gap:8px;margin:0 0 16px}
+  .step{flex:1;border:var(--border);border-radius:14px;padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:13px;margin-bottom:4px}
+  .step .lbl{display:block;font-size:13px;font-weight:900}
+  .step.active{background:var(--lime)}
+  .step.done{background:#E7F26D}
+  .step.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+  .step.locked{opacity:.55}
+  .step.locked .num{background:#CBD5CE;color:#5B6B60;border-color:#CBD5CE}
+  .landing ul.values{list-style:none;padding:0;margin:12px 0 0}
+  .landing ul.values li{padding:11px 0;border-bottom:1px dashed #14231A2B;font-size:14px;font-weight:700}
+  .landing ul.values li:last-child{border-bottom:none}
+  .landing ul.values b{display:block;margin-bottom:2px}
 </style>
 </head>
 <body>
-<main class="phone">
+<main class="phone" data-stage="0">
   <header>
     <div class="logo">Cole<span>kin</span></div>
     <p class="tag">Alarm gampang dimatikan. Colekan temen, nggak.</p>
     <p class="sub">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolok.</p>
-    <span class="badge">PROTOTYPE v0.6 · UI KARTU + REKAP BARU · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.7 · ALUR GAS (ONBOARDING) · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -199,6 +214,24 @@
       <p class="heronote">Gratis buat grup pertama · Tanpa install · Langsung jalan di browser</p>
     </div>
   </header>
+
+  <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
+    <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
+    <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
+    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Menu</span></div>
+  </nav>
+
+  <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
+    <div class="label">Colekin itu apa?</div>
+    <h1>Challenge gerak bareng temen.</h1>
+    <p class="hint">Bikin grup berkode, check-in tiap hari, yang bolos dicolok ke WA. Streak nyala, leaderboard jalan, duel antar grup buat yang berani.</p>
+    <ul class="values">
+      <li><b>🔥 Check-in harian, streak kelihatan</b> Siapa konsisten, siapa mager — kelihatan semua di papan skor.</li>
+      <li><b>📣 Colek yang bolos, langsung ke WA</b> Tombol colek sekalian kirim link check-in ke HP mereka.</li>
+      <li><b>🏆 Leaderboard + duel antar grup</b> Skor rata-rata kehadiran, taruhan lucu buat yang kalah.</li>
+    </ul>
+    <button type="button" class="primary wide pulse" id="gasBtn">Gas sekarang</button>
+  </section>
 
   <section class="card" id="groupCard" aria-label="Grup">
     <div id="groupNone">
@@ -319,6 +352,7 @@
       <a class="secondary" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener">Colek semua via WA</a>
       <button type="button" class="secondary" id="copyResultBtn">Salin hasil</button>
     </div>
+    <button type="button" class="primary wide" id="openFullMenuBtn">Buka menu lengkap</button>
     <div class="chips" id="presetChips">
       <button type="button" class="chip" data-mission="Gerak 15 menit">Gerak 15 menit</button>
       <button type="button" class="chip" data-mission="Belajar fokus 25 menit">Belajar 25 menit</button>
@@ -405,6 +439,46 @@
   var personalLink = false;
   var localState = null;
   var pollTimer = null;
+
+  var STAGE_KEY = "colekin_stage";
+  var stage = 0;
+  function loadStage(){ var s = parseInt(localStorage.getItem(STAGE_KEY), 10); stage = ([0,1,2,3].indexOf(s) >= 0) ? s : 0; }
+  function saveStage(){ try{ localStorage.setItem(STAGE_KEY, String(stage)); }catch(e){} }
+  function setStage(n){ stage = Math.max(0, Math.min(3, n|0)); saveStage(); applyStage(); }
+  function applyStage(){
+    var main = document.querySelector("main");
+    if(main) main.setAttribute("data-stage", String(stage));
+    var st = currentState();
+    var landing = document.getElementById("landingCard");
+    var stepper = document.getElementById("stepper");
+    var heroCta = document.getElementById("heroCta");
+    var openFull = document.getElementById("openFullMenuBtn");
+    var groupCard = document.getElementById("groupCard");
+    var missionCard = document.getElementById("missionCard");
+    var hasGroup = (mode === "synced" || mode === "local");
+    if(landing) landing.hidden = stage !== 0;
+    if(stepper) stepper.hidden = stage === 0;
+    if(heroCta) heroCta.hidden = stage !== 1;
+    if(openFull) openFull.hidden = stage !== 2;
+    if(groupCard) groupCard.hidden = stage === 0;
+    if(missionCard) missionCard.hidden = !(hasGroup && stage >= 2);
+    ["recapCard","membersCard","boardCard","logCard"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(id === "recapCard") el.hidden = !(hasGroup && stage === 3 && st && st.challengeDays);
+      else el.hidden = !(hasGroup && stage === 3);
+    });
+    if(stepper){
+      [1,2,3].forEach(function(n){
+        var el = stepper.querySelector('.step[data-step="' + n + '"]');
+        if(!el) return;
+        el.classList.remove("done","active","locked");
+        if(stage > n) el.classList.add("done");
+        else if(stage === n) el.classList.add("active");
+        else el.classList.add("locked");
+      });
+    }
+  }
 
   function defaults(){
     var today = todayJakarta();
@@ -1023,7 +1097,7 @@
       return '<li>'+esc(l.text)+' <time>'+timeStr(l.time)+'</time></li>';
     }).join("");
   }
-  function refreshUI(){ renderGroupPanel(); render(); }
+  function refreshUI(){ renderGroupPanel(); render(); applyStage(); }
 
   function findMemberIn(st, id){
     if(!st) return null;
@@ -1075,6 +1149,7 @@
     startPolling();
     refreshUI();
     fetchOpponentState().then(function(){ refreshUI(); });
+    if(stage < 2) setStage(2);
   }
   function enterLocal(savedMyId){
     mode = "local";
@@ -1088,6 +1163,7 @@
     saveSession();
     setUrlCode(null);
     setGroupError("");
+    if(stage < 2) setStage(2);
     stopPolling();
     refreshUI();
   }
@@ -1102,6 +1178,7 @@
     setUrlCode(null);
     setGroupError("");
     stopPolling();
+    setStage(1);
     refreshUI();
     toast("Udah keluar grup. Bikin baru atau gabung pakai kode ya.");
   }
@@ -1395,6 +1472,17 @@
   document.getElementById("heroJoinBtn").addEventListener("click", function(){
     focusGroupForm("joinCodeInput");
   });
+  document.getElementById("gasBtn").addEventListener("click", function(){
+    if(mode === "synced" || mode === "local") setStage(Math.max(stage, 2));
+    else setStage(Math.max(stage, 1));
+    focusGroupForm("groupNameInput");
+  });
+  document.getElementById("openFullMenuBtn").addEventListener("click", function(){
+    setStage(3);
+    var el = document.getElementById("missionCard");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    toast("Menu lengkap kebuka: rekap, anggota, papan skor, dan log.");
+  });
 
   var RANDOM_MISSIONS = [
     "Gerak 15 menit",
@@ -1553,7 +1641,11 @@
     var params = new URLSearchParams(location.search);
     var urlCode = cleanCode(params.get("g") || "");
     var urlMember = params.get("m") || "";
+    loadStage();
     var saved = loadSession();
+    // v0.7: returning user dengan sesi grup langsung mulai stage 2 (Misi), nggak balik ke landing.
+    if(saved && (saved.mode === "synced" || saved.mode === "local") && stage < 2) setStage(2);
+    else applyStage();
     setInterval(function(){ pingServer(); }, 15000);
     var serverOk = await pingServer();
     if(!serverOk){
@@ -1602,6 +1694,7 @@
       }catch(e){
         mode = "none"; groupCode = null; myId = null; remoteState = null; opponentState = null; personalLink = false;
         clearSession();
+        setStage(1);
         if(urlCode) document.getElementById("joinCodeInput").value = urlCode;
         setGroupError("Grup terakhir tidak ditemukan. Bikin baru atau gabung pakai kode lain ya.");
       }
