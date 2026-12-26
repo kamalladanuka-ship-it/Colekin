@@ -379,11 +379,17 @@
   .streakcd.safe{background:var(--lime)}
   .wide-link{display:block;text-align:center;margin-top:8px}
   .story-preview{width:100%;display:block;border:var(--border);border-radius:16px;box-shadow:var(--shadow);margin-top:12px;background:#FFF3DF}
+
+  /* v0.18 background teks dihapus: gradient warna brand statis, tanpa animasi */
+  .bgfx i{display:block;animation:none;opacity:.5}
+  .bgfx i:nth-child(1){background:radial-gradient(circle at 32% 32%,#FF6B35,transparent 65%)}
+  .bgfx i:nth-child(2){background:radial-gradient(circle at 40% 40%,#8CE99A,transparent 65%)}
+  .bgfx i:nth-child(3){background:radial-gradient(circle at 40% 40%,#E7F26D,transparent 65%)}
 </style>
 </head>
 <body>
 <main class="phone" data-stage="0">
-  <div class="bgfx" id="bgfx" data-scene="0" aria-hidden="true"><i></i><i></i><i></i><b></b><span class="bgword w1" id="bgw1">check-in ✓</span><span class="bgword w2" id="bgw2">streak 🔥</span><span class="bgword w3" id="bgw3">dicolek 📣</span><span class="bgword w4" id="bgw4">gas 💪</span><span class="bgword w5" id="bgw5">papan skor 🏆</span></div>
+  <div class="bgfx" id="bgfx" data-scene="0" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
   <header>
     <div class="topbar">
       <button type="button" class="logo" id="homeLogo" aria-label="Colekin — kembali ke landing" title="Balik ke landing">Cole<span>kin</span></button>
@@ -394,7 +400,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.17 · COUNTDOWN + COLEK BALIK + STORY · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.18 · BACKGROUND GRADIENT TANPA TEKS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -714,12 +720,12 @@
 
   // v0.8 landing dinamis: preview demo muter tiap 3 detik selama stage 0.
   var demoScenes = [
-    {caption:"Misi hari ini sudah dibuat. Selesaikan, lalu centang biar temanmu tahu.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 sudah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek 📣"], hook:"Satu misi sehari, bareng-bareng.", tagline:"Gerak dikit tiap hari, bareng temanmu.", sub:"Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.", bgWords:["misi hari ini 🎯","centang kalau beres ✓","dicolek 📣","gerak bareng 💪","streak menyala 🔥"]},
-    {caption:"Yang belum beres langsung dapat link misinya di WA. Nggak perlu nge-chat satu-satu.", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek 📣"], hook:"Ada yang belum beres? Colek aja.", tagline:"Pengingat dari teman lebih terasa daripada alarm.", sub:"Sekali kirim, link misinya sampai ke WA temanmu. Kamu yang ngingetin, bukan aplikasi.", bgWords:["belum beres? 👀","colek 📣","link WA 🔗","langsung sampai 💬","gas sekarang 🚀"]},
-    {caption:"Papan skor menunjukkan siapa yang konsisten dan siapa yang masih bolong-bolong.", title:"Papan skor", mission:"Tanpa scroll 1 jam", bar:100, status:"Semua beres hari ini 🎉", rowClasses:["done","done","done"], rowStates:["Beres ✓","Beres ✓","Beres ✓"], hook:"Siapa yang paling rajin? Semua kelihatan.", tagline:"Konsisten itu kelihatan, bukan katanya.", sub:"Posisimu terbaca dari streak dan misi yang selesai. Biar saling nyemangati, bukan saling nyindir.", bgWords:["papan skor 🏆","streak 🔥","paling rajin 👑","masih bolong 👀","peringkat 📊"]},
-    {caption:"Tidak harus olahraga berat. Nongki bareng pun misi, asal semua ikut.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek 📣"], hook:"Nongkrong juga bisa jadi misi.", tagline:"Santai bareng tetap tercatat di rekap.", sub:"Nongki, jalan sore, sampai olahraga ringan — semua bisa jadi misi dan terhitung.", bgWords:["nongki ☕","jalan sore 🌇","santai bareng 😌","tetap terhitung ✓","quality time 💚"]},
-    {caption:"Duel antar grup bikin tiap anggota semangat hadir demi grupnya.", title:"Duel antar grup", mission:"Olahraga bareng", bar:80, status:"Skor lawan lagi dikejar", rowClasses:["done","done","pending"], rowStates:["Beres ✓","Beres ✓","Mengejar"], hook:"Lawan grup sebelah? Adu konsisten, yuk.", tagline:"Menang bukan soal kuat — soal rajin hadir bareng.", sub:"Skor duel dihitung dari rata-rata kehadiran tiap grup. Kalah? Ya traktir, itu serunya.", bgWords:["duel ⚔️","adu konsisten 💪","grup sebelah 👀","yang kalah traktir 🧾","siapa menang? 🏆"]},
-    {caption:"Sekali tidak centang, nama langsung kelihatan di rekap harian.", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang belum beres", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek 📣"], hook:"Bolong sehari? Langsung kelihatan.", tagline:"Sekali bolong semua tahu. Besok jangan diulang.", sub:"Hari tanpa centang terbaca di rekap. Temanmu bisa langsung mencolekmu lewat WA.", bgWords:["anti bolos 🛡️","nama kelihatan 👀","langsung dicolek 📣","rekap harian 📋","besok jangan bolong 🔥"]}
+    {caption:"Misi hari ini sudah dibuat. Selesaikan, lalu centang biar temanmu tahu.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 sudah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek 📣"], hook:"Satu misi sehari, bareng-bareng.", tagline:"Gerak dikit tiap hari, bareng temanmu.", sub:"Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek."},
+    {caption:"Yang belum beres langsung dapat link misinya di WA. Nggak perlu nge-chat satu-satu.", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek 📣"], hook:"Ada yang belum beres? Colek aja.", tagline:"Pengingat dari teman lebih terasa daripada alarm.", sub:"Sekali kirim, link misinya sampai ke WA temanmu. Kamu yang ngingetin, bukan aplikasi."},
+    {caption:"Papan skor menunjukkan siapa yang konsisten dan siapa yang masih bolong-bolong.", title:"Papan skor", mission:"Tanpa scroll 1 jam", bar:100, status:"Semua beres hari ini 🎉", rowClasses:["done","done","done"], rowStates:["Beres ✓","Beres ✓","Beres ✓"], hook:"Siapa yang paling rajin? Semua kelihatan.", tagline:"Konsisten itu kelihatan, bukan katanya.", sub:"Posisimu terbaca dari streak dan misi yang selesai. Biar saling nyemangati, bukan saling nyindir."},
+    {caption:"Tidak harus olahraga berat. Nongki bareng pun misi, asal semua ikut.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek 📣"], hook:"Nongkrong juga bisa jadi misi.", tagline:"Santai bareng tetap tercatat di rekap.", sub:"Nongki, jalan sore, sampai olahraga ringan — semua bisa jadi misi dan terhitung."},
+    {caption:"Duel antar grup bikin tiap anggota semangat hadir demi grupnya.", title:"Duel antar grup", mission:"Olahraga bareng", bar:80, status:"Skor lawan lagi dikejar", rowClasses:["done","done","pending"], rowStates:["Beres ✓","Beres ✓","Mengejar"], hook:"Lawan grup sebelah? Adu konsisten, yuk.", tagline:"Menang bukan soal kuat — soal rajin hadir bareng.", sub:"Skor duel dihitung dari rata-rata kehadiran tiap grup. Kalah? Ya traktir, itu serunya."},
+    {caption:"Sekali tidak centang, nama langsung kelihatan di rekap harian.", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang belum beres", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek 📣"], hook:"Bolong sehari? Langsung kelihatan.", tagline:"Sekali bolong semua tahu. Besok jangan diulang.", sub:"Hari tanpa centang terbaca di rekap. Temanmu bisa langsung mencolekmu lewat WA."}
   ];
   var demoIndex = 0;
   var reduceMotion = false;
@@ -765,14 +771,6 @@
     if(tagEl) setSwapText(tagEl, sc.tagline);
     var subEl = document.getElementById("subText");
     if(subEl) setSwapText(subEl, sc.sub);
-    var bgEl = document.getElementById("bgfx");
-    if(bgEl) bgEl.setAttribute("data-scene", String(idx % demoScenes.length));
-    if(sc.bgWords){
-      [1,2,3,4,5].forEach(function(n){
-        var bw = document.getElementById("bgw" + n);
-        if(bw) bw.textContent = sc.bgWords[n-1];
-      });
-    }
     [1,2,3].forEach(function(n){
       var row = document.getElementById("demoRow" + n);
       var state = document.getElementById("demoState" + n);
