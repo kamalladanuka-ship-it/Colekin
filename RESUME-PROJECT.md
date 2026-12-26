@@ -10,7 +10,7 @@
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
 | `index.html` di `main` (live) | v0.12 | ✅ LIVE — merged via PR #6, terverifikasi screenshot HP owner (landing terasa berat, teks dinamis dinilai kaku) |
-| `index.html` v0.13 "Teks Texting + Ringan" | v0.13 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` v0.14 "Font Jakarta + Animasi Colek" | v0.14 | 🔶 Selesai dibangun & dites lokal di PR #7 yang sama, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -77,17 +77,24 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Lebih lambat**: interval pergantian scene 3000 → **5000 ms**.
 - Copy & hook tidak berubah dari v0.12 (termasuk hook scene 1 "Temen lo udah beres misinya. Lo masih rebahan?" dan istilah **dicolek**).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.13)
+## v0.14 "Font Jakarta + Animasi Colek" — yang berubah (feedback landing v0.13 owner)
+
+- **Font diganti**: dari stack generik `system-ui` (kesan bawaan/AI banget) ke **Plus Jakarta Sans** (Google Fonts, 400–900, `display=swap`) untuk seluruh app.
+- **Animasi sesuai makna "dicolek"**: di kartu demo, emoji 👆 (`#tapHand`) sekarang beneran mengetuk badge "Dicolek" berulang (`tapHandTap` 1,6s) plus ring ripple oranye (`colekRipple`) tiap ketukan. Kata melayang di background diganti "poke chain": tiap kata kena colek bergantian tiap 5 detik (`pokePulse`, delay 0/1/2/3/4s) — bukan lagi animasi generik per kata. Semua transform/opacity saja (tetap ringan), mati di `prefers-reduced-motion`.
+- **Animasi full atas–bawah**: blok paling bawah landing (demo, catatan, daftar values) yang sebelumnya statis kini punya reveal-on-scroll (`.reveal` + IntersectionObserver, threshold 0.12, fallback langsung muncul tanpa IO / reduced-motion). Rangkaian poke kata melayang juga tersebar dari atas (7%) sampai bawah (74%).
+- **Keterbacaan**: `--muted` light #5B6B60 → #3F5046, dark #9DB0A2 → #B7C9BB; `.hint`/`.sub` naik ke font-weight 600. Kata melayang kini selalu tampak (opacity .95–1, tidak lagi fade ke 0) dengan chip solid — jadi background animasi boleh berubah bebas, teks tetap kebaca.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.14)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 6 cek marker v0.13 PASS (badge v0.13, CSS `.word-in`, caret `.typing`, interval 5000, `filter:none`, backdrop dimatikan).
-- Harness DOM (Node, tanpa browser): **42/42 PASS** — 22 cek stage + 13 cek demo/copy (teks kata-per-kata tetap terbaca penuh oleh harness lewat agregasi span) + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.14 PASS (badge v0.14, font Plus Jakarta Sans, `#tapHand`, CSS `pokePulse`, blok reveal, `--muted` baru, hint weight 600).
+- Harness DOM (Node, tanpa browser): **43/43 PASS** — 22 cek stage + 14 cek demo/copy (termasuk tap-hand colek ada di DOM) + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.13 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.13 di HP asli** (tab samaran buat stage 0): scroll terasa enteng (tidak ada blur filter berat); teks ngetik kata-per-kata dengan jeda berbeda + caret kedip; pergantian scene tiap 5 detik (pelan, tidak ngebut).
+1. **Merge v0.14 (PR #7) ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.14 di HP asli** (tab samaran buat stage 0): font Plus Jakarta Sans terasa lebih berkarakter; 👆 mengetuk badge Dicolek di kartu demo + ripple; kata melayang kena colek bergantian dari atas sampai bawah; blok bawah muncul pakai animasi saat di-scroll; semua teks kecil tetap kebaca.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

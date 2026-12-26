@@ -4,24 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colekin — pengingat yang nyolek balik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
     --bg:#FFF6E9; --ink:#14231A; --card:#FFFFFF; --surface2:#FFF9EF; --orange:#FF6B35;
-    --green:#1F7A4D; --soft:#FFE8D6; --lime:#E7F26D; --muted:#5B6B60;
+    --green:#1F7A4D; --soft:#FFE8D6; --lime:#E7F26D; --muted:#3F5046;
     --danger:#B3261E; --border:2px solid #14231A; --shadow:4px 4px 0 #14231A; --radius:20px;
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
     --bg:#101613; --ink:#EDF3EC; --card:#1A221D; --surface2:#141B17; --orange:#FF7A45;
-    --green:#3DB371; --soft:#222E27; --lime:#D7E85C; --muted:#9DB0A2;
+    --green:#3DB371; --soft:#222E27; --lime:#D7E85C; --muted:#B7C9BB;
     --danger:#FF9B8F; --border:2px solid #37473D; --shadow:4px 4px 0 rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-family:"Plus Jakarta Sans",ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
     line-height:1.45;
   }
   [hidden]{display:none!important}
@@ -31,7 +34,7 @@
   .logo:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
   .logo span{color:var(--orange)}
   .tag{margin:8px 0 0;font-size:17px;font-weight:600}
-  .sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+  .sub{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
   .badge{
     display:inline-block;margin-top:12px;background:var(--ink);color:#fff;
     font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px;
@@ -44,7 +47,7 @@
   h1{font-size:26px;line-height:1.15;margin:6px 0 4px}
   h2{font-size:20px;margin:0 0 4px}
   h3{font-size:16px;margin:0 0 10px}
-  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px;font-weight:600}
   .error{color:var(--danger);font-weight:800;font-size:14px;min-height:20px;margin:8px 0 0}
   .code{font-size:34px;font-weight:900;letter-spacing:.18em;margin:2px 0 8px}
   .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
@@ -341,6 +344,24 @@
   .typing::after{content:"▌";color:var(--orange);animation:caretBlink .8s steps(1) infinite}
   @keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
   @media (prefers-reduced-motion: reduce){.word-in{animation:none;opacity:1;transform:none}.typing::after{animation:none;opacity:0}}
+
+  /* v0.14 animasi colek (tap + ripple + poke chain) + reveal scroll + keterbacaan */
+  .demo-row.poke{position:relative}
+  .tap-hand{position:absolute;right:58px;top:-15px;font-size:24px;line-height:1;pointer-events:none;animation:tapHandTap 1.6s ease-in-out infinite;transform-origin:50% 85%}
+  @keyframes tapHandTap{0%,100%{transform:translateY(-5px) rotate(-8deg) scale(1)}28%{transform:translateY(5px) rotate(3deg) scale(.9)}45%{transform:translateY(-5px) rotate(-8deg) scale(1)}}
+  .demo-row.poke .demo-state{position:relative}
+  .demo-row.poke .demo-state::after{content:"";position:absolute;inset:-2px;border:2px solid var(--orange);border-radius:999px;opacity:0;animation:colekRipple 1.6s ease-out infinite;pointer-events:none}
+  @keyframes colekRipple{0%{transform:scale(1);opacity:.85}55%,100%{transform:scale(1.45);opacity:0}}
+  .bgfx .bgword{backface-visibility:hidden}
+  .bgfx .w1{animation:pokePulse 5s ease-in-out infinite}
+  .bgfx .w2{animation:pokePulse 5s ease-in-out infinite;animation-delay:1s}
+  .bgfx .w3{animation:pokePulse 5s ease-in-out infinite;animation-delay:2s}
+  .bgfx .w4{animation:pokePulse 5s ease-in-out infinite;animation-delay:3s}
+  .bgfx .w5{animation:pokePulse 5s ease-in-out infinite;animation-delay:4s}
+  @keyframes pokePulse{0%,100%{transform:translateY(0) scale(1) rotate(-1deg);opacity:.95}8%{transform:translateY(-3px) scale(1.16) rotate(2deg);opacity:1}16%{transform:translateY(0) scale(1) rotate(-1deg);opacity:.95}50%{transform:translateY(-8px) scale(1) rotate(1deg);opacity:.95}}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.tap-hand,.demo-row.poke .demo-state::after,.bgfx .bgword{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -356,7 +377,7 @@
     </div>
     <p class="tag" id="taglineText">Alarm gampang dimatikan. Colekan temen, nggak.</p>
     <p class="sub" id="subText">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolek ke WA.</p>
-    <span class="badge">PROTOTYPE v0.13 · TEKS TEXTING LAMBAT + RINGAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.14 · FONT JAKARTA + ANIMASI COLEK · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -375,7 +396,7 @@
     <div class="label">Colekin itu apa?</div>
     <h1>Challenge gerak bareng temen.<br><span id="hookLine">Yang bolos? Dicolek ke WA.</span></h1>
     <p class="hint" id="demoCaption">Check-in tiap hari, streak nyala, yang belum beres langsung kena colek ke WA.</p>
-    <div class="demo-stage" id="demoStage">
+    <div class="demo-stage reveal" id="demoStage">
     <div class="demo-preview" id="demoPreview" aria-hidden="true">
       <div class="demo-top"><span id="demoTitle">Misi hari ini</span><span class="demo-live">Live demo</span></div>
       <div class="demo-mission" id="demoMission">Gerak 15 menit</div>
@@ -383,17 +404,17 @@
       <div class="demo-rows">
         <div class="demo-row done" id="demoRow1"><span>Raka</span><span class="demo-state" id="demoState1">Beres ✓</span></div>
         <div class="demo-row done" id="demoRow2"><span>Bima</span><span class="demo-state" id="demoState2">Beres ✓</span></div>
-        <div class="demo-row poke" id="demoRow3"><span>Sari</span><span class="demo-state" id="demoState3">Dicolek 📣</span></div>
+        <div class="demo-row poke" id="demoRow3"><span>Sari</span><span class="tap-hand" id="tapHand" aria-hidden="true">👆</span><span class="demo-state" id="demoState3">Dicolek 📣</span></div>
       </div>
       <div class="demo-status" id="demoStatus">2 dari 3 udah beres</div>
     </div>
     </div>
     <button type="button" class="primary wide pulse" id="gasBtn">Gas sekarang</button>
-    <p class="landing-note">Gratis buat grup pertama · Tanpa install · Langsung di browser</p>
+    <p class="landing-note reveal">Gratis buat grup pertama · Tanpa install · Langsung di browser</p>
     <ul class="values">
-      <li><b>🔥 Check-in harian, streak kelihatan</b> Siapa konsisten, siapa mager — semua terbaca di papan skor.</li>
-      <li><b>📣 Colek yang bolos ke WA</b> Sekali tap, link check-in langsung terkirim ke HP mereka.</li>
-      <li><b>🏆 Leaderboard + duel antar grup</b> Skor rata-rata kehadiran. Yang kalah? Traktir.</li>
+      <li class="reveal"><b>🔥 Check-in harian, streak kelihatan</b> Siapa konsisten, siapa mager — semua terbaca di papan skor.</li>
+      <li class="reveal"><b>📣 Colek yang bolos ke WA</b> Sekali tap, link check-in langsung terkirim ke HP mereka.</li>
+      <li class="reveal"><b>🏆 Leaderboard + duel antar grup</b> Skor rata-rata kehadiran. Yang kalah? Traktir.</li>
     </ul>
   </section>
 
@@ -694,6 +715,20 @@
     el.classList.add("typing");
     var total = Math.min(words.length * 165 + 500, 2600);
     setTimeout(function(){ el.classList.remove("typing"); }, total);
+  }
+
+  var revealEls = document.querySelectorAll(".reveal");
+  if(revealEls && revealEls.length){
+    if("IntersectionObserver" in window && !reduceMotion){
+      var revealIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){ entry.target.classList.add("in"); revealIO.unobserve(entry.target); }
+        });
+      }, {threshold: 0.12});
+      Array.prototype.forEach.call(revealEls, function(el){ revealIO.observe(el); });
+    } else {
+      Array.prototype.forEach.call(revealEls, function(el){ el.classList.add("in"); });
+    }
   }
 
   function renderDemoScene(idx){
