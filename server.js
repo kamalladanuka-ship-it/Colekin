@@ -232,6 +232,7 @@ const server = http.createServer((req, res) => {
           code: code,
           name: groupName,
           mission: mission,
+          scheduledAt: null,
           challengeName: challengeDays > 0 ? (challengeName || "Challenge " + challengeDays + " hari") : "",
           challengeDays: challengeDays,
           startDate: todayJakarta(),
@@ -289,6 +290,8 @@ const server = http.createServer((req, res) => {
             if (!mission) return fail(res, 400, "Misinya kosong.");
             const actor = clean(body.actorName, 24);
             group.mission = mission;
+            if (body.scheduledAt === null) group.scheduledAt = null;
+            else if (typeof body.scheduledAt === "number" && isFinite(body.scheduledAt)) group.scheduledAt = body.scheduledAt;
             addLog(group, "Misi diganti" + (actor ? " sama " + actor : "") + ": " + mission);
             saveDB();
             return sendJSON(res, 200, { state: stateCopy(group) });

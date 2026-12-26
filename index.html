@@ -397,6 +397,13 @@
   .demo-row.poke .demo-state::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px}
   .vicon{width:18px;height:18px;vertical-align:-3px;margin-right:7px;color:var(--orange)}
   @media (prefers-reduced-motion: reduce){.demo-row.row-in,.demo-row.poke .demo-state{animation:none}#demoBar{transition:none}}
+
+  /* v0.23 menu icon minimalis + jadwal misi */
+  .iconrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .iconrow .iconbtn svg{width:20px;height:20px}
+  .schedrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  .when-input{border:var(--border);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;font-weight:700;background:var(--card);color:var(--ink);flex:1 1 180px;min-width:0}
+  .streakcd.sched{background:var(--card)}
 </style>
 </head>
 <body>
@@ -412,7 +419,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.22 · ANIMASI DEMO BARU + ICON SVG ELEGAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.23 · MENU ICON MINIMALIS + JADWAL MISI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -424,7 +431,7 @@
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
     <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
     <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
-    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Menu</span></div>
+    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Hasil</span></div>
   </nav>
 
   <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
@@ -562,48 +569,48 @@
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status">Streak berakhir dalam …</div>
+    <div class="streakcd sched" id="schedLine" role="status" hidden></div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
     <div class="challenge" id="challengeBanner" hidden></div>
     <div class="punishment" id="punishmentLine" hidden></div>
     <div class="spotlight" id="spotlightLine" hidden></div>
     <div class="duel" id="duelBanner" hidden></div>
-    <div class="minirow">
-      <button type="button" class="secondary" id="randomMissionBtn">Misi random</button>
-      <a class="secondary" id="shareWaBtn" href="#" target="_blank" rel="noopener">Share ke WA</a>
-      <a class="secondary" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener">Colek via WA</a>
-      <button type="button" class="secondary" id="copyResultBtn">Salin hasil</button>
-    </div>
-    <div class="minirow" style="margin-top:8px">
-      <button type="button" class="secondary" id="storyBtn">Story mingguan 9:16</button>
-      <a class="secondary" id="storyDlBtn" href="#" download="colekin-story.png" hidden>Unduh story</a>
-    </div>
-    <div class="minirow" style="margin-top:8px">
-      <button type="button" class="secondary" id="storyShareBtn">Story ke IG/TikTok</button>
-      <button type="button" class="secondary" id="storyCopyBtn">Salin gambar</button>
-      <button type="button" class="secondary" id="fomoShareBtn">Bagikan ajakan</button>
-      <button type="button" class="secondary" id="fomoCopyBtn">Salin ajakan FOMO</button>
+    <div class="iconrow" aria-label="Aksi cepat">
+      <button type="button" class="iconbtn" id="randomMissionBtn" aria-label="Misi random" title="Misi random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h6"/><path d="m18 3 4 3-4 3"/><path d="M2 6h4l2.5 3"/><path d="m18 15 4 3-4 3"/><path d="m11.5 9.5 2 2.5"/></svg></button>
+      <a class="iconbtn icon-wa" id="shareWaBtn" href="#" target="_blank" rel="noopener" aria-label="Share ke WA" title="Share ke WA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></a>
+      <a class="iconbtn icon-wa" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener" aria-label="Colek via WA" title="Colek via WA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></a>
+      <button type="button" class="iconbtn" id="copyResultBtn" aria-label="Salin hasil" title="Salin hasil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button>
+      <button type="button" class="iconbtn" id="storyBtn" aria-label="Story mingguan 9:16" title="Story mingguan 9:16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></button>
+      <button type="button" class="iconbtn" id="storyShareBtn" aria-label="Story ke IG/TikTok" title="Story ke IG/TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
+      <button type="button" class="iconbtn" id="storyCopyBtn" aria-label="Salin gambar" title="Salin gambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+      <a class="iconbtn" id="storyDlBtn" href="#" download="colekin-story.png" aria-label="Unduh story" title="Unduh story" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a>
     </div>
     <img id="storyPreviewImg" class="story-preview" alt="Pratinjau story mingguan Colekin 9:16" hidden>
-    <div class="tmpllabel">PILIH MISI:</div>
+    <div class="tmpllabel">PILIH KEGIATAN:</div>
     <div class="chips" id="presetChips">
-      <button type="button" class="chip" data-mission="Gerak 15 menit">Gerak 15 menit</button>
-      <button type="button" class="chip" data-mission="Belajar fokus 25 menit">Belajar 25 menit</button>
-      <button type="button" class="chip" data-mission="Beresin kamar sampai rapi">Beresin kamar</button>
-      <button type="button" class="chip" data-mission="Minum air 3 gelas">Air 3 gelas</button>
-      <button type="button" class="chip" data-mission="Tanpa scroll 1 jam">Tanpa scroll 1 jam</button>
-      <button type="button" class="chip" data-mission="Jalan kaki 15 menit">Jalan kaki</button>
-      <button type="button" class="chip" data-mission="Lari 15 menit">Lari</button>
-      <button type="button" class="chip" data-mission="Plank 1 menit x3">Plank</button>
-      <button type="button" class="chip" data-mission="Push-up 20x">Push-up</button>
-      <button type="button" class="chip" data-mission="Nongki bareng 1 jam">Nongki bareng</button>
-      <button type="button" class="chip" data-mission="Jalan sore bareng">Jalan sore</button>
-      <button type="button" class="chip" data-mission="Olahraga bareng">Olahraga bareng</button>
+      <button type="button" class="chip" data-mission="Gerak 15 menit">Gas Gerak 15</button>
+      <button type="button" class="chip" data-mission="Belajar fokus 25 menit">Fokus 25 Menit</button>
+      <button type="button" class="chip" data-mission="Beresin kamar sampai rapi">Kamar Sat-Set</button>
+      <button type="button" class="chip" data-mission="Minum air 3 gelas">Hidrasi Dulu</button>
+      <button type="button" class="chip" data-mission="Tanpa scroll 1 jam">Detoks Scroll</button>
+      <button type="button" class="chip" data-mission="Jalan kaki 15 menit">Jalan Santai</button>
+      <button type="button" class="chip" data-mission="Lari 15 menit">Lari Dulu Yuk</button>
+      <button type="button" class="chip" data-mission="Plank 1 menit x3">Plank Challenge</button>
+      <button type="button" class="chip" data-mission="Push-up 20x">Push-up Gas</button>
+      <button type="button" class="chip" data-mission="Nongki bareng 1 jam">Nongki Bareng</button>
+      <button type="button" class="chip" data-mission="Jalan sore bareng">Jalan Sore</button>
+      <button type="button" class="chip" data-mission="Olahraga bareng">Olahraga Rame-Rame</button>
     </div>
     <form class="row" id="missionForm">
       <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
       <button class="primary" type="submit">Pakai</button>
     </form>
+    <div class="schedrow">
+      <input type="datetime-local" id="missionWhen" class="when-input" aria-label="Tanggal dan jam misi">
+      <button type="button" class="secondary" id="schedBtn">Jadwalkan misi ini</button>
+      <button type="button" class="secondary" id="schedClearBtn" hidden>Batalkan jadwal</button>
+    </div>
       </div>
   </section>
 
@@ -996,7 +1003,37 @@
       el.classList.remove("safe");
     }
   }
-  setInterval(updateStreakCd, 1000);
+  function updateSchedCd(){
+    var el = document.getElementById("schedLine");
+    var clr = document.getElementById("schedClearBtn");
+    if(!el) return;
+    var st = null;
+    try{ st = currentState(); }catch(e){}
+    var ts = st && st.scheduledAt ? st.scheduledAt : null;
+    if(!ts){
+      el.hidden = true;
+      if(clr) clr.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    if(clr) clr.hidden = false;
+    var diff = ts - Date.now();
+    var when = new Date(ts);
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    var whenText = pad(when.getDate()) + "/" + pad(when.getMonth()+1) + " jam " + pad(when.getHours()) + ":" + pad(when.getMinutes());
+    if(diff <= 0){
+      el.textContent = "Waktunya jalan sekarang: " + (st.mission || "misi") + " (" + whenText + ")";
+      el.classList.add("safe");
+    }else{
+      var d = Math.floor(diff/86400000);
+      var h = Math.floor(diff%86400000/3600000);
+      var mi = Math.floor(diff%3600000/60000);
+      var remain = (d > 0 ? d + " hari " : "") + h + " jam " + mi + " menit";
+      el.textContent = "Misi terjadwal: " + (st.mission || "-") + " — mulai dalam " + remain + " (" + whenText + ")";
+      el.classList.remove("safe");
+    }
+  }
+  setInterval(function(){ updateStreakCd(); updateSchedCd(); }, 1000);
   function normalizeState(st){
     if(!st) st = defaults();
     var today = todayJakarta();
@@ -1004,6 +1041,7 @@
     if([0,3,7,14,30].indexOf(st.challengeDays) < 0) st.challengeDays = 0;
     if(!st.startDate) st.startDate = today;
     if(st.punishment == null) st.punishment = "";
+    st.scheduledAt = (typeof st.scheduledAt === "number" && isFinite(st.scheduledAt)) ? st.scheduledAt : null;
     if(st.duel && typeof st.duel === "object"){
       var dc = cleanCode(st.duel.opponentCode || "");
       var dd = parseInt(st.duel.days, 10) || 0;
@@ -1567,6 +1605,7 @@
       }else{ pbBtn.hidden = true; }
     }
     updateStreakCd();
+    updateSchedCd();
 
     var sel = document.getElementById("identitySelect");
     if(sel){
@@ -1797,22 +1836,26 @@
     }
   }
 
-  async function setMission(text){
+  async function setMission(text, whenAt){
     text = String(text||"").trim().slice(0,80);
     if(!text) return;
     var self = selfMember();
+    var curTs = null;
+    try{ var cs0 = currentState(); if(cs0 && cs0.scheduledAt) curTs = cs0.scheduledAt; }catch(e){}
+    var effectiveTs = whenAt === undefined ? curTs : whenAt;
     try{
       if(mode === "synced"){
-        var data = await api("/api/groups/" + groupCode + "/mission", {method:"POST", body:jsonBody({mission:text, actorName:self?self.name:""})});
+        var data = await api("/api/groups/" + groupCode + "/mission", {method:"POST", body:jsonBody({mission:text, scheduledAt:effectiveTs, actorName:self?self.name:""})});
         remoteState = data.state;
       }else if(mode === "local"){
         localState.mission = text;
-        localAddLog("Misi hari ini diganti: " + text);
+        localState.scheduledAt = effectiveTs;
+        localAddLog("Misi diganti: " + text + (effectiveTs ? " (dijadwalkan)" : ""));
         saveLocal();
       }else{ return; }
       ensureIdentity();
       refreshUI();
-      toast("Misi baru: " + text);
+      toast(effectiveTs ? "Misi dijadwalkan: " + text : "Misi baru: " + text);
     }catch(e){
       toast(e.message || "Gagal ganti misi.");
     }
@@ -1847,12 +1890,28 @@
   });
   document.getElementById("presetChips").addEventListener("click", function(e){
     var b = e.target.closest("[data-mission]");
-    if(b) setMission(b.getAttribute("data-mission"));
+    if(!b) return;
+    var whenInp = document.getElementById("missionWhen");
+    var ts = whenInp && whenInp.value ? new Date(whenInp.value).getTime() : NaN;
+    setMission(b.getAttribute("data-mission"), isFinite(ts) ? ts : null);
+  });
+  document.getElementById("schedBtn").addEventListener("click", function(){
+    var whenInp = document.getElementById("missionWhen");
+    var ts = whenInp && whenInp.value ? new Date(whenInp.value).getTime() : NaN;
+    if(!isFinite(ts)){ toast("Pilih tanggal & jamnya dulu ya."); return; }
+    var st = currentState();
+    setMission((st && st.mission) || "Misi terjadwal", ts);
+  });
+  document.getElementById("schedClearBtn").addEventListener("click", function(){
+    var st = currentState();
+    setMission((st && st.mission) || "Misi", null);
   });
   document.getElementById("missionForm").addEventListener("submit", function(e){
     e.preventDefault();
     var inp = document.getElementById("missionInput");
-    setMission(inp.value);
+    var whenInp2 = document.getElementById("missionWhen");
+    var ts2 = whenInp2 && whenInp2.value ? new Date(whenInp2.value).getTime() : NaN;
+    setMission(inp.value, isFinite(ts2) ? ts2 : null);
     inp.value = "";
   });
   document.getElementById("memberForm").addEventListener("submit", async function(e){
@@ -2130,22 +2189,6 @@ document.getElementById("storyBtn").addEventListener("click", function(){
     toast("Story 9:16 siap — tap Unduh story buat simpan ke HP.");
   }catch(e){ toast("Gagal membuat story. Coba lagi ya."); }
 });
-function copyTextCompat(text, doneMsg){
-  function fallback(){
-    try{
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      toast(doneMsg);
-    }catch(e){ toast("Gagal menyalin. Coba lagi ya."); }
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
-  }else{ fallback(); }
-}
 document.getElementById("storyShareBtn").addEventListener("click", function(){
   var st = currentState();
   var c = null;
@@ -2182,17 +2225,6 @@ document.getElementById("storyShareBtn").addEventListener("click", function(){
   }else if(navigator.share){
     navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan"); }, shareFail);
   }else{ fallbackDownload(); }
-});
-document.getElementById("fomoShareBtn").addEventListener("click", async function(){
-  var text = fomoText(currentState());
-  if(navigator.share){
-    try{ await navigator.share({title:"Colekin", text:text}); toast("Ajakan lagi dibagikan"); }catch(e){}
-  }else{
-    copyTextCompat(text, "Ajakan FOMO tersalin — tempel ke story/caption IG, TikTok, atau WA.");
-  }
-});
-document.getElementById("fomoCopyBtn").addEventListener("click", function(){
-  copyTextCompat(fomoText(currentState()), "Ajakan FOMO tersalin — tempel ke story/caption IG, TikTok, atau WA.");
 });
 document.getElementById("storyCopyBtn").addEventListener("click", function(){
   var c = null;

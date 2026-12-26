@@ -1,4 +1,4 @@
-// Colekin API — Cloudflare Worker port of server.js (v0.5.1)
+// Colekin API — Cloudflare Worker port of server.js (v0.5.2)
 // Logic identical to the Node version; storage = KV blob "db" ({groups:{...}}).
 
 function clean(v, max) {
@@ -183,7 +183,7 @@ export default {
       const saveDB = async () => { await env.COLEKIN_DB.put("db", JSON.stringify(db)); };
 
       if (request.method === "GET" && pathname === "/api/health") {
-        return jsonRes(200, { ok: true, version: "0.5.1" });
+        return jsonRes(200, { ok: true, version: "0.5.2" });
       }
 
       if (request.method === "POST" && parts.length === 2 && parts[1] === "groups") {
@@ -202,6 +202,7 @@ export default {
           code: code,
           name: groupName,
           mission: mission,
+          scheduledAt: null,
           challengeName: challengeDays > 0 ? (challengeName || "Challenge " + challengeDays + " hari") : "",
           challengeDays: challengeDays,
           startDate: todayJakarta(),
@@ -260,7 +261,9 @@ export default {
             if (!mission) return fail(400, "Misinya kosong.");
             const actor = clean(body.actorName, 24);
             group.mission = mission;
-            addLog(group, "Misi diganti" + (actor ? " sama " + actor : "") + ": " + mission);
+            if (body.scheduledAt === null) group.scheduledAt = null;
+            else if (typeof body.scheduledAt === "number" && isFinite(body.scheduledAt)) group.scheduledAt = body.scheduledAt;
+            addLog(group, "Misi diganti" + (actor ? " sama " + actor : "") + ": " + mission + (group.scheduledAt ? " (dijadwalkan)" : ""));
             await saveDB();
             return jsonRes(200, { state: stateCopy(group) });
           }
