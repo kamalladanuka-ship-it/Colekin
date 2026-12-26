@@ -342,11 +342,7 @@
 
   /* v0.14 animasi colek (tap + ripple + poke chain) + reveal scroll + keterbacaan */
   .demo-row.poke{position:relative}
-  .tap-hand{position:absolute;right:58px;top:-15px;font-size:24px;line-height:1;pointer-events:none;animation:tapHandTap 1.6s ease-in-out infinite;transform-origin:50% 85%}
-  @keyframes tapHandTap{0%,100%{transform:translateY(-5px) rotate(-8deg) scale(1)}28%{transform:translateY(5px) rotate(3deg) scale(.9)}45%{transform:translateY(-5px) rotate(-8deg) scale(1)}}
   .demo-row.poke .demo-state{position:relative}
-  .demo-row.poke .demo-state::after{content:"";position:absolute;inset:-2px;border:2px solid var(--orange);border-radius:999px;opacity:0;animation:colekRipple 1.6s ease-out infinite;pointer-events:none}
-  @keyframes colekRipple{0%{transform:scale(1);opacity:.85}55%,100%{transform:scale(1.45);opacity:0}}
   .bgfx .bgword{backface-visibility:hidden}
   .bgfx .w1{animation:pokePulse 5s ease-in-out infinite}
   .bgfx .w2{animation:pokePulse 5s ease-in-out infinite;animation-delay:1s}
@@ -356,7 +352,7 @@
   @keyframes pokePulse{0%,100%{transform:translateY(0) scale(1) rotate(-1deg);opacity:.95}8%{transform:translateY(-3px) scale(1.16) rotate(2deg);opacity:1}16%{transform:translateY(0) scale(1) rotate(-1deg);opacity:.95}50%{transform:translateY(-8px) scale(1) rotate(1deg);opacity:.95}}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.1)}
   .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){.tap-hand,.demo-row.poke .demo-state::after,.bgfx .bgword{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion: reduce){.demo-row.poke .demo-state,.demo-row.row-in{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 
   /* v0.15 background total baru: aliran kata naik seperti notifikasi ping */
   .bgfx i,.bgfx b{display:none}
@@ -391,6 +387,16 @@
   .bgfx i:nth-child(2){animation:bgDrift2 30s ease-in-out infinite alternate}
   .bgfx i:nth-child(3){animation:bgDrift3 20s ease-in-out infinite alternate}
   @media (prefers-reduced-motion: reduce){.bgfx i{animation:none}}
+
+  /* v0.22 demo elegan: baris masuk bergantian, bar transisi, badge pulse lembut + dot, icon SVG */
+  .demo-row.row-in{animation:rowIn .45s ease both}
+  @keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  #demoBar{transition:width .8s cubic-bezier(.2,.8,.3,1)}
+  .demo-row.poke .demo-state{animation:softPulse 2.4s ease-in-out infinite}
+  @keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .demo-row.poke .demo-state::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px}
+  .vicon{width:18px;height:18px;vertical-align:-3px;margin-right:7px;color:var(--orange)}
+  @media (prefers-reduced-motion: reduce){.demo-row.row-in,.demo-row.poke .demo-state{animation:none}#demoBar{transition:none}}
 </style>
 </head>
 <body>
@@ -406,7 +412,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.21 · SALIN GAMBAR STORY + SHARE SHEET · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.22 · ANIMASI DEMO BARU + ICON SVG ELEGAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -433,7 +439,7 @@
       <div class="demo-rows">
         <div class="demo-row done" id="demoRow1"><span>Raka</span><span class="demo-state" id="demoState1">Beres ✓</span></div>
         <div class="demo-row done" id="demoRow2"><span>Bima</span><span class="demo-state" id="demoState2">Beres ✓</span></div>
-        <div class="demo-row poke" id="demoRow3"><span>Sari</span><span class="tap-hand" id="tapHand" aria-hidden="true">👆</span><span class="demo-state" id="demoState3">Dicolek 📣</span></div>
+        <div class="demo-row poke" id="demoRow3"><span>Sari</span><span class="demo-state" id="demoState3">Dicolek</span></div>
       </div>
       <div class="demo-status" id="demoStatus">2 dari 3 udah beres</div>
     </div>
@@ -441,9 +447,9 @@
     <button type="button" class="primary wide pulse" id="gasBtn">Gas sekarang</button>
     <p class="landing-note reveal">Gratis buat grup pertama · Tanpa install · Langsung di browser</p>
     <ul class="values">
-      <li class="reveal"><b>🔥 Check-in harian, streak kelihatan</b> Siapa konsisten, siapa mager — semua terbaca di papan skor.</li>
-      <li class="reveal"><b>📣 Colek yang bolos ke WA</b> Sekali tap, link check-in langsung terkirim ke HP mereka.</li>
-      <li class="reveal"><b>🏆 Leaderboard + duel antar grup</b> Skor rata-rata kehadiran. Yang kalah? Traktir.</li>
+      <li class="reveal"><b><svg class="vicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Check-in harian, streak kelihatan</b> Siapa konsisten, siapa mager — semua terbaca di papan skor.</li>
+      <li class="reveal"><b><svg class="vicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Colek yang bolos ke WA</b> Sekali tap, link check-in langsung terkirim ke HP mereka.</li>
+      <li class="reveal"><b><svg class="vicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Leaderboard + duel antar grup</b> Skor rata-rata kehadiran. Yang kalah? Traktir.</li>
     </ul>
   </section>
 
@@ -555,7 +561,7 @@
     <h1 id="missionTitle">…</h1>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
-    <div class="streakcd" id="streakCd" role="status">⏰ Streak berakhir dalam …</div>
+    <div class="streakcd" id="streakCd" role="status">Streak berakhir dalam …</div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
     <div class="challenge" id="challengeBanner" hidden></div>
@@ -732,12 +738,12 @@
 
   // v0.8 landing dinamis: preview demo muter tiap 3 detik selama stage 0.
   var demoScenes = [
-    {caption:"Misi hari ini sudah dibuat. Selesaikan, lalu centang biar temanmu tahu.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 sudah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek 📣"], hook:"Satu misi sehari, bareng-bareng.", tagline:"Gerak dikit tiap hari, bareng temanmu.", sub:"Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek."},
-    {caption:"Yang belum beres langsung dapat link misinya di WA. Nggak perlu nge-chat satu-satu.", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek 📣"], hook:"Ada yang belum beres? Colek aja.", tagline:"Pengingat dari teman lebih terasa daripada alarm.", sub:"Sekali kirim, link misinya sampai ke WA temanmu. Kamu yang ngingetin, bukan aplikasi."},
+    {caption:"Misi hari ini sudah dibuat. Selesaikan, lalu centang biar temanmu tahu.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 sudah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek"], hook:"Satu misi sehari, bareng-bareng.", tagline:"Gerak dikit tiap hari, bareng temanmu.", sub:"Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek."},
+    {caption:"Yang belum beres langsung dapat link misinya di WA. Nggak perlu nge-chat satu-satu.", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek"], hook:"Ada yang belum beres? Colek aja.", tagline:"Pengingat dari teman lebih terasa daripada alarm.", sub:"Sekali kirim, link misinya sampai ke WA temanmu. Kamu yang ngingetin, bukan aplikasi."},
     {caption:"Papan skor menunjukkan siapa yang konsisten dan siapa yang masih bolong-bolong.", title:"Papan skor", mission:"Tanpa scroll 1 jam", bar:100, status:"Semua beres hari ini 🎉", rowClasses:["done","done","done"], rowStates:["Beres ✓","Beres ✓","Beres ✓"], hook:"Siapa yang paling rajin? Semua kelihatan.", tagline:"Konsisten itu kelihatan, bukan katanya.", sub:"Posisimu terbaca dari streak dan misi yang selesai. Biar saling nyemangati, bukan saling nyindir."},
-    {caption:"Tidak harus olahraga berat. Nongki bareng pun misi, asal semua ikut.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek 📣"], hook:"Nongkrong juga bisa jadi misi.", tagline:"Santai bareng tetap tercatat di rekap.", sub:"Nongki, jalan sore, sampai olahraga ringan — semua bisa jadi misi dan terhitung."},
+    {caption:"Tidak harus olahraga berat. Nongki bareng pun misi, asal semua ikut.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek"], hook:"Nongkrong juga bisa jadi misi.", tagline:"Santai bareng tetap tercatat di rekap.", sub:"Nongki, jalan sore, sampai olahraga ringan — semua bisa jadi misi dan terhitung."},
     {caption:"Duel antar grup bikin tiap anggota semangat hadir demi grupnya.", title:"Duel antar grup", mission:"Olahraga bareng", bar:80, status:"Skor lawan lagi dikejar", rowClasses:["done","done","pending"], rowStates:["Beres ✓","Beres ✓","Mengejar"], hook:"Lawan grup sebelah? Adu konsisten, yuk.", tagline:"Menang bukan soal kuat — soal rajin hadir bareng.", sub:"Skor duel dihitung dari rata-rata kehadiran tiap grup. Kalah? Ya traktir, itu serunya."},
-    {caption:"Sekali tidak centang, nama langsung kelihatan di rekap harian.", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang belum beres", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek 📣"], hook:"Bolong sehari? Langsung kelihatan.", tagline:"Sekali bolong semua tahu. Besok jangan diulang.", sub:"Hari tanpa centang terbaca di rekap. Temanmu bisa langsung mencolekmu lewat WA."}
+    {caption:"Sekali tidak centang, nama langsung kelihatan di rekap harian.", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang belum beres", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek"], hook:"Bolong sehari? Langsung kelihatan.", tagline:"Sekali bolong semua tahu. Besok jangan diulang.", sub:"Hari tanpa centang terbaca di rekap. Temanmu bisa langsung mencolekmu lewat WA."}
   ];
   var demoIndex = 0;
   var reduceMotion = false;
@@ -786,7 +792,7 @@
     [1,2,3].forEach(function(n){
       var row = document.getElementById("demoRow" + n);
       var state = document.getElementById("demoState" + n);
-      if(row){ row.classList.remove("done","pending","poke"); row.classList.add(sc.rowClasses[n-1]); }
+      if(row){ row.classList.remove("done","pending","poke"); row.classList.add(sc.rowClasses[n-1]); row.classList.remove("row-in"); void row.offsetWidth; row.style.animationDelay = ((n-1)*90) + "ms"; row.classList.add("row-in"); }
       if(state) state.textContent = sc.rowStates[n-1];
     });
   }
@@ -983,10 +989,10 @@
     var self = null;
     try{ self = selfMember(); }catch(e){}
     if(self && self.done){
-      el.textContent = "⏰ Streak berakhir dalam " + remain + " — hari ini aman ✓";
+      el.textContent = "Streak berakhir dalam " + remain + " — hari ini aman ✓";
       el.classList.add("safe");
     }else{
-      el.textContent = "⏰ Streak berakhir dalam " + remain + " — belum check-in hari ini";
+      el.textContent = "Streak berakhir dalam " + remain + " — belum check-in hari ini";
       el.classList.remove("safe");
     }
   }
@@ -1555,7 +1561,7 @@
       pend.sort(function(a,b){ return (b.pokes||0) - (a.pokes||0); });
       if(self && self.done && pend.length){
         pbBtn.hidden = false;
-        pbBtn.textContent = "Colek balik ke " + pend[0].name + " 📣";
+        pbBtn.textContent = "Colek balik ke " + pend[0].name;
         pbBtn.setAttribute("data-target", pend[0].id);
         pbBtn.href = "https://wa.me/?text=" + encodeURIComponent(waTextForMember(pend[0], st));
       }else{ pbBtn.hidden = true; }
@@ -2168,19 +2174,19 @@ document.getElementById("storyShareBtn").addEventListener("click", function(){
       var can = false;
       try{ can = navigator.canShare(data); }catch(e){}
       if(can){
-        navigator.share(data).then(function(){ toast("Story lagi dibagikan 🚀"); }, shareFail);
+        navigator.share(data).then(function(){ toast("Story lagi dibagikan"); }, shareFail);
       }else{
-        navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan 🚀"); }, shareFail);
+        navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan"); }, shareFail);
       }
     }, "image/png");
   }else if(navigator.share){
-    navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan 🚀"); }, shareFail);
+    navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan"); }, shareFail);
   }else{ fallbackDownload(); }
 });
 document.getElementById("fomoShareBtn").addEventListener("click", async function(){
   var text = fomoText(currentState());
   if(navigator.share){
-    try{ await navigator.share({title:"Colekin", text:text}); toast("Ajakan lagi dibagikan 🚀"); }catch(e){}
+    try{ await navigator.share({title:"Colekin", text:text}); toast("Ajakan lagi dibagikan"); }catch(e){}
   }else{
     copyTextCompat(text, "Ajakan FOMO tersalin — tempel ke story/caption IG, TikTok, atau WA.");
   }
