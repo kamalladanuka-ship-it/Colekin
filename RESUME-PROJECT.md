@@ -10,7 +10,7 @@
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
 | `index.html` di `main` (live) | v0.10 | ✅ LIVE — merged via PR #4, terverifikasi screenshot HP owner (animasi belakang landing & toggle kanan logo jalan; copy masih dianggap statis) |
-| `index.html` v0.11 "Copy Landing Dinamis" | v0.11 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` v0.12 "Hook Baru + Blur Landing" | v0.12 | 🔶 Selesai dibangun & dites lokal di PR #5 yang sama, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -63,17 +63,24 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Animasi kata melayang**: `.bgfx` ditambah 5 chip kata (check-in ✓, streak 🔥, dicolek 📣, nongki ☕, duel 🏆) dengan animasi `bgFloatUp` berurutan; mati untuk `prefers-reduced-motion`.
 - `worker.js` tetap v0.5.1, tidak ada perubahan API/logika grup.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.11)
+## v0.12 "Hook Baru + Blur Landing" — yang berubah (feedback screenshot landing v0.11 owner)
+
+- **Hook ditajamkan**: copy keenam scene ditulis ulang bergaya pancingan/FOMO ("Temen lo udah check-in. Lo kapan?", "Bolos sekali, nama lo terpajang.", "Yang lain streak 7 hari. Lo baru wacana.", "Kalah duel, traktir. Berani nolak?" — istilah tetap **dicolek**). Bukan lagi sekadar deskripsi fitur.
+- **Background blur**: orb `.bgfx` kini `filter: blur(55px)` dengan animasi morph (border-radius + rotasi berubah, `bgBlobA/B/C`); kartu landing jadi glass (`color-mix` 88% + `backdrop-filter: blur(16px) saturate`). Orb utama berganti tint mengikuti scene aktif via `data-scene` di `#bgfx`.
+- **Animasi sesuai tema scene**: kata melayang kini unik per scene — `renderDemoScene` mengganti teks `#bgw1`–`#bgw5` dari `bgWords` tiap scene, dengan gaya gerak berbeda per posisi (bounce untuk check-in, flame untuk streak, shake untuk dicolek, wiggle untuk nongki, trophy untuk papan skor). Badge "Dicolek" di kartu demo ikut shake pelan. Semua tetap mati untuk `prefers-reduced-motion`.
+- Terminologi: commit `7c5f920` menyeragamkan "colok/dicolok/dicoel" → "colek/dicolek" di seluruh app (masih di PR #5 yang sama, sebelum merge).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.12)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.11 PASS (badge v0.11, id `hookLine`/`taglineText`/`subText`, 5 bgword, hook awal "Dicolek ke WA", scene Nongki ada).
-- Harness DOM (Node, tanpa browser): **40/40 PASS** — 22 cek stage + 11 cek demo/copy (termasuk hook, tagline, dan sub ikut muter ke scene 2) + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.12 PASS (badge v0.12, hook baru scene 1–2, `#bgfx`, id `bgw1`–`bgw5`, blur orb, glass landing).
+- Harness DOM (Node, tanpa browser): **42/42 PASS** — 22 cek stage + 13 cek demo/copy (hook/tagline/sub muter, `data-scene` background ikut muter, teks kata melayang ikut scene) + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.11 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.11 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): hook, tagline, deskripsi, dan caption ikut berganti tiap 3 detik (6 scene); chip kata melayang di background; arti "dicolek" kebaca dari copy-nya sendiri.
+1. **Merge v0.12 (PR #5) ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.12 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): hook/tagline/deskripsi baru yang lebih nendang ikut berganti; background oranye/lime nge-blur di belakang kartu kaca landing; kata melayang berubah isi & gaya geraknya per scene.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

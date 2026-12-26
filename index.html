@@ -300,11 +300,39 @@
   @keyframes bgFloatUp{0%{transform:translateY(14px) rotate(-3deg);opacity:0}18%{opacity:.9}55%{opacity:.9}100%{transform:translateY(-34px) rotate(3deg);opacity:0}}
   @media (max-width:380px){.bgfx .bgword{font-size:11px;padding:4px 8px}}
   @media (prefers-reduced-motion: reduce){.bgfx .bgword{animation:none;opacity:0}}
+
+  /* v0.12 hook baru + blur background + animasi per tema scene */
+  .landing{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
+  .bgfx i{filter:blur(55px);opacity:.72}
+  .bgfx i:nth-child(1){animation:bgBlobA 12s ease-in-out infinite alternate}
+  .bgfx i:nth-child(2){animation:bgBlobB 14s ease-in-out infinite alternate}
+  .bgfx i:nth-child(3){animation:bgBlobC 10s ease-in-out infinite alternate}
+  @keyframes bgBlobA{from{transform:translate(0,0) rotate(0deg) scale(1);border-radius:42% 58% 63% 37%/45% 42% 58% 55%}to{transform:translate(-70px,60px) rotate(25deg) scale(1.2);border-radius:58% 42% 37% 63%/55% 58% 42% 45%}}
+  @keyframes bgBlobB{from{transform:translate(0,0) rotate(0deg) scale(1.12);border-radius:58% 42% 37% 63%/55% 58% 42% 45%}to{transform:translate(60px,-50px) rotate(-20deg) scale(.95);border-radius:42% 58% 63% 37%/45% 42% 58% 55%}}
+  @keyframes bgBlobC{from{transform:translate(0,0) scale(1);border-radius:50%}to{transform:translate(50px,40px) scale(1.25);border-radius:38% 62% 55% 45%/60% 38% 62% 40%}}
+  .bgfx[data-scene="1"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
+  .bgfx[data-scene="2"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#E7F26D,transparent 65%)}
+  .bgfx[data-scene="3"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FFD166,transparent 65%)}
+  .bgfx[data-scene="4"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#8CE99A,transparent 65%)}
+  .bgfx[data-scene="5"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
+  .bgfx .w1{animation:bgBounce 3.2s ease-in-out infinite}
+  .bgfx .w2{animation:bgFlame 2.4s ease-in-out infinite}
+  .bgfx .w3{animation:bgShakeWord 2.8s ease-in-out infinite}
+  .bgfx .w4{animation:bgWiggle 3.8s ease-in-out infinite}
+  .bgfx .w5{animation:bgTrophy 3.4s ease-in-out infinite}
+  @keyframes bgBounce{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-16px) scale(1.07);opacity:.95}}
+  @keyframes bgFlame{0%,100%{transform:scale(1) rotate(-2deg);opacity:.9}50%{transform:scale(1.12) rotate(2deg);opacity:1}}
+  @keyframes bgShakeWord{0%,100%{transform:translateX(0) rotate(0deg);opacity:.9}25%{transform:translateX(-4px) rotate(-3deg);opacity:.95}75%{transform:translateX(4px) rotate(3deg);opacity:.95}}
+  @keyframes bgWiggle{0%,100%{transform:translateY(0) rotate(-4deg);opacity:.9}50%{transform:translateY(-10px) rotate(4deg);opacity:.95}}
+  @keyframes bgTrophy{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-20px) scale(1.05);opacity:.95}}
+  .demo-row.poke .demo-state{animation:pokeShake 1.6s ease-in-out infinite}
+  @keyframes pokeShake{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-3deg) scale(1.06)}75%{transform:rotate(3deg) scale(1.06)}}
+  @media (prefers-reduced-motion: reduce){.bgfx i,.bgfx .bgword,.demo-row.poke .demo-state{animation:none}.bgfx .bgword{opacity:0}}
 </style>
 </head>
 <body>
 <main class="phone" data-stage="0">
-  <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b><span class="bgword w1">check-in ✓</span><span class="bgword w2">streak 🔥</span><span class="bgword w3">dicolek 📣</span><span class="bgword w4">nongki ☕</span><span class="bgword w5">duel 🏆</span></div>
+  <div class="bgfx" id="bgfx" data-scene="0" aria-hidden="true"><i></i><i></i><i></i><b></b><span class="bgword w1" id="bgw1">check-in ✓</span><span class="bgword w2" id="bgw2">streak 🔥</span><span class="bgword w3" id="bgw3">dicolek 📣</span><span class="bgword w4" id="bgw4">gas 💪</span><span class="bgword w5" id="bgw5">papan skor 🏆</span></div>
   <header>
     <div class="topbar">
       <button type="button" class="logo" id="homeLogo" aria-label="Colekin — kembali ke landing" title="Balik ke landing">Cole<span>kin</span></button>
@@ -315,7 +343,7 @@
     </div>
     <p class="tag" id="taglineText">Alarm gampang dimatikan. Colekan temen, nggak.</p>
     <p class="sub" id="subText">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolek ke WA.</p>
-    <span class="badge">PROTOTYPE v0.11 · COPY LANDING DINAMIS + ANIMASI KATA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.12 · HOOK BARU + BLUR LANDING · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -628,12 +656,12 @@
 
   // v0.8 landing dinamis: preview demo muter tiap 3 detik selama stage 0.
   var demoScenes = [
-    {caption:"Check-in tiap hari, streak nyala, yang belum beres langsung kena colek ke WA.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 udah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek 📣"], hook:"Yang bolos? Dicolek ke WA.", tagline:"Alarm gampang dimatikan. Colekan temen, nggak.", sub:"Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolek ke WA."},
-    {caption:"Satu tap, yang bolos langsung dapat link check-in di WA. Nggak ada alasan lupa.", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek 📣"], hook:"Yang mager? Dicolek sampai gerak.", tagline:"Mager itu pilihan. Dicolek itu konsekuensi.", sub:"Yang belum beres dapat link check-in langsung di WA — nggak ada alasan lupa."},
-    {caption:"Leaderboard jalan terus: konsistensi terbaca dari streak dan kehadiran harian.", title:"Papan skor", mission:"Tanpa scroll 1 jam", bar:100, status:"Semua beres hari ini 🎉", rowClasses:["done","done","done"], rowStates:["Beres ✓","Beres ✓","Beres ✓"], hook:"Yang putus streak? Ditagih grup.", tagline:"Streak temen nyala terus. Punyamu kapan nyala?", sub:"Lihat siapa yang konsisten dan siapa yang cuma wacana di papan skor."},
-    {caption:"Nongki boleh, misi tetap jalan — yang nggak gerak ya kena colek juga.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek 📣"], hook:"Nongki? Boleh. Bolos? Dicolek.", tagline:"Nongki jalan terus, misi jangan ditinggal.", sub:"Misi santai tetap kehitung: nongki, jalan sore, sampai olahraga bareng."},
-    {caption:"Duel antar grup bikin yang kalah makin panas buat gerak besok.", title:"Duel antar grup", mission:"Olahraga bareng", bar:80, status:"Skor lawan lagi dikejar", rowClasses:["done","done","pending"], rowStates:["Beres ✓","Beres ✓","Mengejar"], hook:"Kalah duel? Traktir jawabannya.", tagline:"Grup lawan di sebelah. Skor rata-rata yang bicara.", sub:"Duel antar grup pakai skor rata-rata kehadiran — yang kalah traktir."},
-    {caption:"Bolos sekali langsung ketahuan grup, besoknya ditagih rame-rame.", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang ditagih grup", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek 📣"], hook:"Bolos hari ini? Besok ditagih.", tagline:"Bolos ketahuan grup, bukan cuma alarm.", sub:"Sekali tidak check-in, nama langsung kelihatan — dan siap dicolek."}
+    {caption:"Check-in beres dalam 1 tap — streak nyala, nama lo naik di papan skor.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 udah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek 📣"], hook:"Temen lo udah check-in. Lo kapan?", tagline:"Alarm bisa dimatikan. Grup nggak bisa.", sub:"Bikin misi bareng, check-in kalau beres — yang belum, namanya muncul dan siap dicolek.", bgWords:["check-in ✓","streak 🔥","dicolek 📣","gas 💪","papan skor 🏆"]},
+    {caption:"Bolos? Link check-in meluncur ke WA. Mau ngumpet ke mana lagi?", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek 📣"], hook:"Bolos sekali, nama lo terpajang.", tagline:"Mager pilihan lo. Dicolek konsekuensinya.", sub:"Yang belum beres langsung dikirimin link check-in ke WA — grup yang nagih, bukan alarm.", bgWords:["bolos? 👀","dicolek 📣","link WA 🔗","nggak bisa ngumpet 🙈","check-in ✓"]},
+    {caption:"Konsisten naik, mager tenggelam — papan skor nggak bisa bohong.", title:"Papan skor", mission:"Tanpa scroll 1 jam", bar:100, status:"Semua beres hari ini 🎉", rowClasses:["done","done","done"], rowStates:["Beres ✓","Beres ✓","Beres ✓"], hook:"Yang lain streak 7 hari. Lo baru wacana.", tagline:"Ranking nggak menunggu yang kesiangan.", sub:"Lihat siapa rajanya hari ini dan siapa yang masih di dasar klasemen.", bgWords:["ranking 📊","streak 🔥","paling rajin 👑","paling lelet 🐌","papan skor 🏆"]},
+    {caption:"Nongki tetap jalan, misi tetap kecentang — santai pun bisa produktif.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek 📣"], hook:"Nongki? Boleh. Nama kosong di rekap? Nggak.", tagline:"Santai pun bisa streak, asal nggak bolos.", sub:"Misi sosial tetap kehitung: nongki, jalan sore, olahraga bareng — semua dicatat.", bgWords:["nongki ☕","jalan sore 🌇","santai 😌","tetap kehitung ✓","quality time 💚"]},
+    {caption:"Skor rata-rata grup lawan lebih tinggi? Yang kalah siap-siap traktir.", title:"Duel antar grup", mission:"Olahraga bareng", bar:80, status:"Skor lawan lagi dikejar", rowClasses:["done","done","pending"], rowStates:["Beres ✓","Beres ✓","Mengejar"], hook:"Kalah duel, traktir. Berani nolak?", tagline:"Duel ini bukan buat yang jago wacana.", sub:"Grup lawan cuma butuh rata-rata kehadiran lebih tinggi buat menang — jangan kasih.", bgWords:["duel ⚔️","traktir 🧾","olahraga bareng 💪","skor grup 📈","siapa menang? 🏆"]},
+    {caption:"Satu hari bolong, besok grup rame-rame nagih. Masih mau bolos?", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang ditagih grup", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek 📣"], hook:"Bolos hari ini, ditagih besok pagi.", tagline:"Bolong sekali, ketahuan segrup.", sub:"Sekali nggak check-in langsung kelihatan — dan teman-teman siap mencolek lo.", bgWords:["anti bolos 🛡️","ditagih grup 📣","nama kelihatan 👀","besok pagi ⏰","streak selamat 🔥"]}
   ];
   var demoIndex = 0;
   var reduceMotion = false;
@@ -656,6 +684,14 @@
     if(tagEl) tagEl.textContent = sc.tagline;
     var subEl = document.getElementById("subText");
     if(subEl) subEl.textContent = sc.sub;
+    var bgEl = document.getElementById("bgfx");
+    if(bgEl) bgEl.setAttribute("data-scene", String(idx % demoScenes.length));
+    if(sc.bgWords){
+      [1,2,3,4,5].forEach(function(n){
+        var bw = document.getElementById("bgw" + n);
+        if(bw) bw.textContent = sc.bgWords[n-1];
+      });
+    }
     [1,2,3].forEach(function(n){
       var row = document.getElementById("demoRow" + n);
       var state = document.getElementById("demoState" + n);
