@@ -443,6 +443,7 @@
   @keyframes teamFlameFlicker{0%,100%{transform:scale(1.14) rotate(-2deg)}50%{transform:scale(1.26) rotate(2deg)}}
   @media (prefers-reduced-motion: reduce){.teamflame .flameicon{animation:none!important}}
   .missionlogorow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+  .missionlogorow .iconbtn{width:44px;height:44px;border-radius:14px;background:var(--card)}
   .missionlogorow .iconbtn svg{width:22px;height:22px}
 
   /* v0.24 logo brand di iconrow + menu Kabar */
@@ -483,7 +484,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.44 · LOGO WA/SOSMED · API TIM MENYALA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.44 · LOGO APLIKASI TERPISAH · API TIM MENYALA · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -599,7 +600,7 @@
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="coderow">
         <div class="code" id="groupCodeBig">------</div>
-        <button type="button" class="secondary codeShareBtn" id="shareCodeBtn" aria-label="Share kode grup langsung" title="Share langsung"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+        <button type="button" class="secondary codeShareBtn" id="shareCodeBtn" aria-label="Share kode grup langsung" title="Share langsung"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
       </div>
       <div class="btnrow group-actions">
         <button type="button" class="secondary" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan">Salin link</button>
@@ -720,7 +721,10 @@
     </div>
     <div class="missionlogorow" aria-label="Kirim kabar misi">
       <a class="iconbtn" id="shareWaBtn" href="#" target="_blank" rel="noopener" title="Kirim kabar misi via WA" aria-label="Kirim kabar misi via WA"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
-      <button type="button" class="iconbtn" id="shareSocialBtn" title="Share kabar misi ke sosmed / DM" aria-label="Share kabar misi ke sosmed atau DM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      <button type="button" class="iconbtn" id="shareIgBtn" title="Salin kabar misi buat IG" aria-label="Salin kabar misi buat IG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" class="iconbtn" id="shareTiktokBtn" title="Salin kabar misi buat TikTok" aria-label="Salin kabar misi buat TikTok"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31v89.89a74.62 74.62 0 1 0 52.23 71.18V0h88a121.18 121.18 0 0 0 1.86 22.17A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg></button>
+      <a class="iconbtn" id="shareXBtn" href="#" target="_blank" rel="noopener" title="Posting kabar misi ke X" aria-label="Posting kabar misi ke X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.22l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <button type="button" class="iconbtn" id="shareSocialBtn" title="Share kabar misi ke aplikasi lain" aria-label="Share kabar misi ke aplikasi lain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     </div>
     <button type="button" class="secondary wide" id="copyMissionLinkBtn" style="margin-top:8px">Salin link grup buat ngingetin</button>
     <div style="display:flex;justify-content:flex-end;margin-top:2px"><button type="button" class="ghost" id="refreshStateBtn">Segarkan kabar</button></div>
@@ -1893,6 +1897,8 @@
     }
     var shareWaBtn=document.getElementById("shareWaBtn");
     if(shareWaBtn) shareWaBtn.href="https://wa.me/?text=" + encodeURIComponent(pendingMembers(st).length ? pokeAllText(st) : progressText());
+    var shareXBtn=document.getElementById("shareXBtn");
+    if(shareXBtn) shareXBtn.href="https://twitter.com/intent/tweet?text=" + encodeURIComponent(progressText());
     updateStreakCd();
     updateSchedCd();
 
@@ -2600,6 +2606,27 @@
   var id = this.getAttribute("data-target");
   if(id) poke(id);
 });
+async function copyMissionCaption(){
+  var text = progressText();
+  var link = inviteLink();
+  if(link && text.indexOf(link) < 0) text += "\n" + link;
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+document.getElementById("shareIgBtn").addEventListener("click", async function(){
+  var ok = await copyMissionCaption();
+  toast(ok ? "Teks buat IG tersalin. Tempel di DM/story IG ya." : "Gagal nyalin teks. Pakai Salin link grup di bawah ya.");
+});
+document.getElementById("shareTiktokBtn").addEventListener("click", async function(){
+  var ok = await copyMissionCaption();
+  toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin link grup di bawah ya.");
+});
 document.getElementById("shareSocialBtn").addEventListener("click", async function(){
   var text = progressText();
   var link = inviteLink();
@@ -2607,10 +2634,8 @@ document.getElementById("shareSocialBtn").addEventListener("click", async functi
     try{ await navigator.share({title:"Colekin", text:text, url:link || location.href}); }catch(e){}
     return;
   }
-  try{
-    await navigator.clipboard.writeText(text + (link ? "\n" + link : ""));
-    toast("Teks tersalin. Tempel ke DM IG/TikTok/X/Threads ya.");
-  }catch(e){ toast("Browser ini nggak dukung share langsung. Pakai tombol Salin link di bawah ya."); }
+  var ok = await copyMissionCaption();
+  toast(ok ? "Teks kabar misi tersalin. Tempel ke aplikasi pilihanmu ya." : "Browser ini nggak dukung share langsung. Pakai tombol Salin link di bawah ya.");
 });
 document.getElementById("copyMissionLinkBtn").addEventListener("click", async function(){
   var link = inviteLink();
