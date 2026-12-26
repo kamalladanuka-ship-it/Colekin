@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.38 | ✅ LIVE — merged via PR #31 (background beranimasi per menu) |
-| `index.html` v0.39 "Share Kode Grup" | v0.39 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.39 | ✅ LIVE — merged via PR #32 (tombol Share kode grup) |
+| `index.html` v0.40 "Kartu Kosong Dibuang" | v0.40 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -252,7 +252,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Tombol Share kecil di sebelah kode grup** (`.codeShareBtn`: pill secondary dengan ikon share SVG + teks "Share", padding 8×14px font 14px) dalam baris flex `.coderow` bersama kotak hitam kode. Tap → Web Share API (`navigator.share`, judul "Grup Colekin — {nama}", teks undangan berisi nama grup + kode + link undangan, url link) membuka share sheet HP; di browser tanpa share API, fallback menyalin teks undangan lengkap + toast. Hanya tampil di mode synced (sama seperti Salin link / Undang via WA) — di demo 1 HP tombol disembunyikan `renderGroupPanel`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.39)
+## v0.40 "Kartu Kosong Dibuang" — yang berubah (bugfix dari screenshot owner: kartu putih kosong di atas Grup Aktif)
+
+- **Akar masalah**: sejak v0.37 kartu form buat/masuk grup (`#groupCard`, isinya `#groupNone`) dipisah dari Grup Aktif, tapi `applyStage` hanya menyembunyikannya di luar stage 1 — saat HP sudah punya grup, isinya (form) disembunyikan `renderGroupPanel` sedangkan kartunya tetap tampil = kartu putih kosong. **Fix**: `#groupCard` kini disembunyikan juga saat `hasGroup` — di `applyStage` (`stage !== 1 || hasGroup`) dan di `renderGroupPanel` (`!none || stage !== 1`). Form buat grup tetap tampil normal saat belum ada grup.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.40)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -262,8 +266,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.39 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.39 di HP asli** (hard-refresh): di samping kode grup ada tombol Share kecil; tap membuka share sheet HP berisi link + kode (fallback: teks tersalin).
+1. **Merge v0.40 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.40 di HP asli** (hard-refresh): kartu putih kosong di atas Grup Aktif sudah hilang — strip aturan langsung diikuti kartu Grup Aktif.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

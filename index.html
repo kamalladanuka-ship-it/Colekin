@@ -459,7 +459,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.39 · SHARE KODE GRUP · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.40 · GRUP RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -820,7 +820,7 @@
       if(rulesText[stage]) stageRules.textContent = rulesText[stage];
     }
     if(heroCta) heroCta.hidden = !(stage === 1 && !hasGroup);
-    if(groupCard) groupCard.hidden = stage !== 1;
+    if(groupCard) groupCard.hidden = stage !== 1 || hasGroup;
     ["groupActiveCard","challengeCard"].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.hidden = !(hasGroup && stage === 1);
@@ -1254,6 +1254,7 @@
     var none = mode === "none";
     document.getElementById("heroCta").hidden = !none || stage !== 1;
     document.getElementById("groupNone").hidden = !none;
+    document.getElementById("groupCard").hidden = !none || stage !== 1;
     ["groupActiveCard","challengeCard","duelDetails"].forEach(function(id){
       document.getElementById(id).hidden = none || stage !== 1;
     });
