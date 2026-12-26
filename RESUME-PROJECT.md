@@ -217,6 +217,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - `border-top` dashed di label kelompok kartu Misi (`#missionCard .tmpllabel`) dikembalikan (2px dashed + padding-top 14px, warna gelap tetap via rule dark yang ada). Ritme gap 14px flex tetap jalan — garisnya sekarang duduk di tengah ritme yang sama, bukan jarak dobel.
 - **Copy aturan main ditulis ulang persuasif Gen Z** (`rulesText` di `applyStage`): Grup "gas bikin gengmu sendiri… No install, no ribet." · Misi "satu hari, satu misi… Bolong sehari, nyeselnya seminggu." · Kabar "yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet."
 - **Strip aturan menempel di atas isi kartunya** (klarifikasi owner: Kabar di atas Rekap): elemen `#stageRules` dipindah `applyStage` ke awal kartu menu aktif — Grup ke atas `groupCard`, Misi ke atas peekbody `missionCard`, Kabar ke atas peekbody `recapCard` (fallback ke kartu Anggota kalau rekap sembunyi tanpa challenge).
+- **Kode grup kebalik**: `.code` sekarang teks putih di kotak hitam tinta (#14231A, radius 16px, padding, rata tengah) — kode grup jadi fokus utama kartu Grup Aktif.
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.33)
 
