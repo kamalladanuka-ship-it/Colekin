@@ -494,7 +494,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.46 · MISI RINGKAS · SHARE DINAMIS · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.47 · STORY BISA DITUTUP · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -765,7 +765,7 @@
     </div>
     <div class="tmpllabel" style="margin-top:14px">STORY MINGGUAN:</div>
     <div class="missionlogorow" aria-label="Buat dan bagikan story mingguan">
-      <button type="button" class="iconbtn" id="storyBtn" title="Buat story mingguan" aria-label="Buat story mingguan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 18 6-6 3 3 2-2 3 3"/></svg></button>
+      <button type="button" class="iconbtn" id="storyBtn" aria-expanded="false" aria-controls="storyPreviewImg" title="Buat story mingguan" aria-label="Buat story mingguan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 18 6-6 3 3 2-2 3 3"/></svg></button>
       <button type="button" class="iconbtn" id="storyShareBtn" aria-expanded="false" aria-controls="storyShareMenu" title="Share story ke IG/TikTok/Threads/X" aria-label="Share story ke IG, TikTok, Threads, atau X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       <button type="button" class="iconbtn" id="storyCopyBtn" title="Salin gambar story" aria-label="Salin gambar story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
       <a class="iconbtn" id="storyDlBtn" href="#" download="colekin-story.png" hidden title="Unduh story" aria-label="Unduh story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>
@@ -893,6 +893,11 @@
       if(id === "recapCard") el.hidden = !(hasGroup && stage === 3 && st && st.challengeDays);
       else el.hidden = !(hasGroup && stage === 3);
     });
+    if(stage !== 3){
+      var sp = document.getElementById("storyPreviewImg"); if(sp) sp.hidden = true;
+      var sd = document.getElementById("storyDlBtn"); if(sd) sd.hidden = true;
+      var sb3 = document.getElementById("storyBtn"); if(sb3) sb3.setAttribute("aria-expanded", "false");
+    }
     if(stepper){
       [1,2,3].forEach(function(n){
         var el = stepper.querySelector('.step[data-step="' + n + '"]');
@@ -2688,6 +2693,15 @@ document.getElementById("refreshStateBtn").addEventListener("click", function(){
   else{ refreshUI(); toast("Mode demo — kabar langsung dari perangkat ini."); }
 });
 document.getElementById("storyBtn").addEventListener("click", function(){
+  var img0 = document.getElementById("storyPreviewImg");
+  var dl0 = document.getElementById("storyDlBtn");
+  if(img0 && !img0.hidden){
+    img0.hidden = true;
+    if(dl0) dl0.hidden = true;
+    var sb0 = document.getElementById("storyBtn"); if(sb0) sb0.setAttribute("aria-expanded", "false");
+    toast("Pratinjau story disembunyikan. Tap lagi buat nampilin.");
+    return;
+  }
   try{
     var c = buildStoryCanvas();
     if(!c){ toast("Story belum bisa dibuat — belum ada data grup."); return; }
@@ -2696,6 +2710,7 @@ document.getElementById("storyBtn").addEventListener("click", function(){
     var url = c.toDataURL("image/png");
     if(img){ img.src = url; img.hidden = false; }
     if(dl){ dl.href = url; dl.hidden = false; }
+    var sb = document.getElementById("storyBtn"); if(sb) sb.setAttribute("aria-expanded", "true");
     toast("Story 9:16 siap — tap Unduh story buat simpan ke HP.");
   }catch(e){ toast("Gagal membuat story. Coba lagi ya."); }
 });
@@ -2826,6 +2841,11 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
       if(!card) return;
       var open = card.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if(card.id === "recapCard" && !open){
+        var sp2 = document.getElementById("storyPreviewImg"); if(sp2) sp2.hidden = true;
+        var sd2 = document.getElementById("storyDlBtn"); if(sd2) sd2.hidden = true;
+        var sb4 = document.getElementById("storyBtn"); if(sb4) sb4.setAttribute("aria-expanded", "false");
+      }
     });
   });
 
