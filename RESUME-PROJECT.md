@@ -152,6 +152,8 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - Penyebabnya `applyStage`: kartu grup tampil di semua stage > 0 dan kartu misi tampil di stage 2 DAN 3, jadi isi Kabar terlihat nempel di bawah Misi dalam satu scroll panjang. Kini ketat satu stage satu urusan: `groupCard` hanya stage 1, `missionCard` hanya stage 2, empat kartu Kabar (rekap, anggota, papan skor, aktivitas) hanya stage 3.
 - `aria-expanded` kartu anggota disinkronkan `true` sesuai class `open` dari v0.24.
 
+- **Template "Malas Mikir" diperjelas** (masukan tambahan owner): klik template memang mengisi 4 field form grup (nama grup, misi, durasi challenge, taruhan) — sekarang fieldnya berkedip kilat oranye (`fieldFlash`) sesaat setelah kepakai, chip kegiatan yang misinya cocok ikut menyala aktif (`.chip.active`), dan klik chip kegiatan biasa juga menandai chip aktif + toast "Kegiatan: …" (pengganti teks lama "Misi gerak:").
+
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.26)
 
 - `node --check` script di `index.html` → OK.
