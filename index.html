@@ -202,6 +202,7 @@
   .step{flex:1;border:var(--border);border-radius:14px;padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease}
   .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:13px;margin-bottom:4px}
   .step .lbl{display:block;font-size:13px;font-weight:900}
+  .step .steptag{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:2px;line-height:1.25}
   .step.active{background:var(--lime)}
   .step.done{background:#E7F26D}
   .step.done .num{background:var(--green);color:#fff;border-color:var(--green)}
@@ -373,6 +374,8 @@
   /* v0.17 countdown streak + colek balik + story mingguan */
   .streakcd{margin-top:10px;display:inline-block;background:var(--soft);border:var(--border);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
   .streakcd.safe{background:var(--lime)}
+  .streakcd{cursor:pointer}
+  .streakcd.panic{background:var(--orange);color:#fff}
   .wide-link{display:block;text-align:center;margin-top:8px}
   .story-preview{width:100%;display:block;border:var(--border);border-radius:16px;box-shadow:var(--shadow);margin-top:12px;background:#FFF3DF}
 
@@ -413,6 +416,9 @@
   .chip.active{background:var(--orange);color:#fff}
   .chips.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .chips.grid2 .chip{text-align:center}
+  .sendrow{display:flex;gap:8px;margin-top:12px}
+  .sendbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+  .sendbtn svg{width:20px;height:20px;flex:0 0 auto}
   .flash{animation:fieldFlash 1.1s ease}
   @keyframes fieldFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0)}30%{box-shadow:0 0 0 3px rgba(255,107,53,.55)}}
   @media (prefers-reduced-motion: reduce){.flash{animation:none}}
@@ -431,7 +437,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.29 · SUPER HEMAT CLOUDFLARE · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.30 · MISI RINGKAS · PANIK ADA SUARANYA · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -441,9 +447,9 @@
   </header>
 
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
-    <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
-    <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
-    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span></div>
+    <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span><span class="steptag">bikin gengnya dulu</span></div>
+    <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span><span class="steptag">gerak hari ini, bareng</span></div>
+    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span><span class="steptag">siapa rajin, siapa bolos</span></div>
   </nav>
 
   <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
@@ -489,23 +495,17 @@
           <button type="button" class="chip" data-tname="Seminggu Tanpa Scroll" data-tmission="Tanpa scroll 1 jam" data-tdays="7" data-tpunish="yang ketahuan scroll traktir camilan">Seminggu Tanpa Scroll</button>
         </div>
         <div class="tmpllabel">PILIH KEGIATANNYA:</div>
+        <input type="text" id="createMissionInput" maxlength="80" value="Gerak 15 menit" placeholder="Misi pertama… ketik sendiri atau klik chip di bawah" aria-label="Misi pertama">
         <div class="chips movechips grid2" style="margin-top:2px">
           <button type="button" class="chip movechip" data-move="Jalan kaki 15 menit">Jalan Santai</button>
           <button type="button" class="chip movechip" data-move="Lari 15 menit">Lari Dulu Yuk</button>
-          <button type="button" class="chip movechip" data-move="Plank 1 menit x3">Plank Challenge</button>
-          <button type="button" class="chip movechip" data-move="Push-up 20x">Push-up Gas</button>
-          <button type="button" class="chip movechip" data-move="Stretching 10 menit">Stretching</button>
-          <button type="button" class="chip movechip" data-move="Naik tangga 5 menit">Naik Tangga</button>
           <button type="button" class="chip movechip" data-move="Senam 15 menit">Senam Bareng</button>
-          <button type="button" class="chip movechip" data-move="Lompat tali 5 menit">Lompat Tali</button>
           <button type="button" class="chip movechip" data-move="Nongki bareng 1 jam">Nongki Bareng</button>
-          <button type="button" class="chip movechip" data-move="Jalan sore bareng">Jalan Sore</button>
           <button type="button" class="chip movechip" data-move="Olahraga bareng">Olahraga Rame-Rame</button>
           <button type="button" class="chip movechip" data-move="Belajar fokus 25 menit">Fokus 25 Menit</button>
           <button type="button" class="chip movechip" data-move="Beresin kamar + gerak 15 menit">Beresin Kamar</button>
           <button type="button" class="chip movechip" data-move="Tanpa scroll 1 jam">Tanpa Scroll</button>
         </div>
-        <input type="text" id="createMissionInput" maxlength="80" value="Gerak 15 menit" placeholder="Misi pertama… klik chip di atas atau ketik sendiri" aria-label="Misi pertama">
         <div class="tmpllabel">DURASI CHALLENGE:</div>
         <input type="hidden" id="createChallengeDays" value="7">
         <div class="chips" id="createDayChips" style="margin-top:2px">
@@ -515,7 +515,20 @@
           <button type="button" class="chip daychip" data-days="30">30 hari</button>
           <button type="button" class="chip daychip" data-days="0">Tanpa challenge</button>
         </div>
+        <p class="hint" id="createChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan lucu wajib diisi ya.</p>
         <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Taruhan lucu… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
+        <div class="tmpllabel">TARUHAN LUCU GEN Z:</div>
+        <div class="chips" id="punishChips" style="margin-top:2px">
+          <button type="button" class="chip punishchip" data-punish="yang kalah traktir kopi">Traktir Kopi</button>
+          <button type="button" class="chip punishchip" data-punish="yang bolos posting story">Posting Story</button>
+          <button type="button" class="chip punishchip" data-punish="yang kesiangan bikin sarapan segrup">Sarapan Segrup</button>
+          <button type="button" class="chip punishchip" data-punish="yang ketahuan scroll traktir camilan">Traktir Camilan</button>
+          <button type="button" class="chip punishchip" data-punish="yang nggak beresin kamar traktir kopi">Beresin Kamar</button>
+          <button type="button" class="chip punishchip" data-punish="yang telat bangun joget TikTok 15 detik">Joget TikTok</button>
+          <button type="button" class="chip punishchip" data-punish="yang bolos jadi admin grup seminggu">Admin Grup</button>
+          <button type="button" class="chip punishchip" data-punish="yang kalah push-up 100x di depan grup">Push-up 100x</button>
+          <button type="button" class="chip punishchip" data-punish="yang nggak check-in kirim foto muka bangun tidur">Foto Bangun Tidur</button>
+        </div>
         <button class="primary wide" type="submit" style="margin-top:2px">Buat grup baru</button>
       </form>
 
@@ -589,7 +602,7 @@
     <h1 id="missionTitle">…</h1>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
-    <div class="streakcd" id="streakCd" role="status">Streak berakhir dalam …</div>
+    <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Streak berakhir dalam …</div>
     <div class="streakcd sched" id="schedLine" role="status" hidden></div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
@@ -597,30 +610,21 @@
     <div class="punishment" id="punishmentLine" hidden></div>
     <div class="spotlight" id="spotlightLine" hidden></div>
     <div class="duel" id="duelBanner" hidden></div>
-    <div class="iconrow" aria-label="Aksi cepat">
-      <button type="button" class="iconbtn" id="randomMissionBtn" aria-label="Misi random" title="Misi random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h6"/><path d="m18 3 4 3-4 3"/><path d="M2 6h4l2.5 3"/><path d="m18 15 4 3-4 3"/><path d="m11.5 9.5 2 2.5"/></svg></button>
-      <a class="iconbtn icon-wa" id="shareWaBtn" href="#" target="_blank" rel="noopener" aria-label="Share ke WA" title="Share ke WA"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
-      <a class="iconbtn icon-wa" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener" aria-label="Colek via WA" title="Colek via WA"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
-      <button type="button" class="iconbtn" id="copyResultBtn" aria-label="Salin hasil" title="Salin hasil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button>
-      <button type="button" class="iconbtn" id="storyBtn" aria-label="Story mingguan 9:16" title="Story mingguan 9:16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></button>
-      <button type="button" class="iconbtn" id="storyShareBtn" aria-label="Story ke IG/TikTok" title="Story ke IG/TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="url(#igGrad)"/><rect x="7" y="7" width="10" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.1" cy="6.9" r="1.2" fill="#fff"/></svg></button>
-      <button type="button" class="iconbtn" id="storyCopyBtn" aria-label="Salin gambar" title="Salin gambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
-      <a class="iconbtn" id="storyDlBtn" href="#" download="colekin-story.png" aria-label="Unduh story" title="Unduh story" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a>
+    <div class="sendrow">
+      <a class="secondary sendbtn" id="shareWaBtn" href="#" target="_blank" rel="noopener"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Kirim via WA</span></a>
+      <button type="button" class="secondary sendbtn" id="shareSocialBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>DM / Sosmed</span></button>
     </div>
-    <img id="storyPreviewImg" class="story-preview" alt="Pratinjau story mingguan Colekin 9:16" hidden>
+    <button type="button" class="secondary wide" id="copyMissionLinkBtn" style="margin-top:8px">Salin link grup buat ngingetin</button>
+    <button type="button" class="ghost wide" id="refreshStateBtn" style="margin-top:4px">Segarkan kabar</button>
     <div class="tmpllabel">PILIH KEGIATAN:</div>
     <div class="chips" id="presetChips">
       <button type="button" class="chip" data-mission="Gerak 15 menit">Gas Gerak 15</button>
       <button type="button" class="chip" data-mission="Belajar fokus 25 menit">Fokus 25 Menit</button>
       <button type="button" class="chip" data-mission="Beresin kamar sampai rapi">Kamar Sat-Set</button>
-      <button type="button" class="chip" data-mission="Minum air 3 gelas">Hidrasi Dulu</button>
       <button type="button" class="chip" data-mission="Tanpa scroll 1 jam">Detoks Scroll</button>
       <button type="button" class="chip" data-mission="Jalan kaki 15 menit">Jalan Santai</button>
       <button type="button" class="chip" data-mission="Lari 15 menit">Lari Dulu Yuk</button>
-      <button type="button" class="chip" data-mission="Plank 1 menit x3">Plank Challenge</button>
-      <button type="button" class="chip" data-mission="Push-up 20x">Push-up Gas</button>
       <button type="button" class="chip" data-mission="Nongki bareng 1 jam">Nongki Bareng</button>
-      <button type="button" class="chip" data-mission="Jalan sore bareng">Jalan Sore</button>
       <button type="button" class="chip" data-mission="Olahraga bareng">Olahraga Rame-Rame</button>
     </div>
     <form class="row" id="missionForm">
@@ -654,6 +658,14 @@
       <button type="button" class="secondary" id="copyRecapBtn">Salin teks rekap</button>
       <button type="button" class="secondary" id="downloadRecapBtn">Unduh kartu PNG</button>
     </div>
+    <div class="tmpllabel" style="margin-top:14px">STORY MINGGUAN:</div>
+    <div class="minirow">
+      <button type="button" class="secondary" id="storyBtn">Buat story</button>
+      <button type="button" class="secondary" id="storyShareBtn">Share IG/TikTok</button>
+      <button type="button" class="secondary" id="storyCopyBtn">Salin gambar</button>
+      <a class="secondary" id="storyDlBtn" href="#" download="colekin-story.png" hidden>Unduh story</a>
+    </div>
+    <img id="storyPreviewImg" class="story-preview" alt="Pratinjau story mingguan Colekin 9:16" hidden>
     <p class="hint" id="recapNote" style="margin:10px 0 0">Rekap dihitung dari history check-in selama periode challenge.</p>
       </div>
   </section>
@@ -1030,9 +1042,11 @@
     if(self && self.done){
       el.textContent = "Streak berakhir dalam " + remain + " — hari ini aman ✓";
       el.classList.add("safe");
+      el.classList.remove("panic");
     }else{
       el.textContent = "Streak berakhir dalam " + remain + " — belum check-in hari ini";
       el.classList.remove("safe");
+      el.classList.toggle("panic", h < 2);
     }
   }
   function toLocalInputValue(d){
@@ -1108,6 +1122,26 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
   }
+  var audioCtx = null;
+  function beep(freq, t0, dur, type){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      var start = audioCtx.currentTime + t0;
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, start);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(start); o.stop(start + dur + 0.05);
+    }catch(e){}
+  }
+  function playTok(){ beep(520, 0, 0.12, "sine"); beep(260, 0.05, 0.12, "sine"); }
+  function playPanic(){ beep(880, 0, 0.14, "square"); beep(880, 0.18, 0.14, "square"); beep(1318, 0.36, 0.22, "square"); }
   function setGroupError(msg){
     var a = document.getElementById("groupError");
     var b = document.getElementById("groupErrorActive");
@@ -1605,12 +1639,11 @@
     var puEl = document.getElementById("punishmentLine");
     puEl.hidden = !st.punishment;
     if(st.punishment) puEl.textContent = "Taruhan grup: " + st.punishment;
-    document.getElementById("shareWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(progressText());
+    document.getElementById("shareWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(pendingMembers(st).length ? pokeAllText(st) : progressText());
     var spotEl = document.getElementById("spotlightLine");
     var spot = spotlightText(st);
     spotEl.hidden = !spot;
     if(spot) spotEl.textContent = spot;
-    document.getElementById("pokeAllWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(pokeAllText(st));
     var duelEl = document.getElementById("duelBanner");
     var duelText = duelBannerText(st);
     duelEl.hidden = !duelText;
@@ -1662,10 +1695,17 @@
       var badges = memberBadges(m).map(function(b){
         return '<span class="pill ' + esc(b.c) + '">' + esc(b.t) + '</span>';
       }).join("");
-      var actions = m.done
-        ? '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>Beresh</button>'
-        : '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>'
+      var actions;
+      if(m.id === myId){
+        actions = m.done
+          ? '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>Beresh</button>'
+          : '<button type="button" class="poke" disabled title="Nggak bisa nyolek diri sendiri">Diri Sendiri</button>';
+      }else if(m.done){
+        actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>Beresh</button>';
+      }else{
+        actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>'
           + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTextForMember(m, st))+'" target="_blank" rel="noopener">WA</a>';
+      }
       return '<li class="member'+(m.done?" done":"")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(i)+'">'+esc(initials(m.name))+'</div>'
         + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
@@ -1872,6 +1912,7 @@
     if(!m) return;
     if(m.done){ toast(m.name + " udah beres, jangan dicolek terus."); return; }
     var actor = selfMember();
+    if(actor && actor.id === m.id){ toast("Nggak bisa nyolek diri sendiri, kocak. Colek temen aja gas!"); return; }
     try{
       if(mode === "synced"){
         var data = await api("/api/groups/" + groupCode + "/poke", {method:"POST", body:jsonBody({memberId:id, actorId:myId})});
@@ -1884,6 +1925,7 @@
       }else{ return; }
       ensureIdentity();
       refreshUI();
+      playTok();
       try{ if(navigator.vibrate) navigator.vibrate(45); }catch(e){}
       var updated = findMemberIn(currentState(), id);
       var row = document.querySelector('[data-row="' + CSS.escape(id) + '"]');
@@ -2011,6 +2053,7 @@
     var challengeName = challengeDays > 0 ? ("Challenge " + challengeDays + " hari") : "";
     var punishment = challengeDays > 0 ? document.getElementById("createPunishmentInput").value.trim().slice(0,100) : "";
     if(!creatorName){ setGroupError("Isi nama kamu dulu ya."); return; }
+    if(challengeDays > 0 && !punishment){ setGroupError("Challenge aktif, taruhan lucunya isi dulu ya — atau pilih Tanpa challenge."); var fp = document.getElementById("createPunishmentInput"); if(fp) fp.focus(); return; }
     setGroupError("");
     try{
       var data = await api("/api/groups", {method:"POST", body:jsonBody({groupName:groupName, creatorName:creatorName, mission:mission, challengeName:challengeName, challengeDays:challengeDays, punishment:punishment})});
@@ -2096,6 +2139,11 @@
     });
     var dcs = document.querySelectorAll(".daychip");
     if(dcs && dcs.forEach) dcs.forEach(function(ch){ ch.classList.toggle("active", !!(daysEl && ch.getAttribute("data-days") === String(daysEl.value || "7"))); });
+    var hintEl = document.getElementById("createChallengeHint");
+    if(hintEl && daysEl){
+      var dv = parseInt(daysEl.value, 10) || 0;
+      hintEl.textContent = dv > 0 ? "Challenge aktif — taruhan lucu wajib diisi ya." : "Tanpa challenge: grup tetap bisa dibuat, rekap challenge disembunyikan.";
+    }
   }
 
   document.getElementById("templateChips").addEventListener("click", function(e){
@@ -2158,6 +2206,26 @@
     syncPunishment("createPunishmentInput", "createChallengeDays");
     syncCreateTemplateState();
   });
+  document.getElementById("punishChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".punishchip") : null;
+    if(!b) return;
+    var daysInp = document.getElementById("createChallengeDays");
+    if(daysInp && (parseInt(daysInp.value, 10) || 0) === 0) daysInp.value = "7";
+    syncPunishment("createPunishmentInput", "createChallengeDays");
+    var pun = document.getElementById("createPunishmentInput");
+    if(pun){
+      pun.value = b.getAttribute("data-punish") || "";
+      pun.classList.remove("flash"); void pun.offsetWidth; pun.classList.add("flash");
+    }
+    syncCreateTemplateState();
+    toast("Taruhan lucu kepakai: " + (pun ? pun.value : ""));
+  });
+  document.getElementById("streakCd").addEventListener("click", function(){
+    var selfNow = null;
+    try{ selfNow = selfMember(); }catch(e){}
+    if(selfNow && selfNow.done){ playTok(); toast("Hari ini aman. Besok gas lagi ya."); }
+    else{ playPanic(); toast("PANIK! Streak mau habis — gas check-in sekarang!"); }
+  });
   ["groupNameInput","createMissionInput","createPunishmentInput"].forEach(function(id){
     var el = document.getElementById(id);
     if(el && el.addEventListener) el.addEventListener("input", syncCreateTemplateState);
@@ -2200,27 +2268,6 @@
     "Quality time sama keluarga",
     "Masak bareng"
   ];
-  document.getElementById("randomMissionBtn").addEventListener("click", function(){
-    var st = currentState();
-    var pool = RANDOM_MISSIONS.filter(function(x){ return x !== st.mission; });
-    var pick = pool[Math.floor(Math.random()*pool.length)] || RANDOM_MISSIONS[0];
-    setMission(pick);
-  });
-  document.getElementById("copyResultBtn").addEventListener("click", async function(){
-    var text = progressText();
-    try{
-      await navigator.clipboard.writeText(text);
-      toast("Hasil tersalin. Tinggal tempel ke story/WA.");
-    }catch(e){
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try{ document.execCommand("copy"); toast("Hasil tersalin. Tinggal tempel ke story/WA."); }
-      catch(err){ toast("Gagal menyalin. Coba tombol Share progress WA."); }
-      ta.remove();
-    }
-  });
   document.getElementById("challengeForm").addEventListener("submit", async function(e){
     e.preventDefault();
     var name = document.getElementById("challengeNameInput").value.trim().slice(0,60);
@@ -2284,6 +2331,38 @@
   document.getElementById("pokeBackBtn").addEventListener("click", function(){
   var id = this.getAttribute("data-target");
   if(id) poke(id);
+});
+document.getElementById("shareSocialBtn").addEventListener("click", async function(){
+  var text = progressText();
+  var link = inviteLink();
+  if(navigator.share){
+    try{ await navigator.share({title:"Colekin", text:text, url:link || location.href}); }catch(e){}
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(text + (link ? "\n" + link : ""));
+    toast("Teks tersalin. Tempel ke DM IG/TikTok/X/Threads ya.");
+  }catch(e){ toast("Browser ini nggak dukung share langsung. Pakai tombol Salin link di bawah ya."); }
+});
+document.getElementById("copyMissionLinkBtn").addEventListener("click", async function(){
+  var link = inviteLink();
+  if(!link){ toast("Buka dari grup yang aktif dulu ya."); return; }
+  try{
+    await navigator.clipboard.writeText(link);
+    toast("Link grup tersalin. Tempel & colek temanmu.");
+  }catch(e){
+    var ta = document.createElement("textarea");
+    ta.value = link;
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); toast("Link grup tersalin. Tempel & colek temanmu."); }
+    catch(err){ toast("Gagal menyalin. Salin manual: " + link); }
+    ta.remove();
+  }
+});
+document.getElementById("refreshStateBtn").addEventListener("click", function(){
+  if(mode === "synced"){ pollOnce(); toast("Menyegarkan kabar…"); }
+  else{ refreshUI(); toast("Mode demo — kabar langsung dari perangkat ini."); }
 });
 document.getElementById("storyBtn").addEventListener("click", function(){
   try{

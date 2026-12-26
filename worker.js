@@ -181,7 +181,7 @@ export default {
     if (pathname.startsWith("/api/")) {
       // v0.29 hemat: health dicek SEBELUM loadDB supaya ping berkala tidak makan jatah KV read.
       if (request.method === "GET" && pathname === "/api/health") {
-        return jsonRes(200, { ok: true, version: "0.5.3" });
+        return jsonRes(200, { ok: true, version: "0.5.4" });
       }
 
       const db = await loadDB(env);
@@ -198,6 +198,7 @@ export default {
         const challengeName = clean(body.challengeName, 60);
         const challengeDays = allowedChallengeDays(body.challengeDays);
         const punishment = clean(body.punishment, 100);
+        if (challengeDays > 0 && !punishment) return fail(400, "Challenge aktif, taruhan lucunya isi dulu ya.");
         const creator = { id: makeId("m"), name: creatorName, points: 0, streak: 0, bestStreak: 0, totalCheckins: 0, lastDate: null, done: false, pokes: 0, sentPokes: 0, history: [], freezes: 1 };
         const group = {
           code: code,
@@ -297,6 +298,7 @@ export default {
             if (!member) return fail(404, "Anggota tidak ditemukan.");
             if (member.done) return fail(400, member.name + " sudah beres. Nggak perlu dicolok lagi.");
             const actor = findMember(group, clean(body.actorId, 80));
+            if (actor && actor.id === member.id) return fail(400, "Nggak bisa nyolek diri sendiri ya.");
             member.pokes += 1;
             if (actor && actor.id !== member.id) actor.sentPokes = (actor.sentPokes || 0) + 1;
             addLog(group, member.name + " kena colek ke-" + member.pokes + " (" + pokeLevelName(member.pokes) + ")" + (actor && actor.id !== member.id ? " sama " + actor.name : "") + ". Gas bergerak!");

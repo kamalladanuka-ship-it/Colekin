@@ -214,7 +214,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname.startsWith("/api/")) {
     if (req.method === "GET" && pathname === "/api/health") {
-      return sendJSON(res, 200, { ok: true, version: "0.5.3" });
+      return sendJSON(res, 200, { ok: true, version: "0.5.4" });
     }
 
     if (req.method === "POST" && parts.length === 2 && parts[1] === "groups") {
@@ -227,6 +227,7 @@ const server = http.createServer((req, res) => {
         const challengeName = clean(body.challengeName, 60);
         const challengeDays = allowedChallengeDays(body.challengeDays);
         const punishment = clean(body.punishment, 100);
+        if (challengeDays > 0 && !punishment) return fail(res, 400, "Challenge aktif, taruhan lucunya isi dulu ya.");
         const creator = { id: makeId("m"), name: creatorName, points: 0, streak: 0, bestStreak: 0, totalCheckins: 0, lastDate: null, done: false, pokes: 0, sentPokes: 0, history: [], freezes: 1 };
         const group = {
           code: code,
@@ -325,6 +326,7 @@ const server = http.createServer((req, res) => {
             if (!member) return fail(res, 404, "Anggota tidak ditemukan.");
             if (member.done) return fail(res, 400, member.name + " sudah beres. Nggak perlu dicolok lagi.");
             const actor = findMember(group, clean(body.actorId, 80));
+            if (actor && actor.id === member.id) return fail(res, 400, "Nggak bisa nyolek diri sendiri ya.");
             member.pokes += 1;
             if (actor && actor.id !== member.id) actor.sentPokes = (actor.sentPokes || 0) + 1;
             addLog(group, member.name + " kena colek ke-" + member.pokes + " (" + pokeLevelName(member.pokes) + ")" + (actor && actor.id !== member.id ? " sama " + actor.name : "") + ". Gas bergerak!");

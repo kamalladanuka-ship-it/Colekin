@@ -8,10 +8,10 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.2 | ✅ LIVE (v0.5.3 di v0.29: health sebelum loadDB, hemat KV) |
-| `index.html` di `main` (live) | v0.28 | ✅ LIVE — merged via PR #21 (form grup rapi satu alur + chip durasi + auto-scroll template) |
-| `index.html` v0.29 + `worker.js` v0.5.3 "Super Hemat Cloudflare" | v0.29 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
-| `server.js` (mirror lokal Node) | v0.5.3 | ✅ Selaras worker untuk tes lokal `node server.js` |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.3 | ✅ LIVE — merged via PR #22 (health sebelum loadDB) · v0.5.4 di v0.29→v0.30 (guard colek diri + validasi taruhan) |
+| `index.html` di `main` (live) | v0.29 | ✅ LIVE — merged via PR #22 (super hemat Cloudflare: polling adaptif) |
+| `index.html` v0.30 + `worker.js` v0.5.4 "Misi Ringkas, Panik Bersuara" | v0.30 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `server.js` (mirror lokal Node) | v0.5.4 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
 ## v0.7 "Alur Gas" (onboarding bertahap) — yang berubah
@@ -181,19 +181,33 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - Estimasi hemat per HP: idle terlihat ±1.440 → **±240 KV read/jam (−84%)**; tab di background ±0; tab terlihat 24 jam nonstop ±34.560 → ±5.760 request/hari. Trade-off: kesegaran sync idle maks ±15 detik (progres duel lawan maks ±30 detik), tetap 3 detik di momen penting.
 - Kuota gratis acuan: Workers 100.000 request/hari, KV 100.000 reads & 1.000 writes/hari (reset 00:00 UTC).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.29)
+## v0.30 "Misi Ringkas, Panik Bersuara" — yang berubah (9 poin feedback owner dari 2 screenshot)
+
+1. **Pilih Kegiatan dipangkas**: chip kegiatan form grup 14 → **8** (Jalan Santai, Lari Dulu Yuk, Senam Bareng, Nongki Bareng, Olahraga Rame-Rame, Fokus 25 Menit, Beresin Kamar, Tanpa Scroll — semua misi template tetap ada chipnya). Preset kartu Misi juga 12 → 8.
+2. **Field misi tidak lagi sendirian di bawah**: dipindah balik ke atas — tepat di antara label "PILIH KEGIATANNYA:" dan chip-nya (label → field → chip, konsisten dengan kelompok lain).
+3. **Taruhan lucu Gen Z**: chip saran 9 item di bawah kolom taruhan (Traktir Kopi, Posting Story, Sarapan Segrup, Traktir Camilan, Beresin Kamar, Joget TikTok, Admin Grup, Push-up 100x, Foto Bangun Tidur) — sekali tap langsung terisi; kalau durasi lagi "Tanpa challenge", klik saran otomatis menyalakan challenge 7 hari.
+4. **Challenge kosong diperjelas + divalidasi**: keterangan dinamis di bawah DURASI CHALLENGE — challenge aktif: "taruhan lucu wajib diisi" (submit ditolak + error, juga di worker/server); tanpa challenge: grup tetap boleh dibuat/lanjut ke Misi, rekap challenge disembunyikan.
+5. **Kartu Misi diringkas**: iconrow 8 ikon diganti **"Kirim via WA"** (satu tombol WA pintar: teks colek-semua kalau masih ada yang belum beres, teks progress kalau sudah lengkap) + **"DM / Sosmed"** (share sheet → IG/TikTok/X/Threads) + tombol lebar **"Salin link grup buat ngingetin"** + "Segarkan kabar" (poll manual, senior touch). Tombol random/salin-hasil/hapus-duplikat dibuang.
+6. **Story pindah ke Kabar**: Buat story / Share IG·TikTok / Salin gambar / Unduh story sekarang berlabel teks di kartu Rekap (Kabar) — kartu Misi bebas dari tombol story.
+7. **Stepper ber-hook**: Grup "bikin gengnya dulu", Misi "gerak hari ini, bareng", Kabar "siapa rajin, siapa bolos".
+8. **Suara panik + colek**: bunyi "tok" saat nyolek berhasil (WebAudio, tanpa aset); countdown streak yang <2 jam & belum check-in jadi oranye "panic" — ketuk untuk bunyi panik 3 beep + toast. Aman autoplay (AudioContext dibuat dari gestur tap).
+9. **Tidak bisa colek diri sendiri**: baris anggota sendiri tidak dapat tombol Colek/WA (diganti label "Diri Sendiri" disabled), guard di `poke()` frontend, dan di worker+server (`400 Nggak bisa nyolek diri sendiri ya.`).
+
+Versi: badge v0.30, worker/server health **0.5.4**.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.30)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
-- Server lokal (`node server.js`): health balas `0.5.3`, smoke halaman 4/4 PASS + bikin grup via API OK (challengeDays 14 tersimpan). Cek statis hemat 12/12 PASS (pollOnce, burst, hidden-stop, throttle lawan, ping 120s, health sebelum loadDB di worker). (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
+- Server lokal (`node server.js`): health balas `0.5.4`. Smoke fungsional API 5/5 PASS: create challenge tanpa taruhan → 400; tanpa taruhan+tanpa challenge → lolos; dengan taruhan → OK; self-poke → 400; Budi colek Raka → 200 (pokes=1). Smoke halaman 7/7 PASS. Cek statis v0.30 12/12 PASS. (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
 - Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.29 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit (worker v0.5.3 ikut). Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek hemat di HP asli + dashboard**: buka aplikasi >tab beberapa menit, cek grafik Workers Metrics (harus jauh lebih landai); sync antar-HP tetap jalan (idle ±15 detik, habis aksi sendiri 3 detik).
-3. **Cek visual v0.28 di HP asli** (hard-refresh, kalau belum): form grup satu alur, chip durasi, template auto-scroll.
+1. **Merge v0.30 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit (worker v0.5.4 ikut). Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.30 di HP asli** (hard-refresh): form grup 8 chip + saran taruhan; kartu Misi cuma Kirim WA/DM/Salins link/Segarkan; story ada di Kabar; stepper ada hook-nya; colek diri sendiri nggak bisa; ketuk countdown streak bunyi panik; nyolek bunyi tok.
+3. **Cek hemat di dashboard** (v0.29): grafik Workers Metrics harus landai.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
