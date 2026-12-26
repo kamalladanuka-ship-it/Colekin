@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.12 | ✅ LIVE — merged via PR #6, terverifikasi screenshot HP owner (landing terasa berat, teks dinamis dinilai kaku) |
-| `index.html` v0.14 "Font Jakarta + Animasi Colek" | v0.14 | 🔶 Selesai dibangun & dites lokal di PR #7 yang sama, menunggu merge |
+| `index.html` di `main` (live) | v0.14 | ✅ LIVE — merged via PR #7 (feedback owner: susunan kata aneh, spasi typewriter hilang, copy jelek, background mau diganti total) |
+| `index.html` v0.15 "Copy Rapi + Background Baru" | v0.15 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -84,17 +84,24 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Animasi full atas–bawah**: blok paling bawah landing (demo, catatan, daftar values) yang sebelumnya statis kini punya reveal-on-scroll (`.reveal` + IntersectionObserver, threshold 0.12, fallback langsung muncul tanpa IO / reduced-motion). Rangkaian poke kata melayang juga tersebar dari atas (7%) sampai bawah (74%).
 - **Keterbacaan**: `--muted` light #5B6B60 → #3F5046, dark #9DB0A2 → #B7C9BB; `.hint`/`.sub` naik ke font-weight 600. Kata melayang kini selalu tampak (opacity .95–1, tidak lagi fade ke 0) dengan chip solid — jadi background animasi boleh berubah bebas, teks tetap kebaca.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.14)
+## v0.15 "Copy Rapi + Background Baru" — yang berubah (feedback v0.14 owner: kata aneh, spasi hilang, copy jelek)
+
+- **Bug spasi typewriter diperbaiki**: sebelumnya spasi disimpan di dalam span `inline-block` sehingga ke-collapse browser (kata nempel). Kini `setAnimatedText` menyisipkan text node spasi antar-span (fallback aman untuk harness), delay seragam 130ms/kata (urutan selalu benar).
+- **Copy ditulis ulang total, satu cerita per scene** (nada kamu yang konsisten, tanpa slogan loncat-loncat): hook/bahasa scene 1–6 baru ("Satu misi sehari, bareng-bareng." → duel "Lawan grup sebelah? Adu konsisten, yuk." → anti bolos "Bolong sehari? Langsung kelihatan."), tagline/sub/caption sejalan per scene, kata melayang per scene diperbarui. Teks statis awal di HTML (hook/tagline/sub/caption) disinkronkan ke scene 1 — tidak ada lagi kedipan copy lama sebelum animasi jalan.
+- **Background diganti total**: orb gradient + ring putar + poke-pulse dimatikan (`display:none`). Penggantinya aliran kata naik seperti notifikasi ping (`bgRise`, 9–12 detik, dari bawah layar ke atas melewati viewport, opacity fade di ujung) — transform-only, tetap ringan, mati di `prefers-reduced-motion`.
+- Yang tidak berubah: font Plus Jakarta Sans, tap-hand + ripple di kartu demo, reveal bawah, rotasi 5 detik, istilah dicolek.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.15)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.14 PASS (badge v0.14, font Plus Jakarta Sans, `#tapHand`, CSS `pokePulse`, blok reveal, `--muted` baru, hint weight 600).
-- Harness DOM (Node, tanpa browser): **43/43 PASS** — 22 cek stage + 14 cek demo/copy (termasuk tap-hand colek ada di DOM) + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.15 PASS (badge v0.15, hook scene 1 baru, teks awal sinkron scene 1, `createTextNode`, keyframes `bgRise`, orb lama hidden, copy lama hilang).
+- Harness DOM (Node, tanpa browser): **43/43 PASS** — 22 cek stage + 14 cek demo/copy (copy baru muter benar, tap-hand ada) + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.14 (PR #7) ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.14 di HP asli** (tab samaran buat stage 0): font Plus Jakarta Sans terasa lebih berkarakter; 👆 mengetuk badge Dicolek di kartu demo + ripple; kata melayang kena colek bergantian dari atas sampai bawah; blok bawah muncul pakai animasi saat di-scroll; semua teks kecil tetap kebaca.
+1. **Merge v0.15 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.15 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): tidak ada lagi kedipan copy lama di awal; teks ngetik per kata dengan spasi benar & urutan rapi; copy tiap scene nyambung konteksnya; background sekarang aliran kata naik dari bawah ke atas (bukan orb/poke lama).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
