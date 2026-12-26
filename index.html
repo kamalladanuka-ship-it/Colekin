@@ -433,6 +433,13 @@
   /* v0.34 pembagian Grup Aktif: Grup Aktif | Challenge & taruhan | Duel antar grup */
   #groupActive:not([hidden]){display:flex;flex-direction:column;gap:12px}
   #groupActive>*{margin-top:0!important;margin-bottom:0!important}
+  /* v0.36 tiga bagian berbeda di Grup Aktif: Grup Aktif | Challenge & taruhan | Duel antar grup */
+  .groupsecbox{border:2px solid var(--border);border-radius:18px;padding:14px;background:var(--soft)}
+  details.groupsecbox{border-top:2px solid var(--border);margin-top:0}
+  #groupActive .groupsecbox{display:flex;flex-direction:column;gap:10px}
+  #groupActive .groupsecbox>*{margin-top:0!important;margin-bottom:0!important}
+  details.groupsecbox>summary{font-size:20px}
+  .groupsecbox .secTitle{font-size:20px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -448,7 +455,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.35 · ATURAN MAIN MENARIK · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.36 · GRUP DIBAGI TIGA · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -555,7 +562,8 @@
     </div>
 
     <div id="groupActive" hidden>
-      <div class="label">Grup aktif</div>
+      <div class="groupsecbox">
+      <div class="label secTitle">Grup aktif</div>
       <h2 id="groupNameTitle">Grup Colekin</h2>
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="code" id="groupCodeBig">------</div>
@@ -569,8 +577,10 @@
       </label>
       <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau ganti identitas di HP ini (mode prototipe).</p>
       <p class="hint" id="syncStatus" style="margin-bottom:0">Sync aktif — perubahan teman muncul otomatis tiap beberapa detik.</p>
-      <details id="challengeDetails">
+      </div>
+      <details class="groupsecbox" id="challengeDetails">
         <summary>Challenge &amp; taruhan</summary>
+        <p class="hint">Pilih durasi challenge-nya dan tentuin taruhan lucu buat yang bolos. Taruhan tampil di kartu Misi dan jadi bahan sorotan pas rekap keluar.</p>
         <form class="stack" id="challengeForm">
           <input type="hidden" id="challengeDaysSelect" value="7">
           <div class="tmpllabel">DURASI CHALLENGE:</div>
@@ -598,8 +608,9 @@
           <button class="secondary" type="submit">Simpan challenge</button>
         </form>
       </details>
-      <details id="duelDetails">
+      <details class="groupsecbox" id="duelDetails">
         <summary>Duel antar grup</summary>
+        <p class="hint">Tantang grup lain pakai kode grup mereka. Dua grup jalanin challenge bareng — yang streak-nya putus duluan, kalah.</p>
         <div id="duelNone">
           <p class="hint" style="margin-top:10px">Pasangkan grup ini lawan satu grup lain. Kode lawan ada di halaman grup mereka. Durasi &amp; tanggal mulai dikunci sama buat dua-duanya.</p>
           <form class="stack" id="duelForm">
