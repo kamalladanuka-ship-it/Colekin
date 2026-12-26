@@ -10,7 +10,7 @@
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
 | `index.html` di `main` (live) | v0.43 | ✅ LIVE — merged via PR #36 (tombol absen & colek jelas) |
-| `index.html` v0.44 "Misi Lebih Bersih" | v0.44 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.44 "Logo & Api Tim" | v0.44 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -288,20 +288,21 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Tombol absen & colek dibuat ketemu** (feedback owner: "tombol buat ngingetin colek dan absensi dimana?"): penyebabnya check-in cuma ada di kartu Misi, sedangkan di Kabar baris "saya" cuma tombol mati "Diri Sendiri". Kini baris saya sendiri di kartu "Siapa aja hari ini?" punya tombol **Check-in** aktif (gaya ink `.selfBtn`, handler `data-absen` → `toggleMember`) yang berubah jadi "Udah beres" nonaktif setelah check-in; teks petunjuk kartu diperbarui menjelaskan tombol oranye = colek, Check-in di baris sendiri, dan tap avatar = ganti identitas. Peta tombol: absensi/check-in = Misi (tombol besar) + Kabar baris saya; colek orang = tombol Colek/WA per anggota di Kabar + seksi ING...TEMEN di Misi; colek balik = di Misi setelah saya beres.
 
-- **Tombol WA + DM/Sosmed di kartu Misi dihilangkan** (keputusan owner: dobel fungsi): seksi "ING...TEMEN" di bawah kartu Misi dibuang total — tombol "Kirim via WA" (`#shareWaBtn`, WA massal pakai `pokeAllText`) dan "DM / Sosmed" (`#shareSocialBtn`, Web Share API) beserta handler & baris pengisi href-nya dicabut bersih (fungsi `pokeAllText`/`progressText` dibiarkan, tidak dipakai jalur ini lagi). Jalur ngingetin yang tersisa: tombol Colek + WA per anggota di Kabar, tombol Share/salin kode di kartu Grup Aktif, "Colek balik" di Misi, dan salin link misi (`#copyMissionLinkBtn`, tetap ada).
+- **WA + sosmed di Misi dikembalikan versi logo** (koreksi owner atas v0.44 awal): bukan dibuang total — sekarang cuma dua tombol ikon kecil (`#shareWaBtn` logo WA monochrome, `#shareSocialBtn` logo share) di `.missionlogorow` kanan atas tombol "Salin link grup", tanpa teks "Kirim via WA"/"DM / Sosmed" dan tanpa label seksi panjang. Handler Web Share API/salin teks + href WA massal (`pokeAllText`/`progressText`) dipasang lagi persis seperti sebelumnya.
+- **Api tim menyala ngikutin yang beres** (feedback owner: makin aktif semua tim, makin menyala streaknya): elemen `#teamFlame` (ikon api SVG + teks penyemangat) di bawah countdown streak Misi, levelnya dari proporsi beres hari ini — 0% padam/redup, 1–49% mulai nyala, 50–99% membara, 100% menyala penuh (api membesar + glow + flicker halus; animasi mati di `prefers-reduced-motion`). Teksnya ngasih hitungan beres + dorongan ("kejar yang belum!") biar semangat bareng.
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.44)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
 - Server lokal (`node server.js`): health `0.5.5`; smoke fungsional challenge 3/3 PASS (tanpa taruhan 400, dengan taruhan nama otomatis "Challenge 14 hari" + startDate hari ini); smoke halaman 6/6 PASS. Cek statis v0.32 15/15 PASS. Smoke fungsional API (v0.30) 5/5 PASS: create challenge tanpa taruhan → 400; tanpa taruhan+tanpa challenge → lolos; dengan taruhan → OK; self-poke → 400; Budi colek Raka → 200 (pokes=1). Smoke halaman 7/7 PASS. Cek statis v0.30 12/12 PASS. (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
-- Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
+- Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang). Tes api tim v0.44 (level panas 0/1/2/3 + teks menyala penuh/padam) PASS; smoke halaman logo WA/sosmed + api tim PASS.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
 1. **Merge v0.44 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.44 di HP asli** (hard-refresh): kartu Misi sudah tidak punya tombol WA/DM-Sosmed di bawah seksi jadwal — halaman Misi berakhir di pilihan jadwal; ngingetin orang lewat tombol Colek/WA per anggota di Kabar.
+2. **Cek visual v0.44 di HP asli** (hard-refresh): label api tim di bawah countdown streak Misi berubah dari padam → mulai nyala → membara → menyala penuh seiring anggota check-in; dua logo kecil (WA + share) di atas tombol "Salin link grup" bisa di-tap buat kirim kabar misi.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
