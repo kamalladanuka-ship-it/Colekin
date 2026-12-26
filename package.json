@@ -1,0 +1,12 @@
+{
+  "name": "colekin",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Colekin - pengingat sosial yang nyolek balik. Prototype v0.2 dengan backend grup + sync antar-HP.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
