@@ -181,7 +181,7 @@ export default {
     if (pathname.startsWith("/api/")) {
       // v0.29 hemat: health dicek SEBELUM loadDB supaya ping berkala tidak makan jatah KV read.
       if (request.method === "GET" && pathname === "/api/health") {
-        return jsonRes(200, { ok: true, version: "0.5.4" });
+        return jsonRes(200, { ok: true, version: "0.5.5" });
       }
 
       const db = await loadDB(env);
@@ -274,6 +274,7 @@ export default {
             const challengeName = clean(body.challengeName, 60);
             const days = allowedChallengeDays(body.challengeDays);
             const punishment = clean(body.punishment, 100);
+            if (days > 0 && !punishment) return fail(400, "Challenge aktif, taruhan lucunya isi dulu ya.");
             const actor = clean(body.actorName, 24);
             const same = group.challengeDays === days && days > 0 && group.challengeName === (challengeName || "Challenge " + days + " hari");
             group.challengeName = days > 0 ? (challengeName || "Challenge " + days + " hari") : "";

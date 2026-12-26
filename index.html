@@ -422,6 +422,14 @@
   .flash{animation:fieldFlash 1.1s ease}
   @keyframes fieldFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0)}30%{box-shadow:0 0 0 3px rgba(255,107,53,.55)}}
   @media (prefers-reduced-motion: reduce){.flash{animation:none}}
+  /* v0.32 presisi jarak: satu ritme gap, tanpa pemisah dobel */
+  #missionCard.open .peekbody{display:flex;flex-direction:column;gap:14px}
+  #missionCard .peekbody>*{margin-top:0!important;margin-bottom:0!important}
+  #missionCard .tmpllabel{border-top:none;padding-top:0}
+  #createForm .chips,#challengeForm .chips{margin:0}
+  #createForm .tmpllabel,#challengeForm .tmpllabel{margin-top:6px}
+  .sendbtn .wa-logo{color:currentColor}
+  #refreshStateBtn{width:auto;margin-top:0}
 </style>
 </head>
 <body>
@@ -437,7 +445,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.31 · ATURAN MAIN JELAS · MISI RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.32 · JARAK PRESISI · CHALLENGE RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -561,15 +569,29 @@
       <details id="challengeDetails">
         <summary>Challenge &amp; taruhan</summary>
         <form class="stack" id="challengeForm">
-          <input type="text" id="challengeNameInput" maxlength="60" placeholder="Nama challenge… mis. Kos Anti Mager" aria-label="Nama challenge">
-          <select id="challengeDaysSelect" aria-label="Durasi challenge">
-            <option value="7">Challenge 7 hari</option>
-            <option value="30">Challenge 30 hari</option>
-            <option value="3">Challenge 3 hari</option>
-            <option value="14">Challenge 14 hari</option>
-            <option value="0">Tanpa challenge</option>
-          </select>
+          <input type="hidden" id="challengeDaysSelect" value="7">
+          <div class="tmpllabel">DURASI CHALLENGE:</div>
+          <div class="chips" id="editDayChips" style="margin-top:2px">
+            <button type="button" class="chip edaychip" data-days="3">3 hari</button>
+            <button type="button" class="chip edaychip active" data-days="7">7 hari</button>
+            <button type="button" class="chip edaychip" data-days="14">14 hari</button>
+            <button type="button" class="chip edaychip" data-days="30">30 hari</button>
+            <button type="button" class="chip edaychip" data-days="0">Tanpa challenge</button>
+          </div>
+          <p class="hint" id="editChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan lucu wajib diisi ya.</p>
           <input type="text" id="challengePunishmentInput" maxlength="100" placeholder="Taruhan lucu… mis. yang kalah traktir kopi" aria-label="Taruhan grup">
+          <div class="tmpllabel">TARUHAN LUCU GEN Z:</div>
+          <div class="chips" id="editPunishChips" style="margin-top:2px">
+            <button type="button" class="chip epunishchip" data-punish="yang kalah traktir kopi">Traktir Kopi</button>
+            <button type="button" class="chip epunishchip" data-punish="yang bolos posting story">Posting Story</button>
+            <button type="button" class="chip epunishchip" data-punish="yang kesiangan bikin sarapan segrup">Sarapan Segrup</button>
+            <button type="button" class="chip epunishchip" data-punish="yang ketahuan scroll traktir camilan">Traktir Camilan</button>
+            <button type="button" class="chip epunishchip" data-punish="yang nggak beresin kamar traktir kopi">Beresin Kamar</button>
+            <button type="button" class="chip epunishchip" data-punish="yang telat bangun joget TikTok 15 detik">Joget TikTok</button>
+            <button type="button" class="chip epunishchip" data-punish="yang bolos jadi admin grup seminggu">Admin Grup</button>
+            <button type="button" class="chip epunishchip" data-punish="yang kalah push-up 100x di depan grup">Push-up 100x</button>
+            <button type="button" class="chip epunishchip" data-punish="yang nggak check-in kirim foto muka bangun tidur">Foto Bangun Tidur</button>
+          </div>
           <button class="secondary" type="submit">Simpan challenge</button>
         </form>
       </details>
@@ -882,6 +904,17 @@
   }
 
   // v0.9: taruhan hanya aktif kalau ada durasi challenge.
+  function syncEditorChips(){
+    var daysEl = document.getElementById("challengeDaysSelect");
+    var dv = daysEl ? String(daysEl.value || "7") : "7";
+    var chs = document.querySelectorAll(".edaychip");
+    if(chs && chs.forEach) chs.forEach(function(ch){ ch.classList.toggle("active", ch.getAttribute("data-days") === dv); });
+    var hint = document.getElementById("editChallengeHint");
+    if(hint){
+      var n = parseInt(dv, 10) || 0;
+      hint.textContent = n > 0 ? "Challenge aktif — taruhan lucu wajib diisi ya." : "Tanpa challenge: rekap challenge disembunyikan.";
+    }
+  }
   function syncPunishment(inputId, selectId){
     var inp = document.getElementById(inputId);
     var sel = document.getElementById(selectId);
@@ -1206,10 +1239,10 @@
       : "Mode demo 1 HP — data hanya di perangkat ini. Buat grup kalau mau sync antar-HP.";
     var cForm = document.getElementById("challengeForm");
     if(cForm && !cForm.contains(document.activeElement)){
-      document.getElementById("challengeNameInput").value = st.challengeName || "";
       document.getElementById("challengeDaysSelect").value = String(st.challengeDays || 0);
       document.getElementById("challengePunishmentInput").value = st.punishment || "";
       syncPunishment("challengePunishmentInput", "challengeDaysSelect");
+      syncEditorChips();
     }
     var duelDetails = document.getElementById("duelDetails");
     duelDetails.hidden = mode !== "synced";
@@ -1242,9 +1275,17 @@
   function groupLabel(st){ return (st && st.name) ? st.name : "grup Colekin"; }
   function challengeDayText(st){
     if(!st || !st.challengeDays) return "";
-    var diff = dateDiffDays(st.startDate || todayJakarta(), todayJakarta());
+    var startDate = st.startDate || todayJakarta();
+    var diff = dateDiffDays(startDate, todayJakarta());
     var day = Math.min(Math.max(diff + 1, 1), st.challengeDays);
-    return (st.challengeName || ("Challenge " + st.challengeDays + " hari")) + " • Hari " + day + " dari " + st.challengeDays;
+    var months = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    var mulai = "";
+    var parts = String(startDate).split("-");
+    if(parts.length === 3){
+      var dNum = parseInt(parts[2], 10), mNum = parseInt(parts[1], 10);
+      if(dNum && mNum >= 1 && mNum <= 12) mulai = " • mulai " + dNum + " " + months[mNum - 1];
+    }
+    return (st.challengeName || ("Challenge " + st.challengeDays + " hari")) + " • Hari " + day + " dari " + st.challengeDays + mulai;
   }
   function waTextForMember(m, st){
     var link = inviteLinkForMember(m.id);
@@ -1312,8 +1353,9 @@
   }
   function spotlightText(st){
     if(!st.members.length) return "";
-    var pending = pendingMembers(st);
-    if(!pending.length) return "Semua beres hari ini. Nggak ada yang bisa dicolek — santai dulu.";
+    var pendingAll = pendingMembers(st);
+    var pending = pendingAll.filter(function(m){ return m.id !== myId; });
+    if(!pending.length) return pendingAll.length ? "" : "Semua beres hari ini. Nggak ada yang bisa dicolek — santai dulu.";
     var sorted = pending.slice().sort(function(a,b){ return (b.pokes||0) - (a.pokes||0); });
     var top = sorted[0];
     var lateSuffix = isLateCritical() ? " Udah malam — jangan sampai bolos." : "";
@@ -2243,7 +2285,29 @@
     if(el && el.addEventListener) el.addEventListener("input", syncCreateTemplateState);
   });
   syncCreateTemplateState();
-  document.getElementById("challengeDaysSelect").addEventListener("change", function(){ syncPunishment("challengePunishmentInput", "challengeDaysSelect"); });
+  document.getElementById("challengeDaysSelect").addEventListener("change", function(){ syncPunishment("challengePunishmentInput", "challengeDaysSelect"); syncEditorChips(); });
+  document.getElementById("editDayChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".edaychip") : null;
+    if(!b) return;
+    var inp = document.getElementById("challengeDaysSelect");
+    if(inp) inp.value = b.getAttribute("data-days") || "7";
+    syncPunishment("challengePunishmentInput", "challengeDaysSelect");
+    syncEditorChips();
+  });
+  document.getElementById("editPunishChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".epunishchip") : null;
+    if(!b) return;
+    var daysInp = document.getElementById("challengeDaysSelect");
+    if(daysInp && (parseInt(daysInp.value, 10) || 0) === 0) daysInp.value = "7";
+    syncPunishment("challengePunishmentInput", "challengeDaysSelect");
+    syncEditorChips();
+    var pun = document.getElementById("challengePunishmentInput");
+    if(pun){
+      pun.value = b.getAttribute("data-punish") || "";
+      pun.classList.remove("flash"); void pun.offsetWidth; pun.classList.add("flash");
+    }
+    toast("Taruhan lucu kepakai: " + (pun ? pun.value : ""));
+  });
   syncPunishment("createPunishmentInput", "createChallengeDays");
   syncPunishment("challengePunishmentInput", "challengeDaysSelect");
 
@@ -2282,9 +2346,10 @@
   ];
   document.getElementById("challengeForm").addEventListener("submit", async function(e){
     e.preventDefault();
-    var name = document.getElementById("challengeNameInput").value.trim().slice(0,60);
+    var name = ""; // v0.32: nama challenge diturunkan dari durasi di server ("Challenge N hari")
     var days = parseInt(document.getElementById("challengeDaysSelect").value, 10) || 0;
     var punishment = days > 0 ? document.getElementById("challengePunishmentInput").value.trim().slice(0,100) : "";
+    if(days > 0 && !punishment){ toast("Taruhan lucu wajib diisi kalau challenge aktif ya."); return; }
     var self = selfMember();
     try{
       if(mode === "synced"){
