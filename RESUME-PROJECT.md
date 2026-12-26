@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.22 | ✅ LIVE — merged via PR #15 (animasi demo baru + icon SVG) |
-| `index.html` v0.23 "Menu Icon + Jadwal Misi" + `worker.js` v0.5.2 | v0.23 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.23 | ✅ LIVE — merged via PR #16 (menu icon + jadwal misi + worker v0.5.2) |
+| `index.html` v0.24 "Logo Brand + Menu Kabar" | v0.24 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -136,17 +136,23 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 5. **Label template lebih hook**: Gas Gerak 15, Fokus 25 Menit, Kamar Sat-Set, Hidrasi Dulu, Detoks Scroll, Jalan Santai, Lari Dulu Yuk, Plank Challenge, Push-up Gas, Nongki Bareng, Jalan Sore, Olahraga Rame-Rame. Teks `data-mission` tidak diubah.
 6. **Stepper Grup–Misi–Hasil**: label langkah 3 "Menu" → "Hasil".
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.23)
+## v0.24 "Logo Brand + Menu Kabar" — yang berubah (3 poin feedback screenshot owner)
+
+- **"PILIH GERAKNYA" dijelaskan & diganti**: itu memang label lama pemilih aktivitas awal di form buat grup yang isinya cuma olahraga. Diganti **"PILIH KEGIATANNYA:"** dan chip-nya diperluas (label hook + nongki/jalan sore/olahraga rame-rame/fokus), sama seperti kartu misi. Atribut `data-move` (teks misi) tidak diubah.
+- **Logo brand, bukan outline generik**: tombol Share WA & Colek WA di iconrow sekarang logo WhatsApp filled hijau (#25D366); tombol story IG/TikTok pakai glyph Instagram gradient (kuning→oranye→pink→ungu).
+- **Menu terakhir diganti nama & dibuka**: stepper "Hasil" → **"Kabar"**. Isinya sebenarnya daftar anggota hari ini (tombol colek per orang ada di sini), rekap challenge, papan skor, aktivitas — sebelumnya semua kartu ketutup jadi fungsinya nggak ketemu. Kartu anggota (`membersCard`) sekarang terbuka duluan (`peekcard open`) saat masuk menu Kabar.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.24)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 6 cek marker v0.23 PASS (badge v0.23, stepper Hasil, label PILIH KEGIATAN, iconrow, tombol FOMO dibuang, input+state jadwal). `node --check` lolos untuk index, worker, server.
-- Harness DOM (Node, tanpa browser): **51/51 PASS** — cek tombol FOMO diganti cek input+tombol jadwal.
+- Server lokal (`node server.js`): `/api/health` OK dan 6 cek marker v0.24 PASS (badge v0.24, logo WA x2, gradient IG, stepper Kabar, membersCard terbuka, label PILIH KEGIATANNYA).
+- Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.23 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit (index + worker v0.5.2). Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.23 di HP asli** (masuk grup): kartu misi cuma satu baris icon (scroll jauh lebih pendek, tanpa tombol FOMO); stepper tertulis Grup–Misi–Hasil; isi tanggal+jam lalu "Jadwalkan misi ini" → chip terjadwal ngitung mundur hari/jam/menit (grup synced ikut tersimpan).
+1. **Merge v0.24 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.24 di HP asli**: form grup labelnya "PILIH KEGIATANNYA"; iconrow pakai logo WA hijau & IG gradient; stepper ketiga tertulis "Kabar" dan langsung kebuka daftar anggotanya (ada tombol Colek per orang).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
