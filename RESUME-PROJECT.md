@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.16 | ✅ LIVE — merged via PR #9 (typewriter dihapus, teks ganti langsung) |
-| `index.html` v0.17 "Countdown + Colek Balik + Story" | v0.17 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.17 | ✅ LIVE — merged via PR #10 (countdown, colek balik, nada eskalasi, story 9:16) |
+| `index.html` v0.18 "Background Gradient Tanpa Teks" | v0.18 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -102,17 +102,22 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Nada WA naik level**: `waTextForMember` kini menulis pesan sesuai jumlah colek hari ini — 0: ajakan standar, 1: santai ("Colek pertama buat X 👋"), 2: nyindir fun ("ini colek kedua nih"), 3+: "COLEK DARURAT" — tetap tanpa kata kasar/vulgar.
 - **Story mingguan 9:16**: `buildStoryCanvas()` menggambar 540×960 (paling rajin, top-5 bar persentase dari `attendanceRows` 7 hari terakhir, baris "masih bolong", tanggal + nama grup). Tombol **Story mingguan 9:16** di kartu misi menampilkan pratinjau + tombol **Unduh story** (PNG).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.17)
+## v0.18 "Background Gradient Tanpa Teks" — yang berubah (feedback v0.17 owner)
+
+- **Teks background dihapus total**: 5 chip kata melayang (bgw1–bgw5) dibuang dari markup, data `bgWords` di keenam scene dibuang, dan sinkronisasi `data-scene`/teks kata di `renderDemoScene` dibuang. Background landing sekarang gradient statis warna brand (orb oranye #FF6B35 kanan atas, hijau lembut kiri bawah, lime #E7F26D tengah) tanpa animasi sama sekali — tidak bergerak, tidak ada teks.
+- Palet dinilai sudah cocok untuk Colekin (cream hangat, oranye = aksi/gas, lime = streak/playful, hijau = WA & status beres, teks ink hijau-hitam) — jadi hanya diterapkan ke gradient, tidak ada perubahan warna UI lain.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.18)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.17 PASS (badge v0.17, chip countdown, tombol colek balik, template eskalasi DARURAT/kedua/pertama, `buildStoryCanvas` + tombol story).
-- Harness DOM (Node, tanpa browser): **46/46 PASS** — 22 cek stage + 14 cek demo/copy + 3 cek fitur baru (countdown, colek balik, story ada di DOM) + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.18 PASS (badge v0.18, teks background hilang, data `bgWords` hilang, gradient statis, fitur v0.17 utuh).
+- Harness DOM (Node, tanpa browser): **46/46 PASS** — 22 cek stage + 14 cek demo/copy (termasuk cek kata background kini kosong) + 3 cek fitur v0.17 + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.17 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.17 di HP asli** (masuk grup): chip countdown jalan tiap detik & berubah hijau setelah check-in; habis check-in muncul tombol "Colek balik ke …"; pesan WA per anggota berubah nada sesuai jumlah colek; tombol Story menampilkan gambar 9:16 + unduhan PNG jalan.
+1. **Merge v0.18 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.18 di HP asli** (tab samaran buat stage 0): background landing sekarang gradient oranye/hijau/lime statis tanpa teks dan tanpa gerakan — tenang, teks di atasnya bersih kebaca.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
