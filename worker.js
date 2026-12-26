@@ -80,6 +80,14 @@ function todayJakarta() {
     day: "2-digit"
   }).format(new Date());
 }
+function jakartaDateStr(ts) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date(ts));
+}
 
 function shiftDate(dateStr, delta) {
   const parts = String(dateStr).split("-").map(Number);
@@ -90,7 +98,7 @@ function shiftDate(dateStr, delta) {
 
 function allowedChallengeDays(v) {
   const n = parseInt(v, 10);
-  return [0, 3, 7, 14, 30].includes(n) ? n : 0;
+  return [0, 1, 3, 7, 14, 30].includes(n) ? n : 0;
 }
 
 function pokeLevelName(count) {
@@ -181,7 +189,7 @@ export default {
     if (pathname.startsWith("/api/")) {
       // v0.29 hemat: health dicek SEBELUM loadDB supaya ping berkala tidak makan jatah KV read.
       if (request.method === "GET" && pathname === "/api/health") {
-        return jsonRes(200, { ok: true, version: "0.5.5" });
+        return jsonRes(200, { ok: true, version: "0.5.6" });
       }
 
       const db = await loadDB(env);
@@ -198,7 +206,7 @@ export default {
         const challengeName = clean(body.challengeName, 60);
         const challengeDays = allowedChallengeDays(body.challengeDays);
         const punishment = clean(body.punishment, 100);
-        if (challengeDays > 0 && !punishment) return fail(400, "Challenge aktif, taruhan lucunya isi dulu ya.");
+        if (challengeDays > 0 && !punishment) return fail(400, "Challenge aktif, taruhan si lelet isi dulu ya.");
         const creator = { id: makeId("m"), name: creatorName, points: 0, streak: 0, bestStreak: 0, totalCheckins: 0, lastDate: null, done: false, pokes: 0, sentPokes: 0, history: [], freezes: 1 };
         const group = {
           code: code,
@@ -265,6 +273,10 @@ export default {
             group.mission = mission;
             if (body.scheduledAt === null) group.scheduledAt = null;
             else if (typeof body.scheduledAt === "number" && isFinite(body.scheduledAt)) group.scheduledAt = body.scheduledAt;
+            if (group.challengeDays === 1 && typeof group.scheduledAt === "number" && isFinite(group.scheduledAt)) {
+              const sd2 = jakartaDateStr(group.scheduledAt);
+              if (sd2 >= todayJakarta()) group.startDate = sd2;
+            }
             addLog(group, "Misi diganti" + (actor ? " sama " + actor : "") + ": " + mission + (group.scheduledAt ? " (dijadwalkan)" : ""));
             await saveDB();
             return jsonRes(200, { state: stateCopy(group) });
@@ -274,13 +286,17 @@ export default {
             const challengeName = clean(body.challengeName, 60);
             const days = allowedChallengeDays(body.challengeDays);
             const punishment = clean(body.punishment, 100);
-            if (days > 0 && !punishment) return fail(400, "Challenge aktif, taruhan lucunya isi dulu ya.");
+            if (days > 0 && !punishment) return fail(400, "Challenge aktif, taruhan si lelet isi dulu ya.");
             const actor = clean(body.actorName, 24);
             const same = group.challengeDays === days && days > 0 && group.challengeName === (challengeName || "Challenge " + days + " hari");
             group.challengeName = days > 0 ? (challengeName || "Challenge " + days + " hari") : "";
             group.challengeDays = days;
             group.punishment = punishment;
             if (!same) group.startDate = todayJakarta();
+            if (days === 1) {
+              const sd = (typeof group.scheduledAt === "number" && isFinite(group.scheduledAt)) ? jakartaDateStr(group.scheduledAt) : "";
+              group.startDate = sd && sd >= todayJakarta() ? sd : todayJakarta();
+            }
             addLog(group, "Challenge disetel" + (actor ? " sama " + actor : "") + ": " + (group.challengeName || "tanpa challenge") + (days ? " · " + days + " hari" : "") + (punishment ? " · taruhan: " + punishment : ""));
             await saveDB();
             return jsonRes(200, { state: stateCopy(group) });
