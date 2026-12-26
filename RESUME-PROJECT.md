@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.14 | ✅ LIVE — merged via PR #7 (feedback owner: susunan kata aneh, spasi typewriter hilang, copy jelek, background mau diganti total) |
-| `index.html` v0.15 "Copy Rapi + Background Baru" | v0.15 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.15 | ✅ LIVE — merged via PR #8 (feedback owner: model ketik di live text ganggu, minta dihilangkan) |
+| `index.html` v0.16 "Teks Langsung Tanpa Ketik" | v0.16 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -91,17 +91,21 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Background diganti total**: orb gradient + ring putar + poke-pulse dimatikan (`display:none`). Penggantinya aliran kata naik seperti notifikasi ping (`bgRise`, 9–12 detik, dari bawah layar ke atas melewati viewport, opacity fade di ujung) — transform-only, tetap ringan, mati di `prefers-reduced-motion`.
 - Yang tidak berubah: font Plus Jakarta Sans, tap-hand + ripple di kartu demo, reveal bawah, rotasi 5 detik, istilah dicolek.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.15)
+## v0.16 "Teks Langsung Tanpa Ketik" — yang berubah (feedback v0.15 owner)
+
+- **Typewriter dihapus total**: `setAnimatedText` + CSS `.word-in`/`.typing`/caret dibuang. Hook/tagline/sub/caption kini diganti langsung lewat `setSwapText` (teks baru ter-set sinkron, lalu fade-lembut/muncul sekali via animasi `swapIn` 0,32s). `prefers-reduced-motion` = teks polos tanpa animasi. Copy, rotasi 5 detik, background aliran kata, font, dan tap-hand tidak berubah.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.16)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.15 PASS (badge v0.15, hook scene 1 baru, teks awal sinkron scene 1, `createTextNode`, keyframes `bgRise`, orb lama hidden, copy lama hilang).
-- Harness DOM (Node, tanpa browser): **43/43 PASS** — 22 cek stage + 14 cek demo/copy (copy baru muter benar, tap-hand ada) + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 4 cek marker v0.16 PASS (badge v0.16, `setSwapText` ada, keyframes `swapIn`, typing hilang total).
+- Harness DOM (Node, tanpa browser): **43/43 PASS** (harness v0.15 dipakai ulang — teks tetap ter-set sinkron sehingga semua cek copy lama tetap hijau).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.15 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.15 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): tidak ada lagi kedipan copy lama di awal; teks ngetik per kata dengan spasi benar & urutan rapi; copy tiap scene nyambung konteksnya; background sekarang aliran kata naik dari bawah ke atas (bukan orb/poke lama).
+1. **Merge v0.16 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.16 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): teks landing langsung tampil utuh tiap ganti scene (fade lembut sekali, tanpa efek ketik/caret); terasa jauh lebih tenang.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
