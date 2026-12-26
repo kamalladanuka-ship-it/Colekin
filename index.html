@@ -50,6 +50,9 @@
   .hint{color:var(--muted);font-size:13px;margin:0 0 12px;font-weight:600}
   .error{color:var(--danger);font-weight:800;font-size:14px;min-height:20px;margin:8px 0 0}
   .code{display:inline-block;align-self:flex-start;font-size:34px;font-weight:900;letter-spacing:.18em;margin:2px 0 8px;background:#14231A;color:#fff;border-radius:16px;padding:10px 12px 10px 18px}
+  .coderow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .coderow .code{margin:2px 0 0}
+  .codeShareBtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px}
   .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
   .bar{height:14px;border:var(--border);border-radius:999px;background:#fff;overflow:hidden;margin:12px 0 6px}
   .bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .35s ease}
@@ -456,7 +459,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.38 · BACKGROUND PER MENU · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.39 · SHARE KODE GRUP · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -569,7 +572,10 @@
     <div class="peekbody">
       <h2 id="groupNameTitle">Grup Colekin</h2>
       <div class="label" style="margin-top:8px">Kode grup</div>
-      <div class="code" id="groupCodeBig">------</div>
+      <div class="coderow">
+        <div class="code" id="groupCodeBig">------</div>
+        <button type="button" class="secondary codeShareBtn" id="shareCodeBtn" aria-label="Share kode grup langsung" title="Share langsung"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+      </div>
       <div class="btnrow group-actions">
         <button type="button" class="secondary" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan">Salin link</button>
         <a class="secondary" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA">Undang via WA</a>
@@ -1259,6 +1265,7 @@
     document.getElementById("groupNameTitle").textContent = st.name || (mode==="local" ? "Demo 1 HP" : "Grup Colekin");
     document.getElementById("groupCodeBig").textContent = mode==="synced" ? (groupCode||"------") : "DEMO";
     document.getElementById("copyInviteBtn").style.display = mode==="synced" ? "" : "none";
+    document.getElementById("shareCodeBtn").style.display = mode==="synced" ? "" : "none";
     var inviteWa = document.getElementById("inviteWaBtn");
     inviteWa.style.display = mode==="synced" ? "" : "none";
     if(mode==="synced"){
@@ -2184,6 +2191,25 @@
       try{ document.execCommand("copy"); toast("Link undangan tersalin. Kode: " + groupCode); }
       catch(err){ toast("Kode grup: " + groupCode); }
       ta.remove();
+    }
+  });
+
+  document.getElementById("shareCodeBtn").addEventListener("click", async function(){
+    if(mode !== "synced" || !groupCode) return;
+    var st = currentState();
+    var gname = (st && st.name) || "Grup Colekin";
+    var link = inviteLink();
+    var text = "Gabung grup Colekin '" + gname + "' pakai kode " + groupCode + ": " + link;
+    if(navigator.share){
+      try{ await navigator.share({title: "Grup Colekin — " + gname, text: text, url: link}); }
+      catch(e){ /* user batal share */ }
+      return;
+    }
+    try{
+      await navigator.clipboard.writeText(text);
+      toast("Link + kode grup tersalin. Tempel & kirim ke temanmu.");
+    }catch(e){
+      toast("Kode grup: " + groupCode);
     }
   });
 

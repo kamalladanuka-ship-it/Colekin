@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.37 | ✅ LIVE — merged via PR #30 (Grup 3 kartu peekcard + copy singkat Gen Z) |
-| `index.html` v0.38 "Background Per Menu" | v0.38 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.38 | ✅ LIVE — merged via PR #31 (background beranimasi per menu) |
+| `index.html` v0.39 "Share Kode Grup" | v0.39 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -248,7 +248,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Background beranimasi per menu** di dalam `.bgfx` yang sudah ada (fixed full-screen): tiga layer `.bglayer` baru — **Grup** (hangat orange/kuning, drift horizontal 14s), **Misi** (lime energik, drift vertikal 9s), **Kabar** (orange+lime+ijo ramai, zoom-drift 11s) — ditampilkan bergantian via selector `main[data-stage="1|2|3"]` yang sudah dirawat `applyStage` (tanpa JS baru), crossfade opacity 0,8s antar-menu. Aturan lama yang menyembunyikan seluruh `.bgfx` di stage 1-3 diganti: blob+ring landing (`<i>`/`<b>`) yang disembunyikan, landing stage 0 tidak berubah. Animasi murni `transform` (tanpa animated blur — aturan hemat lama tetap), layer di-inset negatif agar tepi tak terlihat saat bergerak, opacity turun di dark theme, dan berhenti total di `prefers-reduced-motion`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.38)
+## v0.39 "Share Kode Grup" — yang berubah (feedback owner: kode grup dibikinin tombol share langsung, kecil aja)
+
+- **Tombol Share kecil di sebelah kode grup** (`.codeShareBtn`: pill secondary dengan ikon share SVG + teks "Share", padding 8×14px font 14px) dalam baris flex `.coderow` bersama kotak hitam kode. Tap → Web Share API (`navigator.share`, judul "Grup Colekin — {nama}", teks undangan berisi nama grup + kode + link undangan, url link) membuka share sheet HP; di browser tanpa share API, fallback menyalin teks undangan lengkap + toast. Hanya tampil di mode synced (sama seperti Salin link / Undang via WA) — di demo 1 HP tombol disembunyikan `renderGroupPanel`.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.39)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -258,8 +262,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.38 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.38 di HP asli** (hard-refresh): background menu Grup (hangat) → Misi (lime bergerak) → Kabar (ramai) beranimasi halus dan berganti saat pindah menu; landing tetap seperti semula.
+1. **Merge v0.39 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.39 di HP asli** (hard-refresh): di samping kode grup ada tombol Share kecil; tap membuka share sheet HP berisi link + kode (fallback: teks tersalin).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
