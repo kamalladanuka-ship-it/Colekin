@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.17 | ✅ LIVE — merged via PR #10 (countdown, colek balik, nada eskalasi, story 9:16) |
-| `index.html` v0.18 "Background Gradient Tanpa Teks" | v0.18 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.18 | ✅ LIVE — merged via PR #11 (background teks dihapus, gradient statis) |
+| `index.html` v0.19 "Gradient Dinamis Pelan" | v0.19 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -107,17 +107,21 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Teks background dihapus total**: 5 chip kata melayang (bgw1–bgw5) dibuang dari markup, data `bgWords` di keenam scene dibuang, dan sinkronisasi `data-scene`/teks kata di `renderDemoScene` dibuang. Background landing sekarang gradient statis warna brand (orb oranye #FF6B35 kanan atas, hijau lembut kiri bawah, lime #E7F26D tengah) tanpa animasi sama sekali — tidak bergerak, tidak ada teks.
 - Palet dinilai sudah cocok untuk Colekin (cream hangat, oranye = aksi/gas, lime = streak/playful, hijau = WA & status beres, teks ink hijau-hitam) — jadi hanya diterapkan ke gradient, tidak ada perubahan warna UI lain.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.18)
+## v0.19 "Gradient Dinamis Pelan" — yang berubah (feedback v0.18 owner)
+
+- Gradient statis v0.18 dibuat bergerak sangat lambat: ketiga blob brand (oranye/hijau lembut/lime) drift 20/24/30 detik bolak-balik (`bgDrift1/2/3`, transform-only). Tetap tanpa teks, tanpa filter blur — hidup tapi tenang. `prefers-reduced-motion` mematikan drift.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.19)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.18 PASS (badge v0.18, teks background hilang, data `bgWords` hilang, gradient statis, fitur v0.17 utuh).
-- Harness DOM (Node, tanpa browser): **46/46 PASS** — 22 cek stage + 14 cek demo/copy (termasuk cek kata background kini kosong) + 3 cek fitur v0.17 + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 4 cek marker v0.19 PASS (badge v0.19, drift 24/30/20s, tanpa teks/`bgWords`, gradient brand).
+- Harness DOM (Node, tanpa browser): **46/46 PASS** (harness v0.18 dipakai ulang — perubahan hanya CSS/badge).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.18 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.18 di HP asli** (tab samaran buat stage 0): background landing sekarang gradient oranye/hijau/lime statis tanpa teks dan tanpa gerakan — tenang, teks di atasnya bersih kebaca.
+1. **Merge v0.19 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.19 di HP asli** (tab samaran buat stage 0): gradient brand bergerak pelan sekali (drift 20–30 detik) — terasa hidup tapi tidak ganggu; tetap tanpa teks di background.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

@@ -385,6 +385,12 @@
   .bgfx i:nth-child(1){background:radial-gradient(circle at 32% 32%,#FF6B35,transparent 65%)}
   .bgfx i:nth-child(2){background:radial-gradient(circle at 40% 40%,#8CE99A,transparent 65%)}
   .bgfx i:nth-child(3){background:radial-gradient(circle at 40% 40%,#E7F26D,transparent 65%)}
+
+  /* v0.19 gradient dinamis pelan: blob brand drift sangat lambat, transform-only */
+  .bgfx i:nth-child(1){animation:bgDrift1 24s ease-in-out infinite alternate}
+  .bgfx i:nth-child(2){animation:bgDrift2 30s ease-in-out infinite alternate}
+  .bgfx i:nth-child(3){animation:bgDrift3 20s ease-in-out infinite alternate}
+  @media (prefers-reduced-motion: reduce){.bgfx i{animation:none}}
 </style>
 </head>
 <body>
@@ -400,7 +406,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.18 · BACKGROUND GRADIENT TANPA TEKS · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.19 · GRADIENT DINAMIS PELAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
