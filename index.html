@@ -507,7 +507,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.50 · BG DINAMIS KELIHATAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.51 · SUSUNAN RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -620,6 +620,10 @@
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Grup aktif</span><span class="peekteaser">Kode buat narik teman masuk</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
       <h2 id="groupNameTitle">Grup Colekin</h2>
+      <label class="identityLabel">Saya di HP ini
+        <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
+      </label>
+      <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau nyamar jadi dia di HP ini. (Mode prototipe.)</p>
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="coderow">
         <div class="code" id="groupCodeBig">------</div>
@@ -630,10 +634,6 @@
         <a class="secondary" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA">Undang via WA</a>
         <button type="button" class="secondary" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup">Keluar grup</button>
       </div>
-      <label class="identityLabel">Saya di HP ini
-        <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
-      </label>
-      <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau nyamar jadi dia di HP ini. (Mode prototipe.)</p>
       <p class="hint" id="syncStatus" style="margin-bottom:0">Sync aktif — perubahan teman muncul otomatis tiap beberapa detik.</p>
       <p class="error" id="groupErrorActive" role="alert"></p>
     </div>
@@ -706,15 +706,15 @@
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Streak berakhir dalam …</div>
     <div class="teamflame" id="teamFlame" data-heat="0" role="status"><svg class="flameicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span></div>
     <div class="streakcd sched" id="schedLine" role="status" hidden></div>
+    <div class="challenge" id="challengeBanner" hidden></div>
+    <div class="punishment" id="punishmentLine" hidden></div>
+    <div class="spotlight" id="spotlightLine" hidden></div>
+    <div class="duel" id="duelBanner" hidden></div>
     <div class="pokeRemind" id="pokeRemind" hidden>
       <span id="pokeRemindText">Kamu udah dicolek — gas beresin sekarang!</span>
     </div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
-    <div class="challenge" id="challengeBanner" hidden></div>
-    <div class="punishment" id="punishmentLine" hidden></div>
-    <div class="spotlight" id="spotlightLine" hidden></div>
-    <div class="duel" id="duelBanner" hidden></div>
     <div class="tmpllabel">PILIH KEGIATAN:</div>
     <form class="row" id="missionForm">
       <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
