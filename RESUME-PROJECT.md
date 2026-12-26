@@ -8,10 +8,10 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.3 | ✅ LIVE — merged via PR #22 (health sebelum loadDB) · v0.5.4 di v0.29→v0.30 (guard colek diri + validasi taruhan) |
-| `index.html` di `main` (live) | v0.30 | ✅ LIVE — merged via PR #23 (9 poin feedback: form dipangkas, WA tunggal, story ke Kabar, anti colek diri) |
-| `index.html` v0.31 "Aturan Main Jelas, Misi Rapi" | v0.31 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
-| `server.js` (mirror lokal Node) | v0.5.4 | ✅ Selaras worker untuk tes lokal `node server.js` |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
+| `index.html` di `main` (live) | v0.31 | ✅ LIVE — merged via PR #24 (aturan main tiap menu + tata letak Misi disusun ulang) |
+| `index.html` v0.32 + `worker.js` v0.5.5 "Jarak Presisi, Challenge Rapi" | v0.32 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
 ## v0.7 "Alur Gas" (onboarding bertahap) — yang berubah
@@ -202,18 +202,28 @@ Versi: badge v0.30, worker/server health **0.5.4**.
 - **Grup aktif lebih presisi**: tombol aksi ikon kriptik (copy/voice/leave) diganti tombol berlabel teks "Salin link" / "Undang via WA" / "Keluar grup" (id & handler sama). Tombol hero "Buat grup challenge / Punya kode?" sekarang hanya tampil di stage Grup saat BELUM punya grup (konsisten di `applyStage` + `renderGroupPanel`) — tidak lagi muncul di atas grup aktif.
 - Worker/server tidak berubah dari v0.5.4.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.31)
+## v0.32 "Jarak Presisi, Challenge Rapi" — yang berubah (screenshot owner 04:05–04:06)
+
+- **Editor challenge di Grup Aktif diseragamkan**: field nama teks + dropdown "Challenge 7 hari" yang dobel (penyebab pilihan kerasa ilang) diganti **chip durasi** (3/7/14/30/Tanpa) + hidden `#challengeDaysSelect` (logika lama tetap jalan) + chip saran taruhan Gen Z yang sama. Nama challenge sekarang diturunkan server dari durasi ("Challenge N hari"). Submit & API mewajibkan taruhan saat challenge aktif (400 di worker/server).
+- **Presisi jarak (satu ritme)**: kartu Misi jadi flex column `gap:14px` dengan semua margin anak dinolkan — tidak ada lagi jarak dobel dari margin per-elemen + garis putus-putus pemisah label (`#missionCard .tmpllabel` border-top dihapus). Margin chips di form grup/editor diseragamkan 0 (gap grid yang atur). Tombol "Segarkan kabar" diperbaiki jadi kecil rata kanan (sebelumnya `.ghost` width:100% membuatnya selebar layar).
+- **Logo WA monokrom** di tombol Kirim via WA (`color:currentColor`) — tidak hijau belang lagi.
+- **Banner challenge presisi tanggal**: sekarang "Challenge 7 hari • Hari 1 dari 7 • mulai 27 Des" — 7 hari adalah durasi challenge dihitung dari `startDate` (tanggal challenge dibuat/disimpan; ganti durasi me-reset startDate ke hari ini), beda urusan dengan countdown streak harian. (Di screenshot owner: grupnya memang baru dibuat hari ini dari template, jadi Hari 1.)
+- **Spotlight tidak menunjuk diri sendiri**: "Paling butuh dicolek: pudin (3× Panik)" di grup solo sekarang hilang (kandidat disaring `id !== myId`; kalau cuma diri sendiri yang belum beres, sorotan disembunyikan).
+
+Versi: badge v0.32, worker/server health **0.5.5**.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.32)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
-- Server lokal (`node server.js`): smoke halaman v0.31 7/7 PASS. Smoke fungsional API (v0.30, worker tak berubah) 5/5 PASS: create challenge tanpa taruhan → 400; tanpa taruhan+tanpa challenge → lolos; dengan taruhan → OK; self-poke → 400; Budi colek Raka → 200 (pokes=1). Smoke halaman 7/7 PASS. Cek statis v0.30 12/12 PASS. (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
+- Server lokal (`node server.js`): health `0.5.5`; smoke fungsional challenge 3/3 PASS (tanpa taruhan 400, dengan taruhan nama otomatis "Challenge 14 hari" + startDate hari ini); smoke halaman 6/6 PASS. Cek statis v0.32 15/15 PASS. Smoke fungsional API (v0.30) 5/5 PASS: create challenge tanpa taruhan → 400; tanpa taruhan+tanpa challenge → lolos; dengan taruhan → OK; self-poke → 400; Budi colek Raka → 200 (pokes=1). Smoke halaman 7/7 PASS. Cek statis v0.30 12/12 PASS. (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
 - Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.31 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.31 di HP asli** (hard-refresh): strip aturan main berganti teks di tiap menu (Grup/Misi/Kabar); stepper bersih tanpa tag; kartu Misi: field misi di atas chip, cluster Ingetin Temen paling bawah, Segarkan kecil; grup aktif pakai tombol berlabel; hero Buat/Gabung hilang saat sudah punya grup.
+1. **Merge v0.32 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit (worker v0.5.5 ikut). Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.32 di HP asli** (hard-refresh): editor Challenge & taruhan pakai chip durasi + saran taruhan; jarak kartu Misi satu ritme tanpa garis dobel; logo WA hitam-putih; banner challenge ada tanggal mulai; sorotan tidak menunjuk diri sendiri.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

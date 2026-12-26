@@ -214,7 +214,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname.startsWith("/api/")) {
     if (req.method === "GET" && pathname === "/api/health") {
-      return sendJSON(res, 200, { ok: true, version: "0.5.4" });
+      return sendJSON(res, 200, { ok: true, version: "0.5.5" });
     }
 
     if (req.method === "POST" && parts.length === 2 && parts[1] === "groups") {
@@ -302,6 +302,7 @@ const server = http.createServer((req, res) => {
             const challengeName = clean(body.challengeName, 60);
             const days = allowedChallengeDays(body.challengeDays);
             const punishment = clean(body.punishment, 100);
+            if (days > 0 && !punishment) return fail(res, 400, "Challenge aktif, taruhan lucunya isi dulu ya.");
             const actor = clean(body.actorName, 24);
             const same = group.challengeDays === days && days > 0 && group.challengeName === (challengeName || "Challenge " + days + " hari");
             group.challengeName = days > 0 ? (challengeName || "Challenge " + days + " hari") : "";
