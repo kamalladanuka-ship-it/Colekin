@@ -49,7 +49,7 @@
   h3{font-size:16px;margin:0 0 10px}
   .hint{color:var(--muted);font-size:13px;margin:0 0 12px;font-weight:600}
   .error{color:var(--danger);font-weight:800;font-size:14px;min-height:20px;margin:8px 0 0}
-  .code{font-size:34px;font-weight:900;letter-spacing:.18em;margin:2px 0 8px}
+  .code{font-size:34px;font-weight:900;letter-spacing:.18em;margin:2px 0 8px;background:#14231A;color:#fff;border-radius:16px;padding:14px 12px;text-align:center}
   .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
   .bar{height:14px;border:var(--border);border-radius:999px;background:#fff;overflow:hidden;margin:12px 0 6px}
   .bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .35s ease}
@@ -425,7 +425,7 @@
   /* v0.32 presisi jarak: satu ritme gap, tanpa pemisah dobel */
   #missionCard.open .peekbody{display:flex;flex-direction:column;gap:14px}
   #missionCard .peekbody>*{margin-top:0!important;margin-bottom:0!important}
-  #missionCard .tmpllabel{border-top:none;padding-top:0}
+  #missionCard .tmpllabel{border-top:2px dashed #14231A26;padding-top:14px}
   #createForm .chips,#challengeForm .chips{margin:0}
   #createForm .tmpllabel,#challengeForm .tmpllabel{margin-top:6px}
   .sendbtn .wa-logo{color:currentColor}
@@ -445,7 +445,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.32 · JARAK PRESISI · CHALLENGE RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.33 · PEMISAH SERAGAM · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -784,12 +784,24 @@
     var stageRules = document.getElementById("stageRules");
     if(stageRules){
       var rulesText = {
-        1: "Aturan Grup — bikin grupmu, pilih namamu di HP ini, atur challenge & taruhan, lalu kirim kode/link ke gengmu. Satu HP, satu grup aktif.",
-        2: "Aturan Misi — satu misi sehari buat semua anggota. Beres = check-in. Belum beres kelihatan dan bisa dicolek. Streak bisa putus kalau bolong.",
-        3: "Aturan Kabar — semua hasil terbuka buat grup: rekap challenge, daftar anggota, papan skor, aktivitas. Yang rajin naik, yang bolos kena sorot."
+        1: "Aturan Grup — gas bikin gengmu sendiri: tentuin namamu, atur challenge + taruhan lucu, terus lempar link-nya ke grup chat. Temenmu tinggal klik, langsung masuk. No install, no ribet.",
+        2: "Aturan Misi — satu hari, satu misi, jalan bareng semua. Beres? Check-in, streak aman. Belum beres? Kelihatan di depan semua orang — siap-siap dicolek. Bolong sehari, nyeselnya seminggu.",
+        3: "Aturan Kabar — semua orang ketahuan di sini: yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet. Mau namamu di atas? Gas, jangan bolong."
       };
       stageRules.hidden = !(stage >= 1 && stage <= 3);
       if(rulesText[stage]) stageRules.textContent = rulesText[stage];
+      // v0.33: strip aturan nempel di atas isi kartu menunya (Kabar: di atas Rekap; fallback ke Anggota kalau rekap sembunyi).
+      try{
+        var target = null;
+        if(stage === 1) target = groupCard;
+        else if(stage === 2 && missionCard) target = missionCard.querySelector(".peekbody");
+        else if(stage === 3){
+          var rcEl = document.getElementById("recapCard");
+          var mcEl = document.getElementById("membersCard");
+          target = (rcEl && st && st.challengeDays) ? rcEl.querySelector(".peekbody") : (mcEl ? mcEl.querySelector(".peekbody") : rcEl);
+        }
+        if(target && target.insertBefore && stageRules.parentNode !== target) target.insertBefore(stageRules, target.firstChild);
+      }catch(e){}
     }
     if(heroCta) heroCta.hidden = !(stage === 1 && !hasGroup);
     if(groupCard) groupCard.hidden = stage !== 1;
