@@ -507,7 +507,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.52 · CONTOH VS FORM ASLI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.53 · CONTOH VS FORM ASLI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -646,7 +646,7 @@
   <section class="card peekcard" id="challengeCard" aria-label="Challenge dan taruhan" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser">Yang bolos siap-siap traktir</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-        <p class="hint">Pilih durasinya, tentuin taruhan buat yang paling lelet. Yang bolos siap-siap jadi sorotan pas rekap keluar.</p>
+        <p class="hint">Ini buat ngubah aja — durasi & taruhan di bawah udah keisi dari pas kamu bikin grup. Ganti cuma kalau mau revisi ya.</p>
         <form class="stack" id="challengeForm">
           <input type="hidden" id="challengeDaysSelect" value="7">
           <div class="tmpllabel">DURASI CHALLENGE:</div>
@@ -672,7 +672,7 @@
             <button type="button" class="chip epunishchip" data-punish="yang kalah push-up 100x di depan grup">Push-up 100x</button>
             <button type="button" class="chip epunishchip" data-punish="yang nggak check-in kirim foto muka bangun tidur">Foto Bangun Tidur</button>
           </div>
-          <button class="secondary" type="submit">Simpan challenge</button>
+          <button class="secondary" type="submit">Simpan perubahan</button>
         </form>
     </div>
   </section>
@@ -720,6 +720,7 @@
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
     <div class="tmpllabel">PILIH KEGIATAN:</div>
+    <p class="hint" style="margin:2px 0 0">Misi di atas udah kepakai dari pas bikin grup. Ganti di sini cuma kalau mau ganti misi hari ini.</p>
     <form class="row" id="missionForm">
       <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
       <button class="primary" type="submit">Pakai</button>
@@ -1932,6 +1933,8 @@
   function render(){
     var st = currentState();
     document.getElementById("missionTitle").textContent = st.mission || "Belum ada misi";
+    var missionInp = document.getElementById("missionInput");
+    if(missionInp && document.activeElement !== missionInp) missionInp.value = st.mission || "";
     var total = st.members.length || 1;
     var doneCount = st.members.filter(function(m){return m.done;}).length;
     var pct = st.members.length ? Math.round((doneCount/total)*100) : 0;
