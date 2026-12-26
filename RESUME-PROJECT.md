@@ -65,7 +65,7 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 
 ## v0.12 "Hook Baru + Blur Landing" — yang berubah (feedback screenshot landing v0.11 owner)
 
-- **Hook ditajamkan**: copy keenam scene ditulis ulang bergaya pancingan/FOMO ("Satu tap check-in, streak langsung nyala.", "Bolos sekali, nama lo terpajang.", "Yang lain streak 7 hari. Lo baru wacana.", "Kalah duel, traktir. Berani nolak?" — istilah tetap **dicolek**). Bukan lagi sekadar deskripsi fitur.
+- **Hook ditajamkan**: copy keenam scene ditulis ulang bergaya pancingan/FOMO ("Temen lo udah beres misinya. Lo masih rebahan?", "Bolos sekali, nama lo terpajang.", "Yang lain streak 7 hari. Lo baru wacana.", "Kalah duel, traktir. Berani nolak?" — istilah tetap **dicolek**). Bukan lagi sekadar deskripsi fitur.
 - **Background blur**: orb `.bgfx` kini `filter: blur(55px)` dengan animasi morph (border-radius + rotasi berubah, `bgBlobA/B/C`); kartu landing jadi glass (`color-mix` 88% + `backdrop-filter: blur(16px) saturate`). Orb utama berganti tint mengikuti scene aktif via `data-scene` di `#bgfx`.
 - **Animasi sesuai tema scene**: kata melayang kini unik per scene — `renderDemoScene` mengganti teks `#bgw1`–`#bgw5` dari `bgWords` tiap scene, dengan gaya gerak berbeda per posisi (bounce untuk check-in, flame untuk streak, shake untuk dicolek, wiggle untuk nongki, trophy untuk papan skor). Badge "Dicolek" di kartu demo ikut shake pelan. Semua tetap mati untuk `prefers-reduced-motion`.
 - Terminologi: commit `7c5f920` menyeragamkan "colok/dicolok/dicoel" → "colek/dicolek" di seluruh app (masih di PR #5 yang sama, sebelum merge).
