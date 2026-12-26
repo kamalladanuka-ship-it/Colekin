@@ -234,6 +234,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## v0.36 "Grup Dibagi Tiga" — yang berubah (feedback owner: isi Grup jadi 3 bagian berbeda, tetap satu menu yang nyambung)
 
 - **Heading ketiga bagian digedein**: "Grup Aktif" jadi 20px tegas (`.secTitle`, warna ink) dan judul summary Challenge & taruhan / Duel antar grup 20px — level judul ketiganya sama; label kecil "Kode grup" tetap kecil sebagai sublabel.
+- **Deskripsi singkat di bawah judul bagian**: Challenge & taruhan ("Pilih durasi challenge-nya dan tentuin taruhan lucu buat yang bolos. Taruhan tampil di kartu Misi dan jadi bahan sorotan pas rekap keluar.") dan Duel antar grup ("Tantang grup lain pakai kode grup mereka. Dua grup jalanin challenge bareng — yang streak-nya putus duluan, kalah.").
 - **Tiga kotak bagian** (`.groupsecbox`: border 2px, radius 18px, padding 14px, latar soft) di dalam Grup Aktif: **(1) Grup Aktif** (label grup, nama, kode hitam, tombol Salin/Uundang/Keluar, identitas + hint) dibungkus `<div class="groupsecbox">` baru; **(2) Challenge & taruhan** dan **(3) Duel antar grup** — details yang ada diberi class yang sama sehingga jadi kotak utuh (border solid menggantikan garis putus atas bawaan details, judul summary 16px). Masih satu menu/kartu Grup yang nyambung lewat gap flex 12px antar kotak; isi tiap kotak flex column gap 10px margin dinolkan agar presisi seragam. Perilaku buka/tutup details & semua handler tidak berubah.
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.36)
