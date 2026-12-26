@@ -1,0 +1,12 @@
+name = "colekin"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "COLEKIN_DB"
+# id sengaja dikosongkan: Wrangler akan membuat KV namespace otomatis saat deploy.
+# Kalau deploy gagal soal KV, buat manual di dashboard lalu isi id-nya di sini.
