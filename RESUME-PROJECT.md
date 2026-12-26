@@ -9,7 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.42 | ✅ LIVE — merged via PR #35 (tanda 7 hari glyph polos + layout presisi + pengingat colek) |
+| `index.html` di `main` (live) | v0.43 | ✅ LIVE — merged via PR #36 (tombol absen & colek jelas) |
+| `index.html` v0.44 "Misi Lebih Bersih" | v0.44 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -287,7 +288,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Tombol absen & colek dibuat ketemu** (feedback owner: "tombol buat ngingetin colek dan absensi dimana?"): penyebabnya check-in cuma ada di kartu Misi, sedangkan di Kabar baris "saya" cuma tombol mati "Diri Sendiri". Kini baris saya sendiri di kartu "Siapa aja hari ini?" punya tombol **Check-in** aktif (gaya ink `.selfBtn`, handler `data-absen` → `toggleMember`) yang berubah jadi "Udah beres" nonaktif setelah check-in; teks petunjuk kartu diperbarui menjelaskan tombol oranye = colek, Check-in di baris sendiri, dan tap avatar = ganti identitas. Peta tombol: absensi/check-in = Misi (tombol besar) + Kabar baris saya; colek orang = tombol Colek/WA per anggota di Kabar + seksi ING...TEMEN di Misi; colek balik = di Misi setelah saya beres.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.43)
+- **Tombol WA + DM/Sosmed di kartu Misi dihilangkan** (keputusan owner: dobel fungsi): seksi "ING...TEMEN" di bawah kartu Misi dibuang total — tombol "Kirim via WA" (`#shareWaBtn`, WA massal pakai `pokeAllText`) dan "DM / Sosmed" (`#shareSocialBtn`, Web Share API) beserta handler & baris pengisi href-nya dicabut bersih (fungsi `pokeAllText`/`progressText` dibiarkan, tidak dipakai jalur ini lagi). Jalur ngingetin yang tersisa: tombol Colek + WA per anggota di Kabar, tombol Share/salin kode di kartu Grup Aktif, "Colek balik" di Misi, dan salin link misi (`#copyMissionLinkBtn`, tetap ada).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.44)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -297,8 +300,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.43 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.43 di HP asli** (hard-refresh): di Kabar > "Siapa aja hari ini?", baris kamu sendiri sekarang ada tombol Check-in aktif (bukan "Diri Sendiri" mati lagi); tombol Colek oranye per anggota tetap seperti semula.
+1. **Merge v0.44 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.44 di HP asli** (hard-refresh): kartu Misi sudah tidak punya tombol WA/DM-Sosmed di bawah seksi jadwal — halaman Misi berakhir di pilihan jadwal; ngingetin orang lewat tombol Colek/WA per anggota di Kabar.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

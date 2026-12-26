@@ -471,7 +471,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.43 · ABSEN & COLEK JELAS · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.44 · MISI LEBIH BERSIH · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -704,11 +704,6 @@
       <button type="button" class="chip" data-when="today17">Nanti Jam 17:00</button>
       <button type="button" class="chip" data-when="tomorrow10">Besok 10:00</button>
       <button type="button" class="chip" data-when="tomorrow17">Besok 17:00</button>
-    </div>
-    <div class="tmpllabel" style="margin-top:14px">INGETIN TEMEN:</div>
-    <div class="sendrow" style="margin-top:2px">
-      <a class="secondary sendbtn" id="shareWaBtn" href="#" target="_blank" rel="noopener"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Kirim via WA</span></a>
-      <button type="button" class="secondary sendbtn" id="shareSocialBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>DM / Sosmed</span></button>
     </div>
     <button type="button" class="secondary wide" id="copyMissionLinkBtn" style="margin-top:8px">Salin link grup buat ngingetin</button>
     <div style="display:flex;justify-content:flex-end;margin-top:2px"><button type="button" class="ghost" id="refreshStateBtn">Segarkan kabar</button></div>
@@ -1815,7 +1810,6 @@
     var puEl = document.getElementById("punishmentLine");
     puEl.hidden = !st.punishment;
     if(st.punishment) puEl.textContent = "Taruhan grup: " + st.punishment;
-    document.getElementById("shareWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(pendingMembers(st).length ? pokeAllText(st) : progressText());
     var spotEl = document.getElementById("spotlightLine");
     var spot = spotlightText(st);
     spotEl.hidden = !spot;
@@ -2566,18 +2560,6 @@
   document.getElementById("pokeBackBtn").addEventListener("click", function(){
   var id = this.getAttribute("data-target");
   if(id) poke(id);
-});
-document.getElementById("shareSocialBtn").addEventListener("click", async function(){
-  var text = progressText();
-  var link = inviteLink();
-  if(navigator.share){
-    try{ await navigator.share({title:"Colekin", text:text, url:link || location.href}); }catch(e){}
-    return;
-  }
-  try{
-    await navigator.clipboard.writeText(text + (link ? "\n" + link : ""));
-    toast("Teks tersalin. Tempel ke DM IG/TikTok/X/Threads ya.");
-  }catch(e){ toast("Browser ini nggak dukung share langsung. Pakai tombol Salin link di bawah ya."); }
 });
 document.getElementById("copyMissionLinkBtn").addEventListener("click", async function(){
   var link = inviteLink();
