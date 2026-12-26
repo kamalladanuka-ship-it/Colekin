@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.15 | ✅ LIVE — merged via PR #8 (feedback owner: model ketik di live text ganggu, minta dihilangkan) |
-| `index.html` v0.16 "Teks Langsung Tanpa Ketik" | v0.16 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.16 | ✅ LIVE — merged via PR #9 (typewriter dihapus, teks ganti langsung) |
+| `index.html` v0.17 "Countdown + Colek Balik + Story" | v0.17 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -95,17 +95,24 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 
 - **Typewriter dihapus total**: `setAnimatedText` + CSS `.word-in`/`.typing`/caret dibuang. Hook/tagline/sub/caption kini diganti langsung lewat `setSwapText` (teks baru ter-set sinkron, lalu fade-lembut/muncul sekali via animasi `swapIn` 0,32s). `prefers-reduced-motion` = teks polos tanpa animasi. Copy, rotasi 5 detik, background aliran kata, font, dan tap-hand tidak berubah.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.16)
+## v0.17 "Countdown + Colek Balik + Story" — yang berubah (4 saran owner digas semua)
+
+- **Countdown streak**: chip `#streakCd` di kartu misi menghitung mundur ke 23:59:59 tiap detik (`updateStreakCd` + `setInterval` 1s). Teks berubah jadi "hari ini aman ✓" (chip hijau) begitu saya sudah check-in hari ini.
+- **Colek balik**: tombol `#pokeBackBtn` muncul setelah saya selesai check-in, menunjuk anggota yang belum beres dengan jumlah colek terbanyak. Tap = buka WA (pesan per anggota) + increment colek seperti tombol Colek biasa.
+- **Nada WA naik level**: `waTextForMember` kini menulis pesan sesuai jumlah colek hari ini — 0: ajakan standar, 1: santai ("Colek pertama buat X 👋"), 2: nyindir fun ("ini colek kedua nih"), 3+: "COLEK DARURAT" — tetap tanpa kata kasar/vulgar.
+- **Story mingguan 9:16**: `buildStoryCanvas()` menggambar 540×960 (paling rajin, top-5 bar persentase dari `attendanceRows` 7 hari terakhir, baris "masih bolong", tanggal + nama grup). Tombol **Story mingguan 9:16** di kartu misi menampilkan pratinjau + tombol **Unduh story** (PNG).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.17)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 4 cek marker v0.16 PASS (badge v0.16, `setSwapText` ada, keyframes `swapIn`, typing hilang total).
-- Harness DOM (Node, tanpa browser): **43/43 PASS** (harness v0.15 dipakai ulang — teks tetap ter-set sinkron sehingga semua cek copy lama tetap hijau).
+- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.17 PASS (badge v0.17, chip countdown, tombol colek balik, template eskalasi DARURAT/kedua/pertama, `buildStoryCanvas` + tombol story).
+- Harness DOM (Node, tanpa browser): **46/46 PASS** — 22 cek stage + 14 cek demo/copy + 3 cek fitur baru (countdown, colek balik, story ada di DOM) + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.16 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.16 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): teks landing langsung tampil utuh tiap ganti scene (fade lembut sekali, tanpa efek ketik/caret); terasa jauh lebih tenang.
+1. **Merge v0.17 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.17 di HP asli** (masuk grup): chip countdown jalan tiap detik & berubah hijau setelah check-in; habis check-in muncul tombol "Colek balik ke …"; pesan WA per anggota berubah nada sesuai jumlah colek; tombol Story menampilkan gambar 9:16 + unduhan PNG jalan.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
