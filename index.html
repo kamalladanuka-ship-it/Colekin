@@ -152,6 +152,8 @@
   }
   .challenge b{color:var(--lime)}
   .punishment{font-size:13px;font-weight:800;color:var(--orange);margin-top:8px}
+  .pokeRemind{border:2px solid var(--ink);background:#FFE8D6;border-radius:16px;padding:10px 12px;font-weight:800;font-size:14px;color:#14231A;box-shadow:3px 3px 0 var(--ink)}
+  :root[data-theme="dark"] .pokeRemind{background:#3A2A1A;color:#FFE8D6}
   .pill{
     display:inline-block;margin:4px 4px 0 0;font-size:11px;font-weight:900;letter-spacing:.02em;
     border:2px solid var(--ink);border-radius:999px;padding:2px 8px;background:#fff;
@@ -666,6 +668,9 @@
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Streak berakhir dalam …</div>
     <div class="streakcd sched" id="schedLine" role="status" hidden></div>
+    <div class="pokeRemind" id="pokeRemind" hidden>
+      <span id="pokeRemindText">Kamu udah dicolek — gas beresin sekarang!</span>
+    </div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
     <div class="challenge" id="challengeBanner" hidden></div>
@@ -1830,6 +1835,16 @@
           ? ("Batalin check-in saya (" + self.name + ")")
           : (isLateCritical() ? ("KRITIS: check-in buat " + self.name + " sekarang") : ("Check-in buat " + self.name));
         selfBtn.classList.toggle("pulse", personalLink && !self.done);
+      }
+    }
+
+    var pokeRemind = document.getElementById("pokeRemind");
+    if(pokeRemind){
+      var kenaColek = self && !self.done && (self.pokes||0) > 0;
+      pokeRemind.hidden = !kenaColek;
+      if(kenaColek){
+        document.getElementById("pokeRemindText").textContent =
+          "Kamu udah dicolek " + self.pokes + "x (" + pokeLevelName(self.pokes) + ") — ada yang nungguin kamu beres. Gas sekarang!";
       }
     }
 

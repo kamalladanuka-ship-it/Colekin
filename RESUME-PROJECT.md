@@ -282,6 +282,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Presisi layout kartu anggota "Siapa aja hari ini?"** (feedback owner: rapihin sepresisi mungkin): baris anggota sekarang rata atas (avatar 46px sejajar nama, bukan ngambang tengah), kolom nama flex vertikal gap 3px seragam, pill status + badge dibungkus baris flex `.badges` anti-wrap (status tidak wrap di tengah kata lagi), kolom aksi `.memberActions` 104px dengan tombol selebar kolom & tinggi minimum sama (Colek/WA/Beresh/Diri Sendiri sejajar rapi menggantikan inline-style lama), dan label riwayat jadi baris sendiri di bawah glyph (bukan nyelip melipat di sampingnya) — semua hook JS (`data-poke`, `data-identity`, `data-row`) tidak berubah.
 
+- **Core "saling ngingetin" ditonjolkan lagi dari sisi penerima** (feedback owner: fitur colek/ngingetin terasa nggak ditonjolin): kartu Misi kini punya bar pengingat `.pokeRemind` oranye di atas tombol check-in — muncul otomatis saat "saya" sudah kena colek hari ini dan belum beres, teksnya menyebut jumlah colek + levelnya ("Kamu udah dicolek 3x (Panik) — ada yang nungguin kamu beres. Gas sekarang!"). Sisi pengirim tidak berubah (tombol Colek per anggota di Kabar, seksi ING...TEMEN + "Colek balik" di Misi, hook landing sudah ada dari dulu).
+
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.42)
 
 - `node --check` script di `index.html` → OK.
