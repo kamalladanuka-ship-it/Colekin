@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.48 | ✅ LIVE — merged via PR #41 (background playful bubble/star) |
-| `index.html` v0.49 "BG Dinamis" | v0.49 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.49 | ✅ LIVE — merged via PR #42 (background dinamis bubble/star/dot) |
+| `index.html` v0.50 "BG Kelihatan" | v0.50 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -295,8 +295,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Pratinjau story mingguan bisa ditutup** (feedback owner: gambar story di Rekap kalau sudah diklik keluar terus nggak mau hilang): tombol ikon gambar story sekarang **toggle** — tap saat pratinjau tampil menyembunyikan pratinjau + tombol unduh story (dengan `aria-expanded`), tap lagi buat nampilin (canvas dibangun ulang seperti sebelumnya). Pratinjau juga otomatis sembunyi saat pindah menu dari Kabar (`applyStage` stage≠3) dan saat kartu Rekap Challenge ditutup (handler peekhead). Sekalian (feedback owner) logo WA bentuknya dipertahankan persis — padding anti-kepotong tetap — tapi warnanya diganti dari hijau `#25D366` jadi hitam ink Colekin (`var(--ink)`) di tombol WA Misi & Rekap.
 - **Background animasi dibuat kerasa playful lagi** (feedback owner: "background animasinya mana dah? kurang playful"): versi elegan v0.45 terlalu halus (±1,6% 16–20s) sampai nyaris nggak kelihatan. Sekarang tetap **3 gerak simpel & palet terkunci**, tapi jarak geser ±3%, ritme lebih hidup (Grup slideX 14s, Misi slideY 11s, Kabar breathe scale 1→1,05 12s) dan intensitas gradien dinaikkan supaya geraknya kebaca di celah antar-kartu/tepian layar. Transform-only + crossfade + reduced-motion mati tetap. Didekorasi juga **bubble kosong** (cincin lingkaran gradien), **bintang kecil** (data-URI SVG), dan **dot pattern** tipis — semua warna keluarga palet (oranye/soft/lime/green/ink transparan), menempel di layer yang bergerak; chat bubble hanya bentuk kosongnya, tanpa teks.
 - **Dekor background jadi bentuk dinamis sungguhan** (feedback owner: bintang tile kemarin terlalu gede & statis; animasi belakang harus dinamis, transisi smooth bentuknya berubah dari apa jadi apa): tile gradient statis (dot pattern, ring, bintang data-URI) dicabut total; diganti elemen `.bgshape` per layer — bubble cincin melayang naik membesar tipis (`bubFloat`), bintang kecil 11–15px twinkle muter 0→72deg + scale morph halus (`starTwinkle`), dot napas (`dotPulse`) — durasi/delay beda per bentuk. 3 gerak layer utama (slideX/slideY/breathe) & palet terkunci tetap; semua bentuk mati di `prefers-reduced-motion`.
+- **Posisi bentuk background diperbaiki supaya kelihatan** (feedback owner: "kok ga tampil yah?"): penyebabnya koordinat bentuk dihitung dari layer oversize (`inset:-12% -18%`) — banyak bentuk jatuh di luar jendela layar atau ketimpa kartu opaque. Layer dikecilin ke `inset:-5% -7%`, semua 18 bentuk (6 per menu) diposisikan ulang di jendela kelihatan (tepian kiri/kanan + sudut header), alpha warna dikuatin dikit. Baris bgfx dirakit ulang bersih (regex pengganti v0.49 sempat menyisakan bentuk lama yatim di luar layer).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.49)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.50)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -306,8 +307,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.49 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.49 di HP asli** (hard-refresh): background sekarang ada bubble, bintang kecil, dan dot yang **bergerak sendiri-sendiri** (naik, muter, ngedip halus) di tiap menu — bukan tile statis; bintang kecil (≤15px). Reduced-motion tetap bikin semua diam.
+1. **Merge v0.50 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.50 di HP asli** (hard-refresh): bubble/star/dot sekarang **kelihatan** di tepian kiri-kanan layar dan sudut header tiap menu, bergerak sendiri-sendiri; bintang kecil tetap. Kalau masih belum kelihatan, cek badge sudah v0.50 (tanda cache lama).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
