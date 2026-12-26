@@ -429,7 +429,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.26 · MENU GRUP MISI KABAR TERPISAH · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.27 · TEMPLATE CHALLENGE NYAMBUNG · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -494,20 +494,23 @@
           <button type="button" class="chip movechip" data-move="Jalan sore bareng">Jalan Sore</button>
           <button type="button" class="chip movechip" data-move="Olahraga bareng">Olahraga Rame-Rame</button>
           <button type="button" class="chip movechip" data-move="Belajar fokus 25 menit">Fokus 25 Menit</button>
+          <button type="button" class="chip movechip" data-move="Beresin kamar + gerak 15 menit">Beresin Kamar</button>
+          <button type="button" class="chip movechip" data-move="Tanpa scroll 1 jam">Tanpa Scroll</button>
         </div>
         <select id="createChallengeDays" aria-label="Durasi challenge">
           <option value="7" selected>Challenge 7 hari</option>
           <option value="30">Challenge 30 hari</option>
           <option value="3">Challenge 3 hari</option>
+          <option value="14">Challenge 14 hari</option>
           <option value="0">Tanpa challenge</option>
         </select>
         <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Taruhan lucu… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
         <div class="tmpllabel">MALAS MIKIR? PAKAI TEMPLATE:</div>
         <div class="chips" id="templateChips" style="margin-top:2px">
-          <button type="button" class="chip" data-tname="Kos Anti Mager" data-tmission="Beresin kamar + gerak 15 menit" data-tdays="7" data-tpunish="yang kalah traktir kopi">Kos Anti Mager</button>
-          <button type="button" class="chip" data-tname="Skripsi Dicolek" data-tmission="Fokus skripsi 25 menit" data-tdays="30" data-tpunish="yang bolos posting story">Skripsi Dicolek</button>
-          <button type="button" class="chip" data-tname="Lari Pagi Club" data-tmission="Jalan atau lari pagi 15 menit" data-tdays="14" data-tpunish="yang kesiangan bikin sarapan">Lari Pagi Club</button>
-          <button type="button" class="chip" data-tname="Seminggu Tanpa Scroll" data-tmission="Tanpa scroll 1 jam" data-tdays="7" data-tpunish="yang ketahuan scroll traktir camilan">Tanpa Scroll</button>
+          <button type="button" class="chip" data-tname="Kos Anti Mager" data-tmission="Beresin kamar + gerak 15 menit" data-tdays="7" data-tpunish="yang nggak beresin kamar traktir kopi">Kos Anti Mager</button>
+          <button type="button" class="chip" data-tname="Skripsi Dicolek" data-tmission="Belajar fokus 25 menit" data-tdays="30" data-tpunish="yang bolos posting story">Skripsi Dicolek</button>
+          <button type="button" class="chip" data-tname="Lari Pagi Club" data-tmission="Lari 15 menit" data-tdays="14" data-tpunish="yang kesiangan bikin sarapan">Lari Pagi Club</button>
+          <button type="button" class="chip" data-tname="Seminggu Tanpa Scroll" data-tmission="Tanpa scroll 1 jam" data-tdays="7" data-tpunish="yang ketahuan scroll traktir camilan">Seminggu Tanpa Scroll</button>
         </div>
         <button class="primary wide" type="submit" style="margin-top:2px">Buat grup baru</button>
       </form>
@@ -2035,13 +2038,33 @@
     if(b.closest("#createForm")){
       var inp = document.getElementById("createMissionInput");
       if(inp) inp.value = txt;
-      var sibs = document.querySelectorAll(".movechip");
-      if(sibs && sibs.forEach) sibs.forEach(function(ch){ ch.classList.toggle("active", ch === b); });
+      syncCreateTemplateState();
       toast("Kegiatan: " + txt);
     }else{
       setMission(txt);
     }
   });
+
+  function syncCreateTemplateState(){
+    var nameEl = document.getElementById("groupNameInput");
+    var misEl = document.getElementById("createMissionInput");
+    var daysEl = document.getElementById("createChallengeDays");
+    var punEl = document.getElementById("createPunishmentInput");
+    if(!misEl) return;
+    var mis = misEl.value || "";
+    var mcs = document.querySelectorAll(".movechip");
+    if(mcs && mcs.forEach) mcs.forEach(function(ch){ ch.classList.toggle("active", mis !== "" && ch.getAttribute("data-move") === mis); });
+    var tcs = null;
+    try{ tcs = document.querySelectorAll("#templateChips [data-tname]"); }catch(err){ tcs = null; }
+    if(tcs && tcs.forEach) tcs.forEach(function(ch){
+      var match = !!(nameEl && misEl && daysEl && punEl
+        && ch.getAttribute("data-tname") === (nameEl.value || "")
+        && ch.getAttribute("data-tmission") === mis
+        && ch.getAttribute("data-tdays") === String(daysEl.value || "")
+        && ch.getAttribute("data-tpunish") === (punEl.value || ""));
+      ch.classList.toggle("active", match);
+    });
+  }
 
   document.getElementById("templateChips").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("[data-tname]") : null;
@@ -2051,14 +2074,12 @@
     document.getElementById("createChallengeDays").value = b.getAttribute("data-tdays") || "7";
     document.getElementById("createPunishmentInput").value = b.getAttribute("data-tpunish") || "";
     syncPunishment("createPunishmentInput", "createChallengeDays");
-    var tm = b.getAttribute("data-tmission") || "";
-    var mcs = document.querySelectorAll(".movechip");
-    if(mcs && mcs.forEach) mcs.forEach(function(ch){ ch.classList.toggle("active", ch.getAttribute("data-move") === tm); });
+    syncCreateTemplateState();
     ["groupNameInput","createMissionInput","createChallengeDays","createPunishmentInput"].forEach(function(id){
       var f = document.getElementById(id);
       if(f){ f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash"); }
     });
-    toast("Template “" + (b.getAttribute("data-tname") || "challenge") + "” kepakai. Tinggal isi nama kamu.");
+    toast("Template “" + (b.getAttribute("data-tname") || "challenge") + "” kepakai: misi “" + (b.getAttribute("data-tmission") || "") + "”, challenge " + (b.getAttribute("data-tdays") || "7") + " hari, taruhan “" + (b.getAttribute("data-tpunish") || "") + "”. Tinggal isi nama kamu.");
     setTimeout(function(){
       var el = document.getElementById("creatorNameInput");
       if(el) el.focus({preventScroll:true});
@@ -2089,7 +2110,12 @@
     setStage(0);
     if(window.scrollTo) window.scrollTo({top:0, behavior:"smooth"});
   });
-  document.getElementById("createChallengeDays").addEventListener("change", function(){ syncPunishment("createPunishmentInput", "createChallengeDays"); });
+  document.getElementById("createChallengeDays").addEventListener("change", function(){ syncPunishment("createPunishmentInput", "createChallengeDays"); syncCreateTemplateState(); });
+  ["groupNameInput","createMissionInput","createPunishmentInput"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.addEventListener) el.addEventListener("input", syncCreateTemplateState);
+  });
+  syncCreateTemplateState();
   document.getElementById("challengeDaysSelect").addEventListener("change", function(){ syncPunishment("challengePunishmentInput", "challengeDaysSelect"); });
   syncPunishment("createPunishmentInput", "createChallengeDays");
   syncPunishment("challengePunishmentInput", "challengeDaysSelect");
