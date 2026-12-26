@@ -6,9 +6,16 @@
 <title>Colekin — pengingat yang nyolek balik</title>
 <style>
   :root{
-    --bg:#FFF6E9; --ink:#14231A; --card:#FFFFFF; --orange:#FF6B35;
+    color-scheme:light;
+    --bg:#FFF6E9; --ink:#14231A; --card:#FFFFFF; --surface2:#FFF9EF; --orange:#FF6B35;
     --green:#1F7A4D; --soft:#FFE8D6; --lime:#E7F26D; --muted:#5B6B60;
     --danger:#B3261E; --border:2px solid #14231A; --shadow:4px 4px 0 #14231A; --radius:20px;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0E1712; --ink:#F2F7EE; --card:#18251D; --surface2:#16231B; --orange:#FF7A45;
+    --green:#2FA866; --soft:#24352A; --lime:#D7E85C; --muted:#A9BCAE;
+    --danger:#FF8A80; --border:2px solid #D9E2D0; --shadow:4px 4px 0 rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -20,7 +27,8 @@
   [hidden]{display:none!important}
   .phone{max-width:520px;margin:0 auto;padding:20px 16px 48px}
   header{padding:6px 2px 18px}
-  .logo{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1}
+  .logo{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1;background:none;border:none;padding:0;color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
+  .logo:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
   .logo span{color:var(--orange)}
   .tag{margin:8px 0 0;font-size:17px;font-weight:600}
   .sub{margin:4px 0 0;color:var(--muted);font-size:14px}
@@ -56,6 +64,7 @@
     font-size:15px;background:#fff;color:var(--ink);outline:none;font-family:inherit;
   }
   select{border-radius:14px}
+  input[disabled]{opacity:.55;cursor:not-allowed}
   input[type="text"]:focus, select:focus{box-shadow:3px 3px 0 var(--ink)}
   .codeinput{text-transform:uppercase;font-weight:900;letter-spacing:.18em;text-align:center;font-size:18px!important}
   button.primary{
@@ -193,7 +202,7 @@
   .step.active{background:var(--lime)}
   .step.done{background:#E7F26D}
   .step.done .num{background:var(--green);color:#fff;border-color:var(--green)}
-  .step.locked{opacity:.55}
+  .step.locked{opacity:.55;cursor:not-allowed}
   .step.locked .num{background:#CBD5CE;color:#5B6B60;border-color:#CBD5CE}
   .landing ul.values{list-style:none;padding:0;margin:12px 0 0}
   .landing ul.values li{padding:11px 0;border-bottom:1px dashed #14231A2B;font-size:14px;font-weight:700}
@@ -222,15 +231,52 @@
   .landing ul.values li{padding:9px 0;font-size:13.5px}
   .landing-note{margin-top:8px;text-align:center;color:var(--muted);font-size:12px;font-weight:800}
   @media (prefers-reduced-motion: reduce){.demo-preview{animation:none}.landing .hint,.demo-row{transition:none}}
+
+  /* v0.9: dark mode surfaces, icon buttons, 3D demo, result photo, mission grid */
+  :root[data-theme="dark"] input[type="text"], :root[data-theme="dark"] select,
+  :root[data-theme="dark"] .bar, :root[data-theme="dark"] .step,
+  :root[data-theme="dark"] .serverstatus, :root[data-theme="dark"] .demo-row,
+  :root[data-theme="dark"] button.secondary, :root[data-theme="dark"] a.secondary,
+  :root[data-theme="dark"] .step .num{background:#1B2A21}
+  :root[data-theme="dark"] .badge{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .demo-preview{background:var(--surface2)}
+  :root[data-theme="dark"] .demo-preview::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 48%,transparent 62%)}
+  :root[data-theme="dark"] .demo-row{border-color:#33473A}
+  :root[data-theme="dark"] #missionCard .tmpllabel{border-top-color:#33473A}
+  :root[data-theme="dark"] .icon-leave{background:#3A201D}
+  .theme-toggle{flex:0 0 48px;border:var(--border);border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);padding:0}
+  .theme-toggle svg{width:22px;height:22px}
+  .theme-toggle .icon-sun{display:none}
+  :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+  :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .iconbtn{width:48px;height:48px;border-radius:14px;border:var(--border);box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:var(--lime);text-decoration:none;padding:0}
+  .iconbtn svg{width:23px;height:23px}
+  .iconbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .icon-wa{background:var(--green);color:#fff}
+  .icon-leave{background:#FFE0DB;color:var(--danger)}
+  .demo-stage{perspective:900px;margin:14px 0 4px;touch-action:pan-y}
+  .demo-preview{animation:none;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease;will-change:transform;margin:0}
+  .demo-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);animation:demoShine 4.5s ease-in-out infinite;pointer-events:none}
+  @keyframes demoShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+  .result-shot{margin:16px 0 2px;transform:rotate(-1.2deg);transition:transform .3s ease}
+  .result-shot:hover{transform:rotate(0deg)}
+  .result-shot img{width:100%;display:block;border:var(--border);border-radius:18px;box-shadow:var(--shadow);background:var(--surface2)}
+  .result-shot figcaption{margin-top:9px;font-size:13px;font-weight:800;color:var(--muted);text-align:center}
+  #missionCard .tmpllabel{margin-top:20px;padding-top:14px;border-top:2px dashed #14231A26}
+  #presetChips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  #presetChips .chip{width:100%;text-align:center}
+  @media (max-width:380px){#presetChips .chip{font-size:12px;padding:8px 6px}}
+  @media (prefers-reduced-motion: reduce){.demo-preview::after{animation:none}.result-shot{transform:none}}
 </style>
 </head>
 <body>
 <main class="phone" data-stage="0">
   <header>
-    <div class="logo">Cole<span>kin</span></div>
+    <button type="button" class="logo" id="homeLogo" aria-label="Colekin — kembali ke landing" title="Balik ke landing">Cole<span>kin</span></button>
     <p class="tag">Alarm gampang dimatikan. Colekan temen, nggak.</p>
     <p class="sub">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolok.</p>
-    <span class="badge">PROTOTYPE v0.8 · LANDING DINAMIS + UI RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.9 · LANDING 3D + DARK MODE + UI RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -243,12 +289,17 @@
     <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
     <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
     <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Menu</span></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode siang/malam" title="Mode siang/malam">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
   </nav>
 
   <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
     <div class="label">Colekin itu apa?</div>
     <h1>Challenge gerak bareng temen.<br>Yang bolos? Dicolok.</h1>
     <p class="hint" id="demoCaption">Check-in tiap hari, streak nyala, yang belum beres langsung kena colek ke WA.</p>
+    <div class="demo-stage" id="demoStage">
     <div class="demo-preview" id="demoPreview" aria-hidden="true">
       <div class="demo-top"><span id="demoTitle">Misi hari ini</span><span class="demo-live">Live demo</span></div>
       <div class="demo-mission" id="demoMission">Gerak 15 menit</div>
@@ -260,6 +311,7 @@
       </div>
       <div class="demo-status" id="demoStatus">2 dari 3 udah beres</div>
     </div>
+    </div>
     <button type="button" class="primary wide pulse" id="gasBtn">Gas sekarang</button>
     <p class="landing-note">Gratis buat grup pertama · Tanpa install · Langsung di browser</p>
     <ul class="values">
@@ -267,6 +319,10 @@
       <li><b>📣 Colek yang bolos ke WA</b> Sekali tap, link check-in langsung terkirim ke HP mereka.</li>
       <li><b>🏆 Leaderboard + duel antar grup</b> Skor rata-rata kehadiran. Yang kalah? Traktir.</li>
     </ul>
+    <figure class="result-shot">
+      <img src="assets/result-preview.jpg" alt="Contoh foto hasil rekap Colekin: HP dengan skor 100% dan checklist anggota" loading="lazy">
+      <figcaption class="hint" style="margin:9px 0 0">Hasilnya bisa dibagikan ke story/WA — yang lain auto FOMO ikutan.</figcaption>
+    </figure>
   </section>
 
   <section class="card" id="groupCard" aria-label="Grup">
@@ -323,9 +379,9 @@
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="code" id="groupCodeBig">------</div>
       <div class="btnrow">
-        <button type="button" class="secondary" id="copyInviteBtn">Salin link undangan</button>
-        <a class="secondary" id="inviteWaBtn" href="#" target="_blank" rel="noopener">Undang via WA</a>
-        <button type="button" class="secondary" id="leaveBtn">Keluar grup</button>
+        <button type="button" class="iconbtn" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="sr-only">Salin link undangan</span></button>
+        <a class="iconbtn icon-wa" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="sr-only">Undang via WA</span></a>
+        <button type="button" class="iconbtn icon-leave" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="sr-only">Keluar grup</span></button>
       </div>
       <label class="identityLabel">Saya di HP ini
         <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
@@ -388,7 +444,6 @@
       <a class="secondary" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener">Colek via WA</a>
       <button type="button" class="secondary" id="copyResultBtn">Salin hasil</button>
     </div>
-    <button type="button" class="primary wide" id="openFullMenuBtn">Buka menu lengkap</button>
     <div class="tmpllabel">PILIH MISI:</div>
     <div class="chips" id="presetChips">
       <button type="button" class="chip" data-mission="Gerak 15 menit">Gerak 15 menit</button>
@@ -405,6 +460,7 @@
       <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
       <button class="primary" type="submit">Pakai</button>
     </form>
+    <button type="button" class="primary wide" id="openFullMenuBtn">Buka menu lengkap</button>
       </div>
   </section>
 
@@ -470,6 +526,25 @@
   var localState = null;
   var pollTimer = null;
 
+  // v0.9 dark mode: simpan pilihan di colekin_theme, default ikut sistem.
+  var THEME_KEY = "colekin_theme";
+  function applyTheme(t){ if(document.documentElement) document.documentElement.setAttribute("data-theme", t); }
+  function loadTheme(){
+    var t = null;
+    try{ t = localStorage.getItem(THEME_KEY); }catch(e){}
+    if(t !== "dark" && t !== "light"){
+      try{ t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; }catch(e){ t = "light"; }
+    }
+    applyTheme(t);
+  }
+  function toggleTheme(){
+    var cur = document.documentElement ? document.documentElement.getAttribute("data-theme") : null;
+    var next = cur === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+  }
+  loadTheme();
+
   var STAGE_KEY = "colekin_stage";
   var stage = 0;
   function loadStage(){ var s = parseInt(localStorage.getItem(STAGE_KEY), 10); stage = ([0,1,2,3].indexOf(s) >= 0) ? s : 0; }
@@ -503,6 +578,7 @@
         var el = stepper.querySelector('.step[data-step="' + n + '"]');
         if(!el) return;
         el.classList.remove("done","active","locked");
+        el.setAttribute("aria-disabled", stage < n ? "true" : "false");
         if(stage > n) el.classList.add("done");
         else if(stage === n) el.classList.add("active");
         else el.classList.add("locked");
@@ -545,6 +621,30 @@
       demoIndex++;
       renderDemoScene(demoIndex);
     }, 3000);
+  }
+
+  // v0.9: tilt 3D halus mengikuti pointer di preview demo.
+  var demoStageEl = document.getElementById("demoStage");
+  var demoPreviewEl = document.getElementById("demoPreview");
+  if(demoStageEl && demoPreviewEl && !reduceMotion){
+    demoStageEl.addEventListener("pointermove", function(ev){
+      var r = demoStageEl.getBoundingClientRect();
+      if(!r || !r.width) return;
+      var x = (ev.clientX - r.left) / r.width - 0.5;
+      var y = (ev.clientY - r.top) / r.height - 0.5;
+      demoPreviewEl.style.transform = "rotateX(" + (-y * 8).toFixed(2) + "deg) rotateY(" + (x * 10).toFixed(2) + "deg)";
+    });
+    demoStageEl.addEventListener("pointerleave", function(){ demoPreviewEl.style.transform = "rotateX(0deg) rotateY(0deg)"; });
+  }
+
+  // v0.9: taruhan hanya aktif kalau ada durasi challenge.
+  function syncPunishment(inputId, selectId){
+    var inp = document.getElementById(inputId);
+    var sel = document.getElementById(selectId);
+    if(!inp || !sel) return;
+    var has = parseInt(sel.value, 10) > 0;
+    inp.disabled = !has;
+    inp.placeholder = has ? "Taruhan lucu… mis. yang kalah traktir kopi" : "Pilih durasi challenge dulu buat taruhan";
   }
 
   function defaults(){
@@ -784,6 +884,7 @@
       document.getElementById("challengeNameInput").value = st.challengeName || "";
       document.getElementById("challengeDaysSelect").value = String(st.challengeDays || 0);
       document.getElementById("challengePunishmentInput").value = st.punishment || "";
+      syncPunishment("challengePunishmentInput", "challengeDaysSelect");
     }
     var duelDetails = document.getElementById("duelDetails");
     duelDetails.hidden = mode !== "synced";
@@ -1446,7 +1547,7 @@
     var mission = document.getElementById("createMissionInput").value.trim().slice(0,80) || "Gerak 15 menit";
     var challengeDays = parseInt(document.getElementById("createChallengeDays").value, 10) || 0;
     var challengeName = challengeDays > 0 ? ("Challenge " + challengeDays + " hari") : "";
-    var punishment = document.getElementById("createPunishmentInput").value.trim().slice(0,100);
+    var punishment = challengeDays > 0 ? document.getElementById("createPunishmentInput").value.trim().slice(0,100) : "";
     if(!creatorName){ setGroupError("Isi nama kamu dulu ya."); return; }
     setGroupError("");
     try{
@@ -1518,6 +1619,7 @@
     document.getElementById("createMissionInput").value = b.getAttribute("data-tmission") || "";
     document.getElementById("createChallengeDays").value = b.getAttribute("data-tdays") || "7";
     document.getElementById("createPunishmentInput").value = b.getAttribute("data-tpunish") || "";
+    syncPunishment("createPunishmentInput", "createChallengeDays");
     toast("Template “" + (b.getAttribute("data-tname") || "challenge") + "” kepakai. Tinggal isi nama kamu.");
     setTimeout(function(){
       var el = document.getElementById("creatorNameInput");
@@ -1544,6 +1646,16 @@
     else setStage(Math.max(stage, 1));
     focusGroupForm("groupNameInput");
   });
+  document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+  document.getElementById("homeLogo").addEventListener("click", function(){
+    setStage(0);
+    if(window.scrollTo) window.scrollTo({top:0, behavior:"smooth"});
+  });
+  document.getElementById("createChallengeDays").addEventListener("change", function(){ syncPunishment("createPunishmentInput", "createChallengeDays"); });
+  document.getElementById("challengeDaysSelect").addEventListener("change", function(){ syncPunishment("challengePunishmentInput", "challengeDaysSelect"); });
+  syncPunishment("createPunishmentInput", "createChallengeDays");
+  syncPunishment("challengePunishmentInput", "challengeDaysSelect");
+
   document.getElementById("openFullMenuBtn").addEventListener("click", function(){
     setStage(3);
     var el = document.getElementById("missionCard");
@@ -1593,7 +1705,7 @@
     e.preventDefault();
     var name = document.getElementById("challengeNameInput").value.trim().slice(0,60);
     var days = parseInt(document.getElementById("challengeDaysSelect").value, 10) || 0;
-    var punishment = document.getElementById("challengePunishmentInput").value.trim().slice(0,100);
+    var punishment = days > 0 ? document.getElementById("challengePunishmentInput").value.trim().slice(0,100) : "";
     var self = selfMember();
     try{
       if(mode === "synced"){
