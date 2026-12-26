@@ -126,6 +126,7 @@
   .memberActions>*{box-sizing:border-box;width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center}
   .memberActions .poke{font-size:13px;padding:9px 6px;white-space:nowrap}
   .memberActions .wa{display:flex;font-size:13px;padding:9px 6px}
+  .memberActions .selfBtn{background:var(--ink);color:#fff}
   .board li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed #14231A33;font-weight:800}
   .board li:last-child{border-bottom:none}
   .rank{width:28px;height:28px;border-radius:50%;border:var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--lime);flex:0 0 28px}
@@ -470,7 +471,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.42 · TANDA CHECK-IN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.43 · ABSEN & COLEK JELAS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -741,7 +742,7 @@
   <section class="card peekcard open" id="membersCard" aria-label="Anggota" hidden>
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Siapa aja hari ini?</span><span class="peekteaser">Ada yang belum gerak nih… siapa?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-    <p class="hint">Tombol oranye buat nyolek yang belum beres. Tap avatar buat ganti identitas “saya” di HP ini.</p>
+    <p class="hint">Tombol oranye = colek yang belum beres. Di baris kamu sendiri ada tombol Check-in buat absen hari ini. Tap avatar buat ganti identitas “saya” di HP ini.</p>
     <ul id="members"></ul>
     <form class="row" id="memberForm">
       <input type="text" id="memberInput" maxlength="24" placeholder="Tambah anggota langsung…" aria-label="Nama anggota baru">
@@ -1883,8 +1884,8 @@
       var actions;
       if(m.id === myId){
         actions = m.done
-          ? '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>Beresh</button>'
-          : '<button type="button" class="poke" disabled title="Nggak bisa nyolek diri sendiri">Diri Sendiri</button>';
+          ? '<button type="button" class="poke selfBtn" disabled>Udah beres</button>'
+          : '<button type="button" class="poke selfBtn" data-absen="'+esc(m.id)+'">Check-in</button>';
       }else if(m.done){
         actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>Beresh</button>';
       }else{
@@ -2170,6 +2171,8 @@
   });
 
   document.getElementById("members").addEventListener("click", function(e){
+    var ab = e.target.closest("[data-absen]");
+    if(ab && !ab.disabled){ toggleMember(ab.getAttribute("data-absen"), ab); return; }
     var p = e.target.closest("[data-poke]");
     if(p && !p.disabled){ poke(p.getAttribute("data-poke")); return; }
     var c = e.target.closest("[data-identity]");

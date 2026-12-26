@@ -9,7 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.41 | ✅ LIVE — merged via PR #34 (tanda 7 hari + Sekali acara + fix navigasi Misi) |
+| `index.html` di `main` (live) | v0.42 | ✅ LIVE — merged via PR #35 (tanda 7 hari glyph polos + layout presisi + pengingat colek) |
+| `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
 | `server.js` (mirror lokal Node) | v0.5.6 | ✅ Selaras worker untuk tes lokal `node server.js` |
@@ -284,7 +285,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Core "saling ngingetin" ditonjolkan lagi dari sisi penerima** (feedback owner: fitur colek/ngingetin terasa nggak ditonjolin): kartu Misi kini punya bar pengingat `.pokeRemind` oranye di atas tombol check-in — muncul otomatis saat "saya" sudah kena colek hari ini dan belum beres, teksnya menyebut jumlah colek + levelnya ("Kamu udah dicolek 3x (Panik) — ada yang nungguin kamu beres. Gas sekarang!"). Sisi pengirim tidak berubah (tombol Colek per anggota di Kabar, seksi ING...TEMEN + "Colek balik" di Misi, hook landing sudah ada dari dulu).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.42)
+- **Tombol absen & colek dibuat ketemu** (feedback owner: "tombol buat ngingetin colek dan absensi dimana?"): penyebabnya check-in cuma ada di kartu Misi, sedangkan di Kabar baris "saya" cuma tombol mati "Diri Sendiri". Kini baris saya sendiri di kartu "Siapa aja hari ini?" punya tombol **Check-in** aktif (gaya ink `.selfBtn`, handler `data-absen` → `toggleMember`) yang berubah jadi "Udah beres" nonaktif setelah check-in; teks petunjuk kartu diperbarui menjelaskan tombol oranye = colek, Check-in di baris sendiri, dan tap avatar = ganti identitas. Peta tombol: absensi/check-in = Misi (tombol besar) + Kabar baris saya; colek orang = tombol Colek/WA per anggota di Kabar + seksi ING...TEMEN di Misi; colek balik = di Misi setelah saya beres.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.43)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -294,8 +297,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.42 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.42 di HP asli** (hard-refresh): di "Siapa aja hari ini?" tanda riwayat paten 7 hari terakhir (glyph ✓/✗ polos tanpa kotak) dan layout kartu anggota presisi (avatar rata atas, badge sebaris, kolom aksi sejajar).
+1. **Merge v0.43 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.43 di HP asli** (hard-refresh): di Kabar > "Siapa aja hari ini?", baris kamu sendiri sekarang ada tombol Check-in aktif (bukan "Diri Sendiri" mati lagi); tombol Colek oranye per anggota tetap seperti semula.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
