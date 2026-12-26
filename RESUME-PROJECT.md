@@ -280,7 +280,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Jumlah tanda riwayat = durasi challenge**: `historyDots` kini me-render `challengeDays` tanda (1/3/7/14/30) mundur dari hari ini — bukan paten 7. Grup tanpa challenge tetap 7 (fallback mode harian). `last7Dates(n)` diparameterisasi (pemanggil teks mingguan tetap default 7). Hari sebelum `startDate` tetap abu redup "·" (belum mulai), jadi challenge yang baru jalan sebagian hari tidak terlihat bolos di hari-hari sebelum mulai.
 - **Glyph polos tanpa kotak**: kotak 23px dihapus — tanda sekarang glyph teks: ✓ hijau (beres), ✗ merah (bolos), · abu (belum mulai), • hari ini belum beres; ring lime tetap menandai hari ini. Label dinamis "N hari terakhir · ✓ beres · ✗ bolos". Tanpa kotak, 30 tanda glyph muat melipat rapi di baris anggota.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.41)
+- **Presisi layout kartu anggota "Siapa aja hari ini?"** (feedback owner: rapihin sepresisi mungkin): baris anggota sekarang rata atas (avatar 46px sejajar nama, bukan ngambang tengah), kolom nama flex vertikal gap 3px seragam, pill status + badge dibungkus baris flex `.badges` anti-wrap (status tidak wrap di tengah kata lagi), kolom aksi `.memberActions` 104px dengan tombol selebar kolom & tinggi minimum sama (Colek/WA/Beresh/Diri Sendiri sejajar rapi menggantikan inline-style lama), dan label riwayat jadi baris sendiri di bawah glyph (bukan nyelip melipat di sampingnya) — semua hook JS (`data-poke`, `data-identity`, `data-row`) tidak berubah.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.42)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
