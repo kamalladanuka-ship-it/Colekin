@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.25 | ✅ LIVE — merged via PR #18 (pilihan cepat jadwal + timer per detik) |
-| `index.html` v0.26 "Stage Terpisah Grup-Misi-Kabar" | v0.26 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.26 | ✅ LIVE — merged via PR #19 (stage terpisah grup/misi/kabar + template kilat field) |
+| `index.html` v0.27 "Template Challenge Nyambung" | v0.27 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -154,17 +154,26 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 
 - **Template "Malas Mikir" diperjelas** (masukan tambahan owner): klik template memang mengisi 4 field form grup (nama grup, misi, durasi challenge, taruhan) — sekarang fieldnya berkedip kilat oranye (`fieldFlash`) sesaat setelah kepakai, chip kegiatan yang misinya cocok ikut menyala aktif (`.chip.active`), dan klik chip kegiatan biasa juga menandai chip aktif + toast "Kegiatan: …" (pengganti teks lama "Misi gerak:").
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.26)
+## v0.27 "Template Challenge Nyambung" — yang berubah (feedback owner: template itu tantangan, masa ga nyambung)
+
+- **Penyebab utama**: dropdown durasi challenge form grup (`#createChallengeDays`) tidak punya opsi 14 hari, padahal template Lari Pagi Club 14 hari — klik template bikin dropdown kosong → challenge jatuh ke 0 ("tanpa challenge") dan field taruhan ke-disable. Kini opsi **Challenge 14 hari** ditambah (samakan dengan dropdown di kartu misi).
+- **Misi template = chip kegiatan persis**: sebelumnya tidak satu pun teks misi template yang sama persis dengan `data-move` chip, jadi sinkron chip-nyala tidak pernah kena. Kini Skripsi Dicolek → "Belajar fokus 25 menit", Lari Pagi Club → "Lari 15 menit", dan ditambah chip baru **Beresin Kamar** ("Beresin kamar + gerak 15 menit") + **Tanpa Scroll** ("Tanpa scroll 1 jam") supaya Kos Anti Mager & Seminggu Tanpa Scroll juga persis cocok.
+- **Taruhan disambung ke misi**: Kos Anti Mager "yang kalah traktir kopi" (kalah apa?) → "**yang nggak beresin kamar traktir kopi**".
+- **Label template = nama grup**: tombol "Tanpa Scroll" → "Seminggu Tanpa Scroll" (sama dengan nama grup yang terisi).
+- **Sinkron dua arah** (`syncCreateTemplateState`): klik template menandai chip template + chip kegiatan yang cocok; ngedit nama/misi/durasi/taruhan manual atau klik chip kegiatan ikut nge-update nyala keduanya (template hanya nyala kalau keempat field persis sama). Toast template sekarang merangkum isi: misi + challenge N hari + taruhan.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.27)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.26 PASS (badge v0.26, grup khusus stage 1, misi khusus stage 2, Kabar khusus stage 3, membersCard open+aria true).
-- Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang — cek stage lama tetap hijau dengan aturan baru).
+- Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
+- Server lokal (`node server.js`): 7 cek marker v0.27 PASS (badge, opsi 14 hari, chip baru, misi Lari Pagi, taruhan Kos, fungsi sync).
+- Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.26 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.26 di HP asli** (hard-refresh): tiap menu cuma isinya sendiri — Grup (form grup), Misi (kartu misi + jadwal), Kabar (4 kartu hasil, daftar anggota kebuka duluan). Tidak ada lagi kartu nyampur antar-menu.
+1. **Merge v0.27 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.27 di HP asli** (hard-refresh): klik tiap template — dropdown challenge terisi sesuai template (termasuk Lari Pagi Club = 14 hari, taruhan nyala), chip kegiatan yang cocok ikut nyala oranye, toast merangkum misi+challenge+taruhan. Nggak ada lagi yang kosong/beda.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
