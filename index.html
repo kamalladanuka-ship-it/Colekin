@@ -408,6 +408,12 @@
   /* v0.24 logo brand di iconrow + menu Kabar */
   .iconrow .iconbtn svg{width:22px;height:22px}
   .wa-logo{color:#25D366}
+
+  /* v0.26 tambahan: chip kegiatan aktif + kilat field saat template dipakai */
+  .chip.active{background:var(--orange);color:#fff}
+  .flash{animation:fieldFlash 1.1s ease}
+  @keyframes fieldFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0)}30%{box-shadow:0 0 0 3px rgba(255,107,53,.55)}}
+  @media (prefers-reduced-motion: reduce){.flash{animation:none}}
 </style>
 </head>
 <body>
@@ -423,7 +429,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.25 · PILIHAN CEPAT JADWAL + TIMER MUNDUR · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.26 · MENU GRUP MISI KABAR TERPISAH · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -646,7 +652,7 @@
   </section>
 
   <section class="card peekcard open" id="membersCard" aria-label="Anggota" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Siapa aja hari ini?</span><span class="peekteaser">Ada yang belum gerak nih… siapa?</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Siapa aja hari ini?</span><span class="peekteaser">Ada yang belum gerak nih… siapa?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
     <p class="hint">Tombol oranye buat nyolek yang belum beres. Tap avatar buat ganti identitas “saya” di HP ini.</p>
     <ul id="members"></ul>
@@ -730,8 +736,8 @@
     if(landing) landing.hidden = stage !== 0;
     if(stepper) stepper.hidden = stage === 0;
     if(heroCta) heroCta.hidden = stage !== 1;
-    if(groupCard) groupCard.hidden = stage === 0;
-    if(missionCard) missionCard.hidden = !(hasGroup && stage >= 2);
+    if(groupCard) groupCard.hidden = stage !== 1;
+    if(missionCard) missionCard.hidden = !(hasGroup && stage === 2);
     ["recapCard","membersCard","boardCard","logCard"].forEach(function(id){
       var el = document.getElementById(id);
       if(!el) return;
@@ -2029,7 +2035,9 @@
     if(b.closest("#createForm")){
       var inp = document.getElementById("createMissionInput");
       if(inp) inp.value = txt;
-      toast("Misi gerak: " + txt);
+      var sibs = document.querySelectorAll(".movechip");
+      if(sibs && sibs.forEach) sibs.forEach(function(ch){ ch.classList.toggle("active", ch === b); });
+      toast("Kegiatan: " + txt);
     }else{
       setMission(txt);
     }
@@ -2043,6 +2051,13 @@
     document.getElementById("createChallengeDays").value = b.getAttribute("data-tdays") || "7";
     document.getElementById("createPunishmentInput").value = b.getAttribute("data-tpunish") || "";
     syncPunishment("createPunishmentInput", "createChallengeDays");
+    var tm = b.getAttribute("data-tmission") || "";
+    var mcs = document.querySelectorAll(".movechip");
+    if(mcs && mcs.forEach) mcs.forEach(function(ch){ ch.classList.toggle("active", ch.getAttribute("data-move") === tm); });
+    ["groupNameInput","createMissionInput","createChallengeDays","createPunishmentInput"].forEach(function(id){
+      var f = document.getElementById(id);
+      if(f){ f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash"); }
+    });
     toast("Template “" + (b.getAttribute("data-tname") || "challenge") + "” kepakai. Tinggal isi nama kamu.");
     setTimeout(function(){
       var el = document.getElementById("creatorNameInput");
