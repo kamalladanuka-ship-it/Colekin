@@ -392,6 +392,23 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === "GET" && /\.(jpg|jpeg|png|svg|css|js|ico)$/i.test(pathname)) {
+    const filePath = path.normalize(path.join(ROOT, pathname));
+    if (filePath.startsWith(ROOT + path.sep)) {
+      fs.stat(filePath, (err, stat) => {
+        if (err || !stat.isFile()) {
+          res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+          res.end("Tidak ditemukan");
+          return;
+        }
+        const types = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".ico": "image/x-icon" };
+        res.writeHead(200, { "Content-Type": types[path.extname(filePath).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
+        fs.createReadStream(filePath).pipe(res);
+      });
+      return;
+    }
+  }
+
   if (pathname === "/favicon.ico") {
     res.writeHead(204);
     res.end();

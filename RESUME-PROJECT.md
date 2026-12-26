@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.7 | ✅ LIVE — merged via PR #1, terverifikasi dari screenshot HP owner (badge v0.7, stepper stage 3, grup tes "hohoy" `9QSKPT`, rekap PNG 1080×1440 keunduh) |
-| `index.html` v0.8 "Landing Dinamis + UI Rapi" | v0.8 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.8 | ✅ LIVE — merged via PR #2, terverifikasi screenshot HP owner (preset misi satu grup, tombol WA proper, grup "teh talua ucok") |
+| `index.html` v0.9 "3D + Dark Mode + Icon Actions" | v0.9 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -34,17 +34,28 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Kartu Misi dirapikan**: preset yang tadinya dobel (baris preset + baris "PILIH GERAKNYA") digabung jadi satu grup **"PILIH MISI"** (9 chip, semua `data-mission`). Blok "PILIH GERAKNYA" di kartu misi dihapus; di form bikin grup tetap ada buat ngisi misi pertama.
 - **Aksi WA jadi tombol beneran**: `a.secondary` dapat style yang sama dengan `button.secondary` (sebelumnya cuma teks biru polos), `.minirow` jadi grid 2 kolom rata, label diperpendek: "Share ke WA" / "Colek via WA".
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.8)
+## v0.9 — yang berubah (feedback 9 poin owner, 27 Des 2026)
+
+- **Aksi grup jadi icon-only**: "Salin link undangan / Undang via WA / Keluar grup" → tombol ikon SVG 48px (`iconbtn`), warna ikut palet project (lime / hijau WA / danger-soft), tetap ada `aria-label`/`title` + teks `sr-only`.
+- **Preset misi dirapikan**: `#presetChips` jadi grid 2 kolom rata dengan label "PILIH MISI:" dipisah border dashed. Tombol "Buka menu lengkap" dipindah ke bawah kartu Misi (sebelumnya nyelip di tengah, bikin menu kerasa kacau).
+- **Foto hasil buat FOMO**: `assets/result-preview.jpg` (PT 3D miring, palette Colekin) dipasang di landing sebagai `<figure class="result-shot">` dengan caption ajakan share ke story/WA. `server.js` kini menyajikan file statis gambar/css/js secara aman (anti path-traversal) untuk paritas lokal; live tetap via Cloudflare ASSETS. `worker.js` tidak berubah.
+- **Taruhan digate**: input taruhan otomatis disabled saat durasi "Tanpa challenge" (form buat grup dan form challenge aktif) via `syncPunishment`; submit juga memaksa `punishment=""` saat days=0. Step stepper yang terkunci dapat `cursor:not-allowed` + `aria-disabled`.
+- **Landing 3D**: preview demo dibungkus `.demo-stage` (perspective), miring halus mengikuti pointer (`rotateX/rotateY`) + efek shine sweep. Tetap dihormati untuk `prefers-reduced-motion`.
+- **Logo = home**: logo "Colekin" jadi `<button id="homeLogo">`, klik dari menu dalam mana pun balik ke landing (stage 0) + scroll ke atas.
+- **Dark mode**: toggle ikon bulan/matahari di samping step Menu (`#themeToggle`), persist di `colekin_theme`, default ikut `prefers-color-scheme`. Palet gelap lewat CSS variables + `color-scheme`.
+- Istilah "dicolok" = poke/colek: ngingetin member yang belum check-in, tombolnya mengirim link check-in ke WA orang itu.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.9)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK, halaman tersaji dengan marker v0.8 (badge, `demoPreview`, "PILIH MISI:", label WA baru).
-- Harness DOM (Node, tanpa browser): **30/30 PASS** — 22 cek stage v0.7 (0→1 Gas →2 bikin grup →3 menu lengkap, keluar grup →1, returning user →stage 2) + 8 cek rotasi demo v0.8 (scene awal 66% → interval memicu scene 2: caption/misi/bar 33%/status row berubah).
+- Server lokal (`node server.js`): `/api/health` OK, halaman tersaji dengan marker v0.9 (badge, `themeToggle`, `homeLogo`, `demoStage`, iconbtn), dan `GET /assets/result-preview.jpg` → **200 image/jpeg**.
+- Harness DOM (Node, tanpa browser): **37/37 PASS** — 22 cek stage v0.7 + 8 cek rotasi demo v0.8 + 7 cek v0.9 (theme light→dark tersimpan, logo home →stage 0, taruhan mati tanpa challenge di create & form aktif).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.8 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit.
-2. **Cek visual v0.8 di HP asli**: landing stage 0 muter sendiri (3 scene) dan tombol Gas kelihatan jelas; kartu Misi cuma satu grup chip; tombol "Share ke WA"/"Colek via WA" sekarang bentuknya tombol rata.
+1. **Merge v0.9 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.9 di HP asli**: ikon aksi grup; grid preset misi + tombol "Buka menu lengkap" di bawah; foto hasil di landing (tab samaran buat stage 0); preview demo miring mengikuti sentuhan; toggle dark di samping Menu; tap logo balik landing; input taruhan mati saat "Tanpa challenge".
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
