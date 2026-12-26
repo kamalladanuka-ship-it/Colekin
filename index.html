@@ -707,6 +707,7 @@
   var pollTimer = null;
   var pollBurstUntil = 0;
   var lastOppFetch = 0;
+  var pollGen = 0;
 
   // v0.9 dark mode: simpan pilihan di colekin_theme, default ikut sistem.
   var THEME_KEY = "colekin_theme";
@@ -1697,6 +1698,7 @@
   }
 
   function stopPolling(){
+    pollGen++;
     if(pollTimer){ clearTimeout(pollTimer); pollTimer = null; }
   }
   function nextPollDelay(){
@@ -1704,6 +1706,7 @@
   }
   async function pollOnce(){
     if(mode !== "synced") return;
+    var gen = pollGen;
     try{
       var data = await api("/api/groups/" + groupCode);
       var changed = JSON.stringify(data.state) !== JSON.stringify(remoteState);
@@ -1717,7 +1720,7 @@
         refreshUI();
       }
     }catch(e){}
-    if(mode === "synced" && !document.hidden) pollTimer = setTimeout(pollOnce, nextPollDelay());
+    if(gen === pollGen && mode === "synced" && !document.hidden) pollTimer = setTimeout(pollOnce, nextPollDelay());
   }
   function startPolling(){
     stopPolling();

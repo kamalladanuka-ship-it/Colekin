@@ -174,7 +174,7 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 
 ## v0.29 "Super Hemat Cloudflare" — yang berubah (request owner: hemat gila-gilaan)
 
-- **Polling adaptif** (`pollOnce`/`nextPollDelay`, ganti `setInterval` 3 detik nonstop): 3 detik hanya selama jendela burst 30 detik (habis load, habis aksi POST sendiri — hook di `api()`, dan pas tab dilihat lagi), lalu **15 detik** selama tab terlihat, dan **berhenti total saat tab hidden** (`visibilitychange` — resume dengan poll catch-up ±300ms pas tab terlihat lagi).
+- **Polling adaptif** (`pollOnce`/`nextPollDelay`, ganti `setInterval` 3 detik nonstop): 3 detik hanya selama jendela burst 30 detik (habis load, habis aksi POST sendiri — hook di `api()`, dan pas tab dilihat lagi), lalu **15 detik** selama tab terlihat, dan **berhenti total saat tab hidden** (`visibilitychange` — resume dengan poll catch-up ±300ms pas tab terlihat lagi). Pengaman `pollGen`: poll yang selesai di tengah jalan tidak bisa bikin rantai timer dobel pas tab dibuka-tutup cepat.
 - **Fetch lawan duel di-throttle**: sebelumnya tiap polling duel ikut narik state lawan (biaya dobel). Sekarang maksimal 1× per 30 detik atau langsung saat state grup sendiri berubah (`lastOppFetch`).
 - **Ping health hemat**: interval 15 detik → **120 detik, hanya saat tab terlihat**, plus ping saat tab terlihat lagi / event `online`. Status server tetap akurat seperlunya.
 - **Worker v0.5.3**: `GET /api/health` dipindah **sebelum** `loadDB` — ping berkala sekarang **0 KV read** (sebelumnya tiap ping ikut baca blob db). `server.js` disamakan versi 0.5.3.
