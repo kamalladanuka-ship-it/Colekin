@@ -8,10 +8,10 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.27 | ✅ LIVE — merged via PR #20 (template challenge nyambung: opsi 14 hari + misi = chip) |
-| `index.html` v0.28 "Template Nyambung Kelihatan" | v0.28 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
-| `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.2 | ✅ LIVE (v0.5.3 di v0.29: health sebelum loadDB, hemat KV) |
+| `index.html` di `main` (live) | v0.28 | ✅ LIVE — merged via PR #21 (form grup rapi satu alur + chip durasi + auto-scroll template) |
+| `index.html` v0.29 + `worker.js` v0.5.3 "Super Hemat Cloudflare" | v0.29 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `server.js` (mirror lokal Node) | v0.5.3 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
 ## v0.7 "Alur Gas" (onboarding bertahap) — yang berubah
@@ -172,18 +172,28 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - Chip kegiatan (14) dan chip template jadi **grid 2 kolom rata** (`.chips.grid2`) — tidak lagi berhamburan 2-3 per baris acak.
 - Toast multi-baris sudutnya jadi kotak rapi 18px (sebelumnya kapsul 999px kelihatan kayak telur raksasa di layar sempit).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.28)
+## v0.29 "Super Hemat Cloudflare" — yang berubah (request owner: hemat gila-gilaan)
+
+- **Polling adaptif** (`pollOnce`/`nextPollDelay`, ganti `setInterval` 3 detik nonstop): 3 detik hanya selama jendela burst 30 detik (habis load, habis aksi POST sendiri — hook di `api()`, dan pas tab dilihat lagi), lalu **15 detik** selama tab terlihat, dan **berhenti total saat tab hidden** (`visibilitychange` — resume dengan poll catch-up ±300ms pas tab terlihat lagi).
+- **Fetch lawan duel di-throttle**: sebelumnya tiap polling duel ikut narik state lawan (biaya dobel). Sekarang maksimal 1× per 30 detik atau langsung saat state grup sendiri berubah (`lastOppFetch`).
+- **Ping health hemat**: interval 15 detik → **120 detik, hanya saat tab terlihat**, plus ping saat tab terlihat lagi / event `online`. Status server tetap akurat seperlunya.
+- **Worker v0.5.3**: `GET /api/health` dipindah **sebelum** `loadDB` — ping berkala sekarang **0 KV read** (sebelumnya tiap ping ikut baca blob db). `server.js` disamakan versi 0.5.3.
+- Estimasi hemat per HP: idle terlihat ±1.440 → **±240 KV read/jam (−84%)**; tab di background ±0; tab terlihat 24 jam nonstop ±34.560 → ±5.760 request/hari. Trade-off: kesegaran sync idle maks ±15 detik (progres duel lawan maks ±30 detik), tetap 3 detik di momen penting.
+- Kuota gratis acuan: Workers 100.000 request/hari, KV 100.000 reads & 1.000 writes/hari (reset 00:00 UTC).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.29)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
-- Server lokal (`node server.js`): 8 cek marker v0.28 PASS (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
+- Server lokal (`node server.js`): health balas `0.5.3`, smoke halaman 4/4 PASS + bikin grup via API OK (challengeDays 14 tersimpan). Cek statis hemat 12/12 PASS (pollOnce, burst, hidden-stop, throttle lawan, ping 120s, health sebelum loadDB di worker). (badge, chip durasi 14 hari, hidden input durasi, select lama hilang, grid2, field misi di bawah chip, listener chip durasi, toast kotak). Cek statis urutan form PASS (template < kegiatan < misi < durasi < taruhan; semua misi & hari template cocok chip).
 - Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.28 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.28 di HP asli** (hard-refresh): klik tiap template — halaman nge-scroll nunjukin chip kegiatan yang nyala oranye, chip durasi ikut nyala sesuai template (Lari Pagi Club = 14 hari), taruhan terisi. Form grup sekarang satu alur rapi tanpa dropdown native.
+1. **Merge v0.29 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit (worker v0.5.3 ikut). Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek hemat di HP asli + dashboard**: buka aplikasi >tab beberapa menit, cek grafik Workers Metrics (harus jauh lebih landai); sync antar-HP tetap jalan (idle ±15 detik, habis aksi sendiri 3 detik).
+3. **Cek visual v0.28 di HP asli** (hard-refresh, kalau belum): form grup satu alur, chip durasi, template auto-scroll.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

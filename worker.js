@@ -179,12 +179,13 @@ export default {
     const parts = pathname.split("/").filter(Boolean);
 
     if (pathname.startsWith("/api/")) {
+      // v0.29 hemat: health dicek SEBELUM loadDB supaya ping berkala tidak makan jatah KV read.
+      if (request.method === "GET" && pathname === "/api/health") {
+        return jsonRes(200, { ok: true, version: "0.5.3" });
+      }
+
       const db = await loadDB(env);
       const saveDB = async () => { await env.COLEKIN_DB.put("db", JSON.stringify(db)); };
-
-      if (request.method === "GET" && pathname === "/api/health") {
-        return jsonRes(200, { ok: true, version: "0.5.2" });
-      }
 
       if (request.method === "POST" && parts.length === 2 && parts[1] === "groups") {
         let body;

@@ -431,7 +431,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.28 · TEMPLATE NYAMBUNG KELIHATAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.29 · SUPER HEMAT CLOUDFLARE · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -705,6 +705,8 @@
   var personalLink = false;
   var localState = null;
   var pollTimer = null;
+  var pollBurstUntil = 0;
+  var lastOppFetch = 0;
 
   // v0.9 dark mode: simpan pilihan di colekin_theme, default ikut sistem.
   var THEME_KEY = "colekin_theme";
@@ -951,6 +953,7 @@
       err.status = res.status;
       throw err;
     }
+    if(method === "POST" && mode === "synced") pollBurstUntil = Date.now() + 30000;
     return data;
   }
   async function pingServer(){
@@ -1694,23 +1697,43 @@
   }
 
   function stopPolling(){
-    if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+    if(pollTimer){ clearTimeout(pollTimer); pollTimer = null; }
+  }
+  function nextPollDelay(){
+    return Date.now() < pollBurstUntil ? 3000 : 15000;
+  }
+  async function pollOnce(){
+    if(mode !== "synced") return;
+    try{
+      var data = await api("/api/groups/" + groupCode);
+      var changed = JSON.stringify(data.state) !== JSON.stringify(remoteState);
+      if(changed || remoteState.duel){
+        remoteState = normalizeState(data.state);
+        if(changed || Date.now() - lastOppFetch > 30000){
+          lastOppFetch = Date.now();
+          await fetchOpponentState();
+        }
+        ensureIdentity();
+        refreshUI();
+      }
+    }catch(e){}
+    if(mode === "synced" && !document.hidden) pollTimer = setTimeout(pollOnce, nextPollDelay());
   }
   function startPolling(){
     stopPolling();
     if(mode !== "synced") return;
-    pollTimer = setInterval(async function(){
-      try{
-        var data = await api("/api/groups/" + groupCode);
-        if(JSON.stringify(data.state) !== JSON.stringify(remoteState) || remoteState.duel){
-          remoteState = normalizeState(data.state);
-          await fetchOpponentState();
-          ensureIdentity();
-          refreshUI();
-        }
-      }catch(e){}
-    }, 3000);
+    pollBurstUntil = Date.now() + 30000;
+    if(!document.hidden) pollTimer = setTimeout(pollOnce, 3000);
   }
+  document.addEventListener("visibilitychange", function(){
+    if(mode !== "synced") return;
+    if(document.hidden){ stopPolling(); }
+    else{
+      pollBurstUntil = Date.now() + 30000;
+      stopPolling();
+      pollTimer = setTimeout(pollOnce, 300);
+    }
+  });
 
   function setUrlCode(code){
     try{
@@ -2415,7 +2438,9 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
     // v0.7: returning user dengan sesi grup langsung mulai stage 2 (Misi), nggak balik ke landing.
     if(saved && (saved.mode === "synced" || saved.mode === "local") && stage < 2) setStage(2);
     else applyStage();
-    setInterval(function(){ pingServer(); }, 15000);
+    setInterval(function(){ if(!document.hidden) pingServer(); }, 120000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) pingServer(); });
+    if(window && window.addEventListener) window.addEventListener("online", function(){ pingServer(); });
     var serverOk = await pingServer();
     if(!serverOk){
       mode = "local";

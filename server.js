@@ -214,7 +214,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname.startsWith("/api/")) {
     if (req.method === "GET" && pathname === "/api/health") {
-      return sendJSON(res, 200, { ok: true, version: "0.5.0" });
+      return sendJSON(res, 200, { ok: true, version: "0.5.3" });
     }
 
     if (req.method === "POST" && parts.length === 2 && parts[1] === "groups") {
