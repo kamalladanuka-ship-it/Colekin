@@ -1450,6 +1450,49 @@
     var totalCompleted = rows.reduce(function(acc, r){ return acc + r.completed; }, 0);
     return {win:w, rows:rows, sorted:sorted, winner:sorted[0], lowest:sorted[sorted.length-1], mostPoked:mostPoked, mostSent:mostSent, totalCompleted:totalCompleted};
   }
+  function recapCalloutLines(r, st){
+    if(!r || !r.sorted || !r.sorted.length) return [];
+    var sorted = r.sorted, n = sorted.length;
+    function seedOf(row){ var nm = row.member.name || ""; return nm.length * 7 + (row.pct || 0) + (row.completed || 0); }
+    function pick(pool, seed){ return pool[Math.abs(seed) % pool.length]; }
+    var out = [];
+    var w = sorted[0];
+    out.push(pick([
+      "👑 " + w.member.name + ": fix paling rajin segrup — nggak ada lawan, nggak ada obat!",
+      "👑 " + w.member.name + ": streak-nya paling waras segrup. Telak, nggak pakai debat.",
+      "👑 " + w.member.name + ": hadir terus tanpa drama. Juara ini mah."
+    ], seedOf(w)));
+    if(n > 2){
+      var ru = sorted[1];
+      out.push(pick([
+        "🥈 " + ru.member.name + ": runner-up setia — selangkah lagi nyalip. Gas besok!",
+        "🥈 " + ru.member.name + ": hampir juara, kurang dikit doang. Jangan kendor."
+      ], seedOf(ru)));
+    }
+    for(var i = 2; i < n - 1; i++){
+      var m = sorted[i];
+      if(i === n - 2 && n > 2){
+        out.push("😬 " + m.member.name + ": selamat, kamu bukan yang paling lelet. Ada yang lebih… bawah.");
+      } else {
+        out.push(pick([
+          "😌 " + m.member.name + ": tim aman — nggak juara, nggak kena sorot. Santai dulu ya?",
+          "😐 " + m.member.name + ": posisi tengah yang elegan. Nggak dipuji, hampir dicolek."
+        ], seedOf(m)));
+      }
+    }
+    if(n > 1){
+      var last = sorted[n-1];
+      var roast = pick([
+        "🐌 " + last.member.name + ": paling lelet segrup — siput aja ngalah. Traktir adalah jalan ninja-mu.",
+        "🐌 " + last.member.name + ": check-in itu mitos buat dia. Ya udah, taruhan menanti~",
+        "🐌 " + last.member.name + ": streak bolong semua. Tenang, ini rekap penuh kasih sayang (plus sorotan)."
+      ], seedOf(last));
+      if(st && st.punishment) roast += " 🧾 Jatahnya: " + st.punishment + " — jangan kabur ya.";
+      out.push(roast);
+    }
+    return out;
+  }
+
   function recapText(st){
     var r = recapStats(st);
     if(!r) return progressText();
@@ -1459,6 +1502,7 @@
       "Juara: " + r.winner.member.name + " — hadir " + r.winner.completed + "/" + r.win.possible + " hari (" + r.winner.pct + "%)",
       "Total check-in grup: " + r.totalCompleted + " | Paling banyak dicolek: " + (r.mostPoked ? r.mostPoked.name + " (" + (r.mostPoked.pokes||0) + "x)" : "-") + " | Algojo colek: " + (r.mostSent ? r.mostSent.name + " (" + (r.mostSent.sentPokes||0) + "x)" : "-")
     ];
+    recapCalloutLines(r, st).forEach(function(l){ lines.push(l); });
     if(st.punishment) lines.push("Taruhan: " + st.punishment + (r.lowest && r.rows.length > 1 ? " — kandidat kena: " + r.lowest.member.name : ""));
     var link = inviteLink();
     if(link) lines.push("Gabung grup: " + link + " (kode " + groupCode + ")");
@@ -1505,6 +1549,7 @@
       "<div>Algojo colek: <b>" + esc(r.mostSent ? r.mostSent.name : "-") + "</b> (" + (r.mostSent ? (r.mostSent.sentPokes||0) : 0) + "x)</div>"
     ];
     if(st.punishment) rowsHtml.push("<div>Taruhan: <b>" + esc(st.punishment) + "</b>" + (r.lowest ? " — kandidat kena: " + esc(r.lowest.member.name) : "") + "</div>");
+    recapCalloutLines(r, st).forEach(function(l){ rowsHtml.push("<div>" + esc(l) + "</div>"); });
     document.getElementById("recapBody").innerHTML = rowsHtml.join("");
     document.getElementById("shareRecapWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(recapText(st));
     refreshRecapPreview(st, r);
