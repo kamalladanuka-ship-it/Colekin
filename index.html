@@ -373,6 +373,12 @@
   .swap-in{animation:swapIn .32s ease both}
   @keyframes swapIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){.swap-in{animation:none}}
+
+  /* v0.17 countdown streak + colek balik + story mingguan */
+  .streakcd{margin-top:10px;display:inline-block;background:var(--soft);border:var(--border);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+  .streakcd.safe{background:var(--lime)}
+  .wide-link{display:block;text-align:center;margin-top:8px}
+  .story-preview{width:100%;display:block;border:var(--border);border-radius:16px;box-shadow:var(--shadow);margin-top:12px;background:#FFF3DF}
 </style>
 </head>
 <body>
@@ -388,7 +394,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.16 · TEKS LANGSUNG TANPA KETIK · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.17 · COUNTDOWN + COLEK BALIK + STORY · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -537,7 +543,9 @@
     <h1 id="missionTitle">…</h1>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
+    <div class="streakcd" id="streakCd" role="status">⏰ Streak berakhir dalam …</div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
+    <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
     <div class="challenge" id="challengeBanner" hidden></div>
     <div class="punishment" id="punishmentLine" hidden></div>
     <div class="spotlight" id="spotlightLine" hidden></div>
@@ -548,6 +556,11 @@
       <a class="secondary" id="pokeAllWaBtn" href="#" target="_blank" rel="noopener">Colek via WA</a>
       <button type="button" class="secondary" id="copyResultBtn">Salin hasil</button>
     </div>
+    <div class="minirow" style="margin-top:8px">
+      <button type="button" class="secondary" id="storyBtn">Story mingguan 9:16</button>
+      <a class="secondary" id="storyDlBtn" href="#" download="colekin-story.png" hidden>Unduh story</a>
+    </div>
+    <img id="storyPreviewImg" class="story-preview" alt="Pratinjau story mingguan Colekin 9:16" hidden>
     <div class="tmpllabel">PILIH MISI:</div>
     <div class="chips" id="presetChips">
       <button type="button" class="chip" data-mission="Gerak 15 menit">Gerak 15 menit</button>
@@ -946,6 +959,28 @@
     if(count === 1) return "Colek santai";
     return "Aman";
   }
+  function updateStreakCd(){
+    var el = document.getElementById("streakCd");
+    if(!el) return;
+    var now = new Date();
+    var end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+    var diff = Math.max(0, end.getTime() - now.getTime());
+    var h = Math.floor(diff/3600000);
+    var mi = Math.floor((diff%3600000)/60000);
+    var s = Math.floor((diff%60000)/1000);
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    var remain = pad(h) + ":" + pad(mi) + ":" + pad(s);
+    var self = null;
+    try{ self = selfMember(); }catch(e){}
+    if(self && self.done){
+      el.textContent = "⏰ Streak berakhir dalam " + remain + " — hari ini aman ✓";
+      el.classList.add("safe");
+    }else{
+      el.textContent = "⏰ Streak berakhir dalam " + remain + " — belum check-in hari ini";
+      el.classList.remove("safe");
+    }
+  }
+  setInterval(updateStreakCd, 1000);
   function normalizeState(st){
     if(!st) st = defaults();
     var today = todayJakarta();
@@ -1076,9 +1111,13 @@
   }
   function waTextForMember(m, st){
     var link = inviteLinkForMember(m.id);
-    return "Colek! " + m.name + ", misi " + groupLabel(st) + ": \"" + st.mission + "\". Kamu belum check-in hari ini" +
-      (m.pokes ? " (level colek: " + pokeLevelName(m.pokes) + ", sudah " + m.pokes + "x)" : "") +
-      ". Gas bereskan ya" + (link ? ". Link check-in kamu: " + link : "") + ".";
+    var n = m.pokes || 0;
+    var missionPart = "Misi " + groupLabel(st) + ": \"" + st.mission + "\"";
+    var tail = link ? " Link check-in kamu: " + link + "." : ".";
+    if(n >= 3) return "COLEK DARURAT, " + m.name + "! Ini colek ke-" + n + " buatmu. " + missionPart + " belum beres juga hari ini. Gas sekarang — jangan sampai kamu satu-satunya yang bolong." + tail;
+    if(n === 2) return "Eh " + m.name + ", ini colek kedua nih. " + missionPart + " masih belum beres. Grup udah nungguin kamu, gas check-in sekarang ya." + tail;
+    if(n === 1) return "Colek pertama buat " + m.name + " 👋 " + missionPart + " hari ini belum beres nih. Santai, gas check-in pelan-pelan ya." + tail;
+    return "Colek! " + m.name + ", " + missionPart + ". Kamu belum check-in hari ini. Gas bereskan ya" + tail;
   }
   function progressText(){
     var st = currentState();
@@ -1264,6 +1303,82 @@
     ctx.closePath();
   }
 
+  function buildStoryCanvas(){
+    var st = currentState();
+    if(!st || !st.members || !st.members.length) return null;
+    var today = todayJakarta();
+    var start = shiftDate(today, -6);
+    var rows = attendanceRows(st, start, today, 7);
+    var sorted = rows.slice().sort(function(a,b){ return b.completed-a.completed || b.pct-a.pct || (b.member.points||0)-(a.member.points||0); });
+    var top = sorted.slice(0,5);
+    var lowest = sorted[sorted.length-1];
+    var W = 540, H = 960;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    if(!canvas.getContext) return null;
+    var ctx = canvas.getContext("2d");
+    if(!ctx) return null;
+    ctx.fillStyle = "#FFF3DF"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "rgba(255,107,53,.15)";
+    ctx.beginPath(); ctx.arc(510,20,170,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(127,184,107,.18)";
+    ctx.beginPath(); ctx.arc(10,950,180,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#14231A"; ctx.lineWidth = 12; ctx.strokeRect(16,16,W-32,H-32);
+    ctx.textAlign = "left";
+    ctx.font = "900 54px system-ui, sans-serif";
+    var wCole = ctx.measureText("Cole").width;
+    ctx.fillStyle = "#14231A"; ctx.fillText("Cole", 48, 104);
+    ctx.fillStyle = "#FF6B35"; ctx.fillText("kin", 48+wCole, 104);
+    ctx.fillStyle = "#14231A";
+    ctx.font = "800 20px system-ui, sans-serif";
+    ctx.fillText("STORY MINGGUAN 9:16", 50, 140);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#5b6b60";
+    ctx.font = "700 19px system-ui, sans-serif";
+    ctx.fillText(start + " → " + today, 492, 140);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#14231A";
+    ctx.font = "800 24px system-ui, sans-serif";
+    ctx.fillText(shortName(groupLabel(st), 26), 50, 186);
+    ctx.fillStyle = "#FF6B35";
+    ctx.font = "900 22px system-ui, sans-serif";
+    ctx.fillText("★ PALING RAJIN MINGGU INI", 50, 248);
+    ctx.fillStyle = "#14231A";
+    ctx.font = "900 58px system-ui, sans-serif";
+    ctx.fillText(shortName(sorted[0].member.name, 18), 48, 312);
+    ctx.fillStyle = "#FF6B35";
+    ctx.font = "900 96px system-ui, sans-serif";
+    ctx.fillText(sorted[0].pct + "%", 44, 418);
+    ctx.fillStyle = "#14231A";
+    ctx.font = "800 22px system-ui, sans-serif";
+    ctx.fillText("hadir " + sorted[0].completed + "/7 hari — gas lagi minggu depan!", 50, 458);
+    var pitch = top.length ? Math.min(62, Math.floor(240/top.length)) : 48;
+    var barH = Math.max(30, pitch-16);
+    var by = 510;
+    top.forEach(function(row, i){
+      var y = by + i*pitch;
+      ctx.fillStyle = "#14231A";
+      ctx.font = "800 20px system-ui, sans-serif";
+      ctx.fillText(shortName(row.member.name, 14), 50, y+barH-6);
+      ctx.strokeStyle = "#14231A"; ctx.lineWidth = 4;
+      ctx.strokeRect(190, y, 240, barH);
+      ctx.fillStyle = i===0 ? "#FF6B35" : "#E7F26D";
+      ctx.fillRect(190, y, Math.max(0, Math.min(240, 240*row.pct/100)), barH);
+      ctx.fillStyle = "#14231A";
+      ctx.font = "800 19px system-ui, sans-serif";
+      ctx.fillText(row.pct + "%", 442, y+barH-6);
+    });
+    if(lowest && sorted.length > 1 && lowest.member.id !== sorted[0].member.id){
+      ctx.fillStyle = "#14231A";
+      ctx.font = "800 21px system-ui, sans-serif";
+      ctx.fillText("Masih bolong: " + shortName(lowest.member.name, 16) + " (" + lowest.completed + "/7) — minggu depan gas lagi ya!", 50, 800);
+    }
+    ctx.fillStyle = "#5b6b60";
+    ctx.font = "700 19px system-ui, sans-serif";
+    ctx.fillText("Siapa paling rajin minggu ini? Cek di Colekin.", 50, 912);
+    return canvas;
+  }
+
   function buildRecapCanvas(){
     var st = currentState();
     var r = recapStats(st);
@@ -1407,6 +1522,19 @@
         selfBtn.classList.toggle("pulse", personalLink && !self.done);
       }
     }
+
+    var pbBtn = document.getElementById("pokeBackBtn");
+    if(pbBtn){
+      var pend = pendingMembers(st).filter(function(m){ return m.id !== myId; });
+      pend.sort(function(a,b){ return (b.pokes||0) - (a.pokes||0); });
+      if(self && self.done && pend.length){
+        pbBtn.hidden = false;
+        pbBtn.textContent = "Colek balik ke " + pend[0].name + " 📣";
+        pbBtn.setAttribute("data-target", pend[0].id);
+        pbBtn.href = "https://wa.me/?text=" + encodeURIComponent(waTextForMember(pend[0], st));
+      }else{ pbBtn.hidden = true; }
+    }
+    updateStreakCd();
 
     var sel = document.getElementById("identitySelect");
     if(sel){
@@ -1954,7 +2082,23 @@
       toast(err.message || "Gagal akhiri duel.");
     }
   });
-  document.getElementById("copyRecapBtn").addEventListener("click", async function(){
+  document.getElementById("pokeBackBtn").addEventListener("click", function(){
+  var id = this.getAttribute("data-target");
+  if(id) poke(id);
+});
+document.getElementById("storyBtn").addEventListener("click", function(){
+  try{
+    var c = buildStoryCanvas();
+    if(!c){ toast("Story belum bisa dibuat — belum ada data grup."); return; }
+    var img = document.getElementById("storyPreviewImg");
+    var dl = document.getElementById("storyDlBtn");
+    var url = c.toDataURL("image/png");
+    if(img){ img.src = url; img.hidden = false; }
+    if(dl){ dl.href = url; dl.hidden = false; }
+    toast("Story 9:16 siap — tap Unduh story buat simpan ke HP.");
+  }catch(e){ toast("Gagal membuat story. Coba lagi ya."); }
+});
+document.getElementById("copyRecapBtn").addEventListener("click", async function(){
     var text = recapText(currentState());
     try{
       await navigator.clipboard.writeText(text);
