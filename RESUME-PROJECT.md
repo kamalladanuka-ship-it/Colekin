@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.34 | ✅ LIVE — merged via PR #27 (copy bersih + kode model lama + Grup Aktif 3 blok + strip di awal) |
-| `index.html` v0.35 "Copy Gen Z Balik, Label Bersih" | v0.35 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.35 | ✅ LIVE — merged via PR #28 (copy aturan Gen Z balik, label tanpa kata harfiah) |
+| `index.html` v0.36 "Grup Dibagi Tiga" | v0.36 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -231,7 +231,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Copy aturan main dikembalikan ke versi persuasif Gen Z** (v0.33): Grup "gas bikin gengmu sendiri… No install, no ribet" · Misi "satu hari, satu misi… Bolong sehari, nyeselnya seminggu" · Kabar "yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet… Gas, jangan bolong". Koreksi v0.34 yang membuang slang-nya direvert khusus copy strip ini.
 - **Kata harfiah "GEN Z" tetap tidak ada di UI**: label "TARUHAN LUCU:" polos (form grup + editor), badge v0.35 tanpa kata itu. Posisi strip (awal menu, Kabar di atas Rekap) dan semua perubahan v0.34 lain tidak berubah.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.35)
+## v0.36 "Grup Dibagi Tiga" — yang berubah (feedback owner: isi Grup jadi 3 bagian berbeda, tetap satu menu yang nyambung)
+
+- **Tiga kotak bagian** (`.groupsecbox`: border 2px, radius 18px, padding 14px, latar soft) di dalam Grup Aktif: **(1) Grup Aktif** (label grup, nama, kode hitam, tombol Salin/Uundang/Keluar, identitas + hint) dibungkus `<div class="groupsecbox">` baru; **(2) Challenge & taruhan** dan **(3) Duel antar grup** — details yang ada diberi class yang sama sehingga jadi kotak utuh (border solid menggantikan garis putus atas bawaan details, judul summary 16px). Masih satu menu/kartu Grup yang nyambung lewat gap flex 12px antar kotak; isi tiap kotak flex column gap 10px margin dinolkan agar presisi seragam. Perilaku buka/tutup details & semua handler tidak berubah.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.36)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -241,8 +245,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.35 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.35 di HP asli** (hard-refresh): strip aturan main bunyinya persuasif Gen Z lagi (gas bikin gengmu / nyeselnya seminggu / nggak ada tempat ngumpet), sementara label taruhan tetap polos "TARUHAN LUCU:" tanpa kata GEN Z harfiah.
+1. **Merge v0.36 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.36 di HP asli** (hard-refresh): menu Grup isinya tiga kotak berbeda yang jelas — Grup Aktif, Challenge & taruhan, Duel antar grup — tetap dalam satu kartu yang nyambung.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
