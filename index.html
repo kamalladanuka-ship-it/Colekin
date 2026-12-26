@@ -362,6 +362,17 @@
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.1)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.tap-hand,.demo-row.poke .demo-state::after,.bgfx .bgword{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+  /* v0.15 background total baru: aliran kata naik seperti notifikasi ping */
+  .bgfx i,.bgfx b{display:none}
+  .bgfx .bgword{top:auto;bottom:-48px;animation:bgRise 9s linear infinite}
+  .bgfx .w1{left:4%;animation-duration:9s}
+  .bgfx .w2{left:auto;right:5%;animation-duration:11s;animation-delay:2.2s}
+  .bgfx .w3{left:9%;animation-duration:10s;animation-delay:4.6s}
+  .bgfx .w4{left:auto;right:10%;animation-duration:12s;animation-delay:1.1s}
+  .bgfx .w5{left:36%;animation-duration:9.5s;animation-delay:6.2s}
+  @keyframes bgRise{0%{transform:translate3d(0,0,0) rotate(-2deg);opacity:0}10%{opacity:.95}88%{opacity:.95}100%{transform:translate3d(16px,-108vh,0) rotate(3deg);opacity:0}}
+  @media (prefers-reduced-motion: reduce){.bgfx .bgword{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -375,9 +386,9 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
     </div>
-    <p class="tag" id="taglineText">Alarm gampang dimatikan. Colekan temen, nggak.</p>
-    <p class="sub" id="subText">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolek ke WA.</p>
-    <span class="badge">PROTOTYPE v0.14 · FONT JAKARTA + ANIMASI COLEK · SYNC ANTAR-HP</span>
+    <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
+    <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
+    <span class="badge">PROTOTYPE v0.15 · COPY RAPI + BACKGROUND BARU · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -394,8 +405,8 @@
 
   <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
     <div class="label">Colekin itu apa?</div>
-    <h1>Challenge gerak bareng temen.<br><span id="hookLine">Yang bolos? Dicolek ke WA.</span></h1>
-    <p class="hint" id="demoCaption">Check-in tiap hari, streak nyala, yang belum beres langsung kena colek ke WA.</p>
+    <h1>Challenge gerak bareng temen.<br><span id="hookLine">Satu misi sehari, bareng-bareng.</span></h1>
+    <p class="hint" id="demoCaption">Misi hari ini sudah dibuat. Selesaikan, lalu centang biar temanmu tahu.</p>
     <div class="demo-stage reveal" id="demoStage">
     <div class="demo-preview" id="demoPreview" aria-hidden="true">
       <div class="demo-top"><span id="demoTitle">Misi hari ini</span><span class="demo-live">Live demo</span></div>
@@ -690,12 +701,12 @@
 
   // v0.8 landing dinamis: preview demo muter tiap 3 detik selama stage 0.
   var demoScenes = [
-    {caption:"Check-in beres dalam 1 tap — streak nyala, nama lo naik di papan skor.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 udah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek 📣"], hook:"Temen lo udah beres misinya. Lo masih rebahan?", tagline:"Alarm bisa dimatikan. Grup nggak bisa.", sub:"Bikin misi bareng, check-in kalau beres — yang belum, namanya muncul dan siap dicolek.", bgWords:["check-in ✓","streak 🔥","dicolek 📣","gas 💪","papan skor 🏆"]},
-    {caption:"Bolos? Link check-in meluncur ke WA. Mau ngumpet ke mana lagi?", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek 📣"], hook:"Bolos sekali, nama lo terpajang.", tagline:"Mager pilihan lo. Dicolek konsekuensinya.", sub:"Yang belum beres langsung dikirimin link check-in ke WA — grup yang nagih, bukan alarm.", bgWords:["bolos? 👀","dicolek 📣","link WA 🔗","nggak bisa ngumpet 🙈","check-in ✓"]},
-    {caption:"Konsisten naik, mager tenggelam — papan skor nggak bisa bohong.", title:"Papan skor", mission:"Tanpa scroll 1 jam", bar:100, status:"Semua beres hari ini 🎉", rowClasses:["done","done","done"], rowStates:["Beres ✓","Beres ✓","Beres ✓"], hook:"Yang lain streak 7 hari. Lo baru wacana.", tagline:"Ranking nggak menunggu yang kesiangan.", sub:"Lihat siapa rajanya hari ini dan siapa yang masih di dasar klasemen.", bgWords:["ranking 📊","streak 🔥","paling rajin 👑","paling lelet 🐌","papan skor 🏆"]},
-    {caption:"Nongki tetap jalan, misi tetap kecentang — santai pun bisa produktif.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek 📣"], hook:"Nongki? Boleh. Nama kosong di rekap? Nggak.", tagline:"Santai pun bisa streak, asal nggak bolos.", sub:"Misi sosial tetap kehitung: nongki, jalan sore, olahraga bareng — semua dicatat.", bgWords:["nongki ☕","jalan sore 🌇","santai 😌","tetap kehitung ✓","quality time 💚"]},
-    {caption:"Skor rata-rata grup lawan lebih tinggi? Yang kalah siap-siap traktir.", title:"Duel antar grup", mission:"Olahraga bareng", bar:80, status:"Skor lawan lagi dikejar", rowClasses:["done","done","pending"], rowStates:["Beres ✓","Beres ✓","Mengejar"], hook:"Kalah duel, traktir. Berani nolak?", tagline:"Duel ini bukan buat yang jago wacana.", sub:"Grup lawan cuma butuh rata-rata kehadiran lebih tinggi buat menang — jangan kasih.", bgWords:["duel ⚔️","traktir 🧾","olahraga bareng 💪","skor grup 📈","siapa menang? 🏆"]},
-    {caption:"Satu hari bolong, besok grup rame-rame nagih. Masih mau bolos?", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang ditagih grup", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek 📣"], hook:"Bolos hari ini, ditagih besok pagi.", tagline:"Bolong sekali, ketahuan segrup.", sub:"Sekali nggak check-in langsung kelihatan — dan teman-teman siap mencolek lo.", bgWords:["anti bolos 🛡️","ditagih grup 📣","nama kelihatan 👀","besok pagi ⏰","streak selamat 🔥"]}
+    {caption:"Misi hari ini sudah dibuat. Selesaikan, lalu centang biar temanmu tahu.", title:"Misi hari ini", mission:"Gerak 15 menit", bar:66, status:"2 dari 3 sudah beres", rowClasses:["done","done","poke"], rowStates:["Beres ✓","Beres ✓","Dicolek 📣"], hook:"Satu misi sehari, bareng-bareng.", tagline:"Gerak dikit tiap hari, bareng temanmu.", sub:"Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.", bgWords:["misi hari ini 🎯","centang kalau beres ✓","dicolek 📣","gerak bareng 💪","streak menyala 🔥"]},
+    {caption:"Yang belum beres langsung dapat link misinya di WA. Nggak perlu nge-chat satu-satu.", title:"Colek yang bolos", mission:"Belajar fokus 25 menit", bar:33, status:"1 orang lagi dicolek", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Belum beres","Dicolek 📣"], hook:"Ada yang belum beres? Colek aja.", tagline:"Pengingat dari teman lebih terasa daripada alarm.", sub:"Sekali kirim, link misinya sampai ke WA temanmu. Kamu yang ngingetin, bukan aplikasi.", bgWords:["belum beres? 👀","colek 📣","link WA 🔗","langsung sampai 💬","gas sekarang 🚀"]},
+    {caption:"Papan skor menunjukkan siapa yang konsisten dan siapa yang masih bolong-bolong.", title:"Papan skor", mission:"Tanpa scroll 1 jam", bar:100, status:"Semua beres hari ini 🎉", rowClasses:["done","done","done"], rowStates:["Beres ✓","Beres ✓","Beres ✓"], hook:"Siapa yang paling rajin? Semua kelihatan.", tagline:"Konsisten itu kelihatan, bukan katanya.", sub:"Posisimu terbaca dari streak dan misi yang selesai. Biar saling nyemangati, bukan saling nyindir.", bgWords:["papan skor 🏆","streak 🔥","paling rajin 👑","masih bolong 👀","peringkat 📊"]},
+    {caption:"Tidak harus olahraga berat. Nongki bareng pun misi, asal semua ikut.", title:"Misi santai", mission:"Nongki bareng 1 jam", bar:50, status:"Sisa 1 orang masih santai", rowClasses:["done","pending","poke"], rowStates:["Beres ✓","Lagi santai","Dicolek 📣"], hook:"Nongkrong juga bisa jadi misi.", tagline:"Santai bareng tetap tercatat di rekap.", sub:"Nongki, jalan sore, sampai olahraga ringan — semua bisa jadi misi dan terhitung.", bgWords:["nongki ☕","jalan sore 🌇","santai bareng 😌","tetap terhitung ✓","quality time 💚"]},
+    {caption:"Duel antar grup bikin tiap anggota semangat hadir demi grupnya.", title:"Duel antar grup", mission:"Olahraga bareng", bar:80, status:"Skor lawan lagi dikejar", rowClasses:["done","done","pending"], rowStates:["Beres ✓","Beres ✓","Mengejar"], hook:"Lawan grup sebelah? Adu konsisten, yuk.", tagline:"Menang bukan soal kuat — soal rajin hadir bareng.", sub:"Skor duel dihitung dari rata-rata kehadiran tiap grup. Kalah? Ya traktir, itu serunya.", bgWords:["duel ⚔️","adu konsisten 💪","grup sebelah 👀","yang kalah traktir 🧾","siapa menang? 🏆"]},
+    {caption:"Sekali tidak centang, nama langsung kelihatan di rekap harian.", title:"Anti bolos", mission:"Jalan sore bareng", bar:33, status:"1 orang belum beres", rowClasses:["pending","done","poke"], rowStates:["Belum beres","Beres ✓","Dicolek 📣"], hook:"Bolong sehari? Langsung kelihatan.", tagline:"Sekali bolong semua tahu. Besok jangan diulang.", sub:"Hari tanpa centang terbaca di rekap. Temanmu bisa langsung mencolekmu lewat WA.", bgWords:["anti bolos 🛡️","nama kelihatan 👀","langsung dicolek 📣","rekap harian 📋","besok jangan bolong 🔥"]}
   ];
   var demoIndex = 0;
   var reduceMotion = false;
@@ -708,12 +719,16 @@
     words.forEach(function(w, i){
       var sp = document.createElement("span");
       sp.className = "word-in";
-      sp.textContent = w + (i < words.length - 1 ? " " : "");
-      sp.style.animationDelay = (i * 110 + (i % 3) * 55) + "ms";
+      sp.textContent = w;
+      sp.style.animationDelay = (i * 130) + "ms";
       el.appendChild(sp);
+      if(i < words.length - 1){
+        if(document.createTextNode){ el.appendChild(document.createTextNode(" ")); }
+        else { sp.textContent = w + " "; }
+      }
     });
     el.classList.add("typing");
-    var total = Math.min(words.length * 165 + 500, 2600);
+    var total = Math.min(words.length * 185 + 500, 2600);
     setTimeout(function(){ el.classList.remove("typing"); }, total);
   }
 
