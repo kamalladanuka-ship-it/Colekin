@@ -101,6 +101,7 @@
     background:#FFC078;color:#14231A;user-select:none;
   }
   .member.done .avatar{background:var(--lime)}
+  .avatar svg{width:26px;height:26px;display:block}
   .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .name{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .meta{font-size:12px;color:var(--muted);font-weight:700;line-height:1.35}
@@ -493,7 +494,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.45 · WA HIJAU UTUH · REKAP SEMUA LOGO · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.46 · MISI RINGKAS · SHARE DINAMIS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -739,7 +740,6 @@
       <a class="iconbtn" id="shareXBtn" href="#" target="_blank" rel="noopener" title="Posting kabar misi ke X" aria-label="Posting kabar misi ke X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.22l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
       <button type="button" class="iconbtn" id="shareSocialBtn" title="Share kabar misi ke aplikasi lain" aria-label="Share kabar misi ke aplikasi lain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     </div>
-    <button type="button" class="secondary wide" id="copyMissionLinkBtn" style="margin-top:8px">Salin link grup buat ngingetin</button>
     <div style="display:flex;justify-content:flex-end;margin-top:2px"><button type="button" class="ghost" id="refreshStateBtn">Segarkan kabar</button></div>
       </div>
   </section>
@@ -1125,6 +1125,21 @@
     return parts.map(function(w){return w.charAt(0).toUpperCase();}).join("") || "?";
   }
   function colorFor(i){ return COLORS[i % COLORS.length]; }
+  var DOODLES = [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1" fill="#14231A" stroke="none"/><circle cx="15" cy="10" r="1" fill="#14231A" stroke="none"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.5H11L9.5 21 18 10h-5.5z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.2c0-1.2 1-2 2.2-2 2 0 3.3 1.5 3.3 3.5 0 2.7-2.2 4.5-5 4.5-3.8 0-6.5-2.7-6.5-6S8.7 6 12 6c4 0 7 2.8 7 6.8"/></svg>'
+  ];
+  function avatarSeed(m){
+    var str = String((m && m.id) || "") + "|" + String((m && m.name) || "");
+    var h = 0;
+    for(var i = 0; i < str.length; i++){ h = (h * 31 + str.charCodeAt(i)) >>> 0; }
+    return h;
+  }
+  function avatarDoodle(m){ return DOODLES[(avatarSeed(m) + 2) % DOODLES.length]; }
   function timeStr(t){
     try{ return new Date(t).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}); }
     catch(e){ return ""; }
@@ -1962,7 +1977,7 @@
           + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTextForMember(m, st))+'" target="_blank" rel="noopener">WA</a>';
       }
       return '<li class="member'+(m.done?" done":"")+'" data-row="'+esc(m.id)+'">'
-        + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(i)+'">'+esc(initials(m.name))+'</div>'
+        + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
         + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
         + '<div class="meta">'+m.points+' poin · streak '+m.streak+' hari · beres '+(m.totalCheckins||0)+'x · dicolek '+m.pokes+'x</div>'
         + '<div class="badges">' + stLabel + badges + '</div>' + historyDots(m, st) + '</div>'
@@ -2651,11 +2666,11 @@ async function copyMissionCaption(){
 }
 document.getElementById("shareIgBtn").addEventListener("click", async function(){
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks buat IG tersalin. Tempel di DM/story IG ya." : "Gagal nyalin teks. Pakai Salin link grup di bawah ya.");
+  toast(ok ? "Teks buat IG tersalin. Tempel di DM/story IG ya." : "Gagal nyalin teks. Pakai Salin link di kartu Grup Aktif ya.");
 });
 document.getElementById("shareTiktokBtn").addEventListener("click", async function(){
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin link grup di bawah ya.");
+  toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin link di kartu Grup Aktif ya.");
 });
 document.getElementById("missionShareToggle").addEventListener("click", function(){ toggleDynMenu("missionShareToggle", "missionShareMenu"); });
 document.getElementById("shareSocialBtn").addEventListener("click", async function(){
@@ -2666,23 +2681,7 @@ document.getElementById("shareSocialBtn").addEventListener("click", async functi
     return;
   }
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks kabar misi tersalin. Tempel ke aplikasi pilihanmu ya." : "Browser ini nggak dukung share langsung. Pakai tombol Salin link di bawah ya.");
-});
-document.getElementById("copyMissionLinkBtn").addEventListener("click", async function(){
-  var link = inviteLink();
-  if(!link){ toast("Buka dari grup yang aktif dulu ya."); return; }
-  try{
-    await navigator.clipboard.writeText(link);
-    toast("Link grup tersalin. Tempel & colek temanmu.");
-  }catch(e){
-    var ta = document.createElement("textarea");
-    ta.value = link;
-    document.body.appendChild(ta);
-    ta.select();
-    try{ document.execCommand("copy"); toast("Link grup tersalin. Tempel & colek temanmu."); }
-    catch(err){ toast("Gagal menyalin. Salin manual: " + link); }
-    ta.remove();
-  }
+  toast(ok ? "Teks kabar misi tersalin. Tempel ke aplikasi pilihanmu ya." : "Browser ini nggak dukung share langsung. Pakai Salin link di kartu Grup Aktif ya.");
 });
 document.getElementById("refreshStateBtn").addEventListener("click", function(){
   if(mode === "synced"){ pollOnce(); toast("Menyegarkan kabar…"); }
