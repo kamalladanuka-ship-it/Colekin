@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.21 | ✅ LIVE — merged via PR #14 (salin gambar story) |
-| `index.html` v0.22 "Animasi Demo Baru + Icon SVG" | v0.22 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.22 | ✅ LIVE — merged via PR #15 (animasi demo baru + icon SVG) |
+| `index.html` v0.23 "Menu Icon + Jadwal Misi" + `worker.js` v0.5.2 | v0.23 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -127,17 +127,26 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Icon emot diganti SVG elegan**: daftar values memakai icon garis SVG (flame, megaphone, trophy — stroke currentColor, kelas `vicon`). Emot di UI dibersihkan: ⏰ pada countdown, 🚀 pada toast, 📣 pada tombol colek balik & badge Dicolek. Teks pesan WA/FOMO tetap apa adanya (itu isi copy, bukan icon UI).
 - Screenshot owner masih badge v0.20 (cache browser) — bukan bug deploy.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.22)
+## v0.23 "Menu Icon + Jadwal Misi" — yang berubah (6 poin feedback owner)
+
+1. **Menu bubble diminimaliskan**: tiga baris tombol teks di kartu misi diganti satu baris icon 42px (`.iconrow`: shuffle, share WA, megaphone WA, clipboard, image/story, share, copy image, download) dengan `aria-label`+`title`. Scroll kartu misi jauh lebih pendek.
+2. **Atur waktu misi**: input `datetime-local` (`#missionWhen`) + tombol **Jadwalkan misi ini** / **Batalkan jadwal**. Chip `#schedLine` menghitung mundur "mulai dalam X hari Y jam Z menit (tgl jam)" dan berubah hijau "Waktunya jalan sekarang" saat tiba. Chip kegiatan & form "Pakai" menghormati input waktu kalau diisi. State `scheduledAt` dinormalisasi di client dan disimpan worker (**v0.5.1 → v0.5.2**: field saat buat grup + endpoint mission menerima `scheduledAt` number/null; server.js mirror ikut).
+3. **Salin/Bagikan FOMO dibuang** (tombol + handler + `copyTextCompat`) — makan tempat. `fomoText` tetap dipakai di dalam share story.
+4. **"PILIH MISI" → "PILIH KEGIATAN"**: label chip dibuat lebih luas dari sekadar gerak (termasuk nongki, jalan sore, olahraga rame-rame).
+5. **Label template lebih hook**: Gas Gerak 15, Fokus 25 Menit, Kamar Sat-Set, Hidrasi Dulu, Detoks Scroll, Jalan Santai, Lari Dulu Yuk, Plank Challenge, Push-up Gas, Nongki Bareng, Jalan Sore, Olahraga Rame-Rame. Teks `data-mission` tidak diubah.
+6. **Stepper Grup–Misi–Hasil**: label langkah 3 "Menu" → "Hasil".
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.23)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.22 PASS (badge v0.22, telunjuk hilang, animasi `rowIn`/`softPulse`, 3 icon SVG `vicon`, emot UI bersih).
-- Harness DOM (Node, tanpa browser): **51/51 PASS** — 50 cek sebelumnya (cek tap-hand diganti jadi "pergi") + cek badge Dicolek bersih.
+- Server lokal (`node server.js`): `/api/health` OK dan 6 cek marker v0.23 PASS (badge v0.23, stepper Hasil, label PILIH KEGIATAN, iconrow, tombol FOMO dibuang, input+state jadwal). `node --check` lolos untuk index, worker, server.
+- Harness DOM (Node, tanpa browser): **51/51 PASS** — cek tombol FOMO diganti cek input+tombol jadwal.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.22 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.22 di HP asli** (hard-refresh dulu kalau badge masih lama): kartu demo tanpa telunjuk — baris masuk bergantian halus tiap scene, badge Dicolek dot putih + pulse lembut; icon daftar values sekarang SVG garis oranye.
+1. **Merge v0.23 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit (index + worker v0.5.2). Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.23 di HP asli** (masuk grup): kartu misi cuma satu baris icon (scroll jauh lebih pendek, tanpa tombol FOMO); stepper tertulis Grup–Misi–Hasil; isi tanggal+jam lalu "Jadwalkan misi ini" → chip terjadwal ngitung mundur hari/jam/menit (grup synced ikut tersimpan).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
