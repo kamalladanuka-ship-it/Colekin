@@ -538,9 +538,9 @@
           <button type="button" class="chip daychip" data-days="30">30 hari</button>
           <button type="button" class="chip daychip" data-days="0">Tanpa challenge</button>
         </div>
-        <p class="hint" id="createChallengeHint" style="margin:2px 0 0">Challenge aktif — uji taruhan lu wajib diisi ya.</p>
-        <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Uji taruhan lu… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
-        <div class="tmpllabel">UJI TARUHAN LU:</div>
+        <p class="hint" id="createChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan si bolos wajib diisi ya.</p>
+        <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Taruhan si bolos… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
+        <div class="tmpllabel">TARUHAN SI BOLOS:</div>
         <div class="chips" id="punishChips" style="margin-top:2px">
           <button type="button" class="chip punishchip" data-punish="yang kalah traktir kopi">Traktir Kopi</button>
           <button type="button" class="chip punishchip" data-punish="yang bolos posting story">Posting Story</button>
@@ -593,7 +593,7 @@
   <section class="card peekcard" id="challengeCard" aria-label="Challenge dan taruhan" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser">Yang bolos siap-siap traktir</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-        <p class="hint">Pilih durasinya, tentuin uji taruhan lu. Yang bolos siap-siap jadi sorotan pas rekap keluar.</p>
+        <p class="hint">Pilih durasinya, tentuin taruhan si bolosnya. Yang bolos siap-siap jadi sorotan pas rekap keluar.</p>
         <form class="stack" id="challengeForm">
           <input type="hidden" id="challengeDaysSelect" value="7">
           <div class="tmpllabel">DURASI CHALLENGE:</div>
@@ -604,9 +604,9 @@
             <button type="button" class="chip edaychip" data-days="30">30 hari</button>
             <button type="button" class="chip edaychip" data-days="0">Tanpa challenge</button>
           </div>
-          <p class="hint" id="editChallengeHint" style="margin:2px 0 0">Challenge aktif — uji taruhan lu wajib diisi ya.</p>
-          <input type="text" id="challengePunishmentInput" maxlength="100" placeholder="Uji taruhan lu… mis. yang kalah traktir kopi" aria-label="Taruhan grup">
-          <div class="tmpllabel">UJI TARUHAN LU:</div>
+          <p class="hint" id="editChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan si bolos wajib diisi ya.</p>
+          <input type="text" id="challengePunishmentInput" maxlength="100" placeholder="Taruhan si bolos… mis. yang kalah traktir kopi" aria-label="Taruhan grup">
+          <div class="tmpllabel">TARUHAN SI BOLOS:</div>
           <div class="chips" id="editPunishChips" style="margin-top:2px">
             <button type="button" class="chip epunishchip" data-punish="yang kalah traktir kopi">Traktir Kopi</button>
             <button type="button" class="chip epunishchip" data-punish="yang bolos posting story">Posting Story</button>
@@ -812,7 +812,7 @@
     var stageRules = document.getElementById("stageRules");
     if(stageRules){
       var rulesText = {
-        1: "Aturan Grup — gas bikin gengmu sendiri: tentuin namamu, atur challenge + uji taruhan lu, terus lempar link-nya ke grup chat. Temenmu tinggal klik, langsung masuk. No install, no ribet.",
+        1: "Aturan Grup — gas bikin gengmu sendiri: tentuin namamu, atur challenge + taruhan si bolos, terus lempar link-nya ke grup chat. Temenmu tinggal klik, langsung masuk. No install, no ribet.",
         2: "Aturan Misi — satu hari, satu misi, jalan bareng semua. Beres? Check-in, streak aman. Belum beres? Kelihatan di depan semua orang — siap-siap dicolek. Bolong sehari, nyeselnya seminggu.",
         3: "Aturan Kabar — semua orang ketahuan di sini: yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet. Mau namamu di atas? Gas, jangan bolong.",
       };
@@ -946,7 +946,7 @@
     var hint = document.getElementById("editChallengeHint");
     if(hint){
       var n = parseInt(dv, 10) || 0;
-      hint.textContent = n > 0 ? "Challenge aktif — uji taruhan lu wajib diisi ya." : "Tanpa challenge: rekap challenge disembunyikan.";
+      hint.textContent = n > 0 ? "Challenge aktif — taruhan si bolos wajib diisi ya." : "Tanpa challenge: rekap challenge disembunyikan.";
     }
   }
   function syncPunishment(inputId, selectId){
@@ -955,7 +955,7 @@
     if(!inp || !sel) return;
     var has = parseInt(sel.value, 10) > 0;
     inp.disabled = !has;
-    inp.placeholder = has ? "Uji taruhan lu… mis. yang kalah traktir kopi" : "Pilih durasi challenge dulu buat taruhan";
+    inp.placeholder = has ? "Taruhan si bolos… mis. yang kalah traktir kopi" : "Pilih durasi challenge dulu buat taruhan";
   }
 
   function defaults(){
@@ -2145,7 +2145,7 @@
     var challengeName = challengeDays > 0 ? ("Challenge " + challengeDays + " hari") : "";
     var punishment = challengeDays > 0 ? document.getElementById("createPunishmentInput").value.trim().slice(0,100) : "";
     if(!creatorName){ setGroupError("Isi nama kamu dulu ya."); return; }
-    if(challengeDays > 0 && !punishment){ setGroupError("Challenge aktif, uji taruhan lu isi dulu ya — atau pilih Tanpa challenge."); var fp = document.getElementById("createPunishmentInput"); if(fp) fp.focus(); return; }
+    if(challengeDays > 0 && !punishment){ setGroupError("Challenge aktif, taruhan si bolos isi dulu ya — atau pilih Tanpa challenge."); var fp = document.getElementById("createPunishmentInput"); if(fp) fp.focus(); return; }
     setGroupError("");
     try{
       var data = await api("/api/groups", {method:"POST", body:jsonBody({groupName:groupName, creatorName:creatorName, mission:mission, challengeName:challengeName, challengeDays:challengeDays, punishment:punishment})});
@@ -2253,7 +2253,7 @@
     var hintEl = document.getElementById("createChallengeHint");
     if(hintEl && daysEl){
       var dv = parseInt(daysEl.value, 10) || 0;
-      hintEl.textContent = dv > 0 ? "Challenge aktif — uji taruhan lu wajib diisi ya." : "Tanpa challenge: grup tetap bisa dibuat, rekap challenge disembunyikan.";
+      hintEl.textContent = dv > 0 ? "Challenge aktif — taruhan si bolos wajib diisi ya." : "Tanpa challenge: grup tetap bisa dibuat, rekap challenge disembunyikan.";
     }
   }
 
@@ -2329,7 +2329,7 @@
       pun.classList.remove("flash"); void pun.offsetWidth; pun.classList.add("flash");
     }
     syncCreateTemplateState();
-    toast("Uji taruhan lu kepakai: " + (pun ? pun.value : ""));
+    toast("Taruhan si bolos kepakai: " + (pun ? pun.value : ""));
   });
   document.getElementById("streakCd").addEventListener("click", function(){
     var selfNow = null;
@@ -2363,7 +2363,7 @@
       pun.value = b.getAttribute("data-punish") || "";
       pun.classList.remove("flash"); void pun.offsetWidth; pun.classList.add("flash");
     }
-    toast("Uji taruhan lu kepakai: " + (pun ? pun.value : ""));
+    toast("Taruhan si bolos kepakai: " + (pun ? pun.value : ""));
   });
   syncPunishment("createPunishmentInput", "createChallengeDays");
   syncPunishment("challengePunishmentInput", "challengeDaysSelect");
@@ -2406,7 +2406,7 @@
     var name = ""; // v0.32: nama challenge diturunkan dari durasi di server ("Challenge N hari")
     var days = parseInt(document.getElementById("challengeDaysSelect").value, 10) || 0;
     var punishment = days > 0 ? document.getElementById("challengePunishmentInput").value.trim().slice(0,100) : "";
-    if(days > 0 && !punishment){ toast("Uji taruhan lu wajib diisi kalau challenge aktif ya."); return; }
+    if(days > 0 && !punishment){ toast("Taruhan si bolos wajib diisi kalau challenge aktif ya."); return; }
     var self = selfMember();
     try{
       if(mode === "synced"){
