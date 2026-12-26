@@ -266,6 +266,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Durasi “Sekali acara” (1 hari) untuk acara satu kali jalan** (konsep yang disepakati owner): chip durasi baru di form grup + editor challenge (`data-days="1"`), whitelist `allowedChallengeDays` worker/server ditambah 1 (API v0.5.6; pesan validasi disamakan “taruhan si lelet”). Semantik tanggal: untuk challenge 1 hari `startDate` mengikuti tanggal `scheduledAt` (handler challenge + handler misi) selama tanggalnya hari ini/akan datang — rekap acara sekali jalan pas di hari-H dan yang ga dateng masuk jalur ga hadir 0%. Smoke API lokal PASS (400 tanpa taruhan; 201 “Challenge 1 hari”; startDate pindah ke tanggal jadwal dan bertahan saat challenge disimpan ulang).
 
+- **Bugfix navigasi Misi mental balik ke Kabar** (laporan owner: dari Kabar tekan Misi nggak bisa): auto-pindah stage 2→3 yang tadinya nempel di `applyStage` (jalan tiap refresh/polling, jadi Misi mental balik terus begitu hari ini sudah beres) dipindah ke titik sukses check-in sendiri di `toggleMember` — sekarang hanya sekali tepat setelah check-in sendiri berhasil saat sedang di Misi; setelah itu Misi bebas dibuka lagi kapan pun dari stepper walau hari ini sudah beres (termasuk buat batalin check-in).
+
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.41)
 
 - `node --check` script di `index.html` → OK.

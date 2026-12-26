@@ -851,11 +851,6 @@
         else el.classList.add("locked");
       });
     }
-    // v0.10: menu lengkap = halaman berikutnya, kebuka otomatis abis check-in pertama di stage 2.
-    if(stage === 2 && hasGroup){
-      var me = selfMember();
-      if(me && me.done) setStage(3);
-    }
   }
 
   // v0.8 landing dinamis: preview demo muter tiap 3 detik selama stage 0.
@@ -2069,6 +2064,11 @@
       refreshUI();
       if(!wasDone){ try{ if(navigator.vibrate) navigator.vibrate(35); }catch(e){} burst(el); toast(m.name + " beres! +10 poin. streak " + (findMemberIn(currentState(), id)?.streak ?? m.streak) + " hari."); }
       else toast(m.name + " batal check-in. Gas lagi ya.");
+      // v0.41: auto ke Kabar cuma sekali, tepat abis check-in SENDIRI berhasil di stage 2 (sebelumnya di applyStage -> Misi mental balik terus).
+      if(!wasDone && stage === 2){
+        var meAfter = selfMember();
+        if(meAfter && meAfter.id === m.id && meAfter.done) setStage(3);
+      }
     }catch(e){
       toast(e.message || "Gagal sync. Coba lagi ya.");
     }
