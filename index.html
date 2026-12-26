@@ -290,7 +290,7 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .step.done,.step.active,.step.available{cursor:pointer}
   .step.available{background:var(--soft)}
-  .bgfx{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+  .bgfx{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;transform:translate3d(0,var(--syw,0px),0);transition:transform .15s linear}
   .bgfx i{display:block;position:absolute;border-radius:50%;opacity:.5}
   .bgfx i:nth-child(1){width:340px;height:340px;background:radial-gradient(circle at 32% 32%,#FF6B35,transparent 65%);top:-130px;right:-90px;animation:bgDrift1 16s ease-in-out infinite alternate}
   .bgfx i:nth-child(2){width:300px;height:300px;background:radial-gradient(circle at 40% 40%,#E7F26D,transparent 65%);bottom:-110px;left:-90px;animation:bgDrift2 19s ease-in-out infinite alternate}
@@ -321,6 +321,9 @@
   @keyframes starTwinkle{from{transform:translateY(0) rotate(0deg) scale(.65);opacity:.35}50%{opacity:.75}to{transform:translateY(-12px) rotate(72deg) scale(1.05);opacity:.45}}
   @keyframes dotPulse{from{transform:scale(.7);opacity:.35}to{transform:scale(1.15);opacity:.7}}
   @media (prefers-reduced-motion: reduce){.bgshape{animation:none!important}}
+  /* v0.50: transisi saat ganti menu — background napas halus sekali, bukan langsung ganti */
+  @keyframes stageFx{from{opacity:.55;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+  main.stageFx .bgfx{animation:stageFx .8s ease both}
   :root[data-theme="dark"] main[data-stage="1"] .bgl-grup,:root[data-theme="dark"] main[data-stage="2"] .bgl-misi,:root[data-theme="dark"] main[data-stage="3"] .bgl-kabar{opacity:.45}
   @media (prefers-reduced-motion: reduce){.bglayer{animation:none}}
   :root[data-theme="dark"] .bgfx i{opacity:.26}
@@ -865,7 +868,40 @@
   var stage = 0;
   function loadStage(){ var s = parseInt(localStorage.getItem(STAGE_KEY), 10); stage = ([0,1,2,3].indexOf(s) >= 0) ? s : 0; }
   function saveStage(){ try{ localStorage.setItem(STAGE_KEY, String(stage)); }catch(e){} }
-  function setStage(n){ stage = Math.max(0, Math.min(3, n|0)); saveStage(); applyStage(); }
+  function setStage(n){
+    var next = Math.max(0, Math.min(3, n|0));
+    var changed = next !== stage;
+    stage = next; saveStage(); applyStage();
+    if(changed){
+      var mainEl = document.querySelector("main");
+      if(mainEl){
+        mainEl.classList.remove("stageFx");
+        void mainEl.offsetWidth;
+        mainEl.classList.add("stageFx");
+        setTimeout(function(){ mainEl.classList.remove("stageFx"); }, 850);
+      }
+    }
+  }
+  /* v0.50: parallax scroll halus (maks 48px) — mati total di reduced-motion */
+  var scrollFxOn = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function updateScrollParallax(){
+    var bg = document.getElementById("bgfx");
+    if(!bg || !bg.style) return;
+    var y = 0;
+    try{ y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0; }catch(e){}
+    var off = Math.max(-48, Math.min(0, -y * 0.06));
+    bg.style.setProperty("--syw", off.toFixed(1) + "px");
+  }
+  var scrollTick = false;
+  if(scrollFxOn && window.addEventListener){
+    window.addEventListener("scroll", function(){
+      if(scrollTick) return;
+      scrollTick = true;
+      if(window.requestAnimationFrame){ window.requestAnimationFrame(function(){ scrollTick = false; updateScrollParallax(); }); }
+      else { scrollTick = false; updateScrollParallax(); }
+    }, {passive:true});
+    updateScrollParallax();
+  }
   function applyStage(){
     var main = document.querySelector("main");
     if(main) main.setAttribute("data-stage", String(stage));
