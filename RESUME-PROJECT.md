@@ -10,6 +10,7 @@
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
 | `index.html` di `main` (live) | v0.41 | ✅ LIVE — merged via PR #34 (tanda 7 hari + Sekali acara + fix navigasi Misi) |
+| `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
 | `server.js` (mirror lokal Node) | v0.5.6 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
@@ -274,6 +275,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Bugfix navigasi Misi mental balik ke Kabar** (laporan owner: dari Kabar tekan Misi nggak bisa): auto-pindah stage 2→3 yang tadinya nempel di `applyStage` (jalan tiap refresh/polling, jadi Misi mental balik terus begitu hari ini sudah beres) dipindah ke titik sukses check-in sendiri di `toggleMember` — sekarang hanya sekali tepat setelah check-in sendiri berhasil saat sedang di Misi; setelah itu Misi bebas dibuka lagi kapan pun dari stepper walau hari ini sudah beres (termasuk buat batalin check-in).
 
+## v0.42 "Tanda Check-in" — yang berubah (feedback owner: jumlah tanda riwayat ngikutin durasi challenge; tanda centang cukup glyph aja tanpa kotak)
+
+- **Jumlah tanda riwayat = durasi challenge**: `historyDots` kini me-render `challengeDays` tanda (1/3/7/14/30) mundur dari hari ini — bukan paten 7. Grup tanpa challenge tetap 7 (fallback mode harian). `last7Dates(n)` diparameterisasi (pemanggil teks mingguan tetap default 7). Hari sebelum `startDate` tetap abu redup "·" (belum mulai), jadi challenge yang baru jalan sebagian hari tidak terlihat bolos di hari-hari sebelum mulai.
+- **Glyph polos tanpa kotak**: kotak 23px dihapus — tanda sekarang glyph teks: ✓ hijau (beres), ✗ merah (bolos), · abu (belum mulai), • hari ini belum beres; ring lime tetap menandai hari ini. Label dinamis "N hari terakhir · ✓ beres · ✗ bolos". Tanpa kotak, 30 tanda glyph muat melipat rapi di baris anggota.
+
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.41)
 
 - `node --check` script di `index.html` → OK.
@@ -284,8 +290,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.41 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.41 di HP asli** (hard-refresh): di kartu "Siapa aja hari ini?" riwayat 7 hari terakhir sekarang kotak bertanda ✓ hijau / ✗ merah / ring hari ini, bukan lingkaran 0 lagi.
+1. **Merge v0.42 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.42 di HP asli** (hard-refresh): di "Siapa aja hari ini?" tanda riwayat sekarang glyph ✓/✗ polos tanpa kotak dan jumlahnya ngikutin durasi challenge grup (mis. 14 hari = 14 tanda).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
