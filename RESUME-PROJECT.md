@@ -8,7 +8,7 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.6 di v0.32 (validasi taruhan action challenge) |
 | `index.html` di `main` (live) | v0.40 | ✅ LIVE — merged via PR #33 (kartu kosong fix + TARUHAN SI LELET + ceng-cengan rekap) |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
@@ -264,7 +264,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **7 kotak memang pas** (sekali lirih pola seminggu kebaca + sejajar challenge 7 hari yang paling umum) — yang diganti bentuknya: lingkaran kecil "0" diganti **kotak 23px bertanda**: beres = ✓ hijau, bolos (hari lewat, dalam window challenge) = ✗ merah muda sebagai peringatan, hari ini = ring lime (belum beres = • putih), hari sebelum challenge mulai = abu redup "·" biar nggak salah nuduh bolos. Title/aria per kotak berisi tanggal + status; label jadi "7 hari terakhir · ✓ beres · ✗ bolos". `historyDots(m, st)` sekarang menerima state untuk tahu `startDate`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.40)
+- **Durasi “Sekali acara” (1 hari) untuk acara satu kali jalan** (konsep yang disepakati owner): chip durasi baru di form grup + editor challenge (`data-days="1"`), whitelist `allowedChallengeDays` worker/server ditambah 1 (API v0.5.6; pesan validasi disamakan “taruhan si lelet”). Semantik tanggal: untuk challenge 1 hari `startDate` mengikuti tanggal `scheduledAt` (handler challenge + handler misi) selama tanggalnya hari ini/akan datang — rekap acara sekali jalan pas di hari-H dan yang ga dateng masuk jalur ga hadir 0%. Smoke API lokal PASS (400 tanpa taruhan; 201 “Challenge 1 hari”; startDate pindah ke tanggal jadwal dan bertahan saat challenge disimpan ulang).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.41)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
