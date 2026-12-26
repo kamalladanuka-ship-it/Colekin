@@ -328,6 +328,19 @@
   .demo-row.poke .demo-state{animation:pokeShake 1.6s ease-in-out infinite}
   @keyframes pokeShake{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-3deg) scale(1.06)}75%{transform:rotate(3deg) scale(1.06)}}
   @media (prefers-reduced-motion: reduce){.bgfx i,.bgfx .bgword,.demo-row.poke .demo-state{animation:none}.bgfx .bgword{opacity:0}}
+
+  /* v0.13 ringan: tanpa filter blur/backdrop, animasi transform lambat, teks ala texting */
+  .landing{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .bgfx i{filter:none;opacity:.5}
+  .bgfx i:nth-child(1){animation:bgDrift1 18s ease-in-out infinite alternate}
+  .bgfx i:nth-child(2){animation:bgDrift2 22s ease-in-out infinite alternate}
+  .bgfx i:nth-child(3){animation:bgDrift3 16s ease-in-out infinite alternate}
+  .bgfx .bgword{box-shadow:none}
+  .word-in{display:inline-block;opacity:0;transform:translateY(8px);animation:wordIn .5s cubic-bezier(.2,.9,.3,1.15) forwards}
+  @keyframes wordIn{to{opacity:1;transform:none}}
+  .typing::after{content:"▌";color:var(--orange);animation:caretBlink .8s steps(1) infinite}
+  @keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){.word-in{animation:none;opacity:1;transform:none}.typing::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -343,7 +356,7 @@
     </div>
     <p class="tag" id="taglineText">Alarm gampang dimatikan. Colekan temen, nggak.</p>
     <p class="sub" id="subText">Bikin misi bareng, check-in kalau udah beres — yang belum, siap-siap dicolek ke WA.</p>
-    <span class="badge">PROTOTYPE v0.12 · HOOK BARU + BLUR LANDING · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.13 · TEKS TEXTING LAMBAT + RINGAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -666,6 +679,23 @@
   var demoIndex = 0;
   var reduceMotion = false;
   try{ reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
+  function setAnimatedText(el, text){
+    if(!el) return;
+    if(reduceMotion){ el.textContent = text; return; }
+    el.textContent = "";
+    var words = String(text).split(/\s+/).filter(Boolean);
+    words.forEach(function(w, i){
+      var sp = document.createElement("span");
+      sp.className = "word-in";
+      sp.textContent = w + (i < words.length - 1 ? " " : "");
+      sp.style.animationDelay = (i * 110 + (i % 3) * 55) + "ms";
+      el.appendChild(sp);
+    });
+    el.classList.add("typing");
+    var total = Math.min(words.length * 165 + 500, 2600);
+    setTimeout(function(){ el.classList.remove("typing"); }, total);
+  }
+
   function renderDemoScene(idx){
     var sc = demoScenes[idx % demoScenes.length];
     var caption = document.getElementById("demoCaption");
@@ -673,17 +703,17 @@
     var mission = document.getElementById("demoMission");
     var bar = document.getElementById("demoBar");
     var status = document.getElementById("demoStatus");
-    if(caption){ caption.textContent = sc.caption; caption.classList.add("swap"); setTimeout(function(){ caption.classList.remove("swap"); }, 180); }
+    if(caption){ setAnimatedText(caption, sc.caption); }
     if(title) title.textContent = sc.title;
     if(mission) mission.textContent = sc.mission;
     if(bar && bar.style) bar.style.width = sc.bar + "%";
     if(status) status.textContent = sc.status;
     var hookEl = document.getElementById("hookLine");
-    if(hookEl) hookEl.textContent = sc.hook;
+    if(hookEl) setAnimatedText(hookEl, sc.hook);
     var tagEl = document.getElementById("taglineText");
-    if(tagEl) tagEl.textContent = sc.tagline;
+    if(tagEl) setAnimatedText(tagEl, sc.tagline);
     var subEl = document.getElementById("subText");
-    if(subEl) subEl.textContent = sc.sub;
+    if(subEl) setAnimatedText(subEl, sc.sub);
     var bgEl = document.getElementById("bgfx");
     if(bgEl) bgEl.setAttribute("data-scene", String(idx % demoScenes.length));
     if(sc.bgWords){
@@ -702,10 +732,10 @@
   renderDemoScene(0);
   if(!reduceMotion){
     setInterval(function(){
-      if(stage !== 0) return;
+      if(stage !== 0 || document.hidden) return;
       demoIndex++;
       renderDemoScene(demoIndex);
-    }, 3000);
+    }, 5000);
   }
 
   // v0.9: tilt 3D halus mengikuti pointer di preview demo.

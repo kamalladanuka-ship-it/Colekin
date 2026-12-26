@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.10 | ✅ LIVE — merged via PR #4, terverifikasi screenshot HP owner (animasi belakang landing & toggle kanan logo jalan; copy masih dianggap statis) |
-| `index.html` v0.12 "Hook Baru + Blur Landing" | v0.12 | 🔶 Selesai dibangun & dites lokal di PR #5 yang sama, menunggu merge |
+| `index.html` di `main` (live) | v0.12 | ✅ LIVE — merged via PR #6, terverifikasi screenshot HP owner (landing terasa berat, teks dinamis dinilai kaku) |
+| `index.html` v0.13 "Teks Texting + Ringan" | v0.13 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -70,17 +70,24 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Animasi sesuai tema scene**: kata melayang kini unik per scene — `renderDemoScene` mengganti teks `#bgw1`–`#bgw5` dari `bgWords` tiap scene, dengan gaya gerak berbeda per posisi (bounce untuk check-in, flame untuk streak, shake untuk dicolek, wiggle untuk nongki, trophy untuk papan skor). Badge "Dicolek" di kartu demo ikut shake pelan. Semua tetap mati untuk `prefers-reduced-motion`.
 - Terminologi: commit `7c5f920` menyeragamkan "colok/dicolok/dicoel" → "colek/dicolek" di seluruh app (masih di PR #5 yang sama, sebelum merge).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.12)
+## v0.13 "Teks Texting + Ringan" — yang berubah (feedback screenshot landing v0.12 owner)
+
+- **Performa**: penyebab berat (filter blur 55px di orb animasi + `backdrop-filter` di kartu landing) dimatikan — override `filter:none` / `backdrop-filter:none`. Orb tetap soft dari radial-gradient, animasi balik ke transform-drift lambat (18/22/16 detik), shadow kata melayang dihapus. Script rotasi juga skip saat tab tak terlihat (`document.hidden`).
+- **Teks ala texting**: hook, tagline, sub, dan caption kini dirender kata-per-kata via `setAnimatedText` — tiap kata jadi span `.word-in` yang muncul bergantian dengan delay berbeda per kata (`i*110ms + variasi (i%3)*55ms`), plus caret `▌` kedip (`.typing::after`) yang hilang setelah selesai. `prefers-reduced-motion` tetap teks polos.
+- **Lebih lambat**: interval pergantian scene 3000 → **5000 ms**.
+- Copy & hook tidak berubah dari v0.12 (termasuk hook scene 1 "Temen lo udah beres misinya. Lo masih rebahan?" dan istilah **dicolek**).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.13)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.12 PASS (badge v0.12, hook baru scene 1–2, `#bgfx`, id `bgw1`–`bgw5`, blur orb, glass landing).
-- Harness DOM (Node, tanpa browser): **42/42 PASS** — 22 cek stage + 13 cek demo/copy (hook/tagline/sub muter, `data-scene` background ikut muter, teks kata melayang ikut scene) + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 6 cek marker v0.13 PASS (badge v0.13, CSS `.word-in`, caret `.typing`, interval 5000, `filter:none`, backdrop dimatikan).
+- Harness DOM (Node, tanpa browser): **42/42 PASS** — 22 cek stage + 13 cek demo/copy (teks kata-per-kata tetap terbaca penuh oleh harness lewat agregasi span) + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.12 (PR #5) ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.12 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): hook/tagline/deskripsi baru yang lebih nendang ikut berganti; background oranye/lime nge-blur di belakang kartu kaca landing; kata melayang berubah isi & gaya geraknya per scene.
+1. **Merge v0.13 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.13 di HP asli** (tab samaran buat stage 0): scroll terasa enteng (tidak ada blur filter berat); teks ngetik kata-per-kata dengan jeda berbeda + caret kedip; pergantian scene tiap 5 detik (pelan, tidak ngebut).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
