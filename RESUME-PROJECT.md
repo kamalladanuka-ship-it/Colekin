@@ -9,10 +9,16 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.40 | ✅ LIVE — merged via PR #33 (kartu kosong fix + TARUHAN SI LELET + ceng-cengan rekap) |
-| `index.html` v0.41 "Tanda 7 Hari" | v0.41 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
-| `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
+| `index.html` di `main` (live) | v0.41 | ✅ LIVE — merged via PR #34 (tanda 7 hari + Sekali acara + fix navigasi Misi) |
+| `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
+| `server.js` (mirror lokal Node) | v0.5.6 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
+
+## ⏰ PENGINGAT — sebelum production/rilis: staging preview (permintaan owner, 27 Des: "entar lu ingetin gua")
+
+- **Jangan langsung produksi tanpa staging.** Rencana owner: fitur baru/bugfix dites dulu sama owner + orang terdekat di preview sebelum rilis — biar revisi bolak-balik muternya di staging, bukan di produksi (pelajaran dari revisi mikro pasca-merge v0.34–v0.40).
+- Siapin: blok `[env.preview]` di `wrangler.toml` (KV namespace terpisah khusus preview) + aktifkan **Workers Builds preview deployments** untuk branch arena/PR di dashboard Cloudflare (sekali klik, owner yang lakuin — agent dari sandbox nggak punya akses dashboard). Agent WAJIB mengingatkan owner soal ini begitu obrolan masuk ke "produksi/rilis/v1".
+- Terkait aturan tetap: **jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
 ## v0.7 "Alur Gas" (onboarding bertahap) — yang berubah
 
