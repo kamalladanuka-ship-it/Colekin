@@ -793,18 +793,6 @@
       };
       stageRules.hidden = !(stage >= 1 && stage <= 3);
       if(rulesText[stage]) stageRules.textContent = rulesText[stage];
-      // v0.33: strip aturan nempel di atas isi kartu menunya (Kabar: di atas Rekap; fallback ke Anggota kalau rekap sembunyi).
-      try{
-        var target = null;
-        if(stage === 1) target = groupCard;
-        else if(stage === 2 && missionCard) target = missionCard.querySelector(".peekbody");
-        else if(stage === 3){
-          var rcEl = document.getElementById("recapCard");
-          var mcEl = document.getElementById("membersCard");
-          target = (rcEl && st && st.challengeDays) ? rcEl.querySelector(".peekbody") : (mcEl ? mcEl.querySelector(".peekbody") : rcEl);
-        }
-        if(target && target.insertBefore && stageRules.parentNode !== target) target.insertBefore(stageRules, target.firstChild);
-      }catch(e){}
     }
     if(heroCta) heroCta.hidden = !(stage === 1 && !hasGroup);
     if(groupCard) groupCard.hidden = stage !== 1;

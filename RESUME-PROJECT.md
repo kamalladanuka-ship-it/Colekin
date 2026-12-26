@@ -223,6 +223,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Kata "GEN Z" dibuang dari UI** (label "TARUHAN LUCU GEN Z:" → "TARUHAN LUCU:" di form grup + editor challenge; isi saran chip taruhan tidak berubah) **dan copy aturan main ditulis ulang bersih** tanpa slang — tetap persuasif lewat konsekuensi yang jelas: Grup "buat grupmu, tentuin namamu… Satu HP untuk satu grup aktif" · Misi "Selesai? Check-in dan streak kamu aman… Satu hari terlewat, streak terputus" · Kabar "Yang paling rajin berada di puncak; yang paling sering bolos jadi sorotan".
 - **Kode grup balik ke posisi model sebelumnya** (rata kiri di bawah label KODE GRUP, `inline-block` ngepas teks) **ditambah kotak hitam membulat** di belakangnya — teks putih, padding disesuaikan letter-spacing.
+- **Strip aturan balik ke posisi awal** (klarifikasi owner: jangan dimasukin ke dalam kartu): `#stageRules` statis di antara stepper dan kartu menu — khusus Kabar posisinya tepat di atas kartu Rekap Challenge (dari luar kartu). Logika pemindah-antar-kartu v0.33 dicabut; teks per menu tetap berganti di `applyStage`.
 - **Isi Grup Aktif dibagi tiga blok jelas**: Grup Aktif (nama+kode+aksi+identitas) | Challenge & taruhan | Duel antar grup — sekarang satu kolom flex `gap:12px` dengan margin anak dinolkan; pemisah dashed bawaan `details` jadi pembagi antar blok yang seragam.
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.34)
@@ -236,7 +237,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## Pending / next step
 
 1. **Merge v0.34 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.34 di HP asli** (hard-refresh): label taruhan tanpa kata GEN Z; copy aturan main bersih tanpa slang; kode grup rata kiri dibungkus kotak hitam ngepas; Grup Aktif terbagi Grup Aktif | Challenge & taruhan | Duel antar grup dengan jarak seragam.
+2. **Cek visual v0.34 di HP asli** (hard-refresh): label taruhan tanpa kata GEN Z; copy aturan main bersih tanpa slang dan strip-nya di awal menu antara stepper dan kartu (Kabar: di atas Rekap Challenge); kode grup rata kiri dibungkus kotak hitam ngepas; Grup Aktif terbagi Grup Aktif | Challenge & taruhan | Duel antar grup dengan jarak seragam.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
