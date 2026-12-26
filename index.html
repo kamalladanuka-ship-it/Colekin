@@ -491,7 +491,7 @@
     <div id="groupNone">
       <div class="label">Masuk grup</div>
       <h2>Mulai dari grupmu</h2>
-      <p class="hint">Bikin grup baru lalu kirim link/kodenya ke teman, atau masuk pakai kode yang dikasih teman.</p>
+      <p class="hint">Bikin geng baru, sebar link-nya ke grup chat. Udah punya kode? Gas masuk.</p>
 
       <form class="stack" id="createForm">
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
@@ -554,7 +554,7 @@
   </section>
 
   <section class="card peekcard open" id="groupActiveCard" aria-label="Grup aktif" hidden>
-    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Grup aktif</span><span class="peekteaser">Kode grup buat ngundang teman</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Grup aktif</span><span class="peekteaser">Kode buat narik teman masuk</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
       <h2 id="groupNameTitle">Grup Colekin</h2>
       <div class="label" style="margin-top:8px">Kode grup</div>
@@ -567,16 +567,16 @@
       <label class="identityLabel">Saya di HP ini
         <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
       </label>
-      <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau ganti identitas di HP ini (mode prototipe).</p>
+      <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau nyamar jadi dia di HP ini. (Mode prototipe.)</p>
       <p class="hint" id="syncStatus" style="margin-bottom:0">Sync aktif — perubahan teman muncul otomatis tiap beberapa detik.</p>
       <p class="error" id="groupErrorActive" role="alert"></p>
     </div>
   </section>
 
   <section class="card peekcard" id="challengeCard" aria-label="Challenge dan taruhan" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser">Durasi &amp; taruhan lucu buat yang bolos</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser">Yang bolos siap-siap traktir</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-        <p class="hint">Pilih durasi challenge-nya dan tentuin taruhan lucu buat yang bolos. Taruhan tampil di kartu Misi dan jadi bahan sorotan pas rekap keluar.</p>
+        <p class="hint">Pilih durasinya, tentuin taruhan lucunya. Yang bolos siap-siap jadi sorotan pas rekap keluar.</p>
         <form class="stack" id="challengeForm">
           <input type="hidden" id="challengeDaysSelect" value="7">
           <div class="tmpllabel">DURASI CHALLENGE:</div>
@@ -607,11 +607,11 @@
   </section>
 
   <section class="card peekcard" id="duelDetails" aria-label="Duel antar grup" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Duel antar grup</span><span class="peekteaser">Lawan grup lain, adu konsisten</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Duel antar grup</span><span class="peekteaser">Adu streak lawan grup sebelah</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-        <p class="hint">Tantang grup lain pakai kode grup mereka. Dua grup jalanin challenge bareng — yang streak-nya putus duluan, kalah.</p>
+        <p class="hint">Masukin kode grup lawan. Dua grup adu streak bareng — yang putus duluan, kalah.</p>
         <div id="duelNone">
-          <p class="hint" style="margin-top:10px">Pasangkan grup ini lawan satu grup lain. Kode lawan ada di halaman grup mereka. Durasi &amp; tanggal mulai dikunci sama buat dua-duanya.</p>
+          <p class="hint" style="margin-top:10px">Durasi &amp; tanggal mulai dikunci sama buat dua grup. Tinggal masukin kode lawan, gas duel.</p>
           <form class="stack" id="duelForm">
             <input type="text" id="duelCodeInput" class="codeinput" maxlength="6" placeholder="KODE LAWAN" aria-label="Kode grup lawan" autocomplete="off">
             <select id="duelDaysSelect" aria-label="Durasi duel">
