@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.10 | ✅ LIVE — merged via PR #4, terverifikasi screenshot HP owner (animasi belakang landing & toggle kanan logo jalan; copy masih dianggap statis) |
-| `index.html` v0.12 "Hook Baru + Blur Landing" | v0.12 | 🔶 Selesai dibangun & dites lokal di PR #5 yang sama, menunggu merge |
+| `index.html` di `main` (live) | v0.12 | ✅ LIVE — merged via PR #6, terverifikasi screenshot HP owner (landing terasa berat, teks dinamis dinilai kaku) |
+| `index.html` v0.14 "Font Jakarta + Animasi Colek" | v0.14 | 🔶 Selesai dibangun & dites lokal di PR #7 yang sama, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -70,17 +70,31 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Animasi sesuai tema scene**: kata melayang kini unik per scene — `renderDemoScene` mengganti teks `#bgw1`–`#bgw5` dari `bgWords` tiap scene, dengan gaya gerak berbeda per posisi (bounce untuk check-in, flame untuk streak, shake untuk dicolek, wiggle untuk nongki, trophy untuk papan skor). Badge "Dicolek" di kartu demo ikut shake pelan. Semua tetap mati untuk `prefers-reduced-motion`.
 - Terminologi: commit `7c5f920` menyeragamkan "colok/dicolok/dicoel" → "colek/dicolek" di seluruh app (masih di PR #5 yang sama, sebelum merge).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.12)
+## v0.13 "Teks Texting + Ringan" — yang berubah (feedback screenshot landing v0.12 owner)
+
+- **Performa**: penyebab berat (filter blur 55px di orb animasi + `backdrop-filter` di kartu landing) dimatikan — override `filter:none` / `backdrop-filter:none`. Orb tetap soft dari radial-gradient, animasi balik ke transform-drift lambat (18/22/16 detik), shadow kata melayang dihapus. Script rotasi juga skip saat tab tak terlihat (`document.hidden`).
+- **Teks ala texting**: hook, tagline, sub, dan caption kini dirender kata-per-kata via `setAnimatedText` — tiap kata jadi span `.word-in` yang muncul bergantian dengan delay berbeda per kata (`i*110ms + variasi (i%3)*55ms`), plus caret `▌` kedip (`.typing::after`) yang hilang setelah selesai. `prefers-reduced-motion` tetap teks polos.
+- **Lebih lambat**: interval pergantian scene 3000 → **5000 ms**.
+- Copy & hook tidak berubah dari v0.12 (termasuk hook scene 1 "Temen lo udah beres misinya. Lo masih rebahan?" dan istilah **dicolek**).
+
+## v0.14 "Font Jakarta + Animasi Colek" — yang berubah (feedback landing v0.13 owner)
+
+- **Font diganti**: dari stack generik `system-ui` (kesan bawaan/AI banget) ke **Plus Jakarta Sans** (Google Fonts, 400–900, `display=swap`) untuk seluruh app.
+- **Animasi sesuai makna "dicolek"**: di kartu demo, emoji 👆 (`#tapHand`) sekarang beneran mengetuk badge "Dicolek" berulang (`tapHandTap` 1,6s) plus ring ripple oranye (`colekRipple`) tiap ketukan. Kata melayang di background diganti "poke chain": tiap kata kena colek bergantian tiap 5 detik (`pokePulse`, delay 0/1/2/3/4s) — bukan lagi animasi generik per kata. Semua transform/opacity saja (tetap ringan), mati di `prefers-reduced-motion`.
+- **Animasi full atas–bawah**: blok paling bawah landing (demo, catatan, daftar values) yang sebelumnya statis kini punya reveal-on-scroll (`.reveal` + IntersectionObserver, threshold 0.12, fallback langsung muncul tanpa IO / reduced-motion). Rangkaian poke kata melayang juga tersebar dari atas (7%) sampai bawah (74%).
+- **Keterbacaan**: `--muted` light #5B6B60 → #3F5046, dark #9DB0A2 → #B7C9BB; `.hint`/`.sub` naik ke font-weight 600. Kata melayang kini selalu tampak (opacity .95–1, tidak lagi fade ke 0) dengan chip solid — jadi background animasi boleh berubah bebas, teks tetap kebaca.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.14)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.12 PASS (badge v0.12, hook baru scene 1–2, `#bgfx`, id `bgw1`–`bgw5`, blur orb, glass landing).
-- Harness DOM (Node, tanpa browser): **42/42 PASS** — 22 cek stage + 13 cek demo/copy (hook/tagline/sub muter, `data-scene` background ikut muter, teks kata melayang ikut scene) + 7 cek theme/logo/taruhan.
+- Server lokal (`node server.js`): `/api/health` OK dan 7 cek marker v0.14 PASS (badge v0.14, font Plus Jakarta Sans, `#tapHand`, CSS `pokePulse`, blok reveal, `--muted` baru, hint weight 600).
+- Harness DOM (Node, tanpa browser): **43/43 PASS** — 22 cek stage + 14 cek demo/copy (termasuk tap-hand colek ada di DOM) + 7 cek theme/logo/taruhan.
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.12 (PR #5) ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.12 di HP asli** (tab samaran buat stage 0, tunggu ±10 detik): hook/tagline/deskripsi baru yang lebih nendang ikut berganti; background oranye/lime nge-blur di belakang kartu kaca landing; kata melayang berubah isi & gaya geraknya per scene.
+1. **Merge v0.14 (PR #7) ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.14 di HP asli** (tab samaran buat stage 0): font Plus Jakarta Sans terasa lebih berkarakter; 👆 mengetuk badge Dicolek di kartu demo + ripple; kata melayang kena colek bergantian dari atas sampai bawah; blok bawah muncul pakai animasi saat di-scroll; semua teks kecil tetap kebaca.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
