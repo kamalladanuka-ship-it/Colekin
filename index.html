@@ -173,11 +173,13 @@
     margin-top:12px;font-weight:800;font-size:14px;
   }
   .spotlight b{color:var(--orange)}
-  .dots{display:flex;gap:4px;margin-top:7px;align-items:center}
-  .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#fff}
-  .dot.on{background:var(--green)}
+  .dots{display:flex;gap:4px;margin-top:8px;align-items:center}
+  .dot{width:23px;height:23px;border-radius:8px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;line-height:1;color:var(--ink)}
+  .dot.on{background:var(--green);color:#fff}
+  .dot.miss{background:#FFE3E3;border-color:var(--danger);color:var(--danger)}
+  .dot.pre{background:var(--soft);border-color:#CBD5CE;color:var(--muted)}
   .dot.today{box-shadow:0 0 0 2px var(--lime)}
-  .dots .dotlabel{font-size:11px;color:var(--muted);font-weight:800;margin-left:4px}
+  .dots .dotlabel{font-size:11px;color:var(--muted);font-weight:800;margin-left:5px}
   .tmpllabel{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--muted);margin-top:4px}
   .duel{
     background:var(--lime);border:var(--border);border-radius:16px;padding:12px 14px;
@@ -459,7 +461,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.40 · GRUP RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.41 · TANDA 7 HARI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1369,15 +1371,24 @@
     for(var i=6;i>=0;i--) arr.push(shiftDate(t,-i));
     return arr;
   }
-  function historyDots(m){
+  function historyDots(m, st){
     var hist = Array.isArray(m.history) ? m.history : [];
     var t = todayJakarta();
+    var started = (st && st.challengeDays && st.startDate) ? st.startDate : "";
     return '<div class="dots" aria-label="Riwayat 7 hari terakhir">'
       + last7Dates().map(function(d){
           var on = hist.indexOf(d) >= 0;
-          return '<span class="dot'+(on?" on":"")+(d===t?" today":"")+'" title="'+esc(d)+'"></span>';
+          var isToday = (d === t);
+          var pre = !!started && d < started;
+          var cls = "dot", glyph = "✗", note = "bolos";
+          if(on){ cls += " on"; glyph = "✓"; note = "beres"; }
+          else if(pre){ cls += " pre"; glyph = "·"; note = "belum mulai"; }
+          else if(isToday){ glyph = "•"; note = "hari ini, belum beres"; }
+          else { cls += " miss"; }
+          if(isToday) cls += " today";
+          return '<span class="'+cls+'" title="'+esc(d + " — " + note)+'" aria-label="'+esc(d + " " + note)+'">'+glyph+'</span>';
         }).join("")
-      + '<span class="dotlabel">7 hari terakhir</span></div>';
+      + '<span class="dotlabel">7 hari terakhir · ✓ beres · ✗ bolos</span></div>';
   }
   function pendingMembers(st){
     return (st.members||[]).filter(function(m){ return !m.done; });
@@ -1865,7 +1876,7 @@
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(i)+'">'+esc(initials(m.name))+'</div>'
         + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
         + '<div class="meta">'+m.points+' poin · streak '+m.streak+' hari · beres '+(m.totalCheckins||0)+'x · dicolek '+m.pokes+'x</div>'
-        + stLabel + badges + historyDots(m) + '</div>'
+        + stLabel + badges + historyDots(m, st) + '</div>'
         + '<div style="display:flex;gap:8px;flex:0 0 auto">'+actions+'</div>'
         + '</li>';
     }).join("");

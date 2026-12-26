@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.4 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32 (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.39 | ✅ LIVE — merged via PR #32 (tombol Share kode grup) |
-| `index.html` v0.40 "Kartu Kosong Dibuang" | v0.40 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.40 | ✅ LIVE — merged via PR #33 (kartu kosong fix + TARUHAN SI LELET + ceng-cengan rekap) |
+| `index.html` v0.41 "Tanda 7 Hari" | v0.41 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `server.js` (mirror lokal Node) | v0.5.5 | ✅ Selaras worker untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -260,6 +260,10 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Ceng-cengan rekap** (ide owner): teks share rekap (WA/salin) dan kartu Rekap di Kabar kini punya baris per posisi dari helper `recapCalloutLines` — Juara dipuji ("fix paling rajin segrup…"), runner-up disemangati, yang tengah diatur (tim aman; kedua-terbawah "selamat, kamu bukan yang paling lelet"), paling lelet diroast fun ("siput aja ngalah…") + jatah taruhannya kalau grup punya taruhan. Pilihan kalimat deterministik per grup + per orang (seed gabungan `groupSeedOf`: nama grup + kode grup + startDate challenge, ditambah seed nama+% hadir) — tiap grup punya "rasa" ceng-cengannya sendiri tapi konsisten di grup yang sama; pool kalimat juga diperbanyak (juara 4, runner-up 3, tengah 3, roast lelet 6 + absen 3). Aman untuk grup 1-2 orang. Nada tetap nyindir-fun, bukan bully. Hook kalimatnya dipertegas ala Gen Z (no cap, fr, bestie, gas) dan roast terbawah bernuansa bolos/telat eksplisit ("Bolos adalah hobi utamanya", "telat terus, hadir kagak"). Dua hal dibedakan (klarifikasi owner): ga hadir sama sekali (0%, pool roast absen khusus) vs lelet (% hadir terendah tapi pernah hadir, pool roast lelet); telat check-in di hari yang sama tetap terhitung beres.
 - **Tanpa emoji di rekap** (feedback owner): semua emot prefix/suffix dibuang dari baris ceng-cengan, teks rekap mingguan (🔥/😏 lama), dan gambar rekap (🐌/🧾/🔥 lama di canvas) — kata-katanya tetap persis. (Emoji di data demo landing tidak disentuh.)
 
+## v0.41 "Tanda 7 Hari" — yang berubah (feedback owner: bagian 7 hari terakhir di "Siapa aja hari ini?" dikasih tanda/bar, bolos jadi peringatan; tanya pendapat 7 bar pas atau nggak)
+
+- **7 kotak memang pas** (sekali lirih pola seminggu kebaca + sejajar challenge 7 hari yang paling umum) — yang diganti bentuknya: lingkaran kecil "0" diganti **kotak 23px bertanda**: beres = ✓ hijau, bolos (hari lewat, dalam window challenge) = ✗ merah muda sebagai peringatan, hari ini = ring lime (belum beres = • putih), hari sebelum challenge mulai = abu redup "·" biar nggak salah nuduh bolos. Title/aria per kotak berisi tanggal + status; label jadi "7 hari terakhir · ✓ beres · ✗ bolos". `historyDots(m, st)` sekarang menerima state untuk tahu `startDate`.
+
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.40)
 
 - `node --check` script di `index.html` → OK.
@@ -270,8 +274,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.40 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.40 di HP asli** (hard-refresh): kartu putih kosong di atas Grup Aktif sudah hilang — strip aturan langsung diikuti kartu Grup Aktif.
+1. **Merge v0.41 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.41 di HP asli** (hard-refresh): di kartu "Siapa aja hari ini?" riwayat 7 hari terakhir sekarang kotak bertanda ✓ hijau / ✗ merah / ring hari ini, bukan lingkaran 0 lagi.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
