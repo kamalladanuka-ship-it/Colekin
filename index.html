@@ -202,7 +202,7 @@
   .step{flex:1;border:var(--border);border-radius:14px;padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease}
   .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:13px;margin-bottom:4px}
   .step .lbl{display:block;font-size:13px;font-weight:900}
-  .step .steptag{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:2px;line-height:1.25}
+  .stagehint{background:var(--soft);border:var(--border);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13px;font-weight:700;line-height:1.45}
   .step.active{background:var(--lime)}
   .step.done{background:#E7F26D}
   .step.done .num{background:var(--green);color:#fff;border-color:var(--green)}
@@ -437,7 +437,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.30 · MISI RINGKAS · PANIK ADA SUARANYA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.31 · ATURAN MAIN JELAS · MISI RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -447,10 +447,11 @@
   </header>
 
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
-    <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span><span class="steptag">bikin gengnya dulu</span></div>
-    <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span><span class="steptag">gerak hari ini, bareng</span></div>
-    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span><span class="steptag">siapa rajin, siapa bolos</span></div>
+    <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
+    <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
+    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span></div>
   </nav>
+  <p class="stagehint" id="stageRules" hidden></p>
 
   <section class="card landing" id="landingCard" aria-label="Kenalan dulu">
     <div class="label">Colekin itu apa?</div>
@@ -548,9 +549,9 @@
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="code" id="groupCodeBig">------</div>
       <div class="btnrow group-actions">
-        <button type="button" class="iconbtn icon-copy" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="sr-only">Salin link undangan</span></button>
-        <a class="iconbtn icon-wa" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="sr-only">Undang via WA</span></a>
-        <button type="button" class="iconbtn icon-leave" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="sr-only">Keluar grup</span></button>
+        <button type="button" class="secondary" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan">Salin link</button>
+        <a class="secondary" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA">Undang via WA</a>
+        <button type="button" class="secondary" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup">Keluar grup</button>
       </div>
       <label class="identityLabel">Saya di HP ini
         <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
@@ -610,13 +611,11 @@
     <div class="punishment" id="punishmentLine" hidden></div>
     <div class="spotlight" id="spotlightLine" hidden></div>
     <div class="duel" id="duelBanner" hidden></div>
-    <div class="sendrow">
-      <a class="secondary sendbtn" id="shareWaBtn" href="#" target="_blank" rel="noopener"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Kirim via WA</span></a>
-      <button type="button" class="secondary sendbtn" id="shareSocialBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>DM / Sosmed</span></button>
-    </div>
-    <button type="button" class="secondary wide" id="copyMissionLinkBtn" style="margin-top:8px">Salin link grup buat ngingetin</button>
-    <button type="button" class="ghost wide" id="refreshStateBtn" style="margin-top:4px">Segarkan kabar</button>
     <div class="tmpllabel">PILIH KEGIATAN:</div>
+    <form class="row" id="missionForm">
+      <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
+      <button class="primary" type="submit">Pakai</button>
+    </form>
     <div class="chips" id="presetChips">
       <button type="button" class="chip" data-mission="Gerak 15 menit">Gas Gerak 15</button>
       <button type="button" class="chip" data-mission="Belajar fokus 25 menit">Fokus 25 Menit</button>
@@ -627,10 +626,6 @@
       <button type="button" class="chip" data-mission="Nongki bareng 1 jam">Nongki Bareng</button>
       <button type="button" class="chip" data-mission="Olahraga bareng">Olahraga Rame-Rame</button>
     </div>
-    <form class="row" id="missionForm">
-      <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
-      <button class="primary" type="submit">Pakai</button>
-    </form>
     <div class="tmpllabel" style="margin-top:14px">ACARANYA KAPAN?</div>
     <div class="schedrow">
       <input type="datetime-local" id="missionWhen" class="when-input" aria-label="Tanggal dan jam misi">
@@ -643,6 +638,13 @@
       <button type="button" class="chip" data-when="tomorrow10">Besok 10:00</button>
       <button type="button" class="chip" data-when="tomorrow17">Besok 17:00</button>
     </div>
+    <div class="tmpllabel" style="margin-top:14px">INGETIN TEMEN:</div>
+    <div class="sendrow" style="margin-top:2px">
+      <a class="secondary sendbtn" id="shareWaBtn" href="#" target="_blank" rel="noopener"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Kirim via WA</span></a>
+      <button type="button" class="secondary sendbtn" id="shareSocialBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>DM / Sosmed</span></button>
+    </div>
+    <button type="button" class="secondary wide" id="copyMissionLinkBtn" style="margin-top:8px">Salin link grup buat ngingetin</button>
+    <div style="display:flex;justify-content:flex-end;margin-top:2px"><button type="button" class="ghost" id="refreshStateBtn">Segarkan kabar</button></div>
       </div>
   </section>
 
@@ -757,7 +759,17 @@
     var hasGroup = (mode === "synced" || mode === "local");
     if(landing) landing.hidden = stage !== 0;
     if(stepper) stepper.hidden = stage === 0;
-    if(heroCta) heroCta.hidden = stage !== 1;
+    var stageRules = document.getElementById("stageRules");
+    if(stageRules){
+      var rulesText = {
+        1: "Aturan Grup — bikin grupmu, pilih namamu di HP ini, atur challenge & taruhan, lalu kirim kode/link ke gengmu. Satu HP, satu grup aktif.",
+        2: "Aturan Misi — satu misi sehari buat semua anggota. Beres = check-in. Belum beres kelihatan dan bisa dicolek. Streak bisa putus kalau bolong.",
+        3: "Aturan Kabar — semua hasil terbuka buat grup: rekap challenge, daftar anggota, papan skor, aktivitas. Yang rajin naik, yang bolos kena sorot."
+      };
+      stageRules.hidden = !(stage >= 1 && stage <= 3);
+      if(rulesText[stage]) stageRules.textContent = rulesText[stage];
+    }
+    if(heroCta) heroCta.hidden = !(stage === 1 && !hasGroup);
     if(groupCard) groupCard.hidden = stage !== 1;
     if(missionCard) missionCard.hidden = !(hasGroup && stage === 2);
     ["recapCard","membersCard","boardCard","logCard"].forEach(function(id){
@@ -1173,7 +1185,7 @@
 
   function renderGroupPanel(){
     var none = mode === "none";
-    document.getElementById("heroCta").hidden = !none;
+    document.getElementById("heroCta").hidden = !none || stage !== 1;
     document.getElementById("groupNone").hidden = !none;
     document.getElementById("groupActive").hidden = none;
     ["missionCard","recapCard","membersCard","boardCard","logCard"].forEach(function(id){
