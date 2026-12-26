@@ -1,7 +1,7 @@
 # RESUME-PROJECT — Colekin
 
 > Dokumen status project. Update bertahap tiap ada perubahan besar.
-> Terakhir diupdate: **26 Des 2026 (Bogor)**
+> Terakhir diupdate: **27 Des 2026 (Bogor)**
 
 ## Status sekarang
 
@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.6 | ✅ LIVE — peek-cards, rekap PNG 1080×1440, sync antar-HP (polling 3 detik) |
-| `index.html` v0.7 "Alur Gas" | v0.7 | 🔶 Selesai dibangun & dites lokal di sandbox, **belum naik `main`** (menunggu push) |
+| `index.html` di `main` (live) | v0.7 | ✅ LIVE — merged via PR #1, terverifikasi dari screenshot HP owner (badge v0.7, stepper stage 3, grup tes "hohoy" `9QSKPT`, rekap PNG 1080×1440 keunduh) |
+| `index.html` v0.8 "Landing Dinamis + UI Rapi" | v0.8 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -26,18 +26,26 @@ Frontend-only, `worker.js` tidak disentuh. Di `index.html`:
 - Stage disimpan di `localStorage` key **`colekin_stage`**. Returning user yang punya sesi grup (`colekin_v02_session`) langsung mulai **stage 2**. Keluar grup balik ke stage 1.
 - Guard: kartu misi/menu tidak pernah muncul sebelum user benar-benar punya grup (mode `none`), termasuk jalur "grup terakhir tidak ditemukan" → reset ke stage 1.
 
-## Tes terakhir (26 Des 2026, lokal sandbox)
+## v0.8 "Landing Dinamis + UI Rapi" — yang berubah
+
+Frontend-only lagi, `worker.js` tetap v0.5.1:
+
+- **Landing stage 0 dinamis**: kartu demo-preview muter 3 scene tiap 3 detik (check-in → colek WA → papan skor) via `renderDemoScene` + interval khusus stage 0; animasi pelan (float), caption ikut berganti. Menghormati `prefers-reduced-motion` (tidak muter kalau user mengaktifkan itu). Tombol "Gas sekarang" naik persis setelah preview, value points dibuat lebih ringkas.
+- **Kartu Misi dirapikan**: preset yang tadinya dobel (baris preset + baris "PILIH GERAKNYA") digabung jadi satu grup **"PILIH MISI"** (9 chip, semua `data-mission`). Blok "PILIH GERAKNYA" di kartu misi dihapus; di form bikin grup tetap ada buat ngisi misi pertama.
+- **Aksi WA jadi tombol beneran**: `a.secondary` dapat style yang sama dengan `button.secondary` (sebelumnya cuma teks biru polos), `.minirow` jadi grid 2 kolom rata, label diperpendek: "Share ke WA" / "Colek via WA".
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.8)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK, halaman tersaji dengan marker v0.7, alur API create → join HP-2 → check-in → polling GET semua OK.
-- Harness DOM (Node, tanpa browser): **22/22 PASS** — transisi stage 0→1 (Gas) →2 (bikin grup) →3 (Buka menu lengkap), keluar grup →1, dan returning user (sesi tersimpan, stage 0 basi) loncat ke stage 2.
+- Server lokal (`node server.js`): `/api/health` OK, halaman tersaji dengan marker v0.8 (badge, `demoPreview`, "PILIH MISI:", label WA baru).
+- Harness DOM (Node, tanpa browser): **30/30 PASS** — 22 cek stage v0.7 (0→1 Gas →2 bikin grup →3 menu lengkap, keluar grup →1, returning user →stage 2) + 8 cek rotasi demo v0.8 (scene awal 66% → interval memicu scene 2: caption/misi/bar 33%/status row berubah).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Naikkan v0.7 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Dari sandbox butuh fine-grained PAT (Contents Read & Write, repo ini saja) karena Arena tidak punya konektor GitHub; atau upload `index.html` manual dari HP.
-2. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
-3. Cek visual v0.7 di HP asli (landing → stepper → menu lengkap), terutama teks yang kepotong.
+1. **Merge v0.8 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit.
+2. **Cek visual v0.8 di HP asli**: landing stage 0 muter sendiri (3 scene) dan tombol Gas kelihatan jelas; kartu Misi cuma satu grup chip; tombol "Share ke WA"/"Colek via WA" sekarang bentuknya tombol rata.
+3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
 ## Aturan main project (jangan dilanggar)
@@ -55,4 +63,4 @@ Frontend-only, `worker.js` tidak disentuh. Di `index.html`:
 
 ## Catatan
 
-- README.md bagian deploy masih menyebut Render (sudah tidak dipakai / ditolak owner) — perlu diperbarui ke Cloudflare kapan sempat.
+- Demo preview di landing bersifat dekoratif (`aria-hidden="true"`) dan tidak bergerak untuk user `prefers-reduced-motion`.
