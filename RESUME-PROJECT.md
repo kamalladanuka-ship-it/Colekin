@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.1 | ✅ LIVE, terverifikasi end-to-end (create/join/check-in/poke/duel) |
-| `index.html` di `main` (live) | v0.23 | ✅ LIVE — merged via PR #16 (menu icon + jadwal misi + worker v0.5.2) |
-| `index.html` v0.24 "Logo Brand + Menu Kabar" | v0.24 | 🔶 Selesai dibangun & dites lokal, menunggu merge PR berikutnya |
+| `index.html` di `main` (live) | v0.24 | ✅ LIVE — merged via PR #17 (logo brand + menu Kabar) |
+| `index.html` v0.25 "Pilihan Cepat Jadwal + Timer" | v0.25 | 🔶 Selesai dibangun & dites lokal, langsung digas merge |
 | `server.js` (mirror lokal Node) | v0.5.0 | ⚠️ Sedikit tertinggal dari worker (v0.5.1), hanya untuk tes lokal `node server.js` |
 | Grup asli owner | — | "teh talua ucok", kode `NWU65J` (data di KV) |
 
@@ -142,17 +142,22 @@ Frontend-only lagi, `worker.js` tetap v0.5.1:
 - **Logo brand, bukan outline generik**: tombol Share WA & Colek WA di iconrow sekarang logo WhatsApp filled hijau (#25D366); tombol story IG/TikTok pakai glyph Instagram gradient (kuning→oranye→pink→ungu).
 - **Menu terakhir diganti nama & dibuka**: stepper "Hasil" → **"Kabar"**. Isinya sebenarnya daftar anggota hari ini (tombol colek per orang ada di sini), rekap challenge, papan skor, aktivitas — sebelumnya semua kartu ketutup jadi fungsinya nggak ketemu. Kartu anggota (`membersCard`) sekarang terbuka duluan (`peekcard open`) saat masuk menu Kabar.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.24)
+## v0.25 "Pilihan Cepat Jadwal + Timer Mundur" — yang berubah (request owner)
+
+- **Pilihan cepat "ACARANYA KAPAN?"**: chip 1 Jam Lagi / Nanti Jam 17:00 (hari ini, otomatis besok kalau sudah lewat) / Besok 10:00 / Besok 17:00 — sekali tap langsung menjadwalkan misi aktif (input datetime ikut terisi). Input manual tetap ada.
+- **Timer mundur per detik**: chip terjadwal sekarang menampilkan HH:MM:SS jalan tiap detik (atau "X hari HH:MM:SS" untuk >1 hari), sama presisinya dengan countdown streak. Contoh: sekarang 10:00, acara 17:00 → "mulai dalam 07:00:00" terus berkurang.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.25)
 
 - `node --check` script di `index.html` → OK.
-- Server lokal (`node server.js`): `/api/health` OK dan 6 cek marker v0.24 PASS (badge v0.24, logo WA x2, gradient IG, stepper Kabar, membersCard terbuka, label PILIH KEGIATANNYA).
+- Server lokal (`node server.js`): `/api/health` OK dan 5 cek marker v0.25 PASS (badge v0.25, label ACARANYA KAPAN, 4 chip `data-when`, format timer HH:MM:SS, handler whenChips).
 - Harness DOM (Node, tanpa browser): **51/51 PASS** (harness v0.23 dipakai ulang).
 - Artefak tes (`data/db.json` lokal) sudah dibersihkan, tidak ikut commit.
 
 ## Pending / next step
 
-1. **Merge v0.24 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.24 di HP asli**: form grup labelnya "PILIH KEGIATANNYA"; iconrow pakai logo WA hijau & IG gradient; stepper ketiga tertulis "Kabar" dan langsung kebuka daftar anggotanya (ada tombol Colek per orang).
+1. **Merge v0.25 ke `main`** → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.25 di HP asli** (masuk grup, kartu misi): di bawah form misi ada label "ACARANYA KAPAN?" + chip cepat; tap "Nanti Jam 17:00" → chip terjadwal ngitung mundur per detik sampe 17:00.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
