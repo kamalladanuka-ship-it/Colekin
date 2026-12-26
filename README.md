@@ -12,14 +12,11 @@ npm start        # atau: node server.js
 Port bisa diatur lewat env `PORT` (default 8020). Tanpa dependency — Node >=18 saja.
 Data tersimpan di `data/db.json` (grup yang dibuat user).
 
-## Deploy ke Render (gratis)
+## Deploy (live sekarang: Cloudflare, gratis tanpa kartu kredit)
 
-1. Push repo ini ke GitHub (upload semua file, termasuk folder `data/`).
-2. render.com -> Sign up with GitHub -> New + -> Web Service -> pilih repo ini.
-3. Region: Singapore. Runtime: Node.
-   - Build Command: `npm install`
-   - Start Command: `node server.js`
-   - Instance: Free
-4. Create Web Service -> tunggu status Live -> buka URL `*.onrender.com`.
+Live: https://colekin.kamalladanuka.workers.dev (`worker.js` + KV `COLEKIN_DB`,
+Assets dari folder repo, lihat `wrangler.toml`). Push ke `main` → Cloudflare
+Workers Builds auto-deploy ±1 menit.
 
-Catatan free tier: layanan tidur setelah ~15 menit idle (bangun ±1 menit saat diakses pertama), filesystem ephemeral — `data/db.json` reset saat restart/redeploy. Cukup untuk tes & prototype; production nanti pakai database proper.
+`server.js` hanya mirror lokal untuk pengembangan offline — bukan yang dipakai
+di production. Detail status & keputusan: lihat `RESUME-PROJECT.md`.
