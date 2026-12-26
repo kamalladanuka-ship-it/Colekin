@@ -493,7 +493,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.45 · WA HIJAU UTUH · REKAP SEMUA LOGO · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.46 · MISI RINGKAS · SHARE DINAMIS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -739,7 +739,6 @@
       <a class="iconbtn" id="shareXBtn" href="#" target="_blank" rel="noopener" title="Posting kabar misi ke X" aria-label="Posting kabar misi ke X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.22l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
       <button type="button" class="iconbtn" id="shareSocialBtn" title="Share kabar misi ke aplikasi lain" aria-label="Share kabar misi ke aplikasi lain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     </div>
-    <button type="button" class="secondary wide" id="copyMissionLinkBtn" style="margin-top:8px">Salin link grup buat ngingetin</button>
     <div style="display:flex;justify-content:flex-end;margin-top:2px"><button type="button" class="ghost" id="refreshStateBtn">Segarkan kabar</button></div>
       </div>
   </section>
@@ -2651,11 +2650,11 @@ async function copyMissionCaption(){
 }
 document.getElementById("shareIgBtn").addEventListener("click", async function(){
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks buat IG tersalin. Tempel di DM/story IG ya." : "Gagal nyalin teks. Pakai Salin link grup di bawah ya.");
+  toast(ok ? "Teks buat IG tersalin. Tempel di DM/story IG ya." : "Gagal nyalin teks. Pakai Salin link di kartu Grup Aktif ya.");
 });
 document.getElementById("shareTiktokBtn").addEventListener("click", async function(){
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin link grup di bawah ya.");
+  toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin link di kartu Grup Aktif ya.");
 });
 document.getElementById("missionShareToggle").addEventListener("click", function(){ toggleDynMenu("missionShareToggle", "missionShareMenu"); });
 document.getElementById("shareSocialBtn").addEventListener("click", async function(){
@@ -2666,23 +2665,7 @@ document.getElementById("shareSocialBtn").addEventListener("click", async functi
     return;
   }
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks kabar misi tersalin. Tempel ke aplikasi pilihanmu ya." : "Browser ini nggak dukung share langsung. Pakai tombol Salin link di bawah ya.");
-});
-document.getElementById("copyMissionLinkBtn").addEventListener("click", async function(){
-  var link = inviteLink();
-  if(!link){ toast("Buka dari grup yang aktif dulu ya."); return; }
-  try{
-    await navigator.clipboard.writeText(link);
-    toast("Link grup tersalin. Tempel & colek temanmu.");
-  }catch(e){
-    var ta = document.createElement("textarea");
-    ta.value = link;
-    document.body.appendChild(ta);
-    ta.select();
-    try{ document.execCommand("copy"); toast("Link grup tersalin. Tempel & colek temanmu."); }
-    catch(err){ toast("Gagal menyalin. Salin manual: " + link); }
-    ta.remove();
-  }
+  toast(ok ? "Teks kabar misi tersalin. Tempel ke aplikasi pilihanmu ya." : "Browser ini nggak dukung share langsung. Pakai Salin link di kartu Grup Aktif ya.");
 });
 document.getElementById("refreshStateBtn").addEventListener("click", function(){
   if(mode === "synced"){ pollOnce(); toast("Menyegarkan kabar…"); }
