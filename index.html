@@ -507,7 +507,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.51 · SUSUNAN RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.52 · CONTOH VS FORM ASLI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -529,7 +529,7 @@
     <p class="hint" id="demoCaption">Misi hari ini sudah dibuat. Selesaikan, lalu centang biar temanmu tahu.</p>
     <div class="demo-stage reveal" id="demoStage">
     <div class="demo-preview" id="demoPreview" aria-hidden="true">
-      <div class="demo-top"><span id="demoTitle">Misi hari ini</span><span class="demo-live">Live demo</span></div>
+      <div class="demo-top"><span id="demoTitle">Misi hari ini</span><span class="demo-live">Contoh tampilan</span></div>
       <div class="demo-mission" id="demoMission">Gerak 15 menit</div>
       <div class="bar demo-bar"><i id="demoBar" style="width:66%"></i></div>
       <div class="demo-rows">
@@ -540,6 +540,7 @@
       <div class="demo-status" id="demoStatus">2 dari 3 udah beres</div>
     </div>
     </div>
+    <p class="landing-note">Ini contoh doang — bukan grup beneran. Grup aslimu baru dibuat di form berikutnya ya.</p>
     <button type="button" class="primary wide pulse" id="gasBtn">Gas sekarang</button>
     <p class="landing-note reveal">Gratis buat grup pertama · Tanpa install · Langsung di browser</p>
     <ul class="values">
@@ -553,8 +554,9 @@
     <div id="groupNone">
       <div class="label">Masuk grup</div>
       <h2>Mulai dari grupmu</h2>
-      <p class="hint">Bikin geng baru, sebar link-nya ke grup chat. Udah punya kode? Gas masuk.</p>
+      <p class="hint">Pilih salah satu jalannya: bikin grup baru di form atas, atau gabung pakai kode di form bawah. Nggak perlu isi dua-duanya.</p>
 
+      <div class="tmpllabel">BIKIN GRUP BARU:</div>
       <form class="stack" id="createForm">
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
         <input type="text" id="creatorNameInput" maxlength="24" placeholder="Nama kamu… mis. Raka" aria-label="Nama kamu untuk grup baru">
@@ -604,6 +606,8 @@
         <button class="primary wide" type="submit" style="margin-top:2px">Buat grup baru</button>
       </form>
 
+      <div class="tmpllabel" style="margin-top:16px">ATAU UDAH PUNYA KODE?</div>
+      <p class="hint" style="margin:2px 0 0">Nama grup, misi, durasi, dan taruhan ngikut yang bikin grup. Kamu cukup isi kode + nama kamu.</p>
       <form class="stack" id="joinForm">
         <input type="text" id="joinCodeInput" class="codeinput" maxlength="6" placeholder="KODE" aria-label="Kode grup" autocomplete="off">
         <input type="text" id="joinNameInput" maxlength="24" placeholder="Nama kamu di grup…" aria-label="Nama kamu untuk gabung">

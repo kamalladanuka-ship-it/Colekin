@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.50 | ✅ LIVE — merged via PR #43 (bg dinamis kelihatan + transisi/parallax) |
-| `index.html` v0.51 "Susunan Rapi" | v0.51 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.51 | ✅ LIVE — merged via PR #44 (susunan Grup & Misi rapi) |
+| `index.html` v0.52 "Contoh vs Form Asli" | v0.52 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -297,8 +297,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Dekor background jadi bentuk dinamis sungguhan** (feedback owner: bintang tile kemarin terlalu gede & statis; animasi belakang harus dinamis, transisi smooth bentuknya berubah dari apa jadi apa): tile gradient statis (dot pattern, ring, bintang data-URI) dicabut total; diganti elemen `.bgshape` per layer — bubble cincin melayang naik membesar tipis (`bubFloat`), bintang kecil 11–15px twinkle muter 0→72deg + scale morph halus (`starTwinkle`), dot napas (`dotPulse`) — durasi/delay beda per bentuk. 3 gerak layer utama (slideX/slideY/breathe) & palet terkunci tetap; semua bentuk mati di `prefers-reduced-motion`.
 - **Posisi bentuk background diperbaiki supaya kelihatan** (feedback owner: "kok ga tampil yah?"): penyebabnya koordinat bentuk dihitung dari layer oversize (`inset:-12% -18%`) — banyak bentuk jatuh di luar jendela layar atau ketimpa kartu opaque. Layer dikecilin ke `inset:-5% -7%`, semua 18 bentuk (6 per menu) diposisikan ulang di jendela kelihatan (tepian kiri/kanan + sudut header), alpha warna dikuatin dikit. Baris bgfx dirakit ulang bersih (regex pengganti v0.49 sempat menyisakan bentuk lama yatim di luar layer). Ditambah (feedback owner) **transisi ganti menu yang smooth** (`.stageFx`: napas opacity+scale 0,8s sekali per pindah stage di `setStage`, bukan langsung ganti) dan **parallax scroll halus** (`.bgfx` digeser maks 48px ngikut scroll, listener passive+rAF) biar nyaman di mata; keduanya mati total di `prefers-reduced-motion`.
 - **Susunan Grup & Misi dirapikan** (feedback owner: susunan Grup/Misi terasa aneh — bukan perasaan aja): di **Misi**, banner challenge + taruhan si lelet + sorotan + duel yang jadi motivasi sebelum check-in dipindah ke **atas** tombol check-in (sebelumnya di bawah CTA); `pokeRemind` tetap tepat di atas tombol. Di **Grup Aktif**, pemilih identitas "Saya di HP ini" naik ke bawah nama grup (sebelum kode & tombol grup) karena menentukan siapa "saya" di semua menu. Urutan **Kabar** (rekap→anggota→papan skor→aktivitas) dinilai sudah aman, tidak diubah. Murni pindah urutan DOM — semua id/handler tetap.
+- **Contoh vs form asli diperjelas** (feedback owner heran: sebelum masukin kode, landing sudah "keisi semua" — kenapa di dalam ngisi data lagi?): kotak landing adalah **demo contoh yang muter** (`demoScenes`, Raka/Bima/Sari) — bukan data asli/tersimpan. Badge "Live demo" diganti **"Contoh tampilan"** + catatan "Ini contoh doang — bukan grup beneran. Grup aslimu baru dibuat di form berikutnya ya." Form Grup diberi label **BIKIN GRUP BARU** vs **ATAU UDAH PUNYA KODE?**; hint gabung menegaskan nama grup/misi/durasi/taruhan **ngikut yang bikin grup** — yang gabung cukup kode + nama. Murni teks/label, logika form tidak berubah.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.51)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.52)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -308,8 +309,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.51 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.51 di HP asli** (hard-refresh): Misi — banner hitam challenge + taruhan + sorotan/duel sekarang muncul **di atas** tombol check-in (pokeRemind tetap tepat di atasnya); Grup Aktif — "Saya di HP ini" sekarang tepat di bawah nama grup, di atas kode.
+1. **Merge v0.52 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.52 di HP asli** (hard-refresh): landing — badge demo sekarang "Contoh tampilan" + catatan contohnya; Grup — label "BIKIN GRUP BARU" vs "ATAU UDAH PUNYA KODE?" jelas, dan hint gabung bilang cukup kode + nama.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
