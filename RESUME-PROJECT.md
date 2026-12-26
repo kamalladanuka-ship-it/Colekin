@@ -277,8 +277,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## v0.42 "Tanda Check-in" — yang berubah (feedback owner: jumlah tanda riwayat ngikutin durasi challenge; tanda centang cukup glyph aja tanpa kotak)
 
-- **Jumlah tanda riwayat = durasi challenge**: `historyDots` kini me-render tanda sejumlah durasi challenge (1/3/7/14) mundur dari hari ini — bukan paten 7; khusus 30 hari hanya 14 terakhir yang digambar (label "14 terakhir dari 30 hari") supaya baris anggota tetap ringkas. Grup tanpa challenge tetap 7 (fallback mode harian). `last7Dates(n)` diparameterisasi (pemanggil teks mingguan tetap default 7). Hari sebelum `startDate` tetap abu redup "·" (belum mulai), jadi challenge yang baru jalan sebagian hari tidak terlihat bolos di hari-hari sebelum mulai.
-- **Glyph polos tanpa kotak**: kotak 23px dihapus — tanda sekarang glyph teks: ✓ hijau (beres), ✗ merah (bolos), · abu (belum mulai), • hari ini belum beres; ring lime tetap menandai hari ini. Label dinamis "N hari terakhir · ✓ beres · ✗ bolos". Tanpa kotak, maksimal 14 tanda glyph muat melipat rapi di baris anggota.
+- **Tanda riwayat tetap 7 hari (hitungan minggu)**: owner mutusin balik ke 7 terakhir apa pun durasi challenge-nya (1/3/7/14/30) — pola mingguan paling gampang dibaca sekali lirih dan baris anggota selalu ringkas; total per durasi tetap ada di kartu Rekap. `historyDots` menggambar 7 hari terakhir mundur dari hari ini dengan glyph polos; hari sebelum `startDate` abu redup "·" (belum mulai) supaya tidak terlihat bolos.
+- **Glyph polos tanpa kotak**: kotak 23px dihapus — tanda sekarang glyph teks: ✓ hijau (beres), ✗ merah (bolos), · abu (belum mulai), • hari ini belum beres; ring lime tetap menandai hari ini. Label dinamis "N hari terakhir · ✓ beres · ✗ bolos". Tanpa kotak, 7 tanda glyph selalu muat rapi sebaris di baris anggota.
 
 - **Presisi layout kartu anggota "Siapa aja hari ini?"** (feedback owner: rapihin sepresisi mungkin): baris anggota sekarang rata atas (avatar 46px sejajar nama, bukan ngambang tengah), kolom nama flex vertikal gap 3px seragam, pill status + badge dibungkus baris flex `.badges` anti-wrap (status tidak wrap di tengah kata lagi), kolom aksi `.memberActions` 104px dengan tombol selebar kolom & tinggi minimum sama (Colek/WA/Beresh/Diri Sendiri sejajar rapi menggantikan inline-style lama), dan label riwayat jadi baris sendiri di bawah glyph (bukan nyelip melipat di sampingnya) — semua hook JS (`data-poke`, `data-identity`, `data-row`) tidak berubah.
 
@@ -293,7 +293,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## Pending / next step
 
 1. **Merge v0.42 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.42 di HP asli** (hard-refresh): di "Siapa aja hari ini?" tanda riwayat sekarang glyph ✓/✗ polos tanpa kotak dan jumlahnya ngikutin durasi challenge grup (mis. 14 hari = 14 tanda).
+2. **Cek visual v0.42 di HP asli** (hard-refresh): di "Siapa aja hari ini?" tanda riwayat paten 7 hari terakhir (glyph ✓/✗ polos tanpa kotak) dan layout kartu anggota presisi (avatar rata atas, badge sebaris, kolom aksi sejajar).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 

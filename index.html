@@ -1370,20 +1370,17 @@
     return badges.slice(0,2);
   }
 
-  function last7Dates(n){
+  function last7Dates(){
     var t = todayJakarta(), arr = [];
-    n = n || 7;
-    for(var i=n-1;i>=0;i--) arr.push(shiftDate(t,-i));
+    for(var i=6;i>=0;i--) arr.push(shiftDate(t,-i));
     return arr;
   }
   function historyDots(m, st){
     var hist = Array.isArray(m.history) ? m.history : [];
     var t = todayJakarta();
     var started = (st && st.challengeDays && st.startDate) ? st.startDate : "";
-    var n = (st && st.challengeDays > 0) ? st.challengeDays : 7;
-    var show = Math.min(n, 14);
     return '<div class="dots" aria-label="Riwayat check-in">'
-      + last7Dates(show).map(function(d){
+      + last7Dates().map(function(d){
           var on = hist.indexOf(d) >= 0;
           var isToday = (d === t);
           var pre = !!started && d < started;
@@ -1395,7 +1392,7 @@
           if(isToday) cls += " today";
           return '<span class="'+cls+'" title="'+esc(d + " — " + note)+'" aria-label="'+esc(d + " " + note)+'">'+glyph+'</span>';
         }).join("")
-      + '</div><div class="dotlabel">' + (show === n ? n + ' hari terakhir' : show + ' terakhir dari ' + n + ' hari') + ' · ✓ beres · ✗ bolos</div>';
+      + '</div><div class="dotlabel">7 hari terakhir · ✓ beres · ✗ bolos</div>';
   }
   function pendingMembers(st){
     return (st.members||[]).filter(function(m){ return !m.done; });
