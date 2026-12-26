@@ -423,7 +423,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.24 · LOGO BRAND + MENU KABAR · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.25 · PILIHAN CEPAT JADWAL + TIMER MUNDUR · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -614,10 +614,17 @@
       <input type="text" id="missionInput" maxlength="80" placeholder="Misi sendiri… mis. jalan sore" aria-label="Misi sendiri">
       <button class="primary" type="submit">Pakai</button>
     </form>
+    <div class="tmpllabel" style="margin-top:14px">ACARANYA KAPAN?</div>
     <div class="schedrow">
       <input type="datetime-local" id="missionWhen" class="when-input" aria-label="Tanggal dan jam misi">
       <button type="button" class="secondary" id="schedBtn">Jadwalkan misi ini</button>
       <button type="button" class="secondary" id="schedClearBtn" hidden>Batalkan jadwal</button>
+    </div>
+    <div class="chips" style="margin-top:8px" id="whenChips">
+      <button type="button" class="chip" data-when="+60">1 Jam Lagi</button>
+      <button type="button" class="chip" data-when="today17">Nanti Jam 17:00</button>
+      <button type="button" class="chip" data-when="tomorrow10">Besok 10:00</button>
+      <button type="button" class="chip" data-when="tomorrow17">Besok 17:00</button>
     </div>
       </div>
   </section>
@@ -1011,6 +1018,10 @@
       el.classList.remove("safe");
     }
   }
+  function toLocalInputValue(d){
+    function pad2(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()) + "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
   function updateSchedCd(){
     var el = document.getElementById("schedLine");
     var clr = document.getElementById("schedClearBtn");
@@ -1036,7 +1047,8 @@
       var d = Math.floor(diff/86400000);
       var h = Math.floor(diff%86400000/3600000);
       var mi = Math.floor(diff%3600000/60000);
-      var remain = (d > 0 ? d + " hari " : "") + h + " jam " + mi + " menit";
+      var s = Math.floor(diff%60000/1000);
+      var remain = d > 0 ? d + " hari " + pad(h) + ":" + pad(mi) + ":" + pad(s) : pad(h) + ":" + pad(mi) + ":" + pad(s);
       el.textContent = "Misi terjadwal: " + (st.mission || "-") + " — mulai dalam " + remain + " (" + whenText + ")";
       el.classList.remove("safe");
     }
@@ -2258,6 +2270,24 @@ document.getElementById("storyCopyBtn").addEventListener("click", function(){
       }, function(){ fallbackCopy(); });
     }, "image/png");
   }else{ fallbackCopy(); }
+});
+document.getElementById("whenChips").addEventListener("click", function(e){
+  var b = e.target.closest("[data-when]");
+  if(!b) return;
+  var kind = b.getAttribute("data-when");
+  var d = new Date();
+  if(kind === "+60"){ d.setMinutes(d.getMinutes() + 60); }
+  else if(kind === "today17"){
+    d.setHours(17, 0, 0, 0);
+    if(d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
+  }
+  else if(kind === "tomorrow10"){ d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); }
+  else if(kind === "tomorrow17"){ d.setDate(d.getDate() + 1); d.setHours(17, 0, 0, 0); }
+  else{ return; }
+  var inp = document.getElementById("missionWhen");
+  if(inp) inp.value = toLocalInputValue(d);
+  var st = currentState();
+  setMission((st && st.mission) || "Misi terjadwal", d.getTime());
 });
 document.getElementById("copyRecapBtn").addEventListener("click", async function(){
     var text = recapText(currentState());
