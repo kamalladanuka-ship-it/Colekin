@@ -406,7 +406,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.20 · SHARE IG/TIKTOK + AJAKAN FOMO · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.21 · SALIN GAMBAR STORY + SHARE SHEET · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -574,6 +574,7 @@
     </div>
     <div class="minirow" style="margin-top:8px">
       <button type="button" class="secondary" id="storyShareBtn">Story ke IG/TikTok</button>
+      <button type="button" class="secondary" id="storyCopyBtn">Salin gambar</button>
       <button type="button" class="secondary" id="fomoShareBtn">Bagikan ajakan</button>
       <button type="button" class="secondary" id="fomoCopyBtn">Salin ajakan FOMO</button>
     </div>
@@ -2186,6 +2187,31 @@ document.getElementById("fomoShareBtn").addEventListener("click", async function
 });
 document.getElementById("fomoCopyBtn").addEventListener("click", function(){
   copyTextCompat(fomoText(currentState()), "Ajakan FOMO tersalin — tempel ke story/caption IG, TikTok, atau WA.");
+});
+document.getElementById("storyCopyBtn").addEventListener("click", function(){
+  var c = null;
+  try{ c = buildStoryCanvas(); }catch(e){}
+  if(!c){ toast("Story belum bisa dibuat — belum ada data grup."); return; }
+  var url = "";
+  try{ url = c.toDataURL("image/png"); }catch(e){}
+  var img = document.getElementById("storyPreviewImg");
+  var dl = document.getElementById("storyDlBtn");
+  if(img && url){ img.src = url; img.hidden = false; }
+  if(dl && url){ dl.href = url; dl.hidden = false; }
+  function fallbackCopy(){
+    if(dl && url){ try{ dl.click(); }catch(e){} }
+    toast("Salin gambar belum didukung browser ini — story diunduh, upload manual ya.");
+  }
+  if(navigator.clipboard && window.ClipboardItem && c.toBlob){
+    c.toBlob(function(blob){
+      if(!blob){ fallbackCopy(); return; }
+      var item = {};
+      item["image/png"] = blob;
+      navigator.clipboard.write([new ClipboardItem(item)]).then(function(){
+        toast("Gambar story tersalin — tempel di Story IG/TikTok atau chat WA.");
+      }, function(){ fallbackCopy(); });
+    }, "image/png");
+  }else{ fallbackCopy(); }
 });
 document.getElementById("copyRecapBtn").addEventListener("click", async function(){
     var text = recapText(currentState());
