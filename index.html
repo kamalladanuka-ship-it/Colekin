@@ -214,7 +214,7 @@
 
   /* v0.7 Alur Gas: stepper + landing */
   .stepper{display:flex;gap:8px;margin:0 0 16px}
-  .step{flex:1;border:var(--border);border-radius:14px;padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease}
+  .step{flex:1;border:var(--border);border-radius:14px;padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease;font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
   .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:13px;margin-bottom:4px}
   .step .lbl{display:block;font-size:13px;font-weight:900}
   .stagehint{background:var(--soft);border:var(--border);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13px;font-weight:700;line-height:1.45}
@@ -507,7 +507,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.53 · CONTOH VS FORM ASLI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.54 · NAVIGASI ANTI-NYANGKUT · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -517,9 +517,9 @@
   </header>
 
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
-    <div class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></div>
-    <div class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></div>
-    <div class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span></div>
+    <button type="button" class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></button>
+    <button type="button" class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></button>
+    <button type="button" class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span></button>
   </nav>
   <p class="stagehint" id="stageRules" hidden></p>
 
@@ -954,7 +954,7 @@
         var el = stepper.querySelector('.step[data-step="' + n + '"]');
         if(!el) return;
         el.classList.remove("done","active","locked","available");
-        var clickable = (n === 1) || (hasGroup && stage >= 2);
+        var clickable = (n === 1) || hasGroup;
         el.setAttribute("aria-disabled", clickable ? "false" : "true");
         if(stage > n) el.classList.add("done");
         else if(stage === n) el.classList.add("active");
@@ -2611,14 +2611,21 @@
   syncPunishment("createPunishmentInput", "createChallengeDays");
   syncPunishment("challengePunishmentInput", "challengeDaysSelect");
 
-  document.getElementById("stepper").addEventListener("click", function(e){
-    var s = e.target.closest ? e.target.closest("[data-step]") : null;
-    if(!s) return;
-    var n = parseInt(s.getAttribute("data-step"), 10) || 0;
+  function stepTap(n){
     var hasGroup = (mode === "synced" || mode === "local");
     if(n === 1) setStage(1);
     else if(n === 2 && hasGroup) setStage(2);
     else if(n === 3 && hasGroup) setStage(3);
+    else return;
+    if(window.scrollTo){ try{ window.scrollTo({top:0,left:0,behavior: reduceMotion ? "auto" : "smooth"}); }catch(e){ try{ window.scrollTo(0,0); }catch(e2){} } }
+  }
+  document.querySelectorAll(".step").forEach(function(btn){
+    btn.addEventListener("click", function(e){ if(e && e.stopPropagation) e.stopPropagation(); stepTap(parseInt(btn.getAttribute("data-step"), 10) || 0); });
+  });
+  document.getElementById("stepper").addEventListener("click", function(e){
+    var s = e.target.closest ? e.target.closest("[data-step]") : null;
+    if(!s) return;
+    stepTap(parseInt(s.getAttribute("data-step"), 10) || 0);
   });
 
   var RANDOM_MISSIONS = [

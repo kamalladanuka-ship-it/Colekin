@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.51 | ✅ LIVE — merged via PR #44 (susunan Grup & Misi rapi) |
-| `index.html` v0.53 "Contoh vs Form Asli" | v0.53 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.53 | ✅ LIVE — merged via PR #45 (contoh vs form asli + editor pasca-kode) |
+| `index.html` v0.54 "Navigasi Anti-Nyangkut" | v0.54 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -299,8 +299,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Susunan Grup & Misi dirapikan** (feedback owner: susunan Grup/Misi terasa aneh — bukan perasaan aja): di **Misi**, banner challenge + taruhan si lelet + sorotan + duel yang jadi motivasi sebelum check-in dipindah ke **atas** tombol check-in (sebelumnya di bawah CTA); `pokeRemind` tetap tepat di atas tombol. Di **Grup Aktif**, pemilih identitas "Saya di HP ini" naik ke bawah nama grup (sebelum kode & tombol grup) karena menentukan siapa "saya" di semua menu. Urutan **Kabar** (rekap→anggota→papan skor→aktivitas) dinilai sudah aman, tidak diubah. Murni pindah urutan DOM — semua id/handler tetap.
 - **Contoh vs form asli diperjelas** (feedback owner heran: sebelum masukin kode, landing sudah "keisi semua" — kenapa di dalam ngisi data lagi?): kotak landing adalah **demo contoh yang muter** (`demoScenes`, Raka/Bima/Sari) — bukan data asli/tersimpan. Badge "Live demo" diganti **"Contoh tampilan"** + catatan "Ini contoh doang — bukan grup beneran. Grup aslimu baru dibuat di form berikutnya ya." Form Grup diberi label **BIKIN GRUP BARU** vs **ATAU UDAH PUNYA KODE?**; hint gabung menegaskan nama grup/misi/durasi/taruhan **ngikut yang bikin grup** — yang gabung cukup kode + nama. Murni teks/label, logika form tidak berubah.
 - **Editor pasca-kode diperjelas bukan ngisi ulang** (klarifikasi owner: "habis Gas sekarang kan ngisi data, pas udah dapat kodenya masa isi data lagi?"): setelah bikin/gabung grup, `enterSynced` lompat ke Misi — di sana ada pemilih kegiatan, dan di Grup ada editor Challenge. Keduanya editor **opsional buat ngubah**, bukan keharusan ngisi dari nol. Sekarang: input misi di-`render()` **terisi misi yang lagi jalan** (`missionInput.value = st.mission`, kecuali lagi fokus ngetik) + hint "Misi di atas udah kepakai dari pas bikin grup. Ganti di sini cuma kalau mau ganti misi hari ini." Editor Challenge: hint diganti "Ini buat ngubah aja — durasi & taruhan udah keisi dari pas bikin grup" dan tombolnya jadi **Simpan perubahan** (nilainya memang sudah di-prefill `renderGroupPanel` dari state sejak dulu; wording-nya aja yang kayak form pertama). Logika simpan tidak berubah.
+- **Navigasi stepper diperkuat** (feedback owner: "ngebug lagi di bagian Grup Misi Kabar" → gejala dipilih: pindah menu nyangkut): logika stage dites semua permutasi Grup↔Misi↔Kabar di harness dan lolos, jadi titik rapuhnya ada di level tap HP asli — step masih `<div>`+`<span>` dan pindah ngandelin delegasi `closest()` di nav. Sekarang ketiga step adalah **`<button type="button">` asli** (reset font/color/appearance di CSS `.step`) dengan **listener langsung per tombol** (`stepTap`, `stopPropagation`) + delegasi nav tetap dipasang; `clickable` di `applyStage` disamakan sama handler (`n===1 || hasGroup`) biar nggak ada step available tapi `aria-disabled`; abis pindah menu halaman **scroll ke atas** (smooth, auto kalau reduced-motion). Perilaku stage & syarat grup tidak berubah.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.53)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.54)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -310,8 +311,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.53 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.53 di HP asli** (hard-refresh): landing — badge demo sekarang "Contoh tampilan" + catatan contohnya; Grup — label "BIKIN GRUP BARU" vs "ATAU UDAH PUNYA KODE?" jelas, hint gabung bilang cukup kode + nama; Misi — input kegiatan udah keisi misi yang lagi jalan + hint opsional ganti; kartu Challenge — hint "buat ngubah aja" + tombol "Simpan perubahan", isiannya tetap keisi dari data bikin grup.
+1. **Merge v0.54 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.54 di HP asli** (hard-refresh) — fokus bugnya: tap stepper **Grup → Misi → Kabar → Grup** bolak-balik harus langsung pindah & halaman ke atas; tanpa grup, Misi/Kabar tetap terkunci di Grup. Sekalian cek landing "Contoh tampilan", label form Bikin baru/Punya kode, input misi keisi, dan tombol "Simpan perubahan" di Challenge.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
