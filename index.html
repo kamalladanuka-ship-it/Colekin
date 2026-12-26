@@ -98,7 +98,7 @@
   .avatar{
     width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:var(--border);margin-top:1px;
     display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;cursor:pointer;
-    background:#FFD166;color:#14231A;user-select:none;
+    background:#FFC078;color:#14231A;user-select:none;
   }
   .member.done .avatar{background:var(--lime)}
   .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -192,7 +192,7 @@
   .dotlabel{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:800}
   .tmpllabel{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--muted);margin-top:4px}
   .duel{
-    background:var(--lime);border:var(--border);border-radius:16px;padding:12px 14px;
+    background:var(--soft);border:var(--border);border-radius:16px;padding:12px 14px;
     margin-top:12px;font-weight:900;font-size:14px;white-space:pre-line;
   }
   .recapstats{display:grid;gap:8px;margin-top:10px}
@@ -221,7 +221,7 @@
   .step.done{background:#E7F26D}
   .step.done .num{background:var(--green);color:#fff;border-color:var(--green)}
   .step.locked{opacity:.55;cursor:not-allowed}
-  .step.locked .num{background:#CBD5CE;color:#5B6B60;border-color:#CBD5CE}
+  .step.locked .num{background:var(--soft);color:var(--muted);border-color:var(--border)}
   .landing ul.values{list-style:none;padding:0;margin:12px 0 0}
   .landing ul.values li{padding:11px 0;border-bottom:1px dashed #14231A2B;font-size:14px;font-weight:700}
   .landing ul.values li:last-child{border-bottom:none}
@@ -303,12 +303,13 @@
   main:not([data-stage="0"]) .bgfx i,main:not([data-stage="0"]) .bgfx b{display:none}
   .bglayer{position:absolute;inset:-12% -18%;opacity:0;transition:opacity .8s ease;pointer-events:none}
   main[data-stage="1"] .bgl-grup,main[data-stage="2"] .bgl-misi,main[data-stage="3"] .bgl-kabar{opacity:1}
-  .bgl-grup{background:radial-gradient(620px 420px at 12% 8%,rgba(255,107,53,.30),transparent 62%),radial-gradient(520px 520px at 92% 28%,rgba(255,183,3,.20),transparent 62%),radial-gradient(720px 520px at 50% 112%,rgba(255,107,53,.16),transparent 62%);animation:bgSlideX 14s ease-in-out infinite alternate}
-  .bgl-misi{background:radial-gradient(560px 460px at 85% 12%,rgba(215,232,92,.42),transparent 62%),radial-gradient(640px 520px at 8% 45%,rgba(143,200,74,.26),transparent 62%),radial-gradient(560px 440px at 55% 105%,rgba(31,122,77,.18),transparent 62%);animation:bgSlideY 9s ease-in-out infinite alternate}
-  .bgl-kabar{background:radial-gradient(540px 420px at 15% 15%,rgba(255,107,53,.32),transparent 62%),radial-gradient(540px 460px at 88% 40%,rgba(215,232,92,.40),transparent 62%),radial-gradient(620px 520px at 45% 108%,rgba(31,122,77,.20),transparent 62%);animation:bgZoom 11s ease-in-out infinite alternate}
-  @keyframes bgSlideX{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
-  @keyframes bgSlideY{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
-  @keyframes bgZoom{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.05)}}
+  .bgl-grup{background:radial-gradient(620px 420px at 12% 8%,rgba(255,107,53,.30),transparent 62%),radial-gradient(520px 520px at 92% 28%,rgba(255,232,214,.60),transparent 62%),radial-gradient(720px 520px at 50% 112%,rgba(255,107,53,.16),transparent 62%);animation:bgSlideX 18s ease-in-out infinite alternate}
+  .bgl-misi{background:radial-gradient(560px 460px at 85% 12%,rgba(215,232,92,.20),transparent 62%),radial-gradient(640px 520px at 8% 45%,rgba(31,122,77,.14),transparent 62%),radial-gradient(560px 440px at 55% 105%,rgba(255,232,214,.45),transparent 62%);animation:bgSlideY 16s ease-in-out infinite alternate}
+  .bgl-kabar{background:radial-gradient(540px 420px at 15% 15%,rgba(255,107,53,.30),transparent 62%),radial-gradient(540px 460px at 88% 40%,rgba(215,232,92,.22),transparent 62%),radial-gradient(620px 520px at 45% 108%,rgba(31,122,77,.16),transparent 62%);animation:bgBreathe 20s ease-in-out infinite alternate}
+  /* v0.45: 3 animasi menu simpel & elegan — geser X, geser Y, napas zoom tipis */
+  @keyframes bgSlideX{from{transform:translateX(-1.6%)}to{transform:translateX(1.6%)}}
+  @keyframes bgSlideY{from{transform:translateY(-1.6%)}to{transform:translateY(1.6%)}}
+  @keyframes bgBreathe{from{transform:translate(-.8%,-.5%) scale(1)}to{transform:translate(.8%,.8%) scale(1.025)}}
   :root[data-theme="dark"] main[data-stage="1"] .bgl-grup,:root[data-theme="dark"] main[data-stage="2"] .bgl-misi,:root[data-theme="dark"] main[data-stage="3"] .bgl-kabar{opacity:.45}
   @media (prefers-reduced-motion: reduce){.bglayer{animation:none}}
   :root[data-theme="dark"] .bgfx i{opacity:.26}
@@ -341,7 +342,7 @@
   @keyframes bgBlobC{from{transform:translate(0,0) scale(1);border-radius:50%}to{transform:translate(50px,40px) scale(1.25);border-radius:38% 62% 55% 45%/60% 38% 62% 40%}}
   .bgfx[data-scene="1"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
   .bgfx[data-scene="2"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#E7F26D,transparent 65%)}
-  .bgfx[data-scene="3"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FFD166,transparent 65%)}
+  .bgfx[data-scene="3"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FFC078,transparent 65%)}
   .bgfx[data-scene="4"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#8CE99A,transparent 65%)}
   .bgfx[data-scene="5"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
   .bgfx .w1{animation:bgBounce 3.2s ease-in-out infinite}
@@ -442,10 +443,17 @@
   .teamflame[data-heat="3"] .flameicon{transform:scale(1.18);filter:drop-shadow(0 0 6px rgba(255,107,53,.8));animation:teamFlameFlicker 1.5s ease-in-out infinite}
   @keyframes teamFlameFlicker{0%,100%{transform:scale(1.14) rotate(-2deg)}50%{transform:scale(1.26) rotate(2deg)}}
   @media (prefers-reduced-motion: reduce){.teamflame .flameicon{animation:none!important}}
-  .missionlogorow{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:8px;margin-top:10px}
+  .missionlogorow{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin-top:10px}
   .missionlogorow .iconbtn{flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:var(--card)}
   .missionlogorow .iconbtn svg{width:22px;height:22px;display:block}
   @media (max-width:380px){.missionlogorow{gap:6px}.missionlogorow .iconbtn{flex-basis:38px;width:38px;height:38px;border-radius:12px}.missionlogorow .iconbtn svg{width:20px;height:20px}}
+  /* v0.45: WA hijau resmi + padding anti-kepotong; ubin hidden aman */
+  .waTile{color:#25D366}
+  .missionlogorow .iconbtn svg.waLogo{width:24px;height:24px;overflow:visible}
+  .missionlogorow .iconbtn[hidden]{display:none!important}
+  .dynmenu{margin-top:8px;animation:dynIn .18s ease both}
+  @keyframes dynIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.dynmenu{animation:none}}
 
   /* v0.24 logo brand di iconrow + menu Kabar */
   .iconrow .iconbtn svg{width:22px;height:22px}
@@ -485,7 +493,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.44 · LOGO APLIKASI TERPISAH · API TIM MENYALA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.45 · WA HIJAU UTUH · REKAP SEMUA LOGO · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -721,7 +729,10 @@
       <button type="button" class="chip" data-when="tomorrow17">Besok 17:00</button>
     </div>
     <div class="missionlogorow" aria-label="Kirim kabar misi">
-      <a class="iconbtn" id="shareWaBtn" href="#" target="_blank" rel="noopener" title="Kirim kabar misi via WA" aria-label="Kirim kabar misi via WA"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.832 11.148c-.157-.136-1.746-.862-2.017-.961-.27-.1-.471-.149-.669.149-.198.297-.767.96-.94 1.157-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.746-.714 1.993-1.403.248-.69.248-1.28.173-1.403-.074-.124-.272-.198-.57-.347m-5.421 7.347h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <a class="iconbtn waTile" id="shareWaBtn" href="#" target="_blank" rel="noopener" title="Kirim kabar misi via WA" aria-label="Kirim kabar misi via WA"><svg class="waLogo" viewBox="-2 -2 28 28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <button type="button" class="iconbtn" id="missionShareToggle" aria-expanded="false" aria-controls="missionShareMenu" title="Share kabar misi ke IG/TikTok/Threads/X" aria-label="Share kabar misi ke IG, TikTok, Threads, atau X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+    </div>
+    <div class="missionlogorow dynmenu" id="missionShareMenu" aria-label="Share kabar misi ke aplikasi lain" hidden>
       <button type="button" class="iconbtn" id="shareIgBtn" title="Salin kabar misi buat IG" aria-label="Salin kabar misi buat IG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
       <button type="button" class="iconbtn" id="shareTiktokBtn" title="Salin kabar misi buat TikTok" aria-label="Salin kabar misi buat TikTok"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31v89.89a74.62 74.62 0 1 0 52.23 71.18V0h88a121.18 121.18 0 0 0 1.86 22.17A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg></button>
       <a class="iconbtn" id="shareThreadsBtn" href="#" target="_blank" rel="noopener" title="Posting kabar misi ke Threads" aria-label="Posting kabar misi ke Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
@@ -740,17 +751,30 @@
     <div class="recapstats" id="recapBody"></div>
     <img id="recapPreviewImg" class="recap-preview" alt="Pratinjau gambar rekap challenge — paling rajin dan paling lelet" hidden>
     <p class="hint" id="recapPreviewNote" style="margin:8px 0 0" hidden>Foto hasil ini yang bisa dibagikan ke story/WA.</p>
-    <div class="minirow">
-      <a class="secondary" id="shareRecapWaBtn" href="#" target="_blank" rel="noopener">Share rekap WA</a>
-      <button type="button" class="secondary" id="copyRecapBtn">Salin teks rekap</button>
-      <button type="button" class="secondary" id="downloadRecapBtn">Unduh kartu PNG</button>
+    <div class="missionlogorow" aria-label="Bagikan dan simpan rekap">
+      <a class="iconbtn waTile" id="shareRecapWaBtn" href="#" target="_blank" rel="noopener" title="Kirim rekap challenge via WA" aria-label="Kirim rekap challenge via WA"><svg class="waLogo" viewBox="-2 -2 28 28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <button type="button" class="iconbtn" id="recapShareToggle" aria-expanded="false" aria-controls="recapShareMenu" title="Share rekap ke IG/TikTok/Threads/X" aria-label="Share rekap ke IG, TikTok, Threads, atau X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+      <button type="button" class="iconbtn" id="copyRecapBtn" title="Salin teks rekap" aria-label="Salin teks rekap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      <button type="button" class="iconbtn" id="downloadRecapBtn" title="Unduh kartu rekap PNG" aria-label="Unduh kartu rekap PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
+    </div>
+    <div class="missionlogorow dynmenu" id="recapShareMenu" aria-label="Share rekap ke aplikasi lain" hidden>
+      <button type="button" class="iconbtn" id="shareRecapIgBtn" title="Salin teks rekap buat IG" aria-label="Salin teks rekap buat IG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" class="iconbtn" id="shareRecapTiktokBtn" title="Salin teks rekap buat TikTok" aria-label="Salin teks rekap buat TikTok"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31v89.89a74.62 74.62 0 1 0 52.23 71.18V0h88a121.18 121.18 0 0 0 1.86 22.17A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg></button>
+      <a class="iconbtn" id="shareRecapThreadsBtn" href="#" target="_blank" rel="noopener" title="Posting rekap ke Threads" aria-label="Posting rekap ke Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+      <a class="iconbtn" id="shareRecapXBtn" href="#" target="_blank" rel="noopener" title="Posting rekap ke X" aria-label="Posting rekap ke X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.22l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
     </div>
     <div class="tmpllabel" style="margin-top:14px">STORY MINGGUAN:</div>
-    <div class="minirow">
-      <button type="button" class="secondary" id="storyBtn">Buat story</button>
-      <button type="button" class="secondary" id="storyShareBtn">Share IG/TikTok</button>
-      <button type="button" class="secondary" id="storyCopyBtn">Salin gambar</button>
-      <a class="secondary" id="storyDlBtn" href="#" download="colekin-story.png" hidden>Unduh story</a>
+    <div class="missionlogorow" aria-label="Buat dan bagikan story mingguan">
+      <button type="button" class="iconbtn" id="storyBtn" title="Buat story mingguan" aria-label="Buat story mingguan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 18 6-6 3 3 2-2 3 3"/></svg></button>
+      <button type="button" class="iconbtn" id="storyShareBtn" aria-expanded="false" aria-controls="storyShareMenu" title="Share story ke IG/TikTok/Threads/X" aria-label="Share story ke IG, TikTok, Threads, atau X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+      <button type="button" class="iconbtn" id="storyCopyBtn" title="Salin gambar story" aria-label="Salin gambar story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      <a class="iconbtn" id="storyDlBtn" href="#" download="colekin-story.png" hidden title="Unduh story" aria-label="Unduh story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>
+    </div>
+    <div class="missionlogorow dynmenu" id="storyShareMenu" aria-label="Share story ke aplikasi lain" hidden>
+      <button type="button" class="iconbtn" id="storyIgBtn" title="Share story ke IG" aria-label="Share story ke IG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" class="iconbtn" id="storyTiktokBtn" title="Share story ke TikTok" aria-label="Share story ke TikTok"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31v89.89a74.62 74.62 0 1 0 52.23 71.18V0h88a121.18 121.18 0 0 0 1.86 22.17A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg></button>
+      <button type="button" class="iconbtn" id="storyThreadsBtn" title="Posting ajakan ke Threads" aria-label="Posting ajakan ke Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></button>
+      <button type="button" class="iconbtn" id="storyXBtn" title="Posting ajakan ke X" aria-label="Posting ajakan ke X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.22l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
     </div>
     <img id="storyPreviewImg" class="story-preview" alt="Pratinjau story mingguan Colekin 9:16" hidden>
     <p class="hint" id="recapNote" style="margin:10px 0 0">Rekap dihitung dari history check-in selama periode challenge.</p>
@@ -792,7 +816,7 @@
   "use strict";
   var LOCAL_KEY = "colekin_v01";
   var SESSION_KEY = "colekin_v02_session";
-  var COLORS = ["#FFD166","#8CE99A","#FFAFCC","#A5D8FF","#FFC078","#B2F2BB"];
+  var COLORS = ["#FF6B35","#E7F26D","#FFC078","#FFE8D6","#8CE99A","#B2F2BB"];
   var memoryLocal = null;
   var memorySession = null;
 
@@ -878,7 +902,7 @@
         el.setAttribute("aria-disabled", clickable ? "false" : "true");
         if(stage > n) el.classList.add("done");
         else if(stage === n) el.classList.add("active");
-        else if(clickable) el.classList.add("available");
+        else if(clickable || hasGroup) el.classList.add("available");
         else el.classList.add("locked");
       });
     }
@@ -1261,7 +1285,7 @@
     if(!el || !el.getBoundingClientRect) return;
     var r = el.getBoundingClientRect();
     var cx = r.left + r.width/2, cy = r.top + r.height/2;
-    var cols = ["#FF6B35","#E7F26D","#FFD166","#8CE99A"];
+    var cols = ["#FF6B35","#E7F26D","#FFC078","#8CE99A"];
     for(var i=0;i<14;i++){
       var s = document.createElement("span");
       s.className = "burst";
@@ -1609,6 +1633,8 @@
     recapCalloutLines(r, st).forEach(function(l){ rowsHtml.push("<div>" + esc(l) + "</div>"); });
     document.getElementById("recapBody").innerHTML = rowsHtml.join("");
     document.getElementById("shareRecapWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(recapText(st));
+    var srt=document.getElementById("shareRecapThreadsBtn"); if(srt) srt.href="https://www.threads.net/intent/post?text=" + encodeURIComponent(recapText(st));
+    var srx=document.getElementById("shareRecapXBtn"); if(srx) srx.href="https://twitter.com/intent/tweet?text=" + encodeURIComponent(recapText(st));
     refreshRecapPreview(st, r);
   }
 
@@ -2631,6 +2657,7 @@ document.getElementById("shareTiktokBtn").addEventListener("click", async functi
   var ok = await copyMissionCaption();
   toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin link grup di bawah ya.");
 });
+document.getElementById("missionShareToggle").addEventListener("click", function(){ toggleDynMenu("missionShareToggle", "missionShareMenu"); });
 document.getElementById("shareSocialBtn").addEventListener("click", async function(){
   var text = progressText();
   var link = inviteLink();
@@ -2673,7 +2700,14 @@ document.getElementById("storyBtn").addEventListener("click", function(){
     toast("Story 9:16 siap — tap Unduh story buat simpan ke HP.");
   }catch(e){ toast("Gagal membuat story. Coba lagi ya."); }
 });
-document.getElementById("storyShareBtn").addEventListener("click", function(){
+function toggleDynMenu(btnId, menuId){
+  var b=document.getElementById(btnId), mn=document.getElementById(menuId);
+  if(!b || !mn) return;
+  mn.hidden = !mn.hidden;
+  b.setAttribute("aria-expanded", mn.hidden ? "false" : "true");
+  if(!mn.hidden) mn.classList.add("open"); else mn.classList.remove("open");
+}
+function shareStoryFile(){
   var st = currentState();
   var c = null;
   try{ c = buildStoryCanvas(); }catch(e){}
@@ -2709,7 +2743,12 @@ document.getElementById("storyShareBtn").addEventListener("click", function(){
   }else if(navigator.share){
     navigator.share({title:"Colekin", text:fomoText(st)}).then(function(){ toast("Ajakan lagi dibagikan"); }, shareFail);
   }else{ fallbackDownload(); }
-});
+}
+document.getElementById("storyIgBtn").addEventListener("click", shareStoryFile);
+document.getElementById("storyTiktokBtn").addEventListener("click", shareStoryFile);
+document.getElementById("storyThreadsBtn").addEventListener("click", function(){ window.open("https://www.threads.net/intent/post?text=" + encodeURIComponent(fomoText(currentState())), "_blank"); });
+document.getElementById("storyXBtn").addEventListener("click", function(){ window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(fomoText(currentState())), "_blank"); });
+document.getElementById("storyShareBtn").addEventListener("click", function(){ toggleDynMenu("storyShareBtn", "storyShareMenu"); });
 document.getElementById("storyCopyBtn").addEventListener("click", function(){
   var c = null;
   try{ c = buildStoryCanvas(); }catch(e){}
@@ -2769,6 +2808,19 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
     }
   });
   document.getElementById("downloadRecapBtn").addEventListener("click", downloadRecapCard);
+  document.getElementById("recapShareToggle").addEventListener("click", function(){ toggleDynMenu("recapShareToggle", "recapShareMenu"); });
+  async function copyRecapFor(app){
+    var text = recapText(currentState());
+    try{ await navigator.clipboard.writeText(text); toast("Teks rekap buat " + app + " tersalin. Tinggal tempel ya."); }
+    catch(e){
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("Teks rekap buat " + app + " tersalin. Tinggal tempel ya."); }
+      catch(err){ toast("Gagal menyalin teks rekap."); }
+      ta.remove();
+    }
+  }
+  document.getElementById("shareRecapIgBtn").addEventListener("click", function(){ copyRecapFor("IG"); });
+  document.getElementById("shareRecapTiktokBtn").addEventListener("click", function(){ copyRecapFor("TikTok"); });
   document.querySelectorAll(".peekhead").forEach(function(btn){
     btn.addEventListener("click", function(){
       var card = btn.closest(".peekcard");
