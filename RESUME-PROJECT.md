@@ -23,7 +23,8 @@
 | `index.html` v0.68 "Api Kosmik di Samping, Bentuk Kecil" | v0.68 | ✅ LIVE — sudah merge via PR #59 (lihat baris live) |
 | `index.html` v0.69 "Flashcard Trivia + Doodle Advance" | v0.69 | ✅ LIVE — sudah merge via PR #60 @ `86d1c9a` (lihat baris live) |
 | `index.html` v0.71 "Flashcard di Misi + 36 Trivia" | v0.71 | ✅ LIVE — sudah merge via PR #61 @ `f5c92ab` (lihat baris live) |
-| `index.html` v0.72 "Anggota Rapi" | v0.72 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.72 "Anggota Rapi" | v0.72 | 🔶 Masuk bareng v0.73 di PR #62, menunggu gas merge |
+| `index.html` v0.73 "Flashcard Nyala" | v0.73 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -343,7 +344,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Profil "Siapa aja hari ini?" dirapikan total** (feedback owner: tata letaknya berantakan, rapihin banget biar eye-catching): kartu anggota sekarang **grid 3 kolom sejajar** (avatar 52px | isi | aksi 104px; layar ≤380px: 46px | 1fr | 88px) dengan **garis aksen kiri** — oranye = belum beres, hijau = sudah beres, merah = hot (sudah dicolek ≥3 / kritis ≥ jam 20:00, class baru `hot`). Baris sendiri ditandai class `self` (border + bayangan tegas, label KAMU tetap). Baris meta yang tadinya satu kalimat panjang dipecah jadi **chip stat sejajar** (🔥 streak hari, poin, beres ×N, dicolek ×N — tanpa emoji, api tetap SVG `streakMark`). Dots 7 hari jadi kotak 22px yang seragam dan **legend “7 hari terakhir…” hanya tampil di baris pertama** (sebelumnya terulang di tiap anggota). Tombol aksi (Colek/WA/Check-in) rata tengah kolom kanan dengan sudut 12px; tombol beres milik orang lain diperbaiki dari typo “Beresh” → “✓ Beres” hijau-disabled, status beres jadi “✓ Udah beres”. Atribut handler (`data-poke`/`data-absen`/`data-identity`) dan logic tidak berubah; `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.72)
+- **Flashcard dirombak visualnya: flip 3D + warna per kategori** (feedback owner: flashcard terlalu monoton dan “AI banget”, bikin versi eye-catching): kartu trivia sekarang **beneran flip 3D** (`perspective` + `preserve-3d` + `backface-visibility`, class `flipped`, transisi 0,55s, mati di reduced-motion) menggantikan ganti-teks `hidden` lama. Muka depan gradient lembut + lingkaran dekor + watermark “?”; muka belakang gradient tegas (`--tc1→--tc2`) dengan teks putih. Tema digerakkan `data-tag` di section + kartu dari JS: **Rajin = oranye, Mager = ungu→biru, Trivia Colekin = hijau** (termasuk pill tag di meta). Ditambah **progress bar** tipis di bawah meta (lebar = nomor kartu/36), chip cue “↺ tap buat balik”, kotak note “Simple-nya” bergaya dashed, dan tombol Acak oranye tegas. Tinggi kartu tetap aman buat teks terpanjang (168px; 186px di ≤380px). Isi 36 kartu, logic flip/prev/acak/next, dan note simple tidak berubah; `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.73)
+
+- v0.73: `node --check` OK; cek statis PASS (badge v0.73, markup `trivia-inner` dua sisi, `preserve-3d`/`backface`/`flipped rotateY`, tema data-tag Rajin/Mager/Trivia Colekin di kartu + pill meta, progress bar `triviaBarFill`, flipcue, JS set `data-tag`+width bar+add/remove flipped, tidak ada lagi toggle hidden lama, reduced-motion + dark front, kartu tetap 36, grid anggota v0.72 tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: awal belum flipped + bar 3%, tap → class flipped + dua sisi di DOM + note tampil, next → flipped reset; assertion kosmik/anggota tetap) ALL PASS; smoke halaman PASS.
 
 - v0.72: `node --check` OK; cek statis PASS (badge v0.72, grid anggota 52px/1fr/104px + versi ≤380px, accent bar done/hot, class self+hot di JS, chip `stat` + `streakcell`, dots 22px, legend sekali di baris pertama, dark-mode anggota, “Beresh” hilang → “✓ Beres”, data handler utuh, trivia 36 + kosmik tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: 12 stat chips render, baris self ada, grid/legend CSS ada; assertion lama kosmik+trivia tetap) ALL PASS; smoke halaman PASS.
 
@@ -373,8 +378,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.72 ke `main` setelah owner bilang gas** (v0.71 sudah LIVE via PR #61 @ `f5c92ab`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.72 di HP asli** (hard-refresh sampai badge v0.72): Ringkasan — kartu **"Siapa aja hari ini?"** rapi: avatar kiri sejajar, chip stat (streak/poin/beres/dicolek) nggak berantakan, dots 7 hari kotak seragam dengan legend sekali, tombol aksi kanan sejajar; baris KAMU menonjol, yang beres hijau, yang hot/kritis aksen merah. Flashcard 36 kartu di Misi (v0.71) tidak berubah.
+1. **Merge PR #62 (v0.72 anggota rapi + v0.73 flashcard nyala) ke `main` setelah owner bilang gas** (v0.71 sudah LIVE via PR #61 @ `f5c92ab`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.73 di HP asli** (hard-refresh sampai badge v0.73): menu **Misi** — flashcard sekarang flip 3D beneran, warna muka kartu berganti per kategori (Rajin oranye / Mager ungu-biru / Trivia Colekin hijau), progress bar jalan ngikut nomor kartu, chip “↺ tap buat balik” kelihatan, jawaban + “Simple-nya” tetap muncul habis flip; Ringkasan — kartu "Siapa aja hari ini?" tetap rapi versi v0.72.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
 5. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**

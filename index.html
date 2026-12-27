@@ -633,19 +633,43 @@
   .teamflame .streakrank{flex:1 1 140px;align-self:center;order:2;text-align:left}
   .teamflame #teamFlameText{flex:1 1 100%;order:3;font-size:13.5px}
   @media (max-width:380px){.teamflame{padding:14px;gap:10px 12px}.teamflame .flameicon{width:204px;height:204px}.teamflame #streakDaysText{font-size:21px}}
-  /* v0.71 flashcard trivia rajin-mager 36 kartu + teks simple per kartu */
-  .trivia-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-  .triviacount{font-size:12px;font-weight:900;color:var(--muted)}
-  .triviatag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#14231A;border:var(--border);border-radius:999px;padding:3px 9px}
-  .trivia-card{display:block;width:100%;text-align:center;cursor:pointer;font:inherit;color:var(--ink);background:var(--surface2);border:var(--border);border-radius:18px;padding:22px 16px;min-height:118px;box-shadow:3px 3px 0 rgba(20,35,26,.25)}
+  /* v0.73 flashcard visual overhaul: flip 3D + tema warna per kategori + progress bar (isi 36 kartu tetap) */
+  #triviaCard{border:2px solid var(--ink);background:linear-gradient(150deg,var(--soft),var(--card) 62%);box-shadow:4px 4px 0 rgba(20,35,26,.25)}
+  .trivia-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .triviacount{font-size:12.5px;font-weight:900;color:var(--ink);background:var(--card);border:var(--border);border-radius:999px;padding:3px 10px}
+  .triviatag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#14231A;border:var(--border);border-radius:999px;padding:3px 10px;box-shadow:2px 2px 0 rgba(20,35,26,.3)}
+  #triviaCard[data-tag="Mager"] .triviatag{background:#4F6DF0;color:#fff}
+  #triviaCard[data-tag="Trivia Colekin"] .triviatag{background:#1F7A4D;color:#fff}
+  .triviabar{height:9px;border:var(--border);border-radius:999px;background:var(--surface2);overflow:hidden;margin-bottom:10px}
+  .triviabar i{display:block;height:100%;width:3%;background:linear-gradient(90deg,var(--orange),var(--green));border-radius:999px;transition:width .35s ease}
+  .trivia-card{--tc1:#FF8A3D;--tc2:#FF6B35;--tcsoft:#FFF1E2;display:block;position:relative;width:100%;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;font:inherit;color:var(--ink);perspective:900px;-webkit-tap-highlight-color:transparent}
+  .trivia-card[data-tag="Mager"]{--tc1:#B06FE8;--tc2:#4F6DF0;--tcsoft:#EFE9FF}
+  .trivia-card[data-tag="Trivia Colekin"]{--tc1:#2FA866;--tc2:#1F7A4D;--tcsoft:#E4F5EA}
   .trivia-card:active{transform:translate(1px,1px)}
-  .trivia-face{display:block;font-size:17px;font-weight:900;line-height:1.4}
-  .trivia-face.back{font-size:14.5px;font-weight:700}
-  .trivianote{margin:8px 0 0;font-size:13px;font-weight:800;line-height:1.35;color:var(--green)}
-  .trivia-actions{display:flex;gap:8px;margin-top:10px}
-  .trivia-actions .secondary{flex:1}
-  @keyframes triviaPop{from{transform:scale(.98);opacity:.5}to{transform:scale(1);opacity:1}}
-  .trivia-card.pop{animation:triviaPop .22s ease}
+  .trivia-inner{display:block;position:relative;width:100%;height:168px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+  .trivia-card.flipped .trivia-inner{transform:rotateY(180deg)}
+  .trivia-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 20px 32px;border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .trivia-face.front{font-size:18px;font-weight:900;line-height:1.35;color:var(--ink);background:radial-gradient(circle at 88% 14%,var(--tc1) 0 25px,transparent 26px),radial-gradient(circle at 10% 90%,var(--tc2) 0 17px,transparent 18px),linear-gradient(145deg,var(--tcsoft),#fff 58%,var(--tcsoft))}
+  .trivia-face.front:before{content:"?";position:absolute;right:12px;top:-16px;font-size:76px;font-weight:900;line-height:1;color:var(--tc1);opacity:.16;transform:rotate(10deg)}
+  .trivia-face.back{font-size:14.5px;font-weight:800;line-height:1.45;color:#fff;transform:rotateY(180deg);background:radial-gradient(circle at 86% 16%,rgba(255,255,255,.3) 0 22px,transparent 23px),radial-gradient(circle at 8% 92%,rgba(255,255,255,.18) 0 30px,transparent 31px),linear-gradient(145deg,var(--tc1),var(--tc2))}
+  .trivia-flipcue{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--lime);border-radius:999px;padding:3px 10px;pointer-events:none;white-space:nowrap}
+  .trivianote{margin:10px 0 0;font-size:13px;font-weight:900;line-height:1.35;color:var(--green);background:var(--soft);border:2px dashed var(--green);border-radius:14px;padding:8px 12px;text-align:center}
+  .trivia-actions{display:flex;gap:8px;margin-top:12px}
+  .trivia-actions .secondary{flex:1;border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
+  #triviaShuffleBtn{background:var(--orange);color:#fff}
+  :root[data-theme="dark"] #triviaCard{background:linear-gradient(150deg,#26392C,var(--card) 62%)}
+  :root[data-theme="dark"] .trivia-face.front{background:radial-gradient(circle at 88% 14%,var(--tc1) 0 25px,transparent 26px),radial-gradient(circle at 10% 90%,var(--tc2) 0 17px,transparent 18px),linear-gradient(145deg,#2A3B2E,#1A221D 58%,#2A3B2E)}
+  :root[data-theme="dark"] .triviacount{background:var(--surface2)}
+  @media (max-width:380px){
+    .trivia-inner{height:186px}
+    .trivia-face{padding:20px 16px 32px}
+    .trivia-face.front{font-size:17px}
+    .trivia-face.back{font-size:14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .trivia-inner{transition:none}
+    .triviabar i{transition:none}
+  }
   .avatar svg{width:34px;height:34px}
   /* v0.72 profil "Siapa aja hari ini?" dirapikan: kartu anggota grid 3 kolom, stat jadi chip sejajar, legend 7-hari cuma di baris pertama */
   #members{display:flex;flex-direction:column;gap:10px}
@@ -708,7 +732,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.72 · ANGGOTA RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.73 · FLASHCARD NYALA · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -917,7 +941,8 @@
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard: Rajin vs Mager</span><span class="peekteaser">Tap kartunya buat balik — dapat trivia &amp; tip</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
       <div class="trivia-meta"><span class="triviacount" id="triviaCount">1 / 36</span><span class="triviatag" id="triviaTag">Rajin</span></div>
-      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack" hidden>…</span></button>
+      <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
+      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span></span><span class="trivia-flipcue" aria-hidden="true">↺ tap buat balik</span></button>
       <p class="trivianote" id="triviaNote" hidden></p>
       <p class="hint" id="triviaHint" style="margin:8px 0 0">Tap kartunya buat lihat jawaban + tipnya.</p>
       <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn">← Sebelumnya</button><button type="button" class="secondary" id="triviaShuffleBtn">Acak</button><button type="button" class="secondary" id="triviaNextBtn">Berikutnya →</button></div>
@@ -3270,13 +3295,15 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
   var triviaIdx=0, triviaFlipped=false;
   function renderTrivia(){
     var t=TRIVIAS[triviaIdx]; if(!t) return;
-    var co=document.getElementById("triviaCount"), tg=document.getElementById("triviaTag"), fr=document.getElementById("triviaFront"), ba=document.getElementById("triviaBack"), card=document.getElementById("triviaCardFlip"), hint=document.getElementById("triviaHint"), note=document.getElementById("triviaNote");
+    var co=document.getElementById("triviaCount"), tg=document.getElementById("triviaTag"), fr=document.getElementById("triviaFront"), ba=document.getElementById("triviaBack"), card=document.getElementById("triviaCardFlip"), hint=document.getElementById("triviaHint"), note=document.getElementById("triviaNote"), sec=document.getElementById("triviaCard"), bar=document.getElementById("triviaBarFill");
     if(co) co.textContent=(triviaIdx+1)+" / "+TRIVIAS.length;
     if(tg) tg.textContent=t.tag;
-    if(fr){ fr.textContent=t.front; fr.hidden=triviaFlipped; }
-    if(ba){ ba.textContent=t.back; ba.hidden=!triviaFlipped; }
+    if(fr){ fr.textContent=t.front; fr.hidden=false; }
+    if(ba){ ba.textContent=t.back; ba.hidden=false; }
     if(note){ note.textContent=t.note ? ("Simple-nya: " + t.note) : ""; note.hidden=!(triviaFlipped && t.note); }
-    if(card){ card.setAttribute("aria-expanded", triviaFlipped?"true":"false"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); }
+    if(sec) sec.setAttribute("data-tag", t.tag);
+    if(bar) bar.style.width=Math.round(((triviaIdx+1)/TRIVIAS.length)*100)+"%";
+    if(card){ card.setAttribute("aria-expanded", triviaFlipped?"true":"false"); card.setAttribute("data-tag", t.tag); if(triviaFlipped){ card.classList.add("flipped"); }else{ card.classList.remove("flipped"); } }
     if(hint) hint.textContent=triviaFlipped ? "Klik kartunya buat balik ke pertanyaan." : "Tap kartunya buat lihat jawaban + tipnya.";
   }
   function showTrivia(i){ triviaIdx=((i%TRIVIAS.length)+TRIVIAS.length)%TRIVIAS.length; triviaFlipped=false; renderTrivia(); }
