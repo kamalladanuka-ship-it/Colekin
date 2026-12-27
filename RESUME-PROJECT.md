@@ -76,6 +76,7 @@
 | `index.html` v1.23 "Streak Rapi" | v1.23 | ✅ Live via PR #88 @ `da1915b` |
 | `index.html` v1.24 "Dark Pekat" | v1.24 | ✅ Live via PR #88 @ `da1915b` |
 | `index.html` v1.25 "Dark Tenang" | v1.25 | 🔶 Dibangun di branch — preview owner sebelum merge (dark sederhana/eye-friendly) |
+| `index.html` v1.26 "Dark Lembut" | v1.26 | 🔶 Dibangun di branch — preview owner sebelum merge (gradasi lembut dark) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -499,8 +500,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Dark lebih sederhana (v1.25):** owner menilai palet pekat hangat v1.24 agak sakit mata/tidak enak. Penyederhanaan: hue cokelat hangat diganti netral charcoal abu (`--bg #131311`, `--card #1E1E1C`, `--surface2 #171716`, `--soft #262624`, `--border #3D3D3A`); teks dilembutkan `--ink #F4EEE3`→`#E6E1D8` dan `--muted #B9AC9A`→`#A8A49B` (kontras tetap aman, silau berkurang); oranye dark sedikit diredam `#FF7A45`→`#F2794E` dan glow streak diredam `.24`→`.14` rgba oranye baru; kartu anggota selesai yang semula hardcode hijau `#26392C` di dark kini datar `var(--soft)` + border token. Hijau semantik hanya tersisa pada status "Beres" sesuai spec. Badge kini `PROTOTYPE v1.25 · DARK TENANG · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25)
+- **Dark lembut bergradasi (v1.26, dalam PR #89):** owner menegaskan warna hitam harus lebih enak di mata dan kalau bisa gradasi/paduan warnanya lebih soft. Di atas palet netral v1.25, permukaan dark kini bergradasi halus vertikal: `.card`/`.stepper`/kartu anggota memudar dari `#232320` ke `var(--card)`; permukaan soft (kartu selesai, kotak kode, tombol sekunder) memudar dari `#2B2B29` ke `var(--soft)`; tombol primary oranye dapat highlight atas `#F58A5F` memudar ke token oranye. Glow streak v1.25 tidak diubah. Hasilnya hitam terasa berpadu lembut antarlapisan, bukan blok flat pekat — sekaligus tetap tenang. Khusus dark; light tidak berubah. Badge kini `PROTOTYPE v1.26 · DARK LEMBUT · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25+v1.26)
+
+- v1.26: harness ALL PASS (badge v1.26; gradasi lembut dark pada card/stepper/member/code/secondary/primary; kartu selesai memakai gradasi soft).
 - v1.25: harness ALL PASS (badge v1.25; token dark netral baru; kartu selesai dark datar tanpa tint hijau; glow streak diredam).
 - v1.24: harness ALL PASS (badge v1.24; token `--bg:#100E0B` + `--surface2:#171410`; `#triviaCard` border token; glow radial dark `.teamflame` ada).
 - v1.23: harness ALL PASS (badge v1.23; `.teamflame` row rata kiri + `#teamFlameText` rata kiri; nilai jarak di blok v1.23 kelipatan 4px).

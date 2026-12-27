@@ -1165,6 +1165,12 @@
   /* v1.25 dark lebih sederhana (owner): nuansa netral tenang, glow streak diredam, kartu selesai datar tanpa tint hijau */
   :root[data-theme="dark"] .teamflame{background:radial-gradient(circle at 16% 50%, rgba(242,121,78,.14) 0, var(--soft) 58%, var(--soft) 100%)}
   :root[data-theme="dark"] .member.done,:root[data-theme="dark"] #members .member.done{background:var(--soft);border-color:#3D3D3A}
+  /* v1.26 dark lembut (owner): permukaan dark bergradasi halus antarwarna, bukan flat pekat */
+  :root[data-theme="dark"] .card,:root[data-theme="dark"] .stepper,:root[data-theme="dark"] #members .member{background:linear-gradient(180deg,#232320,var(--card))}
+  :root[data-theme="dark"] .member.done,:root[data-theme="dark"] #members .member.done{background:linear-gradient(180deg,#2B2B29,var(--soft));border-color:#3D3D3A}
+  :root[data-theme="dark"] .code{background:linear-gradient(180deg,#2B2B29,var(--soft));color:var(--ink);border:var(--border)}
+  :root[data-theme="dark"] button.secondary,:root[data-theme="dark"] a.secondary{background:linear-gradient(180deg,#2B2B29,var(--soft))}
+  :root[data-theme="dark"] button.primary,:root[data-theme="dark"] a.invite-primary{background:linear-gradient(180deg,#F58A5F,var(--orange))}
 </style>
 </head>
 <body>
@@ -1180,7 +1186,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.25 · DARK TENANG · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.26 · DARK LEMBUT · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
