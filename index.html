@@ -11,7 +11,7 @@
   :root{
     color-scheme:light;
     --bg:#FFF6E9; --ink:#14231A; --card:#FFFFFF; --surface2:#FFF9EF; --orange:#FF6B35;
-    --green:#1F7A4D; --soft:#FFE8D6; --lime:#E7F26D; --muted:#3F5046;
+    --green:#1F7A4D; --soft:#FFF9EF; --lime:#E7F26D; --muted:#3F5046;
     --danger:#B3261E; --border:2px solid #14231A; --shadow:4px 4px 0 #14231A; --radius:20px;
   }
   :root[data-theme="dark"]{
@@ -39,7 +39,7 @@
   .sub{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
   .grouptabs{display:flex;gap:6px;background:var(--surface2);border:var(--border);border-radius:999px;padding:5px;margin:14px 0 6px}
   .grouptab{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 8px;font:inherit;font-weight:900;font-size:14px;color:var(--muted);cursor:pointer}
-  .grouptab.active{background:var(--orange);color:#fff}
+  .grouptab.active{background:var(--orange);color:#14231A}
   #joinPanel,#createPanel{animation:groupPanelIn .28s ease both}
   @keyframes groupPanelIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){#joinPanel,#createPanel{animation:none}}
@@ -63,7 +63,7 @@
   .codeShareBtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px}
   .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
   .bar{height:14px;border:var(--border);border-radius:999px;background:#fff;overflow:hidden;margin:12px 0 6px}
-  .bar i{display:block;height:100%;width:0;background-color:var(--lime);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 8px,transparent 8px 16px);transition:width .35s ease;animation:barStripes 1s linear infinite} /* v1.00 revisi (owner): warna tetap lime, animasi garis berjalan saja */
+  .bar i{display:block;height:100%;width:0;background-color:var(--orange);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 8px,transparent 8px 16px);transition:width .35s ease;animation:barStripes 1s linear infinite} /* v1.00 revisi (owner): warna tetap lime, animasi garis berjalan saja */
   .stats{font-size:13px;color:var(--muted);font-weight:700}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
   .chip{
@@ -82,7 +82,7 @@
   input[type="text"]:focus, select:focus{box-shadow:3px 3px 0 var(--ink)}
   .codeinput{text-transform:uppercase;font-weight:900;letter-spacing:.18em;text-align:center;font-size:18px!important}
   button.primary{
-    border:var(--border);background:var(--orange);color:#fff;font-weight:900;
+    border:var(--border);background:var(--orange);color:#14231A;font-weight:900;
     border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);
   }
   button.secondary, a.secondary{
@@ -108,7 +108,7 @@
     display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;cursor:pointer;
     background:#FFC078;color:#14231A;user-select:none;
   }
-  .member.done .avatar{background:var(--lime)}
+  .member.done .avatar{background:#FFF9EF}
   .avatar svg{width:26px;height:26px;display:block}
   .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .name{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -120,10 +120,10 @@
   .member.done .status{background:var(--green);color:#fff}
   .you{
     display:inline-block;margin-left:6px;vertical-align:2px;font-size:10px;font-weight:900;letter-spacing:.06em;
-    background:var(--ink);color:var(--lime);border-radius:999px;padding:2px 7px;
+    background:var(--ink);color:#FFF6E9;border-radius:999px;padding:2px 7px;
   }
   .poke{
-    border:var(--border);background:var(--orange);color:#fff;font-weight:900;border-radius:999px;
+    border:var(--border);background:var(--orange);color:#14231A;font-weight:900;border-radius:999px;
     padding:10px 14px;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);flex:0 0 auto;
   }
   .poke:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -135,10 +135,10 @@
   .memberActions>*{box-sizing:border-box;width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center}
   .memberActions .poke{font-size:13px;padding:9px 6px;white-space:nowrap}
   .memberActions .wa{display:flex;font-size:13px;padding:9px 6px}
-  .memberActions .selfBtn{background:var(--ink);color:#fff}
+  .memberActions .selfBtn{background:var(--orange);color:#14231A}
   .board li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed #14231A33;font-weight:800}
   .board li:last-child{border-bottom:none}
-  .rank{width:28px;height:28px;border-radius:50%;border:var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--lime);flex:0 0 28px}
+  .rank{width:28px;height:28px;border-radius:50%;border:var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;background:#FFF9EF;flex:0 0 28px}
   .board .pts{margin-left:auto;color:var(--muted);font-size:13px;text-align:right}
   .log li{padding:8px 0;border-bottom:1px dashed #14231A2B;font-size:14px}
   .log li:last-child{border-bottom:none}
@@ -149,29 +149,29 @@
   }
   .ghost:active{background:var(--soft)}
   #toast{
-    position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:20;
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:20;
     background:#14231A;color:#FFF6E9;font-weight:900;font-size:14px;padding:12px 18px;border-radius:18px;
     border:2px solid #FFF6E9;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center;
-    transition:transform .25s ease;pointer-events:none;
+    transition:transform .25s ease,opacity .25s ease,visibility .25s;pointer-events:none;opacity:0;visibility:hidden;
   }
-  #toast.show{transform:translate(-50%,0)}
+  #toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
   .burst{position:fixed;width:9px;height:9px;border-radius:50%;z-index:30;pointer-events:none;border:2px solid var(--ink)}
   .challenge{
     background:var(--ink);color:#fff;border:var(--border);border-radius:16px;
     padding:12px 14px;margin-top:12px;font-weight:800;font-size:14px;
   }
-  .challenge b{color:var(--lime)}
+  .challenge b{color:var(--orange)}
   .punishment{font-size:13px;font-weight:800;color:var(--orange);margin-top:8px}
-  .pokeRemind{border:2px solid var(--ink);background:#FFE8D6;border-radius:16px;padding:10px 12px;font-weight:800;font-size:14px;color:#14231A;box-shadow:3px 3px 0 var(--ink)}
-  :root[data-theme="dark"] .pokeRemind{background:#3A2A1A;color:#FFE8D6}
+  .pokeRemind{border:2px solid var(--ink);background:#FFF9EF;border-radius:16px;padding:10px 12px;font-weight:800;font-size:14px;color:#14231A;box-shadow:3px 3px 0 var(--ink)}
+  :root[data-theme="dark"] .pokeRemind{background:#FFF9EF;color:#14231A}
   .pill{
     display:inline-block;margin:4px 4px 0 0;font-size:11px;font-weight:900;letter-spacing:.02em;
     border:2px solid var(--ink);border-radius:999px;padding:2px 8px;background:#fff;
   }
   .pill.hot{background:#FFE3E3;color:var(--danger)}
-  .pill.good{background:var(--lime)}
+  .pill.good{background:#FFF9EF}
   .wa{
-    display:inline-flex;align-items:center;border:var(--border);background:var(--green);color:#fff;
+    display:inline-flex;align-items:center;border:var(--border);background:var(--orange);color:#14231A;
     font-weight:900;border-radius:999px;padding:10px 13px;font-size:14px;cursor:pointer;
     box-shadow:3px 3px 0 var(--ink);text-decoration:none;flex:0 0 auto;
   }
@@ -182,7 +182,7 @@
   /* details/summary diganti peekcard (v0.37) */
   .level-hot{color:var(--danger);font-weight:900}
   .serverstatus{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;border:var(--border);border-radius:999px;padding:6px 11px;background:#fff}
-  .serverstatus.ok{background:#DFF7E3}
+  .serverstatus.ok{background:#FFF9EF}
   .serverstatus.bad{background:#FFE3E3;color:var(--danger)}
   .herocta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .herocta .primary,.herocta .secondary{flex:1 1 160px;padding:14px 16px;font-size:16px}
@@ -197,7 +197,7 @@
   .dot.on{color:var(--green)}
   .dot.miss{color:var(--danger)}
   .dot.pre{color:var(--muted)}
-  .dot.today{box-shadow:0 0 0 2px var(--lime)}
+  .dot.today{box-shadow:0 0 0 2px var(--orange)}
   .tmpllabel{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--muted);margin-top:4px}
   .duel{
     background:var(--soft);border:var(--border);border-radius:16px;padding:12px 14px;
@@ -225,9 +225,9 @@
   .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:13px;margin-bottom:4px}
   .step .lbl{display:block;font-size:13px;font-weight:900}
   .stagehint{background:var(--soft);border:var(--border);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13px;font-weight:700;line-height:1.45}
-  .step.active{background:var(--lime)}
-  .step.done{background:#E7F26D}
-  .step.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+  .step.active{background:var(--orange);color:#14231A}
+  .step.done{background:#FFF9EF}
+  .step.done .num{background:var(--ink);color:#FFF6E9;border-color:var(--ink)}
   .step.locked{opacity:.55;cursor:not-allowed}
   .step.locked .num{background:var(--soft);color:var(--muted);border-color:var(--border)}
   .landing ul.values{list-style:none;padding:0;margin:12px 0 0}
@@ -241,7 +241,7 @@
   .landing .hint.swap{opacity:.35;transform:translateY(3px)}
   .demo-preview{border:var(--border);border-radius:18px;background:#FFF9EF;box-shadow:var(--shadow);padding:14px;margin:14px 0 4px;animation:demoFloat 5s ease-in-out infinite}
   .demo-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-  .demo-live{background:var(--lime);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;color:var(--ink)}
+  .demo-live{background:#FFF9EF;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;color:var(--ink)}
   .demo-mission{font-size:21px;font-weight:900;margin-top:8px}
   .demo-bar{margin:10px 0 4px}
   .demo-bar i{background:var(--orange)}
@@ -250,7 +250,7 @@
   .demo-row .demo-state{font-size:12px;font-weight:900;padding:3px 8px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
   .demo-row.done .demo-state{background:var(--green);color:#fff;border-color:var(--green)}
   .demo-row.pending .demo-state{background:#fff;color:var(--muted);border-color:#CBD5CE}
-  .demo-row.poke .demo-state{background:var(--orange);color:#fff;border-color:var(--ink)}
+  .demo-row.poke .demo-state{background:var(--orange);color:#14231A;border-color:var(--ink)}
   .demo-status{margin-top:9px;font-size:13px;font-weight:900;color:var(--muted);text-align:right}
   @keyframes demoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   .landing ul.values{margin-top:8px}
@@ -300,9 +300,9 @@
   .bgfx{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;transform:translate3d(0,var(--syw,0px),0);transition:transform .15s linear}
   .bgfx i{display:block;position:absolute;border-radius:50%;opacity:.5}
   .bgfx i:nth-child(1){width:340px;height:340px;background:radial-gradient(circle at 32% 32%,#FF6B35,transparent 65%);top:-130px;right:-90px;animation:bgDrift1 16s ease-in-out infinite alternate}
-  .bgfx i:nth-child(2){width:300px;height:300px;background:radial-gradient(circle at 40% 40%,#E7F26D,transparent 65%);bottom:-110px;left:-90px;animation:bgDrift2 19s ease-in-out infinite alternate}
-  .bgfx i:nth-child(3){width:210px;height:210px;background:radial-gradient(circle at 40% 40%,#1F7A4D,transparent 65%);top:42%;left:-70px;animation:bgDrift3 13s ease-in-out infinite alternate}
-  .bgfx b{display:block;position:absolute;width:230px;height:230px;border:3px dashed rgba(31,122,77,.35);border-radius:50%;top:16%;right:8%;animation:bgSpin 28s linear infinite}
+  .bgfx i:nth-child(2){width:300px;height:300px;background:radial-gradient(circle at 40% 40%,#FFC078,transparent 65%);bottom:-110px;left:-90px;animation:bgDrift2 19s ease-in-out infinite alternate}
+  .bgfx i:nth-child(3){width:210px;height:210px;background:radial-gradient(circle at 40% 40%,#FFB37A,transparent 65%);top:42%;left:-70px;animation:bgDrift3 13s ease-in-out infinite alternate}
+  .bgfx b{display:block;position:absolute;width:230px;height:230px;border:3px dashed rgba(255,107,53,.35);border-radius:50%;top:16%;right:8%;animation:bgSpin 28s linear infinite}
   @keyframes bgDrift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,60px) scale(1.18)}}
   @keyframes bgDrift2{from{transform:translate(0,0) scale(1.12)}to{transform:translate(60px,-50px) scale(.95)}}
   @keyframes bgDrift3{from{transform:translate(0,0)}to{transform:translate(50px,40px)}}
@@ -362,7 +362,7 @@
   @keyframes bgBlobB{from{transform:translate(0,0) rotate(0deg) scale(1.12);border-radius:58% 42% 37% 63%/55% 58% 42% 45%}to{transform:translate(60px,-50px) rotate(-20deg) scale(.95);border-radius:42% 58% 63% 37%/45% 42% 58% 55%}}
   @keyframes bgBlobC{from{transform:translate(0,0) scale(1);border-radius:50%}to{transform:translate(50px,40px) scale(1.25);border-radius:38% 62% 55% 45%/60% 38% 62% 40%}}
   .bgfx[data-scene="1"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
-  .bgfx[data-scene="2"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#E7F26D,transparent 65%)}
+  .bgfx[data-scene="2"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FFC078,transparent 65%)}
   .bgfx[data-scene="3"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FFC078,transparent 65%)}
   .bgfx[data-scene="4"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#8CE99A,transparent 65%)}
   .bgfx[data-scene="5"] i:nth-child(1){background:radial-gradient(circle at 35% 35%,#FF6B35,transparent 65%)}
@@ -420,9 +420,9 @@
 
   /* v0.17 countdown streak + colek balik + story mingguan */
   .streakcd{margin-top:10px;display:inline-block;background:var(--soft);border:var(--border);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
-  .streakcd.safe{background:var(--lime)}
+  .streakcd.safe{background:#FFF9EF}
   .streakcd{cursor:pointer}
-  .streakcd.panic{background:var(--orange);color:#fff}
+  .streakcd.panic{background:var(--orange);color:#14231A}
   .wide-link{display:block;text-align:center;margin-top:8px}
   .story-preview{width:100%;display:block;border:var(--border);border-radius:16px;box-shadow:var(--shadow);margin-top:12px;background:#FFF3DF}
 
@@ -430,7 +430,7 @@
   .bgfx i{display:block;animation:none;opacity:.5}
   .bgfx i:nth-child(1){background:radial-gradient(circle at 32% 32%,#FF6B35,transparent 65%)}
   .bgfx i:nth-child(2){background:radial-gradient(circle at 40% 40%,#8CE99A,transparent 65%)}
-  .bgfx i:nth-child(3){background:radial-gradient(circle at 40% 40%,#E7F26D,transparent 65%)}
+  .bgfx i:nth-child(3){background:radial-gradient(circle at 40% 40%,#FFC078,transparent 65%)}
 
   /* v0.19 gradient dinamis pelan: blob brand drift sangat lambat, transform-only */
   .bgfx i:nth-child(1){animation:bgDrift1 24s ease-in-out infinite alternate}
@@ -496,7 +496,7 @@
   .wa-logo{color:var(--ink)}
 
   /* v0.26 tambahan: chip kegiatan aktif + kilat field saat template dipakai */
-  .chip.active{background:var(--orange);color:#fff}
+  .chip.active{background:var(--orange);color:#14231A}
   .chips.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .chips.grid2 .chip{text-align:center}
   .sendrow{display:flex;gap:8px;margin-top:12px}
@@ -516,14 +516,14 @@
   :root[data-theme="dark"] .status{background:var(--surface2)}
   :root[data-theme="dark"] .member.done .status{background:var(--green);color:#14231A}
   :root[data-theme="dark"] .pill{background:var(--surface2);color:var(--ink)}
-  :root[data-theme="dark"] .pill.good{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .pill.good{background:var(--surface2);color:var(--ink)}
   :root[data-theme="dark"] .pill.hot{background:#3A2323}
   :root[data-theme="dark"] .challenge{background:#050807;color:var(--ink)}
-  :root[data-theme="dark"] .you{background:var(--lime);color:#14231A}
-  :root[data-theme="dark"] .memberActions .selfBtn{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .you{background:var(--orange);color:#14231A}
+  :root[data-theme="dark"] .memberActions .selfBtn{background:var(--orange);color:#14231A}
   :root[data-theme="dark"] .rank{color:#14231A}
   :root[data-theme="dark"] .wa{color:#14231A}
-  :root[data-theme="dark"] .step.active,:root[data-theme="dark"] .step.done{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .step.active{background:var(--orange);color:#14231A}:root[data-theme="dark"] .step.done{background:var(--surface2);color:var(--ink)}
   :root[data-theme="dark"] .serverstatus.bad{background:#3A2323}
   :root[data-theme="dark"] .board li,:root[data-theme="dark"] .log li,:root[data-theme="dark"] .landing ul.values li{border-color:#3A4A3F}
   :root[data-theme="dark"] .member,:root[data-theme="dark"] .recapstats div{border-color:#3A4A3F}
@@ -534,7 +534,7 @@
   /* v0.37 Grup Aktif, Challenge & taruhan, Duel = kartu peekcard terpisah kayak Kabar */
   /* v0.62 rombak streak + ikon stepper: api tetap besar di semua level (warna yang berubah padam→menyala), info kecil di bawahnya; ikon di tiap langkah */
   .step .stepicon{display:block;width:26px;height:26px;margin:2px auto 5px;color:var(--ink)}
-  .step.done .stepicon{color:var(--green)}
+  .step.done .stepicon{color:var(--ink)}
   :root[data-theme="dark"] .step.active .stepicon,:root[data-theme="dark"] .step.done .stepicon{color:#14231A}
   .teamflame{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 16px 18px;border-radius:24px;background:radial-gradient(circle at 50% 30%, #FFE8D6 0, var(--soft) 55%, var(--soft) 100%)}
   :root[data-theme="dark"] .teamflame{background:radial-gradient(circle at 50% 30%, rgba(255,122,69,.24) 0, var(--soft) 58%, var(--soft) 100%)}
@@ -580,7 +580,7 @@
   .guide-rules{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
   .guide-rules li{margin-bottom:6px}
   .guide-rules b{color:var(--ink)}
-  .guide-tip{background:var(--lime);color:#14231A;border:var(--border);border-radius:14px;padding:10px 12px;font-weight:900;text-align:center;font-size:14px}
+  .guide-tip{background:#FFF9EF;color:#14231A;border:var(--border);border-radius:14px;padding:10px 12px;font-weight:900;text-align:center;font-size:14px}
   @media (max-width:420px){.guide-two{grid-template-columns:1fr}}
   /* v0.66 api kosmik di samping tulisan: nebula kuning->merah->ungu->biru + orbit/bintang ala tata surya, logo di kiri teks */
   .teamflame{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:16px;background:var(--soft)}
@@ -656,7 +656,7 @@
   .trivia-actions{display:flex;gap:8px;margin-top:12px}
   .trivia-actions .secondary{flex:1;border-radius:14px;box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;min-height:44px}
   .trivia-actions svg{width:22px;height:22px;display:block}
-  #triviaShuffleBtn{background:var(--orange);color:#fff}
+  #triviaShuffleBtn{background:var(--orange);color:#14231A}
   /* v0.89 background gradasi kartu Flashcard (mode malam) dihapus — seragam dengan Misi hari ini */
   :root[data-theme="dark"] .trivia-face.front{background:radial-gradient(circle at 88% 14%,var(--tc1) 0 25px,transparent 26px),radial-gradient(circle at 88% 14%,transparent 31px,var(--tc1) 32px 34px,transparent 35px),radial-gradient(circle at 10% 90%,var(--tc2) 0 17px,transparent 18px),repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.07) 18px 20px),linear-gradient(145deg,#2A3B2E,#1A221D 58%,#2A3B2E)}
   @media (max-width:380px){
@@ -738,7 +738,7 @@
   #members .memberActions .selfBtn[disabled]{background:var(--green);color:#fff;border-color:var(--green)}
   :root[data-theme="dark"] #members .member{border-color:#3A4A3F}
   :root[data-theme="dark"] #members .member.done{background:#26392C}
-  :root[data-theme="dark"] #members .member.self{border-color:var(--lime)}
+  :root[data-theme="dark"] #members .member.self{border-color:var(--orange)}
   :root[data-theme="dark"] #members .stat{background:var(--card);border-color:#3A4A3F}
   :root[data-theme="dark"] #members .stat b{color:var(--ink)}
   :root[data-theme="dark"] #members .dot{background:var(--card);border-color:#3A4A3F}
@@ -880,12 +880,13 @@
   #members .meta .attlabel{flex:none}
   /* v0.88 label kehadiran (Rajin/Lelet/Bolos) pindah dari samping nama ke samping teks streak, nempel setelah streak */
   .attlabel{display:inline-flex;align-items:center;font-size:11px;font-weight:900;letter-spacing:.02em;border-radius:999px;padding:2px 9px;border:1.5px solid transparent;white-space:nowrap}
-  .attlabel.rajin{background:#DFF2DF;color:#1F7A4D;border-color:#1F7A4D}
-  .attlabel.lelet{background:#FFE8D6;color:#8A4B0F;border-color:#E8A19B}
+  .attlabel.rajin{background:#fff;color:var(--ink);border-color:var(--ink)}
+  .attlabel.lelet{background:#fff;color:var(--muted);border-color:#CBD5CE}
+  .attlabel.belum{background:#fff;color:var(--muted);border-color:#CBD5CE}
   .attlabel.bolos{background:#FFE3E3;color:var(--danger);border-color:#E8A19B}
-  .attlabel.hadir{background:#DFF2DF;color:#1F7A4D;border-color:#1F7A4D}
-  :root[data-theme="dark"] .attlabel.rajin,:root[data-theme="dark"] .attlabel.hadir{background:#26392C;color:#7BD88F;border-color:#7BD88F}
-  :root[data-theme="dark"] .attlabel.lelet{background:#3A2A1A;color:#FFB37A;border-color:#8A5A33}
+  .attlabel.hadir{background:#fff;color:var(--ink);border-color:var(--ink)}
+  :root[data-theme="dark"] .attlabel.rajin,:root[data-theme="dark"] .attlabel.hadir{background:var(--surface2);color:var(--ink);border-color:var(--ink)}
+  :root[data-theme="dark"] .attlabel.lelet,:root[data-theme="dark"] .attlabel.belum{background:transparent;color:var(--muted);border-color:var(--muted)}
   :root[data-theme="dark"] .attlabel.bolos{background:#3A2323;color:var(--danger);border-color:#8A4A44}
   .memberDone{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px;background:var(--green);color:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.02em;text-align:center}
   #members .memberActions .poke,#members .memberActions .wa{font-size:12.5px;padding:8px 4px;min-height:38px}
@@ -915,7 +916,7 @@
   button,a,[role="button"]{touch-action:manipulation}
   /* v0.95 tombol undang grup dirombak: Undang via WA primary full-width, Salin link + Share sejajar 50/50, Keluar grup terpisah kecil merah */
   .group-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  a.invite-primary{display:block;width:100%;box-sizing:border-box;text-align:center;border:var(--border);background:var(--green);color:#fff;font-weight:900;border-radius:999px;padding:12px 16px;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
+  a.invite-primary{display:block;width:100%;box-sizing:border-box;text-align:center;border:var(--border);background:var(--orange);color:#14231A;font-weight:900;border-radius:999px;padding:12px 16px;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
   a.invite-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   :root[data-theme="dark"] a.invite-primary{color:#101613}
   .invite-subrow{display:flex;gap:8px}
@@ -970,6 +971,23 @@
   .logomark .lg-finger,.logomark .lg-nail,.logomark .lg-base{stroke:var(--ink)}
   .logomark .lg-nail{opacity:.5}
   .logomark .lg-ticks{stroke:var(--orange)}
+  /* v1.06 audit owner: garis tipis buat kartu/chip/input/stepper, bayangan cuma tombol aksi utama; font form ikut halaman; api tim kecil di bawah daftar anggota; check-in paling menonjol */
+  button,input,select,textarea{font-family:inherit}
+  .card,.member,.pill,.chip,.code,.serverstatus,.stagehint,.spotlight,.pokeRemind,.step,.secondary,.ghost,.streakcd{border-width:1.5px}
+  .card,.member,.pill,.chip,.serverstatus,.stagehint,.spotlight,.streakcd{box-shadow:none}
+  .memberDone{border-width:1.5px;box-shadow:none}
+  input,select,textarea{border:1.5px solid var(--ink);box-shadow:none}
+  #selfCheckBtn{min-height:54px;font-size:17px}
+  .solo-invite{background:#FFF9EF;border:1.5px solid var(--ink);border-radius:16px;padding:12px;margin:10px 0 12px}
+  .solo-invite p{margin:0 0 10px;font-weight:700;font-size:13.5px}
+  .demo-name{flex:1 1 auto;min-width:0}
+  .pchev svg{width:18px;height:18px;display:block}
+  .chev svg{width:13px;height:13px;display:block}
+  #teamFlame{flex-direction:row;align-items:center;text-align:left;gap:12px;padding:12px 14px;border-radius:16px;background:#fff}
+  #teamFlame .flameicon{width:54px;height:54px}
+  #teamFlame .flametext{font-size:13px}
+  #teamFlame #streakDaysText{font-size:16px}
+  :root[data-theme="dark"] #teamFlame{background:var(--card)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -986,7 +1004,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.05 · COLEK LANGSUNG · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.06 · BUG & WARNA RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1013,9 +1031,9 @@
       <div class="demo-mission" id="demoMission">Gerak 15 menit</div>
       <div class="bar demo-bar"><i id="demoBar" style="width:66%"></i></div>
       <div class="demo-rows">
-        <div class="demo-row done" id="demoRow1"><span>Raka</span><span class="demo-state" id="demoState1">Beres ✓</span></div>
-        <div class="demo-row done" id="demoRow2"><span>Bima</span><span class="demo-state" id="demoState2">Beres ✓</span></div>
-        <div class="demo-row poke" id="demoRow3"><span>Sari</span><span class="demo-state" id="demoState3">Dicolek</span></div>
+        <div class="demo-row done" id="demoRow1"><span class="demo-name">Raka</span><span class="demo-state" id="demoState1">Beres ✓</span></div>
+        <div class="demo-row done" id="demoRow2"><span class="demo-name">Bima</span><span class="demo-state" id="demoState2">Beres ✓</span></div>
+        <div class="demo-row poke" id="demoRow3"><span class="demo-name">Sari</span><span class="demo-state" id="demoState3">Dicolek</span></div>
       </div>
       <div class="demo-status" id="demoStatus">2 dari 3 udah beres</div>
     </div>
@@ -1082,9 +1100,9 @@
           <button type="button" class="chip daychip" data-days="30">30 hari</button>
           <button type="button" class="chip daychip" data-days="0">Tanpa challenge</button>
         </div>
-        <p class="hint" id="createChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan si lelet wajib diisi ya.</p>
-        <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Taruhan si lelet… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
         <div class="tmpllabel">TARUHAN SI LELET:</div>
+        <input type="text" id="createPunishmentInput" maxlength="100" placeholder="Taruhan si lelet… mis. yang kalah traktir kopi" aria-label="Taruhan atau denda lucu">
+        <p class="hint" id="createChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan si lelet wajib diisi ya.</p>
         <div class="chips" id="punishChips" style="margin-top:2px">
           <button type="button" class="chip punishchip" data-punish="yang kalah traktir kopi">Traktir Kopi</button>
           <button type="button" class="chip punishchip" data-punish="yang bolos posting story">Posting Story</button>
@@ -1108,13 +1126,14 @@
   </section>
 
   <section class="card peekcard open" id="groupActiveCard" aria-label="Grup aktif" hidden>
-    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Grup aktif</span><span class="peekteaser">Kode buat narik teman masuk</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Grup aktif</span><span class="peekteaser">Kode buat narik teman masuk</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
       <h2 id="groupNameTitle">Grup Colekin</h2>
-      <label class="identityLabel">Saya di HP ini
-        <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
-      </label>
-      <p class="hint" id="identityHint" style="margin-top:8px">Pilih nama kamu di sini — atau tap avatar teman kalau HP ini lagi dipakai dia.</p>
+      <p class="hint" id="identityLockedLine" style="margin-top:8px">Kamu masuk sebagai <b id="identityNameLine">…</b> di HP ini — terkunci satu HP satu nama, nggak bisa ganti-ganti.</p>
+      <div class="solo-invite" id="soloInvite" hidden>
+        <p>Grup ini baru kamu doang nih. Undang teman biar ada yang bisa kamu colek — dan mereka bisa nyolek kamu balik.</p>
+        <a class="invite-primary" id="soloInviteWa" href="#" target="_blank" rel="noopener">Undang via WA</a>
+      </div>
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="coderow">
         <div class="code" id="groupCodeBig">------</div>
@@ -1133,7 +1152,7 @@
   </section>
 
   <section class="card peekcard" id="challengeCard" aria-label="Challenge dan taruhan" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser" id="challengeTeaser">Yang bolos siap-siap traktir</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser" id="challengeTeaser">Yang bolos siap-siap traktir</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
         <p class="hint" id="challengeCurrent" style="font-weight:800;color:var(--ink)">Sekarang kepakai: …</p>
         <p class="hint">Ubah cuma kalau mau revisi — selain itu biarin aja, nggak perlu ngisi ulang ya.</p>
@@ -1150,9 +1169,9 @@
             <button type="button" class="chip edaychip" data-days="30">30 hari</button>
             <button type="button" class="chip edaychip" data-days="0">Tanpa challenge</button>
           </div>
-          <p class="hint" id="editChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan si lelet wajib diisi ya.</p>
-          <input type="text" id="challengePunishmentInput" maxlength="100" placeholder="Taruhan si lelet… mis. yang kalah traktir kopi" aria-label="Taruhan grup">
           <div class="tmpllabel">TARUHAN SI LELET:</div>
+          <input type="text" id="challengePunishmentInput" maxlength="100" placeholder="Taruhan si lelet… mis. yang kalah traktir kopi" aria-label="Taruhan grup">
+          <p class="hint" id="editChallengeHint" style="margin:2px 0 0">Challenge aktif — taruhan si lelet wajib diisi ya.</p>
           <div class="chips" id="editPunishChips" style="margin-top:2px">
             <button type="button" class="chip epunishchip" data-punish="yang kalah traktir kopi">Traktir Kopi</button>
             <button type="button" class="chip epunishchip" data-punish="yang bolos posting story">Posting Story</button>
@@ -1171,7 +1190,7 @@
   </section>
 
   <section class="card peekcard" id="duelDetails" aria-label="Duel antar grup" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Duel antar grup</span><span class="peekteaser">Adu streak lawan grup sebelah</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Duel antar grup</span><span class="peekteaser">Adu streak lawan grup sebelah</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
         <p class="hint">Masukin kode grup lawan. Dua grup adu streak bareng — yang putus duluan, kalah.</p>
         <div id="duelNone">
@@ -1195,23 +1214,22 @@
   </section>
 
   <section class="card peekcard open" id="missionCard" aria-label="Misi hari ini" hidden>
-    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Misi hari ini</span><span class="peekteaser" id="missionTeaser">Udah beres berapa orang?</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Misi hari ini</span><span class="peekteaser" id="missionTeaser">Udah beres berapa orang?</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
     <h1 id="missionTitle">…</h1>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Memuat streak…</div>
-    <div class="teamflame" id="teamFlame" data-heat="0" data-lvl="0" role="status"><svg class="flameicon" viewBox="2 4 60 58" aria-hidden="true"><defs><linearGradient id="streakFlameOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF6B35"/></linearGradient><linearGradient id="streakFlameMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFC078"/></linearGradient><linearGradient id="streakFlameInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#FFE8D6"/></linearGradient></defs><g class="flame-orbit" aria-hidden="true"><ellipse cx="32" cy="34" rx="27" ry="10" transform="rotate(-18 32 34)"/></g><g class="flame-stars" aria-hidden="true"><circle cx="9" cy="13" r="1.5"/><circle cx="55" cy="9" r="1.2"/><circle cx="58" cy="27" r="1.4"/><circle cx="6" cy="31" r="1.1"/><circle cx="52" cy="52" r="1.3"/><circle cx="12" cy="54" r="1.2"/></g><ellipse class="flamebase" cx="32" cy="57" rx="16" ry="4.5"/><g class="flame-anim anim-outer"><g class="flame-outer" transform="translate(-9 5) scale(2.6)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-mid"><g class="flame-mid" transform="translate(4 21) scale(1.8)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-inner"><g class="flame-inner" transform="translate(14 34) scale(1.15)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><ellipse class="flame-hi" cx="26" cy="28" rx="3" ry="7" transform="rotate(-16 26 28)"/></svg><span class="flametext"><span id="streakDaysText">Streak kamu: 0 hari</span><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span><span id="streakRankText" class="streakrank"></span></span></div>
-    <div class="streakcd sched" id="schedLine" role="status" hidden></div>
-    <div class="challenge" id="challengeBanner" hidden></div>
-    <div class="punishment" id="punishmentLine" hidden></div>
-    <div class="spotlight" id="spotlightLine" hidden></div>
-    <div class="duel" id="duelBanner" hidden></div>
     <div class="pokeRemind" id="pokeRemind" hidden>
       <span id="pokeRemindText">Kamu udah dicolek — gas beresin sekarang!</span>
     </div>
     <button type="button" class="primary wide" id="selfCheckBtn">Check-in buat saya</button>
     <a class="secondary wide-link" id="pokeBackBtn" href="#" target="_blank" rel="noopener" hidden>Colek balik</a>
+    <div class="streakcd sched" id="schedLine" role="status" hidden></div>
+    <div class="challenge" id="challengeBanner" hidden></div>
+    <div class="punishment" id="punishmentLine" hidden></div>
+    <div class="spotlight" id="spotlightLine" hidden></div>
+    <div class="duel" id="duelBanner" hidden></div>
     <button type="button" class="secondary wide" id="missionEditToggle" aria-expanded="false" aria-controls="missionEditBox">Ganti misi hari ini</button>
     <div id="missionEditBox" hidden>
     <div class="tmpllabel">PILIH KEGIATAN:</div>
@@ -1258,8 +1276,20 @@
       </div>
   </section>
 
+  <section class="card peekcard open" id="membersCard" aria-label="Anggota" hidden>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Siapa aja hari ini?</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
+    <div class="peekbody">
+    <ul id="members"></ul>
+    <form class="row" id="memberForm">
+      <input type="text" id="memberInput" maxlength="24" placeholder="Tambah anggota langsung…" aria-label="Nama anggota baru">
+      <button class="primary" type="submit">Tambah</button>
+    </form>
+      </div>
+  </section>
+
+    <div class="teamflame" id="teamFlame" data-heat="0" data-lvl="0" role="status"><svg class="flameicon" viewBox="2 4 60 58" aria-hidden="true"><defs><linearGradient id="streakFlameOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF6B35"/></linearGradient><linearGradient id="streakFlameMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFC078"/></linearGradient><linearGradient id="streakFlameInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#FFE8D6"/></linearGradient></defs><g class="flame-orbit" aria-hidden="true"><ellipse cx="32" cy="34" rx="27" ry="10" transform="rotate(-18 32 34)"/></g><g class="flame-stars" aria-hidden="true"><circle cx="9" cy="13" r="1.5"/><circle cx="55" cy="9" r="1.2"/><circle cx="58" cy="27" r="1.4"/><circle cx="6" cy="31" r="1.1"/><circle cx="52" cy="52" r="1.3"/><circle cx="12" cy="54" r="1.2"/></g><ellipse class="flamebase" cx="32" cy="57" rx="16" ry="4.5"/><g class="flame-anim anim-outer"><g class="flame-outer" transform="translate(-9 5) scale(2.6)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-mid"><g class="flame-mid" transform="translate(4 21) scale(1.8)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-inner"><g class="flame-inner" transform="translate(14 34) scale(1.15)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><ellipse class="flame-hi" cx="26" cy="28" rx="3" ry="7" transform="rotate(-16 26 28)"/></svg><span class="flametext"><span id="streakDaysText">Streak kamu: 0 hari</span><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span><span id="streakRankText" class="streakrank"></span></span></div>
   <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard</span><span class="peekteaser">Receh dulu, misi belakangan</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard</span><span class="peekteaser">Receh dulu, misi belakangan</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
       <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager</div><p class="trivia-head-sub">Receh dulu, misi belakangan</p></div>
       <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
@@ -1270,10 +1300,10 @@
     </div>
   </section>
 
-  <button type="button" class="stage-next" id="nextStatusBtn" hidden><span class="stage-next-title">Siapa aja hari ini?</span><span class="stage-next-sub">lihat Status →</span></button>
+  <button type="button" class="stage-next" id="nextStatusBtn" hidden><span class="stage-next-title">Rekap &amp; papan skor</span><span class="stage-next-sub">buka tab Status →</span></button>
 
   <section class="card peekcard" id="recapCard" aria-label="Rekap challenge" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Rekap challenge</span><span class="peekteaser">Siapa juara? Siapa kandidat traktir?</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Rekap challenge</span><span class="peekteaser">Siapa juara? Siapa kandidat traktir?</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
     <h2 id="recapTitle">Rekap berjalan</h2>
     <div class="recapstats" id="recapBody"></div>
@@ -1309,20 +1339,8 @@
       </div>
   </section>
 
-  <section class="card peekcard open" id="membersCard" aria-label="Anggota" hidden>
-    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Siapa aja hari ini?</span><span class="peekteaser">Ada yang belum gerak nih… siapa?</span></span><span class="pchev">⌄</span></button>
-    <div class="peekbody">
-    <p class="hint">Tombol oranye = colek yang belum beres. Di baris kamu sendiri ada tombol Check-in buat absen hari ini. Tap avatar buat ganti identitas “saya” di HP ini. Dots di tiap baris = 7 hari terakhir (✓ beres · ✗ bolos · ring kuning = hari ini).</p>
-    <ul id="members"></ul>
-    <form class="row" id="memberForm">
-      <input type="text" id="memberInput" maxlength="24" placeholder="Tambah anggota langsung…" aria-label="Nama anggota baru">
-      <button class="primary" type="submit">Tambah</button>
-    </form>
-      </div>
-  </section>
-
   <section class="card peekcard" id="boardCard" aria-label="Papan skor" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Papan skor</span><span class="peekteaser">Siapa rajanya hari ini?</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Papan skor</span><span class="peekteaser">Siapa rajanya hari ini?</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
     <p class="hint">Check-in pertama dapet +10 poin. Yang rajin dicolek… ya dapat sorotan juga.</p>
     <ol class="board" id="board" style="list-style:none;margin:0;padding:0"></ol>
@@ -1330,7 +1348,7 @@
   </section>
 
   <section class="card peekcard" id="streakGuideCard" aria-label="Cara streak bekerja" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Cara streak bekerja</span><span class="peekteaser">Freeze, level api, sama kenapa nggak boleh putus</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Cara streak bekerja</span><span class="peekteaser">Freeze, level api, sama kenapa nggak boleh putus</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
       <p class="hint guide-intro">Streak itu jumlah hari <b>beruntun</b> kamu check-in. Apinya nggak makin gede — ukurannya tetap besar, <b>warnanya</b> yang naik dari abu sampai menyala penuh. Api mini di daftar anggota terisi sesuai <b>persen progres menuju 30 hari</b>, dan streak 1 hari (baru mulai hari ini) ditandai <b>api emas</b>.</p>
       <div class="guide-levels" aria-label="Level api berdasarkan streak pribadi">
@@ -1359,7 +1377,7 @@
   </section>
 
   <section class="card peekcard" id="logCard" aria-label="Status terakhir" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Status terakhir</span><span class="peekteaser">Barusan ngapain aja mereka?</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Status terakhir</span><span class="peekteaser">Barusan ngapain aja mereka?</span></span><span class="pchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>
     <div class="peekbody">
     <ul class="log" id="logList"></ul>
     <button type="button" class="ghost" id="resetBtn">Reset grup</button>
@@ -1459,9 +1477,9 @@
     var missionCard = document.getElementById("missionCard");
     var hasGroup = (mode === "synced" || mode === "local");
     if(landing) landing.hidden = stage !== 0;
-    if(stepper) stepper.hidden = stage === 0;
+    if(stepper) stepper.hidden = stage === 0 || !hasGroup;
     var navScrim = document.getElementById("navScrim");
-    if(navScrim) navScrim.hidden = stage === 0;
+    if(navScrim) navScrim.hidden = stage === 0 || !hasGroup;
     var stageRules = document.getElementById("stageRules");
     if(stageRules){
       var rulesClosed = false; try{ rulesClosed = localStorage.getItem("colekin_rules_closed") === "1"; }catch(e){}
@@ -1487,7 +1505,11 @@
     if(triviaStageCard) triviaStageCard.hidden = !(hasGroup && stage === 2);
     var nextStatusBtn = document.getElementById("nextStatusBtn");
     if(nextStatusBtn) nextStatusBtn.hidden = !(hasGroup && stage === 2);
-    ["recapCard","membersCard","boardCard","streakGuideCard","logCard"].forEach(function(id){
+    var membersCard = document.getElementById("membersCard");
+    if(membersCard) membersCard.hidden = !(hasGroup && stage === 2);
+    var teamFlameEl = document.getElementById("teamFlame");
+    if(teamFlameEl) teamFlameEl.hidden = !(hasGroup && stage === 2);
+    ["recapCard","boardCard","streakGuideCard","logCard"].forEach(function(id){
       var el = document.getElementById(id);
       if(!el) return;
       if(id === "recapCard") el.hidden = !(hasGroup && stage === 3 && st && st.challengeDays);
@@ -1876,6 +1898,7 @@
 
   var toastEl = document.getElementById("toast"), toastTimer = null;
   function toast(msg){
+    if(!msg) return;
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
@@ -1956,7 +1979,7 @@
       ? "Sync aktif — perubahan teman muncul otomatis tiap beberapa detik."
       : "Mode demo 1 HP — data hanya di perangkat ini. Buat grup kalau mau sync antar-HP.";
     var chCur = document.getElementById("challengeCurrent");
-    if(chCur) chCur.textContent = st.challengeDays ? ("Sekarang kepakai: " + (st.challengeDays === 1 ? "Sekali acara" : "Challenge " + st.challengeDays + " hari") + " • taruhan si lelet: " + (st.punishment || "belum disetel (santai, bisa diatur kapan aja lewat tombol Ubah)")) : "Sekarang kepakai: Tanpa challenge. Tombol Ubah di bawah cuma kalau mau aktifin lagi.";
+    if(chCur) chCur.textContent = st.challengeDays ? ("Sekarang kepakai: " + (st.challengeDays === 1 ? "Sekali acara" : "Challenge " + st.challengeDays + " hari") + " • taruhan si lelet: " + (st.punishment || "belum disetel — wajib diatur lewat form Challenge di bawah")) : "Sekarang kepakai: Tanpa challenge. Tombol Ubah di bawah cuma kalau mau aktifin lagi.";
     var chTeaser = document.getElementById("challengeTeaser");
     if(chTeaser) chTeaser.textContent = st.challengeDays ? ("Sekarang " + (st.challengeDays === 1 ? "Sekali acara" : st.challengeDays + " hari") + " • " + (st.punishment || "taruhan belum disetel")) : "Tanpa challenge — rekap challenge disembunyikan";
     var cForm = document.getElementById("challengeForm");
@@ -2070,7 +2093,14 @@
   function jakartaHour(ts){ try{ return parseInt(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"numeric",hour12:false}).format(new Date(ts)),10)%24; }catch(e){ return new Date(ts).getHours(); } }
   function jakartaDayStr(ts){ try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ts)); }catch(e){ return ""; } }
   function attendanceLabel(m, st){
-    if(!m.done) return {t:"Bolos",c:"bolos"};
+    if(!m.done){
+      var td0 = jakartaDayStr(Date.now()), yd0 = jakartaDayStr(Date.now() - 86400000);
+      var hist0 = Array.isArray(m.history) ? m.history : [];
+      var checkedYesterday = hist0.indexOf(yd0) >= 0 || m.lastDate === yd0;
+      var existedEarlier = hist0.length > 0 || (m.lastDate && m.lastDate < td0) || (m.totalCheckins||0) > 0;
+      if(checkedYesterday || !existedEarlier) return {t:"Belum check-in",c:"belum"};
+      return {t:"Bolos",c:"bolos"};
+    }
     var ts = m.lastCheckinTime || 0;
     if(!ts && st && st.log){
       var td = todayJakarta();
@@ -2237,7 +2267,7 @@
       (r.win.finished ? "Rekap akhir challenge Colekin — " : "Rekap berjalan Colekin — ") + groupLabel(st),
       "Challenge: " + (st.challengeName || ("Challenge " + st.challengeDays + " hari")) + " • " + r.win.start + " s/d " + r.win.end,
       "Juara: " + r.winner.member.name + " — hadir " + r.winner.completed + "/" + r.win.possible + " hari (" + r.winner.pct + "%)",
-      "Total check-in grup: " + r.totalCompleted + " | Paling banyak dicolek: " + (r.mostPoked ? r.mostPoked.name + " (" + (r.mostPoked.pokes||0) + "x)" : "-") + " | Algojo colek: " + (r.mostSent ? r.mostSent.name + " (" + (r.mostSent.sentPokes||0) + "x)" : "-")
+      "Total check-in grup: " + r.totalCompleted + ((r.mostPoked && (r.mostPoked.pokes||0) > 0 && r.rows.length > 1) ? " | Paling banyak dicolek: " + r.mostPoked.name + " (" + r.mostPoked.pokes + "x)" : "") + ((r.mostSent && (r.mostSent.sentPokes||0) > 0 && r.rows.length > 1) ? " | Algojo colek: " + r.mostSent.name + " (" + r.mostSent.sentPokes + "x)" : "")
     ];
     recapCalloutLines(r, st).forEach(function(l){ lines.push(l); });
     if(st.punishment) lines.push("Taruhan: " + st.punishment + (r.lowest && r.rows.length > 1 ? " — kandidat kena: " + r.lowest.member.name : ""));
@@ -2281,10 +2311,10 @@
     var rowsHtml = [
       "<div>Periode: <b>" + esc(r.win.start) + " s/d " + esc(r.win.end) + "</b> · " + (r.win.finished ? "challenge selesai" : "masih berjalan") + "</div>",
       "<div>Juara: <b>" + esc(r.winner.member.name) + "</b> — " + r.winner.completed + "/" + r.win.possible + " hari (" + r.winner.pct + "%)</div>",
-      "<div>Total check-in grup di periode ini: <b>" + r.totalCompleted + "</b></div>",
-      "<div>Paling banyak dicolek: <b>" + esc(r.mostPoked ? r.mostPoked.name : "-") + "</b> (" + (r.mostPoked ? (r.mostPoked.pokes||0) : 0) + "x)</div>",
-      "<div>Algojo colek: <b>" + esc(r.mostSent ? r.mostSent.name : "-") + "</b> (" + (r.mostSent ? (r.mostSent.sentPokes||0) : 0) + "x)</div>"
+      "<div>Total check-in grup di periode ini: <b>" + r.totalCompleted + "</b></div>"
     ];
+    if(r.mostPoked && (r.mostPoked.pokes||0) > 0 && r.rows.length > 1) rowsHtml.push("<div>Paling banyak dicolek: <b>" + esc(r.mostPoked.name) + "</b> (" + r.mostPoked.pokes + "x)</div>");
+    if(r.mostSent && (r.mostSent.sentPokes||0) > 0 && r.rows.length > 1) rowsHtml.push("<div>Algojo colek: <b>" + esc(r.mostSent.name) + "</b> (" + r.mostSent.sentPokes + "x)</div>");
     if(st.punishment) rowsHtml.push("<div>Taruhan: <b>" + esc(st.punishment) + "</b>" + (r.lowest ? " — kandidat kena: " + esc(r.lowest.member.name) : "") + "</div>");
     recapCalloutLines(r, st).forEach(function(l){ rowsHtml.push("<div>" + esc(l) + "</div>"); });
     document.getElementById("recapBody").innerHTML = rowsHtml.join("");
@@ -2617,11 +2647,16 @@
     updateStreakCd();
     updateSchedCd();
 
-    var sel = document.getElementById("identitySelect");
-    if(sel){
-      sel.innerHTML = st.members.map(function(m){
-        return '<option value="'+esc(m.id)+'"'+(m.id===myId?" selected":"")+'>'+esc(m.name)+'</option>';
-      }).join("");
+    var idLine = document.getElementById("identityNameLine");
+    if(idLine){ var selfM = selfMember(); idLine.textContent = selfM ? selfM.name : "—"; }
+    var soloInvite = document.getElementById("soloInvite");
+    if(soloInvite){
+      var solo = st.members.length === 1;
+      soloInvite.hidden = !solo;
+      if(solo){
+        var sw = document.getElementById("soloInviteWa"), iwa = document.getElementById("inviteWaBtn");
+        if(sw && iwa) sw.href = iwa.href;
+      }
     }
 
     var list = document.getElementById("members");
@@ -2631,7 +2666,7 @@
       var sfix = (m.streak===1 ? "emas" : streakPct(m.streak||0) + "%");
       var att = attendanceLabel(m, st);
       var attLabel = '<span class="attlabel ' + att.c + '">' + esc(att.t) + '</span>';
-      var toggleBtn = '<button type="button" class="membertoggle" data-mtoggle="'+esc(m.id)+'" aria-expanded="'+(expandedMembers[m.id] ? "true" : "false")+'" aria-label="Detail '+esc(m.name)+'">Detail <span class="chev">⌄</span></button>';
+      var toggleBtn = '<button type="button" class="membertoggle" data-mtoggle="'+esc(m.id)+'" aria-expanded="'+(expandedMembers[m.id] ? "true" : "false")+'" aria-label="Detail '+esc(m.name)+'">Detail <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>';
       var you = (m.id===myId) ? '<span class="you">KAMU</span>' : "";
       var badges = memberBadges(m).map(function(b){
         return '<span class="pill ' + esc(b.c) + '">' + esc(b.t) + '</span>';
@@ -2648,7 +2683,7 @@
         actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>';
       }
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+(expandedMembers[m.id] ? "" : " collapsed")+'" data-row="'+esc(m.id)+'">'
-        + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
+        + '<div class="avatar" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
         + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div></div>'
         + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span>' + attLabel + toggleBtn + '</div></div>'
         + '<div class="memberActions">'+actions+'</div>'
@@ -2770,7 +2805,7 @@
     setUrlCode(null);
     setGroupError("");
     stopPolling();
-    setStage(1);
+    setStage(0);
     refreshUI();
     toast("Udah keluar grup. Bikin baru atau gabung pakai kode ya.");
   }
@@ -2930,6 +2965,7 @@
   function setIdentity(id){
     var m = findMemberIn(currentState(), id);
     if(!m) return;
+    if(myId && myId !== id){ toast("Satu HP satu nama — nggak bisa ganti identitas di tengah jalan."); return; }
     myId = id;
     saveSession();
     refreshUI();
@@ -2939,9 +2975,6 @@
   document.getElementById("selfCheckBtn").addEventListener("click", function(){
     var self = selfMember();
     if(self) toggleMember(self.id, this);
-  });
-  document.getElementById("identitySelect").addEventListener("change", function(){
-    setIdentity(this.value);
   });
 
   document.getElementById("members").addEventListener("click", function(e){
