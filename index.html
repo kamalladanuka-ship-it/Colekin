@@ -1171,6 +1171,11 @@
   :root[data-theme="dark"] .code{background:linear-gradient(180deg,#2B2B29,var(--soft));color:var(--ink);border:var(--border)}
   :root[data-theme="dark"] button.secondary,:root[data-theme="dark"] a.secondary{background:linear-gradient(180deg,#2B2B29,var(--soft))}
   :root[data-theme="dark"] button.primary,:root[data-theme="dark"] a.invite-primary{background:linear-gradient(180deg,#F58A5F,var(--orange))}
+  /* v1.28 kartu anggota sama tinggi (owner): min-height seragam + baris meta dipin ke bawah */
+  #members .member{align-items:stretch;min-height:132px}
+  #members .avatar{align-self:center}
+  #members .memberActions{align-self:center}
+  #members .meta{margin-top:auto}
 </style>
 </head>
 <body>
@@ -1186,7 +1191,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.27 · KOTAK ANGGOTA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.28 · KARTU SERAGAM · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
