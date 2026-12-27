@@ -583,6 +583,48 @@
   .guide-rules b{color:var(--ink)}
   .guide-tip{background:var(--lime);color:#14231A;border:var(--border);border-radius:14px;padding:10px 12px;font-weight:900;text-align:center;font-size:14px}
   @media (max-width:420px){.guide-two{grid-template-columns:1fr}}
+  /* v0.66 api kosmik di samping tulisan: nebula kuning->merah->ungu->biru + orbit/bintang ala tata surya, logo di kiri teks */
+  .teamflame{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:16px;background:var(--soft)}
+  :root[data-theme="dark"] .teamflame{background:var(--soft)}
+  .teamflame .flameicon{width:168px;height:168px;flex:0 0 auto}
+  .teamflame .flametext{align-items:flex-start;gap:3px}
+  .teamflame #streakDaysText{font-size:21px}
+  .teamflame #teamFlameText{font-size:13.5px}
+  .teamflame .streakrank{font-size:12.5px;font-weight:900;color:var(--orange);line-height:1.4}
+  .teamflame .flame-orbit{transform-box:fill-box;transform-origin:center;animation:flameOrbitSway 7s ease-in-out infinite alternate}
+  .teamflame .flame-orbit ellipse{fill:none;stroke-width:1.6;stroke-dasharray:5 4;opacity:.85}
+  .teamflame[data-lvl="0"] .flame-orbit ellipse{stroke:#9AA79D;opacity:.45}
+  .teamflame[data-lvl="1"] .flame-orbit ellipse{stroke:#E8B34B}
+  .teamflame[data-lvl="2"] .flame-orbit ellipse{stroke:#EE6B2F}
+  .teamflame[data-lvl="3"] .flame-orbit ellipse{stroke:#E64533}
+  .teamflame[data-lvl="4"] .flame-orbit ellipse{stroke:#9333C9}
+  .teamflame[data-lvl="5"] .flame-orbit ellipse{stroke:#7C8CFF}
+  .teamflame .flame-stars circle{fill:#FFE9A8;animation:flameTwinkle 2.4s ease-in-out infinite alternate}
+  .teamflame .flame-stars circle:nth-child(2n){animation-delay:-1.1s}
+  @keyframes flameOrbitSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+  @keyframes flameTwinkle{from{opacity:.35}to{opacity:1}}
+  .teamflame[data-lvl="1"] .flameicon .flame-outer path{fill:#E8B34B}
+  .teamflame[data-lvl="1"] .flameicon .flame-mid path{fill:#F2CE84}
+  .teamflame[data-lvl="1"] .flameicon .flame-inner path{fill:#FBEED3}
+  .teamflame[data-lvl="2"] .flameicon .flame-outer path{fill:#EE6B2F}
+  .teamflame[data-lvl="2"] .flameicon .flame-mid path{fill:#FF9A5C}
+  .teamflame[data-lvl="2"] .flameicon .flame-inner path{fill:#FFD9B8}
+  .teamflame[data-lvl="3"] .flameicon .flame-outer path{fill:#E64533}
+  .teamflame[data-lvl="3"] .flameicon .flame-mid path{fill:#FF7A59}
+  .teamflame[data-lvl="3"] .flameicon .flame-inner path{fill:#FFC4A3}
+  .teamflame[data-lvl="3"] .flameicon{filter:saturate(1.05) brightness(1.04) drop-shadow(0 12px 20px rgba(230,69,51,.45))}
+  .teamflame[data-lvl="4"] .flameicon .flame-outer path{fill:#9333C9}
+  .teamflame[data-lvl="4"] .flameicon .flame-mid path{fill:#B565E8}
+  .teamflame[data-lvl="4"] .flameicon .flame-inner path{fill:#D9B8FF}
+  .teamflame[data-lvl="4"] .flameicon{filter:saturate(1.18) brightness(1.08) drop-shadow(0 16px 26px rgba(147,51,201,.5))}
+  .teamflame[data-lvl="5"] .flameicon .flame-outer path{fill:#4F6DF0}
+  .teamflame[data-lvl="5"] .flameicon .flame-mid path{fill:#7C8CFF}
+  .teamflame[data-lvl="5"] .flameicon .flame-inner path{fill:#C7D2FF}
+  .teamflame[data-lvl="5"] .flameicon{filter:saturate(1.28) brightness(1.12) drop-shadow(0 20px 32px rgba(79,109,240,.65))}
+  .meta{display:flex;align-items:center;gap:5px}
+  .streakmark{width:18px;height:18px;flex:0 0 auto}
+  @media (max-width:380px){.teamflame{padding:14px;gap:12px}.teamflame .flameicon{width:132px;height:132px}.teamflame #streakDaysText{font-size:19px}}
+  @media (prefers-reduced-motion: reduce){.teamflame .flame-orbit,.teamflame .flame-stars circle{animation:none!important}}
 </style>
 </head>
 <body>
@@ -598,7 +640,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.65 · LANGKAH TANPA ANGKA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.66 · API KOSMIK DI SAMPING · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -810,7 +852,7 @@
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Streak berakhir dalam …</div>
-    <div class="teamflame" id="teamFlame" data-heat="0" data-lvl="0" role="status"><svg class="flameicon" viewBox="12 8 40 52" aria-hidden="true"><defs><linearGradient id="streakFlameOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF6B35"/></linearGradient><linearGradient id="streakFlameMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFC078"/></linearGradient><linearGradient id="streakFlameInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#FFE8D6"/></linearGradient></defs><ellipse class="flamebase" cx="32" cy="57" rx="16" ry="4.5"/><g class="flame-anim anim-outer"><g class="flame-outer" transform="translate(-9 5) scale(2.6)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-mid"><g class="flame-mid" transform="translate(4 21) scale(1.8)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-inner"><g class="flame-inner" transform="translate(14 34) scale(1.15)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><ellipse class="flame-hi" cx="26" cy="28" rx="3" ry="7" transform="rotate(-16 26 28)"/></svg><span class="flametext"><span id="streakDaysText">Streak kamu: 0 hari</span><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span></span></div>
+    <div class="teamflame" id="teamFlame" data-heat="0" data-lvl="0" role="status"><svg class="flameicon" viewBox="0 2 64 60" aria-hidden="true"><defs><linearGradient id="streakFlameOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF6B35"/></linearGradient><linearGradient id="streakFlameMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFC078"/></linearGradient><linearGradient id="streakFlameInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#FFE8D6"/></linearGradient></defs><g class="flame-orbit" aria-hidden="true"><ellipse cx="32" cy="34" rx="27" ry="10" transform="rotate(-18 32 34)"/></g><g class="flame-stars" aria-hidden="true"><circle cx="9" cy="13" r="1.5"/><circle cx="55" cy="9" r="1.2"/><circle cx="58" cy="27" r="1.4"/><circle cx="6" cy="31" r="1.1"/><circle cx="52" cy="52" r="1.3"/><circle cx="12" cy="54" r="1.2"/></g><ellipse class="flamebase" cx="32" cy="57" rx="16" ry="4.5"/><g class="flame-anim anim-outer"><g class="flame-outer" transform="translate(-9 5) scale(2.6)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-mid"><g class="flame-mid" transform="translate(4 21) scale(1.8)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-inner"><g class="flame-inner" transform="translate(14 34) scale(1.15)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><ellipse class="flame-hi" cx="26" cy="28" rx="3" ry="7" transform="rotate(-16 26 28)"/></svg><span class="flametext"><span id="streakDaysText">Streak kamu: 0 hari</span><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span><span id="streakRankText" class="streakrank"></span></span></div>
     <div class="streakcd sched" id="schedLine" role="status" hidden></div>
     <div class="challenge" id="challengeBanner" hidden></div>
     <div class="punishment" id="punishmentLine" hidden></div>
@@ -930,11 +972,11 @@
       <p class="hint guide-intro">Streak itu jumlah hari <b>beruntun</b> kamu check-in. Apinya nggak makin gede — ukurannya tetap besar, <b>warnanya</b> yang naik dari abu sampai menyala penuh.</p>
       <div class="guide-levels" aria-label="Level api berdasarkan streak pribadi">
         <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#9AA79D" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>0 hari — Padam.</b> Baru mulai; apinya masih abu.</span></div>
-        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#E08A63" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>1 hari — Api kecil.</b> Satu hari beruntun kebangun.</span></div>
-        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#FF8A3D" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>3 hari — Api nyala.</b> Ritme mulai kebentuk.</span></div>
-        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#FF6B35" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>7 hari — Api gede.</b> Seminggu penuh tanpa bolong.</span></div>
-        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#FF5A24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>14 hari — Kayak kompor gas.</b> Dua minggu menyala terus.</span></div>
-        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#FF6B35" style="filter:drop-shadow(0 0 6px rgba(255,107,53,.75))" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>30 hari — Menyala penuh.</b> Sebulan beruntun. Udah level dewa.</span></div>
+        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#E8B34B" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>1 hari — Kuning kecil.</b> Satu hari beruntun kebangun.</span></div>
+        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#EE6B2F" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>3 hari — Merah nyala.</b> Ritme mulai kebentuk.</span></div>
+        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#E64533" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>7 hari — Merah membara.</b> Seminggu penuh tanpa bolong.</span></div>
+        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#9333C9" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>14 hari — Ungu kosmik.</b> Dua minggu, warnanya naik ke ungu.</span></div>
+        <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#4F6DF0" style="filter:drop-shadow(0 0 6px rgba(79,109,240,.8))" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>30 hari — Biru menyala penuh.</b> Sebulan beruntun sampai biru.</span></div>
       </div>
       <div class="guide-two">
         <div class="guide-box"><b>Streak kamu</b>Hitungan pribadi: berapa hari beruntun <i>kamu</i> check-in. Ini yang bikin warna api kamu naik.</div>
@@ -1616,6 +1658,12 @@
     if(link) lines.push("Gabung grup: " + link + " (kode " + groupCode + ")");
     return lines.join("\n");
   }
+  function streakLevelFor(s){ return s>=30?5:s>=14?4:s>=7?3:s>=3?2:s>=1?1:0; }
+  function streakMark(m){
+    var cols=["#9AA79D","#E8B34B","#EE6B2F","#E64533","#9333C9","#4F6DF0"];
+    var lvl=streakLevelFor(m.streak||0);
+    return '<svg class="streakmark" viewBox="0 0 24 24" fill="'+cols[lvl]+'" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+  }
   function memberBadges(m){
     var badges = [];
     if(m.streak >= 3) badges.push({t:"Streak " + m.streak + " hari", c:"good"});
@@ -2067,7 +2115,16 @@
     el.setAttribute("data-lvl", String(lvl));
     try{ el.dataset.lvl = String(lvl); }catch(e){}
     var sdEl = document.getElementById("streakDaysText");
-    if(sdEl) sdEl.textContent = selfStreak ? ("Streak kamu: " + sd + " hari " + ["— api masih padam","— api kecil","— api nyala","— api gede","— kayak kompor nyala","— menyala penuh!"][lvl]) : "Streak kamu: — pilih diri kamu dulu di Grup";
+    if(sdEl) sdEl.textContent = selfStreak ? ("Streak kamu: " + sd + " hari " + ["— api masih padam","— kuning kecil","— merah nyala","— merah membara","— ungu kosmik","— biru menyala penuh!"][lvl]) : "Streak kamu: — pilih diri kamu dulu di Grup";
+    var rkEl=document.getElementById("streakRankText");
+    if(rkEl){
+      if(!selfStreak || !st.members.length) rkEl.textContent="";
+      else{
+        var above=st.members.filter(function(m){return (m.streak||0)>sd;}).length;
+        var rankNo=above+1;
+        rkEl.textContent = rankNo===1 ? (st.members.length>1 ? "Streak terpanjang di grup — pertahanin!" : "Satu-satunya di grup. Gas!") : ("Peringkat streak #"+rankNo+" dari "+st.members.length+" di grup.");
+      }
+    }
     var tx=document.getElementById("teamFlameText");
     if(!tx) return;
     if(!st.members.length) tx.textContent="Belum ada anggota — api tim belum nyala.";
@@ -2183,7 +2240,7 @@
       return '<li class="member'+(m.done?" done":"")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
         + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
-        + '<div class="meta">'+m.points+' poin · streak '+m.streak+' hari · beres '+(m.totalCheckins||0)+'x · dicolek '+m.pokes+'x</div>'
+        + '<div class="meta">'+streakMark(m)+'<span>'+m.points+' poin · streak '+m.streak+' hari · beres '+(m.totalCheckins||0)+'x · dicolek '+m.pokes+'x</span></div>'
         + '<div class="badges">' + stLabel + badges + '</div>' + historyDots(m, st) + '</div>'
         + '<div class="memberActions">'+actions+'</div>'
         + '</li>';
@@ -2192,7 +2249,7 @@
     var sorted = st.members.slice().sort(function(a,b){return b.points-a.points || b.streak-a.streak;});
     document.getElementById("board").innerHTML = sorted.map(function(m,i){
       return '<li><span class="rank">'+(i+1)+'</span><span>'+esc(m.name)+'</span>'
-        + '<span class="pts">'+m.points+' poin · streak '+m.streak+' · beres '+(m.totalCheckins||0)+'x</span></li>';
+        + streakMark(m) + '<span class="pts">'+m.points+' poin · streak '+m.streak+' · beres '+(m.totalCheckins||0)+'x</span></li>';
     }).join("");
 
     document.getElementById("logList").innerHTML = (st.log||[]).map(function(l){
