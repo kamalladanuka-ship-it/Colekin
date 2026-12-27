@@ -48,6 +48,7 @@
 | `index.html` v0.94 "Stepper Pill Penuh" | v0.94 | ✅ LIVE — sudah merge via PR #75 @ `1c369c9` (lihat baris live) |
 | `index.html` v0.95 "Undang Rapi Satu Pintu" | v0.95 | ✅ LIVE — sudah merge via PR #76 @ `9bbbdc9` (lihat baris live) |
 | `index.html` v0.96 "Kotak Api Rapi" | v0.96 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.97 "Tahap Misi Lengkap" | v0.97 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -415,8 +416,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Kotak api tim ditata ulang + pesan dibuat konsisten** (feedback owner dari screenshot tahap Misi; sebagai konsultan UI/UX assistant memberi diagnosis, owner memilih "beresi dua-duanya"): layout `.teamflame` berubah dari baris wrap (api 248px memakan lebar, teks streak terjepit kolom sempit, teks peringkat melayang di tengah) menjadi **kolom tengah** — api di atas tengah berukuran 160px (128px di layar ≤380px), di bawahnya teks streak, peringkat, dan teks tim full-width berurutan-type centered. Ukuran api 248px dari v0.68 dikecilkan sesuai persetujuan owner di pilihan ini. Pesan streak 0 hari diubah dari "api masih padam · 0% ke biru penuh" menjadi **"hari pertamamu dimulai hari ini"** (persen disembunyikan untuk 0 hari) supaya tidak kontradiktif dengan "Api tim menyala penuh" saat tim sudah beres. Teaser header kartu Misi disembunyikan saat kartu terbuka (`#missionCard.open .peekteaser{display:none}`) karena progres yang sama sudah tercantum di isi. Badge kini `PROTOTYPE v0.96 · API RAPI · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.96)
+- **Tahap Misi dilengkapi** (feedback owner dari screenshot tahap Misi saat kedua kartu tertutup: setengah layar kosong, kartu misi tertutup tidak menyebut nama misinya, Flashcard tanpa teaser; owner memilih "lengkapin semua"): (1) teaser kartu Misi kini memakai nama misi — "Nongki bareng 1 jam · 1/1 beres hari ini — lengkap, mantap!" (nama dipotong 30 karakter); (2) Flashcard diberi teaser "Receh dulu, misi belakangan" dan teasernya sembunyi saat terbuka sama seperti Misi (hindari duplikasi dengan subcopy di dalam); (3) tombol lanjut **"Siapa aja hari ini? — lihat Status →"** (`#nextStatusBtn`, gaya kartu border dashed) muncul di bawah Flashcard khusus tahap 2, menutup tahap yang tadinya berhenti di ruang kosong; kliknya memakai `stepTap(3)` yang sama dengan stepper. Badge kini `PROTOTYPE v0.97 · MISI LENGKAP · SYNC ANTAR-HP` (PR #77 kini berisi v0.96+v0.97).
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.97)
+
+- v0.97: harness ALL PASS (teaser misi bernama, teaser flashcard, tombol lanjut Status).
 - v0.96: harness ALL PASS (api tengah 160px, teaser misi sembunyi saat terbuka, pesan hari pertama).
 - v0.95: harness ALL PASS (`invite-primary` WA, subrow salin+share, `leavebtn` terpisah).
 - v0.94: harness ALL PASS (radius `.step` 999px, `touch-action:manipulation` pada tombol/link).

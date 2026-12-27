@@ -931,6 +931,14 @@
   .teamflame #teamFlameText{flex:none;order:3;max-width:440px}
   #missionCard.open .peekteaser{display:none}
   @media (max-width:380px){.teamflame .flameicon{width:128px;height:128px}.teamflame #streakDaysText{font-size:19px}}
+  /* v0.97 tahap Misi dilengkapi: teaser Flashcard simetris (sembunyi saat terbuka), tombol lanjut ke Status penutup tahap */
+  #triviaCard.open .peekteaser{display:none}
+  .stage-next{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;background:var(--card);border:var(--border);border-style:dashed;border-radius:20px;padding:14px 16px;margin:0 0 18px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 rgba(20,35,26,.18);text-align:left}
+  .stage-next:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(20,35,26,.18)}
+  .stage-next:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .stage-next-title{font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:16px}
+  .stage-next-sub{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+  :root[data-theme="dark"] .stage-next{box-shadow:3px 3px 0 rgba(0,0,0,.4)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -947,7 +955,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.96 · API RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.97 · MISI LENGKAP · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1219,7 +1227,7 @@
   </section>
 
   <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard</span></span><span class="pchev">⌄</span></button>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard</span><span class="peekteaser">Receh dulu, misi belakangan</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
       <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager</div><p class="trivia-head-sub">Receh dulu, misi belakangan</p></div>
       <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
@@ -1229,6 +1237,8 @@
       <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn" aria-label="Kartu sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg><span class="sr-only">Sebelumnya</span></button><button type="button" class="secondary" id="triviaShuffleBtn" aria-label="Acak" title="Acak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span class="sr-only">Acak</span></button><button type="button" class="secondary" id="triviaNextBtn" aria-label="Kartu berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg><span class="sr-only">Berikutnya</span></button></div>
     </div>
   </section>
+
+  <button type="button" class="stage-next" id="nextStatusBtn" hidden><span class="stage-next-title">Siapa aja hari ini?</span><span class="stage-next-sub">lihat Status →</span></button>
 
   <section class="card peekcard" id="recapCard" aria-label="Rekap challenge" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Rekap challenge</span><span class="peekteaser">Siapa juara? Siapa kandidat traktir?</span></span><span class="pchev">⌄</span></button>
@@ -1440,6 +1450,8 @@
     if(missionCard) missionCard.hidden = !(hasGroup && stage === 2);
     var triviaStageCard = document.getElementById("triviaCard");
     if(triviaStageCard) triviaStageCard.hidden = !(hasGroup && stage === 2);
+    var nextStatusBtn = document.getElementById("nextStatusBtn");
+    if(nextStatusBtn) nextStatusBtn.hidden = !(hasGroup && stage === 2);
     ["recapCard","membersCard","boardCard","streakGuideCard","logCard"].forEach(function(id){
       var el = document.getElementById(id);
       if(!el) return;
@@ -2505,7 +2517,11 @@
       : "Belum ada anggota.";
     renderTeamFlame(st, doneCount, total);
     var mtEl = document.getElementById("missionTeaser");
-    if(mtEl) mtEl.textContent = st.members.length ? (doneCount + "/" + total + " beres hari ini" + (doneCount===total ? " — lengkap, mantap!" : " — yang lain kapan?")) : "Belum ada yang beres…";
+    if(mtEl){
+      var mName = (st.mission || "Misi hari ini");
+      if(mName.length > 30) mName = mName.slice(0, 29) + "…";
+      mtEl.textContent = st.members.length ? (mName + " · " + doneCount + "/" + total + " beres hari ini" + (doneCount===total ? " — lengkap, mantap!" : " — yang lain kapan?")) : (mName + " · belum ada yang beres…");
+    }
     var chText = challengeDayText(st);
     var chEl = document.getElementById("challengeBanner");
     chEl.hidden = !chText;
@@ -3250,6 +3266,8 @@
     if(!s) return;
     stepTap(parseInt(s.getAttribute("data-step"), 10) || 0);
   });
+  var nextStatusBtnTop = document.getElementById("nextStatusBtn");
+  if(nextStatusBtnTop) nextStatusBtnTop.addEventListener("click", function(){ stepTap(3); });
 
   var RANDOM_MISSIONS = [
     "Gerak 15 menit",
