@@ -198,7 +198,6 @@
   .dot.miss{color:var(--danger)}
   .dot.pre{color:var(--muted)}
   .dot.today{box-shadow:0 0 0 2px var(--lime)}
-  .dotlabel{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:800}
   .tmpllabel{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--muted);margin-top:4px}
   .duel{
     background:var(--soft);border:var(--border);border-radius:16px;padding:12px 14px;
@@ -701,20 +700,25 @@
   .teamflame[data-gold="1"] .flameicon .flame-inner path{fill:#FFF3C4}
   .teamflame[data-gold="1"] .flameicon{filter:drop-shadow(0 0 14px rgba(242,185,59,.65))}
   .streakmark.gold{filter:drop-shadow(0 0 3px rgba(242,185,59,.85))}
-  /* v0.72 profil "Siapa aja hari ini?" dirapikan: kartu anggota grid 3 kolom, stat jadi chip sejajar, legend 7-hari cuma di baris pertama */
-  #members{display:flex;flex-direction:column;gap:10px}
-  #members .member{display:grid;grid-template-columns:52px minmax(0,1fr) 104px;align-items:center;gap:12px;margin:0;padding:12px 12px 12px 18px;border-radius:18px;border:2px solid #14231A26;box-shadow:3px 3px 0 rgba(20,35,26,.14);overflow:hidden}
+  /* v0.78 profil dipadatkan: status naik ke baris nama, dots+badge satu baris bawah, legend pindah ke hint, aksi tunggal mengisi tinggi kartu (grid v0.72 tetap) */
+  #members{display:flex;flex-direction:column;gap:8px}
+  #members .member{display:grid;grid-template-columns:48px minmax(0,1fr) 92px;align-items:center;gap:10px;margin:0;padding:10px 12px 10px 16px;border-radius:18px;border:2px solid #14231A26;box-shadow:3px 3px 0 rgba(20,35,26,.14);overflow:hidden}
   #members .member:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--orange)}
   #members .member.done:before{background:var(--green)}
   #members .member.hot:before{background:var(--danger)}
   #members .member.done{background:linear-gradient(135deg,var(--soft),var(--card))}
   #members .member.self{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
   #members .member.hot{border-color:#E8A19B}
-  #members .avatar{width:52px;height:52px;flex-basis:52px;margin-top:0;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(20,35,26,.25)}
-  #members .who{gap:6px}
+  #members .avatar{width:48px;height:48px;flex-basis:48px;margin-top:0;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(20,35,26,.25)}
+  #members .who{gap:4px}
+  #members .memberhead{display:flex;align-items:center;gap:6px;min-width:0}
+  #members .memberhead .name{flex:1 1 auto;min-width:0}
+  #members .memberhead .status{margin-left:auto;flex:none}
+  #members .memberfoot{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  #members .memberfoot .pill{margin:0}
   #members .name{font-size:16.5px;line-height:1.15}
   #members .meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:0;line-height:1.2}
-  #members .stat{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1.5px solid #14231A1F;border-radius:999px;padding:2px 8px;font-size:11.5px;white-space:nowrap}
+  #members .stat{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1.5px solid #14231A1F;border-radius:999px;padding:1px 7px;font-size:11.5px;white-space:nowrap}
   #members .stat b{font-size:12px;color:var(--ink)}
   #members .streakcell{gap:5px}
   #members .badges{gap:5px}
@@ -726,9 +730,8 @@
   #members .dot.on{color:var(--green);border-color:var(--green)}
   #members .dot.miss{color:var(--danger);border-color:#E8A19B}
   #members .dot.pre{opacity:.45}
-  #members .dotlabel{font-size:10.5px;margin-top:4px}
-  #members .member:not(:first-child) .dotlabel{display:none}
-  #members .memberActions{align-self:center}
+  #members .memberActions{align-self:stretch;justify-content:center}
+  #members .memberActions>*:only-child{height:100%;min-height:44px}
   #members .memberActions .poke{border-radius:12px;box-shadow:2px 2px 0 var(--ink)}
   #members .memberActions .wa{border-radius:12px;box-shadow:2px 2px 0 var(--ink)}
   #members .memberActions .poke[disabled]{background:#DFF2DF;color:var(--green);border-color:var(--green)}
@@ -741,8 +744,8 @@
   :root[data-theme="dark"] #members .dot{background:var(--card);border-color:#3A4A3F}
   :root[data-theme="dark"] #members .status.level-hot{background:#3A2323}
   @media (max-width:380px){
-    #members .member{grid-template-columns:46px minmax(0,1fr) 88px;gap:10px;padding:10px 10px 10px 16px}
-    #members .avatar{width:46px;height:46px;flex-basis:46px}
+    #members .member{grid-template-columns:44px minmax(0,1fr) 82px;gap:10px;padding:10px 10px 10px 14px}
+    #members .avatar{width:44px;height:44px;flex-basis:44px}
     #members .name{font-size:15.5px}
     #members .memberActions .poke,#members .memberActions .wa{font-size:12px;padding:8px 4px}
   }
@@ -762,7 +765,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.77 · FLASHCARD PLAYFUN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.78 · PROFIL RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1083,7 +1086,7 @@
   <section class="card peekcard open" id="membersCard" aria-label="Anggota" hidden>
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Siapa aja hari ini?</span><span class="peekteaser">Ada yang belum gerak nih… siapa?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-    <p class="hint">Tombol oranye = colek yang belum beres. Di baris kamu sendiri ada tombol Check-in buat absen hari ini. Tap avatar buat ganti identitas “saya” di HP ini.</p>
+    <p class="hint">Tombol oranye = colek yang belum beres. Di baris kamu sendiri ada tombol Check-in buat absen hari ini. Tap avatar buat ganti identitas “saya” di HP ini. Dots di tiap baris = 7 hari terakhir (✓ beres · ✗ bolos · ring kuning = hari ini).</p>
     <ul id="members"></ul>
     <form class="row" id="memberForm">
       <input type="text" id="memberInput" maxlength="24" placeholder="Tambah anggota langsung…" aria-label="Nama anggota baru">
@@ -1841,7 +1844,7 @@
           if(isToday) cls += " today";
           return '<span class="'+cls+'" title="'+esc(d + " — " + note)+'" aria-label="'+esc(d + " " + note)+'">'+glyph+'</span>';
         }).join("")
-      + '</div><div class="dotlabel">7 hari terakhir · ✓ beres · ✗ bolos</div>';
+      + '</div>';
   }
   function pendingMembers(st){
     return (st.members||[]).filter(function(m){ return !m.done; });
@@ -2391,9 +2394,9 @@
       }
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
-        + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
+        + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div>' + stLabel + '</div>'
         + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span></div>'
-        + '<div class="badges">' + stLabel + badges + '</div>' + historyDots(m, st) + '</div>'
+        + '<div class="memberfoot">' + historyDots(m, st) + badges + '</div></div>'
         + '<div class="memberActions">'+actions+'</div>'
         + '</li>';
     }).join("");
