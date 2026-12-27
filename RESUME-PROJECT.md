@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.68 | ✅ LIVE — merged via PR #59 (api kosmik di samping digedein) |
+| `index.html` di `main` (live) | v0.69 | ✅ LIVE — merged via PR #60 @ `86d1c9a` (flashcard trivia + doodle advance) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -21,7 +21,8 @@
 | `index.html` v0.66 "Api Kosmik di Samping" | v0.66 | ✅ LIVE — sudah merge via PR #57 (lihat baris live) |
 | `index.html` v0.67 "Api Kosmik 2,5x Gede" | v0.67 | ✅ LIVE — sudah merge via PR #58 (lihat baris live) |
 | `index.html` v0.68 "Api Kosmik di Samping, Bentuk Kecil" | v0.68 | ✅ LIVE — sudah merge via PR #59 (lihat baris live) |
-| `index.html` v0.69 "Flashcard Trivia + Doodle Advance" | v0.69 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.69 "Flashcard Trivia + Doodle Advance" | v0.69 | ✅ LIVE — sudah merge via PR #60 @ `86d1c9a` (lihat baris live) |
+| `index.html` v0.70 "Flashcard di Misi" | v0.70 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -337,7 +338,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Flashcard trivia Rajin vs Mager + doodle profil advance** (feedback owner: tambah fitur flashcard/topik berhubungan dengan project, mis. orang rajin dan orang malas, tambah banyak trivia; logo doodle profil terlalu simpel, agak advance): kartu baru **"Flashcard: Rajin vs Mager"** (`#triviaCard`, peekcard di Ringkasan setelah panduan streak, sebelum Status terakhir; hanya tampil di stage 3) — 12 kartu trivia (`TRIVIAS`: tag Rajin/Mager/Trivia Colekin, depan pertanyaan/hook, belakang jawaban + tip) dengan tap buat balik kartu, tombol Sebelumnya/Acak/Berikutnya, counter "N / 12", animasi pop kecil (mati di reduced-motion). Kontennya nyambung ke fitur asli: freeze 1 nyawa, satu hari satu hitungan, beda streak vs best streak, api tim dari yang beres hari ini, plus tip rajin lawan mager (never zero, detoks timer, dicolok > alarm). Doodle avatar (`DOODLES`) diadvance: tiap ikon dapat detail kedua (wajah berambut+pipi+sparkle, bintang+titik orbit, petir+garis energi, hati+kilau, matahari berwajah, roket ganti spiral lama) dan ukuran render 26px → **34px**; assignment per anggota (hash id+nama) tetap. `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.69)
+- **Flashcard pindah ke Misi, di atas "Misi hari ini"** (feedback owner: letaknya di Misi aja, tampilannya di atas Misi hari ini): `#triviaCard` dipindah dari Ringkasan ke tepat sebelum `#missionCard`, dan visibilitasnya diganti dari stage 3 ke **stage 2** (tetap butuh grup). Isi 12 kartu, tombol flip/prev/acak/next, dan counter tidak berubah. **Ide trivia AI otomatis dicatat untuk fase backend**: AI bisa nulis/menambah kata-kata trivia secara berkala, tapi generate-nya harus di server/worker (API key ditaruh di secret server, bukan di `index.html`), hasilnya disimpan/dicache sebagai pool kartu lalu dibaca frontend — perlu prompt tema Rajin vs Mager + aturan Colekin, limit biaya, moderasi, dan anti-duplikat. Selama fase frontend `worker.js` tidak disentuh dan kartu tetap statis.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.70)
+
+- v0.70: `node --check` OK; cek statis PASS (badge v0.70, `#triviaCard` sebelum `#missionCard`, aturan tampil stage 2, daftar stage 3 lama tanpa trivia, 12 kartu tetap, kosmik/doodle/Ringkasan utuh) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion trivia: tampil di stage 2 Misi + urutan sebelum Misi hari ini + flip/next tetap jalan) ALL PASS; smoke halaman PASS.
 
 - v0.69: `node --check` OK; cek statis PASS (badge v0.69, kartu trivia + 12 kartu + terdaftar di 2 daftar stage, CSS flashcard, doodle roket baru + avatar 34px, kosmik/Ringkasan/Status terakhir utuh) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (ditambah assertion trivia: sembunyi di stage 2, kartu 1/12 → next → flip jawaban → next reset flip) ALL PASS; smoke halaman PASS.
 
@@ -363,10 +368,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.69 ke `main`** (owner sudah bilang gas semua setelah dikerjakan) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.69 di HP asli** (hard-refresh sampai badge v0.69): Ringkasan — kartu "Flashcard: Rajin vs Mager" bisa dibuka, kartu bisa dibalik (tap), pindah kartu/akak jalan, counter 1–12; avatar anggota doodlenya lebih detail dan lebih besar (34px). Misi kosmik tidak berubah.
+1. **Merge v0.70 ke `main` setelah owner bilang gas** (v0.69 sudah LIVE via PR #60 @ `86d1c9a`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.70 di HP asli** (hard-refresh sampai badge v0.70): menu **Misi** — kartu "Flashcard: Rajin vs Mager" muncul **di atas "Misi hari ini"**, bisa dibuka, kartu bisa dibalik (tap), pindah kartu/acak jalan, counter 1–12; di Ringkasan flashcard sudah tidak muncul lagi. Avatar anggota doodle advance dari v0.69 tetap tampil.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
-4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
+4. **Ide trivia AI otomatis (fase backend, belum dikerjakan)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
+5. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
 ## Aturan main project (jangan dilanggar)
 

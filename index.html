@@ -662,7 +662,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.69 · TRIVIA RAJIN–MAGER · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.70 · FLASHCARD DI MISI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -867,6 +867,16 @@
     </div>
   </section>
 
+  <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard: Rajin vs Mager</span><span class="peekteaser">Tap kartunya buat balik — dapat trivia &amp; tip</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
+      <div class="trivia-meta"><span class="triviacount" id="triviaCount">1 / 12</span><span class="triviatag" id="triviaTag">Rajin</span></div>
+      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack" hidden>…</span></button>
+      <p class="hint" id="triviaHint" style="margin:8px 0 0">Tap kartunya buat lihat jawaban + tipnya.</p>
+      <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn">← Sebelumnya</button><button type="button" class="secondary" id="triviaShuffleBtn">Acak</button><button type="button" class="secondary" id="triviaNextBtn">Berikutnya →</button></div>
+    </div>
+  </section>
+
   <section class="card peekcard open" id="missionCard" aria-label="Misi hari ini" hidden>
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Misi hari ini</span><span class="peekteaser" id="missionTeaser">Udah beres berapa orang?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
@@ -1017,16 +1027,6 @@
     </div>
   </section>
 
-  <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard: Rajin vs Mager</span><span class="peekteaser">Tap kartunya buat balik — dapat trivia &amp; tip</span></span><span class="pchev">⌄</span></button>
-    <div class="peekbody">
-      <div class="trivia-meta"><span class="triviacount" id="triviaCount">1 / 12</span><span class="triviatag" id="triviaTag">Rajin</span></div>
-      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack" hidden>…</span></button>
-      <p class="hint" id="triviaHint" style="margin:8px 0 0">Tap kartunya buat lihat jawaban + tipnya.</p>
-      <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn">← Sebelumnya</button><button type="button" class="secondary" id="triviaShuffleBtn">Acak</button><button type="button" class="secondary" id="triviaNextBtn">Berikutnya →</button></div>
-    </div>
-  </section>
-
   <section class="card peekcard" id="logCard" aria-label="Status terakhir" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Status terakhir</span><span class="peekteaser">Barusan ngapain aja mereka?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
@@ -1146,7 +1146,9 @@
     var duelCard = document.getElementById("duelDetails");
     if(duelCard) duelCard.hidden = !(hasGroup && stage === 1 && mode === "synced");
     if(missionCard) missionCard.hidden = !(hasGroup && stage === 2);
-    ["recapCard","membersCard","boardCard","streakGuideCard","triviaCard","logCard"].forEach(function(id){
+    var triviaStageCard = document.getElementById("triviaCard");
+    if(triviaStageCard) triviaStageCard.hidden = !(hasGroup && stage === 2);
+    ["recapCard","membersCard","boardCard","streakGuideCard","logCard"].forEach(function(id){
       var el = document.getElementById(id);
       if(!el) return;
       if(id === "recapCard") el.hidden = !(hasGroup && stage === 3 && st && st.challengeDays);
