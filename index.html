@@ -16,7 +16,7 @@
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#171411; --ink:#F4EEE3; --card:#23201B; --surface2:#1D1A16; --orange:#FF7A45;
+    --bg:#100E0B; --ink:#F4EEE3; --card:#23201B; --surface2:#171410; --orange:#FF7A45;
     --green:#45B87A; --soft:#2C2721; --lime:#D7E85C; --muted:#B9AC9A;
     --danger:#FFA294; --border:2px solid #4A4238; --shadow:4px 4px 0 rgba(0,0,0,.45);
   }
@@ -630,7 +630,7 @@
   .teamflame #teamFlameText{flex:1 1 100%;order:3;font-size:13.5px}
   @media (max-width:380px){.teamflame{padding:14px;gap:10px 12px}.teamflame .flameicon{width:204px;height:204px}.teamflame #streakDaysText{font-size:21px}}
   /* v0.76 flashcard kebuka duluan + background artistik simple + tag di dalam kartu + progress bar (isi 36 kartu tetap) */
-  #triviaCard{border:2px solid var(--ink)} /* v0.89 kulit luar Flashcard putih polos seperti Misi hari ini (ikut .card); warna-warni hanya di kartu trivia dalam */
+  #triviaCard{border:var(--border)} /* v0.89 kulit luar Flashcard putih polos seperti Misi hari ini (ikut .card); warna-warni hanya di kartu trivia dalam */
   .triviatag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#14231A;border:var(--border);border-radius:999px;padding:3px 10px;box-shadow:2px 2px 0 rgba(20,35,26,.3)}
   #triviaCard[data-tag="Mager"] .triviatag{background:#4F6DF0;color:#fff}
   .triviatag.incard{position:absolute;top:10px;right:10px;z-index:2;pointer-events:none}
@@ -1156,6 +1156,12 @@
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
   /* v1.22 kotak kode di dark (owner): background hardcode #14231A menyatu dengan kartu di mode gelap — di dark pakai permukaan soft + border token + teks ink; mode terang tetap kotak gelap seperti semula */
   :root[data-theme="dark"] .code{background:var(--soft);color:var(--ink);border:var(--border)}
+  /* v1.23 streak sebaris (owner): kartu streak layout baris — ikon api kiri, semua teks rata kiri satu sumbu (judul, rank, paragraf) */
+  .teamflame{flex-direction:row;align-items:center;text-align:left;gap:16px;padding:16px}
+  .teamflame .flametext{align-items:flex-start;gap:4px;width:auto;flex:1 1 auto;text-align:left}
+  .teamflame #teamFlameText{text-align:left;max-width:none}
+  /* v1.24 dark lebih pekat (owner): bg/surface2 digelapkan satu tingkat supaya kartu pop dari latar; streak dapat glow oranye di dark (beda dari flashcard datar) */
+  :root[data-theme="dark"] .teamflame{background:radial-gradient(circle at 16% 50%, rgba(255,122,69,.24) 0, var(--soft) 58%, var(--soft) 100%)}
 </style>
 </head>
 <body>
@@ -1171,7 +1177,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.22 · KODE JELAS · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.24 · DARK PEKAT · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
