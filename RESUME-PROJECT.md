@@ -44,6 +44,7 @@
 | `index.html` v0.90 "Sudut Stepper Bulat" | v0.90 | ✅ LIVE — sudah merge via PR #71 @ `3cc31af` (lihat baris live) |
 | `index.html` v0.91 "Misi Dulu, Flashcard Belakangan" | v0.91 | ✅ LIVE — sudah merge via PR #72 @ `c12bb5d` (lihat baris live) |
 | `index.html` v0.92 "Aturan Ringkas + Badge Turun" | v0.92 | ✅ LIVE — sudah merge via PR #73 @ `5a4c108` (lihat baris live) |
+| `index.html` v0.93 "Anggota Bisa Dilipat" | v0.93 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -403,8 +404,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Audit UI/UX tahap 2: blok aturan diringkas + badge prototype diturunkan** (bertahap sesuai pilihan owner): teks aturan per tahap dipersingkat jadi 1 kalimat pendek (Grup/Misi/Status), dibungkus baris dengan tombol × untuk menutup; pilihan tutup disimpan di localStorage (`colekin_rules_closed`) sehingga tidak muncul lagi di kunjungan berikutnya. Badge `PROTOTYPE …` dan status server di tahap 1–3 turun jadi teks kecil muted tanpa pill (di landing/tahap 0 tetap menonjol). Badge kini `PROTOTYPE v0.92 · ATURAN RINGKAS · SYNC ANTAR-HP`. Berikutnya: kartu anggota bisa dilipat.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.92)
+- **Audit UI/UX tahap terakhir: detail kartu anggota bisa dilipat** (bertahap sesuai pilihan owner): kartu anggota dirender ringkas secara default — avatar, nama, streak + label Rajin/Lelet/Bolos, dan tombol kanan (Beres/Check-in/Colek/WA) selalu terlihat; baris poin/beres/dicolek (+badge) dan 7 dots ada di balik tombol kecil "Detail ⌄" di samping streak. Status terbuka disimpan per id di variabel `expandedMembers` sehingga tetap terbuka saat render ulang sinkronisasi. Dengan ini audit UI/UX bertahap (hierarki Misi → aturan/badge → kartu anggota) selesai. Badge kini `PROTOTYPE v0.93 · ANGGOTA RINGKAS · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.93)
+
+- v0.93: harness ALL PASS (kartu anggota ter-render `collapsed` + tombol `data-mtoggle`, CSS lipat detail).
 - v0.92: harness ALL PASS (tombol tutup aturan + kunci `colekin_rules_closed`, CSS badge turun di tahap 1–3, teks aturan pendek).
 - v0.91: harness ALL PASS (misi terbuka duluan di tahap 2, flashcard tertutup di bawahnya — urutan DOM misi sebelum trivia).
 - v0.90: harness ALL PASS (radius `.step` 20px).
