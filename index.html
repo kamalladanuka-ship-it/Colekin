@@ -647,6 +647,51 @@
   @keyframes triviaPop{from{transform:scale(.98);opacity:.5}to{transform:scale(1);opacity:1}}
   .trivia-card.pop{animation:triviaPop .22s ease}
   .avatar svg{width:34px;height:34px}
+  /* v0.72 profil "Siapa aja hari ini?" dirapikan: kartu anggota grid 3 kolom, stat jadi chip sejajar, legend 7-hari cuma di baris pertama */
+  #members{display:flex;flex-direction:column;gap:10px}
+  #members .member{display:grid;grid-template-columns:52px minmax(0,1fr) 104px;align-items:center;gap:12px;margin:0;padding:12px 12px 12px 18px;border-radius:18px;border:2px solid #14231A26;box-shadow:3px 3px 0 rgba(20,35,26,.14);overflow:hidden}
+  #members .member:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--orange)}
+  #members .member.done:before{background:var(--green)}
+  #members .member.hot:before{background:var(--danger)}
+  #members .member.done{background:linear-gradient(135deg,var(--soft),var(--card))}
+  #members .member.self{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  #members .member.hot{border-color:#E8A19B}
+  #members .avatar{width:52px;height:52px;flex-basis:52px;margin-top:0;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(20,35,26,.25)}
+  #members .who{gap:6px}
+  #members .name{font-size:16.5px;line-height:1.15}
+  #members .meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:0;line-height:1.2}
+  #members .stat{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1.5px solid #14231A1F;border-radius:999px;padding:2px 8px;font-size:11.5px;white-space:nowrap}
+  #members .stat b{font-size:12px;color:var(--ink)}
+  #members .streakcell{gap:5px}
+  #members .badges{gap:5px}
+  #members .badges .pill{margin:0}
+  #members .status{display:inline-flex;align-items:center;min-height:24px}
+  #members .status.level-hot{background:#FFE3E3}
+  #members .dots{gap:4px}
+  #members .dot{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:11px;background:var(--surface2);border:1.5px solid #14231A1F}
+  #members .dot.on{color:var(--green);border-color:var(--green)}
+  #members .dot.miss{color:var(--danger);border-color:#E8A19B}
+  #members .dot.pre{opacity:.45}
+  #members .dotlabel{font-size:10.5px;margin-top:4px}
+  #members .member:not(:first-child) .dotlabel{display:none}
+  #members .memberActions{align-self:center}
+  #members .memberActions .poke{border-radius:12px;box-shadow:2px 2px 0 var(--ink)}
+  #members .memberActions .wa{border-radius:12px;box-shadow:2px 2px 0 var(--ink)}
+  #members .memberActions .poke[disabled]{background:#DFF2DF;color:var(--green);border-color:var(--green)}
+  #members .memberActions .selfBtn[disabled]{background:var(--green);color:#fff;border-color:var(--green)}
+  :root[data-theme="dark"] #members .member{border-color:#3A4A3F}
+  :root[data-theme="dark"] #members .member.done{background:#26392C}
+  :root[data-theme="dark"] #members .member.self{border-color:var(--lime)}
+  :root[data-theme="dark"] #members .stat{background:var(--card);border-color:#3A4A3F}
+  :root[data-theme="dark"] #members .stat b{color:var(--ink)}
+  :root[data-theme="dark"] #members .dot{background:var(--card);border-color:#3A4A3F}
+  :root[data-theme="dark"] #members .status.level-hot{background:#3A2323}
+  @media (max-width:380px){
+    #members .member{grid-template-columns:46px minmax(0,1fr) 88px;gap:10px;padding:10px 10px 10px 16px}
+    #members .avatar{width:46px;height:46px;flex-basis:46px}
+    #members .name{font-size:15.5px}
+    #members .memberActions .poke,#members .memberActions .wa{font-size:12px;padding:8px 4px}
+  }
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -663,7 +708,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.71 · FLASHCARD DI MISI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.72 · ANGGOTA RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -2254,8 +2299,9 @@
     var list = document.getElementById("members");
     list.innerHTML = st.members.map(function(m,i){
       var level = pokeLevelName(m.pokes || 0);
+      var hot = !m.done && ((m.pokes||0) >= 3 || isLateCritical());
       var stLabel;
-      if(m.done){ stLabel = '<span class="status">Udah beres</span>'; }
+      if(m.done){ stLabel = '<span class="status">✓ Udah beres</span>'; }
       else if(isLateCritical()){ stLabel = '<span class="status level-hot">KRITIS · belum beres</span>'; }
       else{ stLabel = '<span class="status'+((m.pokes||0) >= 3 ? ' level-hot' : '')+'">Belum beres' + ((m.pokes||0) > 0 ? ' · ' + esc(level) : '') + '</span>'; }
       var you = (m.id===myId) ? '<span class="you">KAMU</span>' : "";
@@ -2268,15 +2314,15 @@
           ? '<button type="button" class="poke selfBtn" disabled>Udah beres</button>'
           : '<button type="button" class="poke selfBtn" data-absen="'+esc(m.id)+'">Check-in</button>';
       }else if(m.done){
-        actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>Beresh</button>';
+        actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>✓ Beres</button>';
       }else{
         actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>'
           + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTextForMember(m, st))+'" target="_blank" rel="noopener">WA</a>';
       }
-      return '<li class="member'+(m.done?" done":"")+'" data-row="'+esc(m.id)+'">'
+      return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
         + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
-        + '<div class="meta">'+streakMark(m)+'<span>'+m.points+' poin · streak '+m.streak+' hari · beres '+(m.totalCheckins||0)+'x · dicolek '+m.pokes+'x</span></div>'
+        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari</b></span><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span></div>'
         + '<div class="badges">' + stLabel + badges + '</div>' + historyDots(m, st) + '</div>'
         + '<div class="memberActions">'+actions+'</div>'
         + '</li>';
