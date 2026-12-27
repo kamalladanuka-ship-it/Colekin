@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.71 | ✅ LIVE — merged via PR #61 @ `f5c92ab` (flashcard di Misi + 36 trivia) |
+| `index.html` di `main` (live) | v0.74 | ✅ LIVE — merged via PR #62 @ `b1e5836` (anggota rapi + flashcard 3D + streak persen) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -23,9 +23,10 @@
 | `index.html` v0.68 "Api Kosmik di Samping, Bentuk Kecil" | v0.68 | ✅ LIVE — sudah merge via PR #59 (lihat baris live) |
 | `index.html` v0.69 "Flashcard Trivia + Doodle Advance" | v0.69 | ✅ LIVE — sudah merge via PR #60 @ `86d1c9a` (lihat baris live) |
 | `index.html` v0.71 "Flashcard di Misi + 36 Trivia" | v0.71 | ✅ LIVE — sudah merge via PR #61 @ `f5c92ab` (lihat baris live) |
-| `index.html` v0.72 "Anggota Rapi" | v0.72 | 🔶 Masuk bareng v0.73+v0.74 di PR #62, menunggu gas merge |
-| `index.html` v0.73 "Flashcard Nyala" | v0.73 | 🔶 Masuk bareng v0.74 di PR #62, menunggu gas merge |
-| `index.html` v0.74 "Streak Persen + Api Emas" | v0.74 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.72 "Anggota Rapi" | v0.72 | ✅ LIVE — sudah merge via PR #62 @ `b1e5836` (lihat baris live) |
+| `index.html` v0.73 "Flashcard Nyala" | v0.73 | ✅ LIVE — sudah merge via PR #62 @ `b1e5836` (lihat baris live) |
+| `index.html` v0.74 "Streak Persen + Api Emas" | v0.74 | ✅ LIVE — sudah merge via PR #62 @ `b1e5836` (lihat baris live) |
+| `index.html` v0.75 "Menu Jadi Status" | v0.75 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -349,7 +350,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Progres streak jadi persen + api emas buat hari pertama** (usulan owner: streak ditampilkan per persen; yang baru pakai hari ini dikasih ikon streak emas, sisanya mengikuti persen progres — lalu gas semua kalau mantap): helper baru `streakPct(s) = min(100, round(s/30×100))` — persen progres menuju 30 hari (biru penuh). **Api mini anggota & papan skor** (`streakMark`) sekarang terisi warna level dari bawah sebesar persennya (gradient hard-stop per kartu), bukan solid semua. **Streak tepat 1 hari** (baru mulai hari ini) jadi pengecualian emas: api mini solid `#F2B93B` berkilau (`streakmark gold`, chip terbaca “1 hari · emas”), dan hero Misi ikut emas hanya saat streak saya = 1 (`data-gold="1"` + teks “api emas hari pertama ✦”). Selain itu hero menulis persennya langsung (“Streak kamu: 7 hari — merah membara · 23% ke biru penuh”) dan chip anggota terbaca “14 hari · 47%”. Level warna lama (1/3/7/14/30) tidak berubah; panduan “Cara streak bekerja” ditambah penjelasan persen + api emas. `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.74)
+- **Menu "Ringkasan" diganti jadi "Status"** (feedback owner: bagian Ringkasan ganti jadi Status aja namanya dan sesuaikan): label langkah ketiga stepper (`data-step="3"`) sekarang **Status**; teks yang menyesuaikan ikut diganti — aturan stage 3 jadi "Aturan Status — …", panduan streak jadi "Badge di Status nunjukin …", dan kartu trivia jadi "Papan skor di Status ngitung apa?". Kata "Ringkasan" hilang total dari `index.html` (cek statis = 0). Stage/id/logic tidak berubah (tetap stage 3; kartu "Status terakhir" di dalamnya tetap seperti sebelumnya — itu nama kartu aktivitasnya, beda dari nama menunya). Badge naik ke `PROTOTYPE v0.75 · MENU STATUS · SYNC ANTAR-HP`; `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.75)
+
+- v0.75: `node --check` OK; cek statis PASS (badge v0.75, label stepper "Status" cuma 1×, kata Ringkasan/ringkasan = 0 di seluruh `index.html`, "Aturan Status" + "Badge di Status" + trivia papan skor Status, `data-step="3"` + daftar stage 3 + kartu "Status terakhir" utuh, streak persen/flashcard 36 tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion label Status ada + label Ringkasan hilang + Aturan Status; assertion lain tetap) ALL PASS; smoke halaman PASS (`ringkasan=0` di halaman).
 
 - v0.74: `node --check` OK; cek statis PASS (badge v0.74, helper `streakPct` ÷30, api mini gradient persen + `data-pct`, emas khusus streak 1 di mini/hero/chip, teks hero “% ke biru penuh”, CSS `data-gold`, panduan persen+emas, level warna lama utuh, flashcard 36 + anggota rapi tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: hero streak 3 = “10% ke biru penuh” + `data-gold=0`, api emas streak 1, `data-pct=47` untuk 14 hari, chip “14 hari · 47%” & “1 hari · emas”, warna level kini di gradient stop) ALL PASS; smoke halaman PASS (badge v0.74, helper+gold ada, 36 kartu tetap).
 
@@ -383,8 +388,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge PR #62 (v0.72 anggota rapi + v0.73 flashcard nyala + v0.74 streak persen) ke `main`** (owner sudah gas semua dengan syarat hasilnya mantap — tes PASS; v0.71 sudah LIVE via PR #61 @ `f5c92ab`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.74 di HP asli** (hard-refresh sampai badge v0.74): hero Misi — teks streak ada persennya (“· X% ke biru penuh”), dan kalau streak kamu baru 1 hari apinya emas + teks “api emas hari pertama”; Ringkasan — api mini anggota terisi warna dari bawah sepersen progresnya (chip “N hari · X%”), yang streak 1 hari apinya emas penuh. Flashcard flip 3D (v0.73) dan kartu anggota rapi (v0.72) tidak berubah.
+1. **Merge v0.75 ke `main` setelah owner bilang gas** (v0.74 sudah LIVE via PR #62 @ `b1e5836`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.75 di HP asli** (hard-refresh sampai badge v0.75): stepper langkah ketiga terbaca **Status** (bukan Ringkasan lagi) dan teks aturan/panduan/trivia yang nyebut menu itu juga sudah "Status"; streak persen + api emas (v0.74), flashcard flip 3D (v0.73), dan kartu anggota rapi (v0.72) tidak berubah.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
 5. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
