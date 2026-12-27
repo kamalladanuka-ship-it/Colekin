@@ -332,11 +332,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Logo streak digedein ±2,5×** (feedback owner: "logo streaknya digedein lahh 2,5x lipat dari yang sekarang"): kotak ikon 168px → **360px** (layar ≤380px: 132px → 300px) dan `viewBox` dirapatkan lagi ke konten orbit+api (`0 2 64 60` → `4 6 56 56`), jadi gambar apinya sekarang ±242px lebar (dari ±99px di v0.66, ±2,4× visual; orbit ±355px). Karena ukuran segini tidak muat di samping teks, hero Misi balik jadi **kolom tengah** (logo kosmik di atas, teks streak/status tim/peringkat di bawahnya, rata tengah) — warna nebula, orbit+bintang, animasi 3D, tanda mini anggota, dan panduan Ringkasan tidak berubah. `worker.js` tidak disentuh.
 
-- **Logo kosmik balik di samping, bentuk kecil** (feedback owner: "letaknya disamping aja kalo gitu kecil bentukannya"): hero Misi kembali jadi baris seperti v0.66 — logo api kosmik di kiri (**168px**, ≤380px 132px), teks streak/status tim/peringkat di kanannya; `viewBox` balik longgar (`0 2 64 60`), ukuran 360px/300px v0.67 dicabut. Warna nebula per level, orbit+bintang, animasi 3D, peringkat, tanda mini anggota, dan panduan Ringkasan tidak berubah. `worker.js` tidak disentuh.
+- **Logo kosmik balik di samping, bentuk kecil** (feedback owner: "letaknya disamping aja kalo gitu kecil bentukannya"): hero Misi kembali jadi baris seperti v0.66 — logo api kosmik di kiri **digedein biar noticeable (248px**, ≤380px 204px; visual api ±156px) dengan tata letak wrap: angka streak + peringkat di kanan logo, status tim full-width di bawahnya (di layar kecil teks turun full-width di bawah logo); `viewBox` dirapatkan (`2 4 60 58`), ukuran 360px/300px v0.67 dicabut. Warna nebula per level, orbit+bintang, animasi 3D, peringkat, tanda mini anggota, dan panduan Ringkasan tidak berubah. `worker.js` tidak disentuh.
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.68)
 
-- v0.68: `node --check` OK; cek statis PASS (badge v0.68, layout baris logo-di-kiri, tidak ada ikon 360px/300px, viewBox `0 2 64 60`, nebula/orbit/peringkat/Ringkasan utuh) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion viewBox/layout disesuaikan) ALL PASS; smoke halaman PASS.
+- v0.68: `node --check` OK; cek statis PASS (badge v0.68, layout baris logo-di-kiri gede 248px/204px + viewBox `2 4 60 58`, tidak ada ikon 360px/300px, nebula/orbit/peringkat/Ringkasan utuh) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion viewBox/layout disesuaikan) ALL PASS; smoke halaman PASS.
 
 - v0.67: `node --check` OK; cek statis PASS (badge v0.67, ikon 360px/300px + viewBox `4 6 56 56`, layout kolom tengah, orbit/bintang + nebula + peringkat utuh, Ringkasan tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion viewBox/ukuran disesuaikan) ALL PASS; smoke halaman PASS.
 
@@ -359,7 +359,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## Pending / next step
 
 1. **Merge v0.68 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.68 di HP asli** (hard-refresh sampai badge v0.68): logo api kosmik sekarang balik di samping tulisan dengan bentuk kecil (teks streak/status tim/peringkat di kanan, muat dan terbaca), orbit+bintang dan warna nebula per level tetap; Ringkasan tidak berubah.
+2. **Cek visual v0.68 di HP asli** (hard-refresh sampai badge v0.68): logo api kosmik di kiri sekarang gede dan langsung notice (orbit+bintang ikut besar), angka streak + peringkat di kanannya, status tim full-width di bawahnya; warna nebula per level tetap.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
