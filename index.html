@@ -507,7 +507,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.55 · NAVIGASI ANTI-NYANGKUT · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.56 · NAVIGASI ANTI-NYANGKUT · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -647,7 +647,9 @@
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Challenge &amp; taruhan</span><span class="peekteaser" id="challengeTeaser">Yang bolos siap-siap traktir</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
         <p class="hint" id="challengeCurrent" style="font-weight:800;color:var(--ink)">Sekarang kepakai: …</p>
-        <p class="hint">Form ini buat revisi aja — yang lagi kepake yang tertulis di baris Sekarang kepakai di atas. Ganti cuma kalau mau revisi ya.</p>
+        <p class="hint">Ubah cuma kalau mau revisi — selain itu biarin aja, nggak perlu ngisi ulang ya.</p>
+        <button type="button" class="secondary wide" id="challengeEditToggle" aria-expanded="false" aria-controls="challengeEditBox">Ubah challenge</button>
+        <div id="challengeEditBox" hidden>
         <form class="stack" id="challengeForm">
           <input type="hidden" id="challengeDaysSelect" value="7">
           <div class="tmpllabel">DURASI CHALLENGE:</div>
@@ -675,6 +677,7 @@
           </div>
           <button class="secondary" type="submit">Simpan perubahan</button>
         </form>
+        </div>
     </div>
   </section>
 
@@ -1405,9 +1408,9 @@
       ? "Sync aktif — perubahan teman muncul otomatis tiap beberapa detik."
       : "Mode demo 1 HP — data hanya di perangkat ini. Buat grup kalau mau sync antar-HP.";
     var chCur = document.getElementById("challengeCurrent");
-    if(chCur) chCur.textContent = st.challengeDays ? ("Sekarang kepakai: " + (st.challengeDays === 1 ? "Sekali acara" : "Challenge " + st.challengeDays + " hari") + " • taruhan si lelet: " + (st.punishment || "—") + ". Form di bawah cuma buat revisi.") : "Sekarang kepakai: Tanpa challenge. Form di bawah cuma kalau mau aktifin lagi.";
+    if(chCur) chCur.textContent = st.challengeDays ? ("Sekarang kepakai: " + (st.challengeDays === 1 ? "Sekali acara" : "Challenge " + st.challengeDays + " hari") + " • taruhan si lelet: " + (st.punishment || "belum disetel (santai, bisa diatur kapan aja lewat tombol Ubah)")) : "Sekarang kepakai: Tanpa challenge. Tombol Ubah di bawah cuma kalau mau aktifin lagi.";
     var chTeaser = document.getElementById("challengeTeaser");
-    if(chTeaser) chTeaser.textContent = st.challengeDays ? ("Sekarang " + (st.challengeDays === 1 ? "Sekali acara" : st.challengeDays + " hari") + " • " + (st.punishment || "taruhan belum diisi")) : "Tanpa challenge — rekap challenge disembunyikan";
+    if(chTeaser) chTeaser.textContent = st.challengeDays ? ("Sekarang " + (st.challengeDays === 1 ? "Sekali acara" : st.challengeDays + " hari") + " • " + (st.punishment || "taruhan belum disetel")) : "Tanpa challenge — rekap challenge disembunyikan";
     var cForm = document.getElementById("challengeForm");
     if(cForm && !cForm.contains(document.activeElement)){
       document.getElementById("challengeDaysSelect").value = String(st.challengeDays || 0);
@@ -2606,6 +2609,15 @@
     if(el && el.addEventListener) el.addEventListener("input", syncCreateTemplateState);
   });
   syncCreateTemplateState();
+  function setChallengeEditOpen(open){
+    var box = document.getElementById("challengeEditBox"), btn = document.getElementById("challengeEditToggle");
+    if(box) box.hidden = !open;
+    if(btn){ btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.textContent = open ? "Tutup ubah challenge" : "Ubah challenge"; }
+  }
+  document.getElementById("challengeEditToggle").addEventListener("click", function(){
+    var box = document.getElementById("challengeEditBox");
+    setChallengeEditOpen(!box || box.hidden);
+  });
   document.getElementById("challengeDaysSelect").addEventListener("change", function(){ syncPunishment("challengePunishmentInput", "challengeDaysSelect"); syncEditorChips(); });
   document.getElementById("editDayChips").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".edaychip") : null;
@@ -2696,6 +2708,7 @@
       ensureIdentity();
       refreshUI();
       toast("Challenge tersimpan. Gas mulai hari ini.");
+      setChallengeEditOpen(false);
     }catch(err){
       toast(err.message || "Gagal simpan challenge.");
     }
