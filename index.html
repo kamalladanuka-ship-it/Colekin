@@ -954,6 +954,13 @@
   .stepper .step{min-height:54px;padding:6px 4px;box-shadow:none}
   .phone{padding-bottom:104px}
   #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60}
+  /* v1.02 bar atas + menu bawah dikecilin: logo in-app 30px (landing tetap 44px), nav bawah ramping ikon 21px */
+  main:not([data-stage="0"]) .logo{font-size:30px}
+  .stepper .step{min-height:48px;padding:5px 4px}
+  .stepper .stepicon{width:21px;height:21px;margin:1px auto 3px}
+  .stepper .lbl{font-size:12px}
+  .phone{padding-bottom:92px}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -970,7 +977,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.01 · NAV BAWAH · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.02 · BAR RAMPING · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
