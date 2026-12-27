@@ -749,6 +749,26 @@
     #members .name{font-size:15.5px}
     #members .memberActions .poke,#members .memberActions .wa{font-size:12px;padding:8px 4px}
   }
+  /* v0.79 font display: Fredoka HANYA buat judul/logo/label stepper/tombol utama/angka streak (display); body+hint panjang tetap Plus Jakarta Sans biar terbaca di ukuran kecil -- Fredoka full-body terlalu bulky buat teks kecil/panjang. Kandidat alternatif full-playful nanti: Nunito (rounded tapi tetap terbaca kecil) */
+  :root{--font-display:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif}
+  .logo,h1,h2,.peekhead .ptitle,.step .lbl,button.primary,.teamflame #streakDaysText{font-family:var(--font-display)}
+  .logo{font-weight:700;letter-spacing:-.5px}
+  h1,h2,.peekhead .ptitle,.step .lbl,button.primary,.teamflame #streakDaysText{font-weight:600}
+  button.primary{letter-spacing:.01em}
+  /* v0.79 flashcard 3D responsif: tilt mengikuti pointer (--tx/--ty), shine mengikuti posisi (--gx/--gy), geser horizontal (--slide) buat ganti kartu; tap tetap buat flip */
+  .trivia-card{touch-action:pan-y;perspective:1000px}
+  .trivia-inner{transform:translateX(var(--slide,0px)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .55s cubic-bezier(.2,.8,.25,1.12)}
+  .trivia-card.flipped .trivia-inner{transform:translateX(var(--slide,0px)) rotateX(var(--tx,0deg)) rotateY(calc(180deg + var(--ty,0deg)))}
+  .trivia-card.is-tilting .trivia-inner,.trivia-card.is-dragging .trivia-inner{transition:transform .12s ease-out}
+  .trivia-shine{position:absolute;inset:0;border-radius:20px;pointer-events:none;transform:translateZ(2px);background:radial-gradient(circle at var(--gx,50%) var(--gy,42%),rgba(255,255,255,.38),rgba(255,255,255,0) 46%);opacity:0;transition:opacity .25s ease}
+  .trivia-card.is-tilting .trivia-shine{opacity:1}
+  @keyframes triviaPop{0%{transform:scale(.96) translateY(4px)}60%{transform:scale(1.015) translateY(-1px)}100%{transform:scale(1) translateY(0)}}
+  .trivia-card.pop{animation:triviaPop .38s cubic-bezier(.2,.8,.3,1)}
+  @media (prefers-reduced-motion: reduce){
+    .trivia-card.pop{animation:none!important}
+    .trivia-inner,.trivia-card.is-tilting .trivia-inner,.trivia-card.is-dragging .trivia-inner{transition:none!important}
+    .trivia-shine{transition:none}
+  }
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -765,7 +785,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.78 · PROFIL RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.79 · FLASHCARD 3D · FONT DISPLAY · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -973,11 +993,11 @@
   <section class="card peekcard open" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Flashcard</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager <span aria-hidden="true">✦</span></div><p class="trivia-head-sub">Tap kartunya buat balik — dapat trivia &amp; tip</p></div>
+      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager <span aria-hidden="true">✦</span></div><p class="trivia-head-sub">36 kartu selingan: yang rajin, yang mager, sama trivia Colekin</p></div>
       <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
-      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span></span><span class="triviatag incard" id="triviaTag">Rajin</span><span class="trivia-flipcue" aria-hidden="true">↺ tap buat balik</span></button>
+      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard. Geser buat ganti kartu"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span><span class="trivia-shine" aria-hidden="true"></span></span><span class="triviatag incard" id="triviaTag">Rajin</span><span class="trivia-flipcue" id="triviaFlipcue" aria-hidden="true">↺ tap buat jawaban</span></button>
       <p class="trivianote" id="triviaNote" hidden></p>
-      <p class="hint" id="triviaHint" style="margin:8px 0 0">Tap kartunya buat lihat jawaban + tipnya.</p>
+      <p class="hint" id="triviaHint" style="margin:8px 0 0">Geser kartunya buat ganti kartu — tombol di bawah juga bisa.</p>
       <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn" aria-label="Kartu sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg><span class="sr-only">Sebelumnya</span></button><button type="button" class="secondary" id="triviaShuffleBtn" aria-label="Acak" title="Acak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span class="sr-only">Acak</span></button><button type="button" class="secondary" id="triviaNextBtn" aria-label="Kartu berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg><span class="sr-only">Berikutnya</span></button></div>
     </div>
   </section>
@@ -3343,7 +3363,7 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
   var triviaIdx=0, triviaFlipped=false;
   function renderTrivia(){
     var t=TRIVIAS[triviaIdx]; if(!t) return;
-    var tg=document.getElementById("triviaTag"), fr=document.getElementById("triviaFront"), ba=document.getElementById("triviaBack"), card=document.getElementById("triviaCardFlip"), hint=document.getElementById("triviaHint"), note=document.getElementById("triviaNote"), sec=document.getElementById("triviaCard"), bar=document.getElementById("triviaBarFill");
+    var tg=document.getElementById("triviaTag"), fr=document.getElementById("triviaFront"), ba=document.getElementById("triviaBack"), card=document.getElementById("triviaCardFlip"), hint=document.getElementById("triviaHint"), note=document.getElementById("triviaNote"), sec=document.getElementById("triviaCard"), bar=document.getElementById("triviaBarFill"), cue=document.getElementById("triviaFlipcue");
     if(tg) tg.textContent=t.tag;
     if(fr){ fr.textContent=t.front; fr.hidden=false; }
     if(ba){ ba.textContent=t.back; ba.hidden=false; }
@@ -3351,12 +3371,40 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
     if(sec){ sec.setAttribute("data-tag", t.tag); sec.setAttribute("data-pattern", String(triviaIdx%4)); }
     if(bar) bar.style.width=Math.round(((triviaIdx+1)/TRIVIAS.length)*100)+"%";
     if(card){ card.setAttribute("aria-expanded", triviaFlipped?"true":"false"); card.setAttribute("data-tag", t.tag); card.setAttribute("data-pattern", String(triviaIdx%4)); if(triviaFlipped){ card.classList.add("flipped"); }else{ card.classList.remove("flipped"); } }
-    if(hint) hint.textContent=triviaFlipped ? "Klik kartunya buat balik ke pertanyaan." : "Tap kartunya buat lihat jawaban + tipnya.";
+    if(hint) hint.textContent="Geser kartunya buat ganti kartu — tombol di bawah juga bisa.";
+    if(cue) cue.textContent=triviaFlipped ? "↺ tap buat pertanyaan" : "↺ tap buat jawaban";
   }
-  function showTrivia(i){ triviaIdx=((i%TRIVIAS.length)+TRIVIAS.length)%TRIVIAS.length; triviaFlipped=false; renderTrivia(); }
+  function showTrivia(i){ triviaIdx=((i%TRIVIAS.length)+TRIVIAS.length)%TRIVIAS.length; triviaFlipped=false; renderTrivia(); if(!reduceMotion){ var pc=document.getElementById("triviaCardFlip"); if(pc&&pc.classList){ pc.classList.remove("pop"); void pc.offsetWidth; pc.classList.add("pop"); } } }
   var triviaHoldUntil=0;
   var triviaFlipEl=document.getElementById("triviaCardFlip");
-  if(triviaFlipEl) triviaFlipEl.addEventListener("click",function(){ triviaFlipped=!triviaFlipped; triviaHoldUntil=Date.now()+7000; renderTrivia(); });
+  var triviaSwipeSuppress=false;
+  if(triviaFlipEl) triviaFlipEl.addEventListener("click",function(){ if(triviaSwipeSuppress){ triviaSwipeSuppress=false; return; } triviaFlipped=!triviaFlipped; triviaHoldUntil=Date.now()+7000; renderTrivia(); });
+  /* v0.79 tilt 3D + swipe: hover mouse miringkan kartu, drag menggeser kartu lalu lepas buat ganti kartu; tap tanpa geser tetap flip lewat click di atas; click sesudah geser ditekan supaya kartu tidak ikut terbalik */
+  var triviaDrag=null;
+  function triviaSetVar(n,v){ if(triviaFlipEl&&triviaFlipEl.style&&triviaFlipEl.style.setProperty) triviaFlipEl.style.setProperty(n,v); }
+  function triviaTiltReset(){ if(!triviaFlipEl) return; triviaFlipEl.classList.remove("is-tilting"); triviaFlipEl.classList.remove("is-dragging"); triviaSetVar("--tx","0deg"); triviaSetVar("--ty","0deg"); triviaSetVar("--slide","0px"); triviaSetVar("--gx","50%"); triviaSetVar("--gy","42%"); }
+  function triviaTiltSet(rx,ry){ if(reduceMotion) return; var ty=rx*8*(triviaFlipped?-1:1), tx=-ry*6; triviaSetVar("--tx",tx.toFixed(2)+"deg"); triviaSetVar("--ty",ty.toFixed(2)+"deg"); triviaSetVar("--gx",((rx+1)*50).toFixed(1)+"%"); triviaSetVar("--gy",((ry+1)*50).toFixed(1)+"%"); }
+  if(triviaFlipEl){
+    triviaFlipEl.addEventListener("pointerdown",function(e){ triviaDrag={x:e.clientX||0,y:e.clientY||0,dx:0,dy:0}; try{ if(e.pointerId!=null&&triviaFlipEl.setPointerCapture) triviaFlipEl.setPointerCapture(e.pointerId); }catch(err){} });
+    triviaFlipEl.addEventListener("pointermove",function(e){
+      if(!triviaDrag){
+        if((e.pointerType==="mouse"||e.pointerType==="pen")&&!reduceMotion&&triviaFlipEl.getBoundingClientRect){ var r=triviaFlipEl.getBoundingClientRect(); if(r&&r.width&&r.height){ var rx=Math.max(-1,Math.min(1,(((e.clientX||0)-r.left)/r.width)*2-1)), ry=Math.max(-1,Math.min(1,(((e.clientY||0)-r.top)/r.height)*2-1)); triviaFlipEl.classList.add("is-tilting"); triviaTiltSet(rx,ry); } }
+        return;
+      }
+      var dx=(e.clientX||0)-triviaDrag.x, dy=(e.clientY||0)-triviaDrag.y; triviaDrag.dx=dx; triviaDrag.dy=dy;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){ triviaFlipEl.classList.add("is-dragging"); if(!reduceMotion){ triviaSetVar("--slide",Math.max(-110,Math.min(110,dx))+"px"); triviaSetVar("--ty",(Math.max(-10,Math.min(10,dx*0.07))*(triviaFlipped?-1:1)).toFixed(2)+"deg"); triviaSetVar("--tx","0deg"); } }
+    });
+    function triviaPointerEnd(){
+      var d=triviaDrag; triviaDrag=null; if(!d){ triviaTiltReset(); return; }
+      var dx=d.dx||0, dy=d.dy||0;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)) triviaSwipeSuppress=true;
+      triviaTiltReset();
+      if(Math.abs(dx)>=52&&Math.abs(dx)>Math.abs(dy)){ triviaHoldUntil=Date.now()+7000; showTrivia(triviaIdx+(dx<0?1:-1)); }
+    }
+    triviaFlipEl.addEventListener("pointerup",triviaPointerEnd);
+    triviaFlipEl.addEventListener("pointercancel",triviaPointerEnd);
+    triviaFlipEl.addEventListener("pointerleave",function(){ if(!triviaDrag) triviaTiltReset(); });
+  }
   var triviaNextEl=document.getElementById("triviaNextBtn");
   if(triviaNextEl) triviaNextEl.addEventListener("click",function(){ triviaHoldUntil=Date.now()+7000; showTrivia(triviaIdx+1); });
   var triviaPrevEl=document.getElementById("triviaPrevBtn");
