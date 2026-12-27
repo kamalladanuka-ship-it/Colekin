@@ -52,6 +52,7 @@
 | `index.html` v0.98 "Tulisan Streak Singkat" | v0.98 | ✅ LIVE — sudah merge via PR #78 @ `8681e0a` (lihat baris live) |
 | `index.html` v0.99 "Api Abu Tegas + Glow Tim" | v0.99 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.00 "Bar Lime Hidup" | v1.00 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.01 "Nav Bawah + Header Sticky" | v1.01 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -427,8 +428,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Progress bar tetap lime, dibedakan dari pill countdown lewat animasi** (klarifikasi owner: dua elemen lime bertumpuk di bawah judul misi — progress bar dan pill countdown; owner menyerahkan pilihan ke rekomendasi assistant, lalu merevisi: "warna tetap aja, bikin animasi aja"): isian `.bar i` kembali `var(--lime)` dengan **garis miring putih berjalan** (`repeating-linear-gradient` 45° + animasi `barStripes` 1s linear infinite, posisi digeser tepat satu periode 22.6px agar loop mulus), sehingga bar adalah elemen lime yang *bergerak* dan pill countdown yang diam — terbedakan oleh gerak, bukan warna. Animasi mati pada `prefers-reduced-motion`. Bar oranye di preview demo landing tidak terpengaruh (aturan `.demo-bar i` sendiri yang menang cascade). Badge kini `PROTOTYPE v1.00 · BAR HIDUP · SYNC ANTAR-HP` (PR #79 kini berisi v0.99+v1.00).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.00)
+- **Navigasi dua bar permanen: menu Grup/Misi/Status pindah ke bawah + header logo sticky** (kesadaran owner dari penggunaan: CTA menu seharusnya di bawah seperti pola aplikasi HP, dan header/nama project biasanya menetap saat scroll — di Colekin header malah hilang; owner memilih model "bawah + header" dari opsi konsultan, membalik keputusan v0.62 stepper-atas): `.topbar` (logo + toggle tema) dipindah keluar `<header>` menjadi anak langsung `<main>` lalu dibuat sticky `top:0` khusus tahap 1–3 (full-bleed -16px, background solid) — di dalam header sticky hanya bisa bergerak sejauh tinggi header; `.stepper` menjadi **fixed bottom** pill melayang (`left:50%` + translateX, lebar `min(488px,100%-32px)` sejajar kolom konten, `bottom` + safe-area, z-40) dengan langkah dipadatkan (min-height 54px, tanpa shadow satuan); padding bawah konten `.phone` 48px→104px agar kartu terakhir tidak tertutup nav; toast dinaikkan ke atas nav (`bottom` 96px+safe-area, z-60). Badge kini `PROTOTYPE v1.01 · NAV BAWAH · SYNC ANTAR-HP` (PR #79 kini berisi v0.99+v1.00+v1.01).
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.01)
+
+- v1.01: harness ALL PASS (stepper fixed bawah + safe-area, topbar sticky tahap 1–3).
 - v1.00: harness ALL PASS (`.bar i` lime + `animation:barStripes`, keyframes ada).
 - v0.99: harness ALL PASS (glow heat-3, fill abu lvl-0 baru, suffix progres tanpa "Mantap.").
 - v0.98: harness ALL PASS (teks countdown pendek: aman/gas check-in/panik).
