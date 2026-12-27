@@ -912,7 +912,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.90 · SUDUT BULAT · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.91 · MISI DULU · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1117,20 +1117,8 @@
     </div>
   </section>
 
-  <section class="card peekcard open" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
-    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Flashcard</span></span><span class="pchev">⌄</span></button>
-    <div class="peekbody">
-      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager</div><p class="trivia-head-sub">Receh dulu, misi belakangan</p></div>
-      <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
-      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard. Geser buat ganti kartu"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span><span class="trivia-shine" aria-hidden="true"></span><span class="trivia-shine backshine" aria-hidden="true"></span></span><span class="triviatag incard" id="triviaTag">Rajin</span><span class="trivia-flipcue" id="triviaFlipcue" aria-hidden="true">↺ tap buat jawaban</span></button>
-      <p class="trivianote" id="triviaNote" hidden></p>
-      <p class="hint" id="triviaHint" style="margin:8px 0 0">Geser kartunya buat ganti kartu — tombol di bawah juga bisa.</p>
-      <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn" aria-label="Kartu sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg><span class="sr-only">Sebelumnya</span></button><button type="button" class="secondary" id="triviaShuffleBtn" aria-label="Acak" title="Acak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span class="sr-only">Acak</span></button><button type="button" class="secondary" id="triviaNextBtn" aria-label="Kartu berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg><span class="sr-only">Berikutnya</span></button></div>
-    </div>
-  </section>
-
-  <section class="card peekcard" id="missionCard" aria-label="Misi hari ini" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Misi hari ini</span><span class="peekteaser" id="missionTeaser">Udah beres berapa orang?</span></span><span class="pchev">⌄</span></button>
+  <section class="card peekcard open" id="missionCard" aria-label="Misi hari ini" hidden>
+    <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Misi hari ini</span><span class="peekteaser" id="missionTeaser">Udah beres berapa orang?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
     <h1 id="missionTitle">…</h1>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
@@ -1191,6 +1179,18 @@
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:2px"><button type="button" class="ghost" id="refreshStateBtn">Segarkan kabar</button></div>
       </div>
+  </section>
+
+  <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
+      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager</div><p class="trivia-head-sub">Receh dulu, misi belakangan</p></div>
+      <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
+      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard. Geser buat ganti kartu"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span><span class="trivia-shine" aria-hidden="true"></span><span class="trivia-shine backshine" aria-hidden="true"></span></span><span class="triviatag incard" id="triviaTag">Rajin</span><span class="trivia-flipcue" id="triviaFlipcue" aria-hidden="true">↺ tap buat jawaban</span></button>
+      <p class="trivianote" id="triviaNote" hidden></p>
+      <p class="hint" id="triviaHint" style="margin:8px 0 0">Geser kartunya buat ganti kartu — tombol di bawah juga bisa.</p>
+      <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn" aria-label="Kartu sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg><span class="sr-only">Sebelumnya</span></button><button type="button" class="secondary" id="triviaShuffleBtn" aria-label="Acak" title="Acak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span class="sr-only">Acak</span></button><button type="button" class="secondary" id="triviaNextBtn" aria-label="Kartu berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg><span class="sr-only">Berikutnya</span></button></div>
+    </div>
   </section>
 
   <section class="card peekcard" id="recapCard" aria-label="Rekap challenge" hidden>

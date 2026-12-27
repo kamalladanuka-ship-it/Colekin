@@ -42,6 +42,7 @@
 | `index.html` v0.88 "Label di Samping Streak" | v0.88 | ✅ LIVE — sudah merge via PR #71 @ `3cc31af` (lihat baris live) |
 | `index.html` v0.89 "Kartu Seragam Putih" | v0.89 | ✅ LIVE — sudah merge via PR #71 @ `3cc31af` (lihat baris live) |
 | `index.html` v0.90 "Sudut Stepper Bulat" | v0.90 | ✅ LIVE — sudah merge via PR #71 @ `3cc31af` (lihat baris live) |
+| `index.html` v0.91 "Misi Dulu, Flashcard Belakangan" | v0.91 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -397,8 +398,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Sudut kotak stepper Grup/Misi/Status dibulatkan** (feedback owner dari screenshot zoom: sudut kotak terlihat tajam tidak membulat): radius `.step` dinaikkan 14px→20px (samakan `--radius` kartu lain), di layar ≤380px 12px→18px. Palet warna stepper (lime aktif+selesai, peach belum) dipertanyakan owner lalu dipilih **dibiarkan** apa adanya — tidak diubah. Badge kini `PROTOTYPE v0.90 · SUDUT BULAT · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.90)
+- **Hierarki tahap Misi dibalik: misi dulu** (audit UI/UX keseluruhan oleh assistant atas permintaan owner; owner memilih perbaikan bertahap mulai P1): urutan kartu di tahap 2 ditukar — "Misi hari ini" sekarang pertama dan **terbuka** secara default (tugas inti langsung terlihat: judul misi, progres, api tim, tombol check-in), Flashcard pindah ke bawahnya dalam keadaan **tertutup** sebagai selingan. Keputusan v0.76 (flashcard terbuka duluan, misi tertutup) dibalik. Tahap perbaikan berikutnya sesuai urutan audit: blok aturan 1 baris + badge prototype diturunkan, lalu kepadatan kartu anggota. Badge kini `PROTOTYPE v0.91 · MISI DULU · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.91)
+
+- v0.91: harness ALL PASS (misi terbuka duluan di tahap 2, flashcard tertutup di bawahnya — urutan DOM misi sebelum trivia).
 - v0.90: harness ALL PASS (radius `.step` 20px).
 - v0.89: harness ALL PASS (kulit Flashcard tanpa gradasi radial, variabel warna kartu dalam `--tc1/--tc2` tetap).
 - v0.88: harness ALL PASS (label Bolos ter-render di baris streak setelah streakcell, tidak lagi di memberhead).
