@@ -1075,6 +1075,8 @@
   .adminpill{background:var(--orange);color:#14231A}
   .miniadmin{font-size:11px;font-weight:900;padding:4px 8px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}
   #adminInfoLine{margin:0 0 12px}
+  /* v1.17 segmen berbayangan (owner, preview): kotak tab Gabung/Bikin dapat bayangan hitam keras token --shadow seperti tombol primary; kartu lain tetap flat v1.06 */
+  .grouptabs{box-shadow:var(--shadow)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -1091,7 +1093,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.16 · TANPA HERO · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.17 · SEGMENT BERBAYANGAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 

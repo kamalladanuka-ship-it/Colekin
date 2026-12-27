@@ -67,6 +67,7 @@
 | `index.html` v1.13 "Admin Grup" | v1.13 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.16 "Tanpa Hero" | v1.16 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.17 "Segmen Berbayangan" | v1.17 | 🔶 Preview di branch (keputusan owner: segmen saja, preview dulu sebelum merge) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -472,8 +473,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Hero dihapus, tab dipertahankan — keputusan final (v1.16, menggantikan v1.15):** sempat dibalik di v1.15 (hero dipulihkan, tab dihapus), lalu owner minta pendapat senior dan memutuskan final: **bagian hero saja yang dihapus**. Perubahan v1.15 di-revert (`git revert 1ad4095`): tombol hero "Buat grup challenge / Punya kode? Gabung" hilang total dari header beserta handler fokus, kode visibilitas, dan CSS `.herocta`/`.heronote`; tab Gabung/Bikin di kartu grup kembali menjadi satu-satunya pemilih jalur, digerakkan `setGroupPanel` + geser panel seperti semula. Hasil akhir sama dengan v1.14, hanya nomor versinya naik ke v1.16 karena v1.15 sempat terbit di branch. Dobel yang fungsinya beda (WA vs Salin kode vs Share, Segarkan manual vs auto-sync, banner solo vs WA utama) tetap dipertahankan. Badge kini `PROTOTYPE v1.16 · TANPA HERO · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16)
+- **Segmen berbayangan, kartu tetap flat (v1.17, preview owner):** owner bertanya kenapa tampilan sekarang lebih clean dari era 0.90-an dan soal bayangan hitam segmen yang hilang; setelah penjelasan (penyebabnya spec v1.06: bayangan hanya tombol utama, kartu/segmen flat) owner memilih via dialog: **bayangan dipasang di segmennya saja** (kotak tab Gabung/Bikin), dan **preview dulu** sebelum keputusan merge final. Diimplementasikan sebagai override akhir `.grouptabs{box-shadow:var(--shadow)}` (token 4px 4px 0 tinta, sama seperti asal-usul gaya lama) — kartu dan segmen lain tetap flat, tombol primary tetap seperti semula. Preview dijalankan dari branch ini untuk dicek owner di HP; keputusan lanjut/rollback setelah preview dilihat. Badge kini `PROTOTYPE v1.17 · SEGMENT BERBAYANGAN · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17)
+
+- v1.17: harness ALL PASS (badge v1.17, `.grouptabs{box-shadow:var(--shadow)}` ada sebagai satu-satunya perubahan visual segmen; kartu lain tetap tanpa bayangan sesuai v1.06).
 - v1.16: harness ALL PASS (hero hilang total dari HTML+JS+CSS, tab Gabung/Bikin + panel tetap ada sebagai pemilih jalur, smoke init tetap bersih tanpa elemen hero).
 - v1.14: harness ALL PASS (tombol hero dobel hilang dari HTML+JS+CSS, jalur tab tetap ada, smoke init tetap bersih tanpa elemen hero).
 - v1.13: harness ALL PASS (admin: gate UI + transferadmin + pill ADMIN + jam di form buat grup; worker/server v0.5.9) + tes integrasi API lokal (non-admin ditolak 403 di agreehour/mission/challenge/members/transferadmin, admin lolos, transfer admin bekerja, join bebas tetap jalan).
