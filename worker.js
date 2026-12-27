@@ -123,6 +123,7 @@ function normalizeGroup(group) {
     if (!m.lastDate) m.lastDate = m.done ? today : null;
     if (!Array.isArray(m.history)) m.history = m.lastDate ? [m.lastDate] : [];
     if (m.freezes == null) m.freezes = 1;
+    if (m.lastCheckinTime == null) m.lastCheckinTime = null;
     if (m.lastDate && m.lastDate !== today) m.done = false;
   });
   if (group.duel && typeof group.duel === "object") {
@@ -154,6 +155,7 @@ function toggleCheck(group, member) {
     member.points = Math.max(0, member.points - 10);
     member.totalCheckins = Math.max(0, (member.totalCheckins || 0) - 1);
     member.history = member.history.filter((d) => d !== today);
+    member.lastCheckinTime = null;
     if (member.lastDate === today) member.streak = Math.max(0, (member.streak || 1) - 1);
     addLog(group, member.name + " batal check-in. Misinya belum beres.");
   } else {
@@ -172,6 +174,7 @@ function toggleCheck(group, member) {
     member.bestStreak = Math.max(member.bestStreak || 0, member.streak || 0);
     member.totalCheckins = (member.totalCheckins || 0) + 1;
     member.lastDate = today;
+    member.lastCheckinTime = Date.now();
     if (!member.history.includes(today)) member.history.push(today);
     member.history = member.history.slice(-90);
     member.done = true;
@@ -189,7 +192,7 @@ export default {
     if (pathname.startsWith("/api/")) {
       // v0.29 hemat: health dicek SEBELUM loadDB supaya ping berkala tidak makan jatah KV read.
       if (request.method === "GET" && pathname === "/api/health") {
-        return jsonRes(200, { ok: true, version: "0.5.6" });
+        return jsonRes(200, { ok: true, version: "0.5.7" });
       }
 
       const db = await loadDB(env);

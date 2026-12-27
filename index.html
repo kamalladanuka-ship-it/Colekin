@@ -866,6 +866,35 @@
   .trivia-face.front{text-shadow:none}
   .trivia-face.back{text-shadow:none}
   .bgshape.star{clip-path:none;border-radius:50%}
+  /* v0.87 kartu profil clean: avatar kiri, nama+label jam di samping nama, streak di bawah nama, poin/beres/dicolek sebaris penuh, 7 dots sebaris paling bawah, kanan Beres tanpa simbol / tombol compact */
+  #members .member{grid-template-columns:42px minmax(0,1fr) 72px;grid-template-rows:auto auto auto;column-gap:10px;row-gap:7px;align-items:start;padding:12px 12px 12px 16px}
+  #members .avatar{grid-column:1;grid-row:1;align-self:start;margin-top:2px;width:42px;height:42px;flex-basis:42px}
+  #members .who{grid-column:2;grid-row:1;min-width:0}
+  #members .memberActions{grid-column:3;grid-row:1;align-self:start;width:100%}
+  #members .memberActions>*:only-child{height:auto;min-height:40px}
+  #members .memberstats{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  #members .memberstats .pill{margin:0}
+  #members .memberdots{grid-column:1/-1;grid-row:3}
+  #members .memberdots .dots{flex-wrap:nowrap}
+  #members .memberfoot{display:none}
+  #members .memberhead .attlabel{margin-left:auto;flex:none}
+  .attlabel{display:inline-flex;align-items:center;font-size:11px;font-weight:900;letter-spacing:.02em;border-radius:999px;padding:2px 9px;border:1.5px solid transparent;white-space:nowrap}
+  .attlabel.rajin{background:#DFF2DF;color:#1F7A4D;border-color:#1F7A4D}
+  .attlabel.lelet{background:#FFE8D6;color:#8A4B0F;border-color:#E8A19B}
+  .attlabel.bolos{background:#FFE3E3;color:var(--danger);border-color:#E8A19B}
+  .attlabel.hadir{background:#DFF2DF;color:#1F7A4D;border-color:#1F7A4D}
+  :root[data-theme="dark"] .attlabel.rajin,:root[data-theme="dark"] .attlabel.hadir{background:#26392C;color:#7BD88F;border-color:#7BD88F}
+  :root[data-theme="dark"] .attlabel.lelet{background:#3A2A1A;color:#FFB37A;border-color:#8A5A33}
+  :root[data-theme="dark"] .attlabel.bolos{background:#3A2323;color:var(--danger);border-color:#8A4A44}
+  .memberDone{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px;background:var(--green);color:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.02em;text-align:center}
+  #members .memberActions .poke,#members .memberActions .wa{font-size:12.5px;padding:8px 4px;min-height:38px}
+  #members .memberActions .wa{min-height:34px}
+  @media (max-width:380px){
+    #members .member{grid-template-columns:40px minmax(0,1fr) 66px;column-gap:8px;padding:10px 10px 10px 14px}
+    #members .avatar{width:40px;height:40px;flex-basis:40px}
+    #members .memberActions .poke,#members .memberActions .wa{font-size:12px}
+    .memberDone{font-size:14px}
+  }
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -882,7 +911,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.86 · FLASHCARD CLEAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.87 · PROFIL CLEAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1511,7 +1540,7 @@
       duel: null,
       members: [
         {id:"m1", name:"Lo",    points:20, streak:3, bestStreak:3, totalCheckins:4, lastDate:shiftDate(today,-1), done:false, pokes:0, sentPokes:1, history:[shiftDate(today,-4),shiftDate(today,-3),shiftDate(today,-2),shiftDate(today,-1)], freezes:1},
-        {id:"m2", name:"Budi",  points:40, streak:5, bestStreak:5, totalCheckins:6, lastDate:today, done:true, pokes:0, sentPokes:3, history:[shiftDate(today,-5),shiftDate(today,-4),shiftDate(today,-3),shiftDate(today,-2),shiftDate(today,-1),today], freezes:0},
+        {id:"m2", name:"Budi",  points:40, streak:5, bestStreak:5, totalCheckins:6, lastDate:today, lastCheckinTime:(function(){var d=new Date();d.setHours(8,0,0,0);return d.getTime();})(), done:true, pokes:0, sentPokes:3, history:[shiftDate(today,-5),shiftDate(today,-4),shiftDate(today,-3),shiftDate(today,-2),shiftDate(today,-1),today], freezes:0},
         {id:"m3", name:"Sinta", points:10, streak:1, bestStreak:2, totalCheckins:2, lastDate:shiftDate(today,-2), done:false, pokes:2, sentPokes:0, history:[shiftDate(today,-5),shiftDate(today,-2)], freezes:1},
         {id:"m4", name:"Dimas", points:20, streak:2, bestStreak:2, totalCheckins:3, lastDate:shiftDate(today,-1), done:false, pokes:1, sentPokes:2, history:[shiftDate(today,-3),shiftDate(today,-2),shiftDate(today,-1)], freezes:1}
       ],
@@ -1746,6 +1775,7 @@
       if(!m.lastDate) m.lastDate = m.done ? today : null;
       if(!Array.isArray(m.history)) m.history = m.lastDate ? [m.lastDate] : [];
       if(m.freezes == null) m.freezes = 1;
+      if(m.lastCheckinTime == null) m.lastCheckinTime = null;
       if(m.lastDate && m.lastDate !== today) m.done = false;
     });
     return st;
@@ -1943,6 +1973,18 @@
     var t = todayJakarta(), arr = [];
     for(var i=6;i>=0;i--) arr.push(shiftDate(t,-i));
     return arr;
+  }
+  function jakartaHour(ts){ try{ return parseInt(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"numeric",hour12:false}).format(new Date(ts)),10)%24; }catch(e){ return new Date(ts).getHours(); } }
+  function jakartaDayStr(ts){ try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ts)); }catch(e){ return ""; } }
+  function attendanceLabel(m, st){
+    if(!m.done) return {t:"Bolos",c:"bolos"};
+    var ts = m.lastCheckinTime || 0;
+    if(!ts && st && st.log){
+      var td = todayJakarta();
+      for(var i=0;i<st.log.length;i++){ var l=st.log[i]; if(l && l.time && (l.text||"").indexOf(m.name)===0 && (l.text||"").indexOf("udah check-in")>0 && jakartaDayStr(l.time)===td){ ts=l.time; break; } }
+    }
+    if(!ts) return {t:"Beres",c:"hadir"};
+    return jakartaHour(ts) < 12 ? {t:"Rajin",c:"rajin"} : {t:"Lelet",c:"lelet"};
   }
   function historyDots(m, st){
     var hist = Array.isArray(m.history) ? m.history : [];
@@ -2490,10 +2532,8 @@
       var level = pokeLevelName(m.pokes || 0);
       var hot = !m.done && ((m.pokes||0) >= 3 || isLateCritical());
       var sfix = (m.streak===1 ? "emas" : streakPct(m.streak||0) + "%");
-      var stLabel;
-      if(m.done){ stLabel = '<span class="status">✓ Udah beres</span>'; }
-      else if(isLateCritical()){ stLabel = '<span class="status level-hot">KRITIS · belum beres</span>'; }
-      else{ stLabel = '<span class="status'+((m.pokes||0) >= 3 ? ' level-hot' : '')+'">Belum beres' + ((m.pokes||0) > 0 ? ' · ' + esc(level) : '') + '</span>'; }
+      var att = attendanceLabel(m, st);
+      var attLabel = '<span class="attlabel ' + att.c + '">' + esc(att.t) + '</span>';
       var you = (m.id===myId) ? '<span class="you">KAMU</span>' : "";
       var badges = memberBadges(m).map(function(b){
         return '<span class="pill ' + esc(b.c) + '">' + esc(b.t) + '</span>';
@@ -2501,20 +2541,21 @@
       var actions;
       if(m.id === myId){
         actions = m.done
-          ? '<button type="button" class="poke selfBtn" disabled>Udah beres</button>'
+          ? '<span class="memberDone">Beres</span>'
           : '<button type="button" class="poke selfBtn" data-absen="'+esc(m.id)+'">Check-in</button>';
       }else if(m.done){
-        actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'" disabled>✓ Beres</button>';
+        actions = '<span class="memberDone">Beres</span>';
       }else{
         actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>'
           + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTextForMember(m, st))+'" target="_blank" rel="noopener">WA</a>';
       }
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
-        + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div>' + stLabel + '</div>'
-        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span></div>'
-        + '<div class="memberfoot">' + historyDots(m, st) + badges + '</div></div>'
+        + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div>' + attLabel + '</div>'
+        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span></div></div>'
         + '<div class="memberActions">'+actions+'</div>'
+        + '<div class="memberstats"><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span>' + badges + '</div>'
+        + '<div class="memberdots">' + historyDots(m, st) + '</div>'
         + '</li>';
     }).join("");
 
@@ -2667,6 +2708,7 @@
       m.done = false; m.points = Math.max(0, m.points-10);
       m.totalCheckins = Math.max(0, (m.totalCheckins||0)-1);
       m.history = m.history.filter(function(d){ return d !== today; });
+      m.lastCheckinTime = null;
       if(m.lastDate === today) m.streak = Math.max(0, (m.streak||1)-1);
       localAddLog(m.name + " batal check-in. Misi belum beres.");
     }else{
@@ -2678,6 +2720,7 @@
       m.bestStreak = Math.max(m.bestStreak||0, m.streak||0);
       m.totalCheckins = (m.totalCheckins||0)+1;
       m.lastDate = today;
+      m.lastCheckinTime = Date.now();
       if(m.history.indexOf(today) < 0) m.history.push(today);
       m.history = m.history.slice(-90);
       m.done = true; m.points += 10;
