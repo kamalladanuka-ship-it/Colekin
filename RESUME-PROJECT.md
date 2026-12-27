@@ -8,7 +8,7 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.7 | ✅ LIVE — v0.5.7 di v0.87 via PR #70 @ `f7ce957` (simpan `lastCheckinTime` untuk label Rajin/Lelet) |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.8 🔶 | 🔶 Menunggu gas merge PR ini — action `agreehour` untuk jam kesepakatan grup; live sekarang v0.5.7 via PR #70 @ `f7ce957` |
 | `index.html` di `main` (live) | v1.09 | ✅ LIVE — merged via PR #84 @ `9205a7d` (share kode jadi utama); v1.08 via PR #83 @ `e2a4111`, v1.07 via PR #82 @ `aabde39` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
@@ -61,6 +61,7 @@
 | `index.html` v1.07 "Teks Solo Rapi" | v1.07 | ✅ LIVE — sudah merge via PR #82 @ `aabde39` (lihat baris live) |
 | `index.html` v1.08 "Colek Ada Preview" | v1.08 | ✅ LIVE — sudah merge via PR #83 @ `e2a4111` (lihat baris live) |
 | `index.html` v1.09 "Share Kode" | v1.09 | ✅ LIVE — sudah merge via PR #84 @ `9205a7d` (lihat baris live) |
+| `index.html` v1.10 "Jam Kesepakatan" | v1.10 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -454,8 +455,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Share kode jadi utama (v1.09, keputusan owner dari screenshot HP):** tombol "Salin link" → **"Salin kode"** (clipboard hanya kode 6 karakter; toast "Kode grup tersalin"); tombol "Share" → **"Share kode"** (payload native share tetap teks kode + link, fallback clipboard = teks kode+link); teks WA undangan dirombak **kode-dulu** ("... pakai kode X — misi hari ini: ... Buka link ini buat gabung: ..."), tetap menyebut pengundang + misi. Link **tidak dihapus**: ia shortcut pengisi kode otomatis (`?g=KODE`) buat yang belum masuk grup, jadi dipertahankan diam-diam di payload share/WA. Bonus rapikan dari screenshot yang sama: saat grup solo, tombol WA utama di kartu Grup Aktif disembunyikan karena banner solo sudah punya "Undang via WA" (tidak dobel lagi); Salin kode/Share kode tetap tampil. Toast bantuan IG/TikTok/kabar misi diperbarui rujukannya ke "Salin kode". Badge kini `PROTOTYPE v1.09 · SHARE KODE · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, live v1.09 via PR #84 @ `9205a7d` — verifikasi origin/main + harness di tree merge)
+- **Jam kesepakatan grup (v1.10, keputusan owner: "Colekin pasti ada fitur waktunya"):** tiap grup kini punya jam kesepakatan check-in (`agreeHour` "JJ:MM" di state grup; kosong = patokan lama 12.00). Diatur dari kartu Grup Aktif (input jam + Simpan; semua anggota bisa mengubah — belum ada peran; tercatat di log). Label **Rajin/Lelet** sekarang membandingkan jam check-in WIB terhadap jam kesepakatan grup, bukan lagi angka 12:00 hardcoded; garis aturan di layar Misi menampilkan jam kesepakatan bila sudah diatur. Sentuhan backend **pertama sejak v0.87** atas izin eksplisit owner: action baru `agreehour` di `worker.js` (v0.5.7 → **v0.5.8**) + cermin `server.js`, mengikuti pola action `mission` persis (validasi JJ:MM di server, state utuh di KV). Aturan streak/hari tidak berubah: hari tetap tanggal kalender Jakarta dan check-in sebelum 24:00 tetap beres — jam kesepakatan adalah patokan label, bukan deadline. Badge kini `PROTOTYPE v1.10 · JAM KESEPAKATAN · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.10)
+
+- v1.10: harness ALL PASS (label Rajin/Lelet vs jam kesepakatan — sebelum jam = Rajin, sesudahnya = Lelet, belum diatur = patokan 12.00; UI simpan jam di mode lokal; action agreehour worker+server v0.5.8) + tes integrasi curl ke server.js lokal (set jam valid tersimpan, format salah ditolak 400).
 - v1.09: harness ALL PASS 90 (label Salin kode/Share kode, handler clipboard hanya kode, WA kode-dulu, WA utama sembunyi saat solo); diverifikasi ulang di tree merge `9205a7d`, badge & anchor tampil, 36 kartu utuh, `worker.js` tidak disentuh.
 - v1.08: harness ALL PASS 85 (sheet pratinjau colek + doPoke via klik delegasi UI asli, pratinjau gabung, undangan konteks, jam check-in, garis aturan zona waktu); diverifikasi ulang di tree merge `e2a4111`, badge & anchor tampil, 36 kartu utuh, `worker.js` tidak disentuh.
 - v1.07: harness ALL PASS (kalimat solo owner di teks api tim & statistik misi).

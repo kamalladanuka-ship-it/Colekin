@@ -151,6 +151,7 @@ function normalizeGroup(group) {
   group.challengeDays = allowedChallengeDays(group.challengeDays);
   if (!group.startDate) group.startDate = today;
   if (group.punishment == null) group.punishment = "";
+  if (typeof group.agreeHour !== "string") group.agreeHour = "";
   group.members.forEach((m) => {
     if (m.sentPokes == null) m.sentPokes = 0;
     if (m.bestStreak == null) m.bestStreak = m.streak || 0;
@@ -225,7 +226,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname.startsWith("/api/")) {
     if (req.method === "GET" && pathname === "/api/health") {
-      return sendJSON(res, 200, { ok: true, version: "0.5.7" });
+      return sendJSON(res, 200, { ok: true, version: "0.5.8" });
     }
 
     if (req.method === "POST" && parts.length === 2 && parts[1] === "groups") {
@@ -245,6 +246,7 @@ const server = http.createServer((req, res) => {
           name: groupName,
           mission: mission,
           scheduledAt: null,
+          agreeHour: "",
           challengeName: challengeDays > 0 ? (challengeName || "Challenge " + challengeDays + " hari") : "",
           challengeDays: challengeDays,
           startDate: todayJakarta(),
@@ -309,6 +311,17 @@ const server = http.createServer((req, res) => {
               if (sd2 >= todayJakarta()) group.startDate = sd2;
             }
             addLog(group, "Misi diganti" + (actor ? " sama " + actor : "") + ": " + mission);
+            saveDB();
+            return sendJSON(res, 200, { state: stateCopy(group) });
+          }
+
+          if (action === "agreehour") {
+            const raw = clean(body.agreeHour, 5);
+            const hm = /^(\d{2}):(\d{2})$/.exec(raw);
+            if (!hm || +hm[1] > 23 || +hm[2] > 59) return fail(res, 400, "Jam kesepakatannya formatnya JJ:MM ya.");
+            const actor = clean(body.actorName, 24);
+            group.agreeHour = raw;
+            addLog(group, "Jam kesepakatan check-in disetel" + (actor ? " sama " + actor : "") + ": " + raw.replace(":", ".") + ".");
             saveDB();
             return sendJSON(res, 200, { state: stateCopy(group) });
           }
