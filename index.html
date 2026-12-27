@@ -37,9 +37,6 @@
   .logo span{color:var(--orange)}
   .tag{margin:8px 0 0;font-size:17px;font-weight:600}
   .sub{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
-  .grouptabs{display:flex;gap:6px;background:var(--surface2);border:var(--border);border-radius:999px;padding:5px;margin:14px 0 6px}
-  .grouptab{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 8px;font:inherit;font-weight:900;font-size:14px;color:var(--muted);cursor:pointer}
-  .grouptab.active{background:var(--orange);color:#14231A}
   #joinPanel,#createPanel{animation:groupPanelIn .28s ease both}
   @keyframes groupPanelIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){#joinPanel,#createPanel{animation:none}}
@@ -182,6 +179,9 @@
   /* details/summary diganti peekcard (v0.37) */
   .level-hot{color:var(--danger);font-weight:900}
   .serverstatus{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;border:var(--border);border-radius:999px;padding:6px 11px;background:#fff}
+  .herocta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .herocta .primary,.herocta .secondary{flex:1 1 160px;padding:14px 16px;font-size:16px}
+  .heronote{width:100%;margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:700}
   .serverstatus.ok{background:#FFF9EF}
   .serverstatus.bad{background:#FFE3E3;color:var(--danger)}
   .spotlight{
@@ -781,13 +781,12 @@
   .tag,.code{font-family:var(--font-play)}
   .tag{font-weight:600}
   .code{font-weight:700}
-  .label,.badge,.you,.pill,.status,.grouptab,.step .lbl{font-family:var(--font-label);font-weight:400}
+  .label,.badge,.you,.pill,.status,.step .lbl{font-family:var(--font-label);font-weight:400}
   .label{font-size:15px;letter-spacing:.08em}
   .badge{font-size:13px;letter-spacing:.06em}
   .you{font-size:12.5px;letter-spacing:.08em}
   .pill{font-size:13px;letter-spacing:.04em}
   .status{font-size:14px}
-  .grouptab{font-size:16px;letter-spacing:.03em}
   .step .lbl{font-size:16px;letter-spacing:.05em}
   .rank{font-family:var(--font-display);font-weight:600}
   .guide-h{font-family:var(--font-hand);font-weight:700;font-size:21px}
@@ -821,7 +820,6 @@
   .you{font-family:inherit;font-size:10px;font-weight:900;letter-spacing:.06em}
   .pill{font-family:inherit;font-size:11px;font-weight:900;letter-spacing:.02em}
   .status{font-family:inherit;font-size:12px;font-weight:900}
-  .grouptab{font-family:inherit;font-size:14px;font-weight:900;letter-spacing:normal}
   .step .lbl{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:normal}
   .rank{font-family:inherit;font-weight:800}
   .guide-h{font-family:inherit;font-size:16px;font-weight:700}
@@ -1008,6 +1006,8 @@
   .sub{margin-top:8px}
   .badge{margin-top:12px;padding:8px 12px}
   .serverstatus{margin-top:8px;padding:8px 12px}
+  .herocta{gap:12px;margin-top:16px}
+  .heronote{margin:4px 0 0}
   .card{padding:16px;margin:0 0 16px}
   .peekhead{gap:12px}
   .peekhead .pchev{width:32px;height:32px}
@@ -1017,8 +1017,6 @@
   h3{margin:0 0 8px}
   .hint{margin:0 0 12px}
   .error{margin:8px 0 0}
-  .grouptabs{gap:8px;padding:8px;margin:16px 0 8px}
-  .grouptab{min-height:44px;padding:12px 8px}
   form.row,form.stack{gap:8px;margin-top:12px}
   input[type="text"],input[type="time"],select{padding:12px 16px;min-height:48px}
   button.primary{padding:12px 16px;min-height:48px}
@@ -1091,8 +1089,13 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.14 · SATU JALUR MASUK · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.15 · TANPA TAB · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
+    <div class="herocta" id="heroCta">
+      <button type="button" class="secondary" id="heroCreateBtn" aria-pressed="false">Buat grup challenge</button>
+      <button type="button" class="primary" id="heroJoinBtn" aria-pressed="true">Punya kode? Gabung</button>
+      <p class="heronote">Gratis buat grup pertama · Tanpa install · Langsung jalan di browser</p>
+    </div>
   </header>
 
   <div class="nav-scrim" id="navScrim" aria-hidden="true" hidden></div>
@@ -1134,11 +1137,7 @@
     <div id="groupNone">
       <div class="label">Masuk grup</div>
       <h2>Mulai dari grupmu</h2>
-      <p class="hint">Tinggal tap atau geser buat pindah jalur — nggak perlu isi dua-duanya.</p>
-      <div class="grouptabs" role="tablist" aria-label="Pilih jalur masuk grup">
-        <button type="button" class="grouptab active" id="joinTabBtn" role="tab" aria-selected="true" aria-controls="joinPanel">Gabung</button>
-        <button type="button" class="grouptab" id="createTabBtn" role="tab" aria-selected="false" aria-controls="createPanel" tabindex="-1">Bikin baru</button>
-      </div>
+      <p class="hint">Pilih jalurnya lewat tombol di atas, atau geser buat pindah — nggak perlu isi dua-duanya.</p>
       <div id="joinPanel" role="tabpanel">
         <div class="tmpllabel">UDAH PUNYA KODE?</div>
       <p class="hint" style="margin:2px 0 0">Nama grup, misi, durasi, dan taruhan ngikut yang bikin grup. Kamu cukup isi kode + nama kamu.</p>
@@ -1580,6 +1579,7 @@
     var st = currentState();
     var landing = document.getElementById("landingCard");
     var stepper = document.getElementById("stepper");
+    var heroCta = document.getElementById("heroCta");
     var groupCard = document.getElementById("groupCard");
     var missionCard = document.getElementById("missionCard");
     var hasGroup = (mode === "synced" || mode === "local");
@@ -1599,6 +1599,7 @@
       var rulesTextEl = document.getElementById("stageRulesText");
       if(rulesText[stage]){ if(rulesTextEl) rulesTextEl.textContent = rulesText[stage]; else stageRules.textContent = rulesText[stage]; }
     }
+    if(heroCta) heroCta.hidden = !(stage === 1 && !hasGroup);
     if(groupCard) groupCard.hidden = stage !== 1 || hasGroup;
     ["groupActiveCard","challengeCard"].forEach(function(id){
       var el = document.getElementById(id);
@@ -2065,6 +2066,7 @@
 
   function renderGroupPanel(){
     var none = mode === "none";
+    document.getElementById("heroCta").hidden = !none || stage !== 1;
     document.getElementById("groupNone").hidden = !none;
     document.getElementById("groupCard").hidden = !none || stage !== 1;
     ["groupActiveCard","challengeCard","duelDetails"].forEach(function(id){
@@ -3445,15 +3447,13 @@
 
   function setGroupPanel(name){
     var joinP = document.getElementById("joinPanel"), createP = document.getElementById("createPanel");
-    var joinB = document.getElementById("joinTabBtn"), createB = document.getElementById("createTabBtn");
+    var joinB = document.getElementById("heroJoinBtn"), createB = document.getElementById("heroCreateBtn");
     var join = name !== "create";
     if(joinP) joinP.hidden = !join;
     if(createP) createP.hidden = join;
-    if(joinB){ joinB.classList.toggle("active", join); joinB.setAttribute("aria-selected", join ? "true" : "false"); joinB.tabIndex = join ? 0 : -1; }
-    if(createB){ createB.classList.toggle("active", !join); createB.setAttribute("aria-selected", !join ? "true" : "false"); createB.tabIndex = !join ? 0 : -1; }
+    if(joinB){ joinB.className = join ? "primary" : "secondary"; joinB.setAttribute("aria-pressed", join ? "true" : "false"); }
+    if(createB){ createB.className = join ? "secondary" : "primary"; createB.setAttribute("aria-pressed", join ? "false" : "true"); }
   }
-  document.getElementById("joinTabBtn").addEventListener("click", function(){ setGroupPanel("join"); });
-  document.getElementById("createTabBtn").addEventListener("click", function(){ setGroupPanel("create"); });
   var groupSwipeX = null, groupSwipeY = null;
   function groupSwipeStart(e){ var t = e.touches && e.touches[0]; if(!t) return; groupSwipeX = t.clientX; groupSwipeY = t.clientY; }
   function groupSwipeEnd(e){
@@ -3477,6 +3477,12 @@
       if(el){ try{ el.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} if(el.focus) el.focus({preventScroll:true}); }
     }, 350);
   }
+  document.getElementById("heroCreateBtn").addEventListener("click", function(){
+    focusGroupForm("groupNameInput");
+  });
+  document.getElementById("heroJoinBtn").addEventListener("click", function(){
+    focusGroupForm("joinCodeInput");
+  });
   document.getElementById("gasBtn").addEventListener("click", function(){
     if(mode === "synced" || mode === "local") setStage(Math.max(stage, 2));
     else setStage(Math.max(stage, 1));
