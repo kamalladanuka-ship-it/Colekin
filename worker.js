@@ -116,6 +116,7 @@ function normalizeGroup(group) {
   group.challengeDays = allowedChallengeDays(group.challengeDays);
   if (!group.startDate) group.startDate = today;
   if (group.punishment == null) group.punishment = "";
+  if (typeof group.agreeHour !== "string") group.agreeHour = "";
   group.members.forEach((m) => {
     if (m.sentPokes == null) m.sentPokes = 0;
     if (m.bestStreak == null) m.bestStreak = m.streak || 0;
@@ -192,7 +193,7 @@ export default {
     if (pathname.startsWith("/api/")) {
       // v0.29 hemat: health dicek SEBELUM loadDB supaya ping berkala tidak makan jatah KV read.
       if (request.method === "GET" && pathname === "/api/health") {
-        return jsonRes(200, { ok: true, version: "0.5.7" });
+        return jsonRes(200, { ok: true, version: "0.5.8" });
       }
 
       const db = await loadDB(env);
@@ -216,6 +217,7 @@ export default {
           name: groupName,
           mission: mission,
           scheduledAt: null,
+          agreeHour: "",
           challengeName: challengeDays > 0 ? (challengeName || "Challenge " + challengeDays + " hari") : "",
           challengeDays: challengeDays,
           startDate: todayJakarta(),
@@ -281,6 +283,17 @@ export default {
               if (sd2 >= todayJakarta()) group.startDate = sd2;
             }
             addLog(group, "Misi diganti" + (actor ? " sama " + actor : "") + ": " + mission + (group.scheduledAt ? " (dijadwalkan)" : ""));
+            await saveDB();
+            return jsonRes(200, { state: stateCopy(group) });
+          }
+
+          if (action === "agreehour") {
+            const raw = clean(body.agreeHour, 5);
+            const hm = /^(\d{2}):(\d{2})$/.exec(raw);
+            if (!hm || +hm[1] > 23 || +hm[2] > 59) return fail(400, "Jam kesepakatannya formatnya JJ:MM ya.");
+            const actor = clean(body.actorName, 24);
+            group.agreeHour = raw;
+            addLog(group, "Jam kesepakatan check-in disetel" + (actor ? " sama " + actor : "") + ": " + raw.replace(":", ".") + ".");
             await saveDB();
             return jsonRes(200, { state: stateCopy(group) });
           }

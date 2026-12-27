@@ -73,13 +73,13 @@
   .chip:active{transform:translate(2px,2px)}
   form.row{display:flex;gap:8px;margin-top:12px}
   form.stack{display:grid;gap:8px;margin-top:12px}
-  input[type="text"], select{
+  input[type="text"], input[type="time"], select{
     flex:1;min-width:0;border:var(--border);border-radius:999px;padding:11px 14px;
     font-size:15px;background:#fff;color:var(--ink);outline:none;font-family:inherit;
   }
   select{border-radius:14px}
   input[disabled]{opacity:.55;cursor:not-allowed}
-  input[type="text"]:focus, select:focus{box-shadow:3px 3px 0 var(--ink)}
+  input[type="text"]:focus, input[type="time"]:focus, select:focus{box-shadow:3px 3px 0 var(--ink)}
   .codeinput{text-transform:uppercase;font-weight:900;letter-spacing:.18em;text-align:center;font-size:18px!important}
   button.primary{
     border:var(--border);background:var(--orange);color:#14231A;font-weight:900;
@@ -259,7 +259,7 @@
   @media (prefers-reduced-motion: reduce){.demo-preview{animation:none}.landing .hint,.demo-row{transition:none}}
 
   /* v0.9: dark mode surfaces, icon buttons, 3D demo, result photo, mission grid */
-  :root[data-theme="dark"] input[type="text"], :root[data-theme="dark"] select,
+  :root[data-theme="dark"] input[type="text"], :root[data-theme="dark"] input[type="time"], :root[data-theme="dark"] select,
   :root[data-theme="dark"] .bar, :root[data-theme="dark"] .step,
   :root[data-theme="dark"] .serverstatus, :root[data-theme="dark"] .demo-row,
   :root[data-theme="dark"] button.secondary, :root[data-theme="dark"] a.secondary,
@@ -996,6 +996,10 @@
   .poke-sheet-btns>*{flex:1}
   .checktime{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap}
   .mission-rule{margin:6px 0 0;font-size:11.5px}
+  .agreehour-row{display:flex;gap:8px;align-items:center;margin-top:12px}
+  .agreehour-row>div{flex:1;min-width:0}
+  .agreehour-row .label{margin-top:0}
+  #agreeHourInput{width:118px;flex:none;text-align:center;font-weight:900}
   :root[data-theme="dark"] .poke-sheet-card{background:var(--card)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
@@ -1013,7 +1017,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.09 · SHARE KODE · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.10 · JAM KESEPAKATAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1157,6 +1161,14 @@
       </div>
       <button type="button" class="leavebtn" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup">Keluar grup</button>
       <p class="hint" id="syncStatus" style="margin-bottom:0">Sync aktif — perubahan teman muncul otomatis tiap beberapa detik.</p>
+      <div class="agreehour-row" id="agreeHourRow">
+        <div>
+          <div class="label">Jam kesepakatan</div>
+          <p class="hint" id="agreeHourInfo" style="margin:2px 0 0">Check-in sebelum jam ini dicap Rajin, sesudahnya Lelet.</p>
+        </div>
+        <input type="time" id="agreeHourInput" aria-label="Jam kesepakatan check-in (JJ:MM)">
+        <button type="button" class="secondary" id="agreeHourSaveBtn">Simpan</button>
+      </div>
       <p class="error" id="groupErrorActive" role="alert"></p>
     </div>
   </section>
@@ -1230,7 +1242,7 @@
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Memuat streak…</div>
-    <p class="hint mission-rule">Selesai = check-in sebelum hari berganti. Hari dihitung zona waktu Jakarta (WIB) — sama untuk semua anggota.</p>
+    <p class="hint mission-rule" id="missionRuleLine">Selesai = check-in sebelum hari berganti. Hari dihitung zona waktu Jakarta (WIB) — sama untuk semua anggota.</p>
     <div class="pokeRemind" id="pokeRemind" hidden>
       <span id="pokeRemindText">Kamu udah dicolek — gas beresin sekarang!</span>
     </div>
@@ -1676,6 +1688,7 @@
       challengeDays: 7,
       startDate: today,
       punishment: "yang kalah traktir kopi",
+      agreeHour: "",
       duel: null,
       members: [
         {id:"m1", name:"Lo",    points:20, streak:3, bestStreak:3, totalCheckins:4, lastDate:shiftDate(today,-1), done:false, pokes:0, sentPokes:1, history:[shiftDate(today,-4),shiftDate(today,-3),shiftDate(today,-2),shiftDate(today,-1)], freezes:1},
@@ -1896,6 +1909,7 @@
     if([0,3,7,14,30].indexOf(st.challengeDays) < 0) st.challengeDays = 0;
     if(!st.startDate) st.startDate = today;
     if(st.punishment == null) st.punishment = "";
+    if(typeof st.agreeHour !== "string" || !/^\d{2}:\d{2}$/.test(st.agreeHour)) st.agreeHour = "";
     st.scheduledAt = (typeof st.scheduledAt === "number" && isFinite(st.scheduledAt)) ? st.scheduledAt : null;
     if(st.duel && typeof st.duel === "object"){
       var dc = cleanCode(st.duel.opponentCode || "");
@@ -2003,6 +2017,13 @@
     document.getElementById("syncStatus").textContent = mode==="synced"
       ? "Sync aktif — perubahan teman muncul otomatis tiap beberapa detik."
       : "Mode demo 1 HP — data hanya di perangkat ini. Buat grup kalau mau sync antar-HP.";
+    var agreeFmtVal = agreeFmt(st);
+    var agreeInfoEl = document.getElementById("agreeHourInfo");
+    if(agreeInfoEl) agreeInfoEl.textContent = agreeFmtVal ? ("Disetel " + agreeFmtVal + " — check-in sebelum jam itu dicap Rajin, sesudahnya Lelet.") : "Belum diatur — patokan bawaan 12.00. Check-in sebelum jam kesepakatan dicap Rajin, sesudahnya Lelet.";
+    var agreeInputEl = document.getElementById("agreeHourInput");
+    if(agreeInputEl && document.activeElement !== agreeInputEl) agreeInputEl.value = (st && typeof st.agreeHour === "string" && st.agreeHour) ? st.agreeHour : "12:00";
+    var mrLineEl = document.getElementById("missionRuleLine");
+    if(mrLineEl) mrLineEl.textContent = "Selesai = check-in sebelum hari berganti. Hari dihitung zona waktu Jakarta (WIB) — sama untuk semua anggota." + (agreeFmtVal ? " Jam kesepakatan grup: " + agreeFmtVal + " — sebelum itu Rajin, sesudahnya Lelet." : "");
     var chCur = document.getElementById("challengeCurrent");
     if(chCur) chCur.textContent = st.challengeDays ? ("Sekarang kepakai: " + (st.challengeDays === 1 ? "Sekali acara" : "Challenge " + st.challengeDays + " hari") + " • taruhan si lelet: " + (st.punishment || "belum disetel — wajib diatur lewat form Challenge di bawah")) : "Sekarang kepakai: Tanpa challenge. Tombol Ubah di bawah cuma kalau mau aktifin lagi.";
     var chTeaser = document.getElementById("challengeTeaser");
@@ -2117,6 +2138,9 @@
   }
   function jakartaHour(ts){ try{ return parseInt(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"numeric",hour12:false}).format(new Date(ts)),10)%24; }catch(e){ return new Date(ts).getHours(); } }
   function jakartaDayStr(ts){ try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ts)); }catch(e){ return ""; } }
+  function jakartaMinutes(ts){ try{ var pp = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"numeric",minute:"numeric",hour12:false}).format(new Date(ts)).split(":"); return ((parseInt(pp[0],10)||0)%24)*60 + (parseInt(pp[1],10)||0); }catch(e){ var dd = new Date(ts); return dd.getHours()*60 + dd.getMinutes(); } }
+  function agreeMinutes(st){ var raw = (st && typeof st.agreeHour === "string") ? st.agreeHour : ""; var mm9 = /^(\d{2}):(\d{2})$/.exec(raw); if(!mm9) return 720; var hh9 = +mm9[1], mn9 = +mm9[2]; return (hh9 <= 23 && mn9 <= 59) ? hh9*60 + mn9 : 720; }
+  function agreeFmt(st){ var raw = (st && typeof st.agreeHour === "string") ? st.agreeHour : ""; return /^\d{2}:\d{2}$/.test(raw) ? raw.replace(":", ".") : ""; }
   function attendanceLabel(m, st){
     if(!m.done){
       var td0 = jakartaDayStr(Date.now()), yd0 = jakartaDayStr(Date.now() - 86400000);
@@ -2132,7 +2156,7 @@
       for(var i=0;i<st.log.length;i++){ var l=st.log[i]; if(l && l.time && (l.text||"").indexOf(m.name)===0 && (l.text||"").indexOf("udah check-in")>0 && jakartaDayStr(l.time)===td){ ts=l.time; break; } }
     }
     if(!ts) return {t:"Beres",c:"hadir"};
-    return jakartaHour(ts) < 12 ? {t:"Rajin",c:"rajin"} : {t:"Lelet",c:"lelet"};
+    return jakartaMinutes(ts) < agreeMinutes(st) ? {t:"Rajin",c:"rajin"} : {t:"Lelet",c:"lelet"};
   }
   function historyDots(m, st){
     var hist = Array.isArray(m.history) ? m.history : [];
@@ -3017,6 +3041,26 @@
     }
   }
 
+  async function setAgreeHour(raw){
+    var mm9 = /^(\d{2}):(\d{2})$/.exec(String(raw||""));
+    if(!mm9 || +mm9[1] > 23 || +mm9[2] > 59){ toast("Jamnya pilih dulu ya (JJ:MM)."); return; }
+    var self = selfMember();
+    try{
+      if(mode === "synced"){
+        var data = await api("/api/groups/" + groupCode + "/agreehour", {method:"POST", body:jsonBody({agreeHour:raw, actorName:self?self.name:""})});
+        remoteState = normalizeState(data.state);
+      }else if(mode === "local"){
+        localState.agreeHour = raw;
+        localAddLog("Jam kesepakatan check-in disetel: " + raw.replace(":", ".") + ".");
+        saveLocal();
+      }else{ return; }
+      refreshUI();
+      toast("Jam kesepakatan disimpan: " + raw.replace(":", ".") + ".");
+    }catch(e){
+      toast(e.message || "Gagal nyimpen jam kesepakatan.");
+    }
+  }
+
   function setIdentity(id){
     var m = findMemberIn(currentState(), id);
     if(!m) return;
@@ -3177,6 +3221,11 @@
     toast("Mode demo 1 HP aktif. Data hanya di perangkat ini.");
   });
   document.getElementById("leaveBtn").addEventListener("click", leaveGroup);
+  document.getElementById("agreeHourSaveBtn").addEventListener("click", function(){
+    var inp = document.getElementById("agreeHourInput");
+    setAgreeHour(inp ? inp.value : "");
+  });
+
   document.getElementById("copyInviteBtn").addEventListener("click", async function(){
     if(mode !== "synced" || !groupCode) return;
     try{
