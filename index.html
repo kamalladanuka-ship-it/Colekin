@@ -913,6 +913,15 @@
   #members .member:not(.collapsed) .membertoggle .chev{transform:rotate(180deg)}
   /* v0.94 tombol stepper pill penuh (radius mengikuti tinggi tombol, tidak terlihat tajam) + matikan double-tap zoom Chrome pada tombol/link */
   button,a,[role="button"]{touch-action:manipulation}
+  /* v0.95 tombol undang grup dirombak: Undang via WA primary full-width, Salin link + Share sejajar 50/50, Keluar grup terpisah kecil merah */
+  .group-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  a.invite-primary{display:block;width:100%;box-sizing:border-box;text-align:center;border:var(--border);background:var(--green);color:#fff;font-weight:900;border-radius:999px;padding:12px 16px;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
+  a.invite-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  :root[data-theme="dark"] a.invite-primary{color:#101613}
+  .invite-subrow{display:flex;gap:8px}
+  .invite-subrow>*{flex:1;justify-content:center}
+  .leavebtn{display:block;margin:6px 0 0 auto;background:none;border:none;color:var(--danger);font:inherit;font-size:12.5px;font-weight:800;padding:8px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .leavebtn:focus-visible{outline:3px solid var(--orange);outline-offset:1px;border-radius:6px}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -929,7 +938,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.94 · PIL PENUH · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.95 · UNDANG RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1060,13 +1069,15 @@
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="coderow">
         <div class="code" id="groupCodeBig">------</div>
-        <button type="button" class="secondary codeShareBtn" id="shareCodeBtn" aria-label="Share kode grup langsung" title="Share langsung"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
       </div>
-      <div class="btnrow group-actions">
-        <button type="button" class="secondary" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan">Salin link</button>
-        <a class="secondary" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA">Undang via WA</a>
-        <button type="button" class="secondary" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup">Keluar grup</button>
+      <div class="group-actions">
+        <a class="invite-primary" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA">Undang via WA</a>
+        <div class="invite-subrow">
+          <button type="button" class="secondary" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan">Salin link</button>
+          <button type="button" class="secondary codeShareBtn" id="shareCodeBtn" aria-label="Share kode grup langsung" title="Share langsung"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
+        </div>
       </div>
+      <button type="button" class="leavebtn" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup">Keluar grup</button>
       <p class="hint" id="syncStatus" style="margin-bottom:0">Sync aktif — perubahan teman muncul otomatis tiap beberapa detik.</p>
       <p class="error" id="groupErrorActive" role="alert"></p>
     </div>
