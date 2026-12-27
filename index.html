@@ -633,6 +633,20 @@
   .teamflame .streakrank{flex:1 1 140px;align-self:center;order:2;text-align:left}
   .teamflame #teamFlameText{flex:1 1 100%;order:3;font-size:13.5px}
   @media (max-width:380px){.teamflame{padding:14px;gap:10px 12px}.teamflame .flameicon{width:204px;height:204px}.teamflame #streakDaysText{font-size:21px}}
+  /* v0.69 flashcard trivia rajin-mager + doodle profil lebih advance */
+  .trivia-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .triviacount{font-size:12px;font-weight:900;color:var(--muted)}
+  .triviatag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#14231A;border:var(--border);border-radius:999px;padding:3px 9px}
+  .trivia-card{display:block;width:100%;text-align:center;cursor:pointer;font:inherit;color:var(--ink);background:var(--surface2);border:var(--border);border-radius:18px;padding:22px 16px;min-height:118px;box-shadow:3px 3px 0 rgba(20,35,26,.25)}
+  .trivia-card:active{transform:translate(1px,1px)}
+  .trivia-face{display:block;font-size:17px;font-weight:900;line-height:1.4}
+  .trivia-face.back{font-size:14.5px;font-weight:700}
+  .trivia-actions{display:flex;gap:8px;margin-top:10px}
+  .trivia-actions .secondary{flex:1}
+  @keyframes triviaPop{from{transform:scale(.98);opacity:.5}to{transform:scale(1);opacity:1}}
+  .trivia-card.pop{animation:triviaPop .22s ease}
+  .avatar svg{width:34px;height:34px}
+  @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
 <body>
@@ -648,7 +662,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.68 · API KOSMIK DI SAMPING · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.69 · TRIVIA RAJIN–MAGER · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1003,6 +1017,16 @@
     </div>
   </section>
 
+  <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard: Rajin vs Mager</span><span class="peekteaser">Tap kartunya buat balik — dapat trivia &amp; tip</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
+      <div class="trivia-meta"><span class="triviacount" id="triviaCount">1 / 12</span><span class="triviatag" id="triviaTag">Rajin</span></div>
+      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack" hidden>…</span></button>
+      <p class="hint" id="triviaHint" style="margin:8px 0 0">Tap kartunya buat lihat jawaban + tipnya.</p>
+      <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn">← Sebelumnya</button><button type="button" class="secondary" id="triviaShuffleBtn">Acak</button><button type="button" class="secondary" id="triviaNextBtn">Berikutnya →</button></div>
+    </div>
+  </section>
+
   <section class="card peekcard" id="logCard" aria-label="Status terakhir" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Status terakhir</span><span class="peekteaser">Barusan ngapain aja mereka?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
@@ -1122,7 +1146,7 @@
     var duelCard = document.getElementById("duelDetails");
     if(duelCard) duelCard.hidden = !(hasGroup && stage === 1 && mode === "synced");
     if(missionCard) missionCard.hidden = !(hasGroup && stage === 2);
-    ["recapCard","membersCard","boardCard","streakGuideCard","logCard"].forEach(function(id){
+    ["recapCard","membersCard","boardCard","streakGuideCard","triviaCard","logCard"].forEach(function(id){
       var el = document.getElementById(id);
       if(!el) return;
       if(id === "recapCard") el.hidden = !(hasGroup && stage === 3 && st && st.challengeDays);
@@ -1366,12 +1390,12 @@
   }
   function colorFor(i){ return COLORS[i % COLORS.length]; }
   var DOODLES = [
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1" fill="#14231A" stroke="none"/><circle cx="15" cy="10" r="1" fill="#14231A" stroke="none"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>',
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>',
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.5H11L9.5 21 18 10h-5.5z"/></svg>',
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>',
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.2c0-1.2 1-2 2.2-2 2 0 3.3 1.5 3.3 3.5 0 2.7-2.2 4.5-5 4.5-3.8 0-6.5-2.7-6.5-6S8.7 6 12 6c4 0 7 2.8 7 6.8"/></svg>'
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12.5" r="8"/><path d="M6.2 10.5c1-3.8 3.2-5.8 5.8-5.8s4.8 2 5.8 5.8"/><circle cx="9" cy="11" r="1" fill="#14231A" stroke="none"/><circle cx="15" cy="11" r="1" fill="#14231A" stroke="none"/><path d="M8.8 15c1 1.1 2 1.6 3.2 1.6s2.2-.5 3.2-1.6"/><circle cx="7.2" cy="13.8" r=".7" fill="#14231A" stroke="none"/><circle cx="16.8" cy="13.8" r=".7" fill="#14231A" stroke="none"/><path d="M19.2 2.8v2.8M17.8 4.2h2.8"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.3 4.8 5.2.7-3.8 3.7.9 5.2L12 15.9l-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/><circle cx="4.6" cy="4.6" r="1" fill="#14231A" stroke="none"/><circle cx="19.4" cy="5.2" r=".8" fill="#14231A" stroke="none"/><circle cx="5" cy="19.4" r=".8" fill="#14231A" stroke="none"/><path d="M19 15.5v3M17.5 17h3"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 3 6 13h4.8L9.4 21 18 10.2h-4.9z"/><path d="M4.2 5.8l1.6 1.6M3.4 10.6l2.2.5"/><circle cx="18.6" cy="18.4" r="1" fill="#14231A" stroke="none"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-6.8-4.5-6.8-9.7a4.1 4.1 0 0 1 6.8-3.1 4.1 4.1 0 0 1 6.8 3.1C18.8 15.5 12 20 12 20z"/><path d="M8.6 8.6c-.8.8-1.2 1.7-1.2 2.7"/><path d="M19.2 3v2.6M17.9 4.3h2.6"/><circle cx="5" cy="4.4" r=".8" fill="#14231A" stroke="none"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/><circle cx="10.6" cy="11.4" r=".8" fill="#14231A" stroke="none"/><circle cx="13.4" cy="11.4" r=".8" fill="#14231A" stroke="none"/><path d="M10.6 13.4c.4.5.9.8 1.4.8s1-.3 1.4-.8"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#14231A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c2.8 1.8 4.2 4.6 4.2 7.7l-2 2.4h-4.4l-2-2.4c0-3.1 1.4-5.9 4.2-7.7z"/><circle cx="12" cy="8.5" r="1.8"/><path d="M9.8 12.9 7.6 16l2.6-.6M14.2 12.9l2.2 3.1-2.6-.6"/><path d="M10.4 18.4c.5.6 1 .9 1.6.9s1.1-.3 1.6-.9"/></svg>'
   ];
   function avatarSeed(m){
     var str = String((m && m.id) || "") + "|" + String((m && m.name) || "");
@@ -1567,7 +1591,7 @@
     ["groupActiveCard","challengeCard","duelDetails"].forEach(function(id){
       document.getElementById(id).hidden = none || stage !== 1;
     });
-    ["missionCard","recapCard","membersCard","boardCard","streakGuideCard","logCard"].forEach(function(id){
+    ["missionCard","recapCard","membersCard","boardCard","streakGuideCard","triviaCard","logCard"].forEach(function(id){
       document.getElementById(id).hidden = none;
     });
     if(none) return;
@@ -3155,6 +3179,41 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
   }
   document.getElementById("shareRecapIgBtn").addEventListener("click", function(){ copyRecapFor("IG"); });
   document.getElementById("shareRecapTiktokBtn").addEventListener("click", function(){ copyRecapFor("TikTok"); });
+  var TRIVIAS=[
+    {tag:"Rajin",front:"“Rajin itu bukan soal mood. Lalu soal apa?”",back:"Soal sistem kecil yang diulang tiap hari: misi 15 menit, check-in, selesai. Mood naik-turun, sistemnya yang jalan."},
+    {tag:"Mager",front:"“Tanda mager paling halus itu apa?”",back:"Kata ‘nanti aja’ yang diulang tiap hari. Bukan malas total — cuma nunda terus sampai streak putus tanpa sadar."},
+    {tag:"Trivia Colekin",front:"“Di Colekin, freeze itu mulai dari berapa nyawa?”",back:"Satu nyawa. Bolong sehari masih ketolong sekali — habis itu streak mulai lagi dari 1."},
+    {tag:"Rajin",front:"“Pernah dengar trik ‘never zero’?”",back:"Seburuk apa pun hari itu, kerjain versi 2 menitnya. Yang dibunuh itu nolnya, bukan masalahnya harus selesai semua."},
+    {tag:"Mager",front:"“Kenapa scroll 1 jam terasa kayak 5 menit?”",back:"Feed didesain nggak ada habisnya — otakmu nggak dapat sinyal ‘selesai’. Makanya detoks scroll pakai timer, bukan niat doang."},
+    {tag:"Trivia Colekin",front:"“Check-in dua kali sehari bikin streak +2?”",back:"Nggak. Satu hari satu hitungan — yang dihitung hari beruntunnya, bukan jumlah tap-nya."},
+    {tag:"Rajin",front:"“Kenapa dicolok teman lebih ngefek dari alarm HP?”",back:"Alarm gampang dimatikan. Dicolok teman ada rasa dilihat satu grup — accountability sosial yang bikin gerak."},
+    {tag:"Mager",front:"“Musuh rajin itu sebenarnya bukan malas. Apa?”",back:"Perfeksionis: nunggu mood sempurna dan waktu kosong sempurna. Versi jelek yang dikerjain selalu ngalahin versi sempurna yang cuma direncanain."},
+    {tag:"Trivia Colekin",front:"“Bedanya streak sekarang sama best streak?”",back:"Streak sekarang = beruntun yang lagi jalan. Best streak = rekor terpanjang yang pernah kamu capai. Dua-duanya dipajang di badge anggota."},
+    {tag:"Rajin",front:"“Baru mulai dari nol itu harus berapa lama?”",back:"Kecil dulu: 15 menit gerak atau belajar fokus 25 menit. Yang penting hari ini keisi — streak butuh hari, bukan intensitas."},
+    {tag:"Mager",front:"“Bolong sekali = semua usaha hangus?”",back:"Belum tentu. Ada freeze yang nolong sekali, dan habis itu start lagi dari 1 juga bukan nol — poin, history, dan best streak kamu tetap ada."},
+    {tag:"Trivia Colekin",front:"“Api tim membara itu dihitung dari apa?”",back:"Dari jumlah anggota yang sudah beres hari ini — bukan dari streak pribadi. Satu orang beres duluan nyalain apinya buat semua."}
+  ];
+  var triviaIdx=0, triviaFlipped=false;
+  function renderTrivia(){
+    var t=TRIVIAS[triviaIdx]; if(!t) return;
+    var co=document.getElementById("triviaCount"), tg=document.getElementById("triviaTag"), fr=document.getElementById("triviaFront"), ba=document.getElementById("triviaBack"), card=document.getElementById("triviaCardFlip"), hint=document.getElementById("triviaHint");
+    if(co) co.textContent=(triviaIdx+1)+" / "+TRIVIAS.length;
+    if(tg) tg.textContent=t.tag;
+    if(fr){ fr.textContent=t.front; fr.hidden=triviaFlipped; }
+    if(ba){ ba.textContent=t.back; ba.hidden=!triviaFlipped; }
+    if(card){ card.setAttribute("aria-expanded", triviaFlipped?"true":"false"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); }
+    if(hint) hint.textContent=triviaFlipped ? "Klik kartunya buat balik ke pertanyaan." : "Tap kartunya buat lihat jawaban + tipnya.";
+  }
+  function showTrivia(i){ triviaIdx=((i%TRIVIAS.length)+TRIVIAS.length)%TRIVIAS.length; triviaFlipped=false; renderTrivia(); }
+  var triviaFlipEl=document.getElementById("triviaCardFlip");
+  if(triviaFlipEl) triviaFlipEl.addEventListener("click",function(){ triviaFlipped=!triviaFlipped; renderTrivia(); });
+  var triviaNextEl=document.getElementById("triviaNextBtn");
+  if(triviaNextEl) triviaNextEl.addEventListener("click",function(){ showTrivia(triviaIdx+1); });
+  var triviaPrevEl=document.getElementById("triviaPrevBtn");
+  if(triviaPrevEl) triviaPrevEl.addEventListener("click",function(){ showTrivia(triviaIdx-1); });
+  var triviaShuffleEl=document.getElementById("triviaShuffleBtn");
+  if(triviaShuffleEl) triviaShuffleEl.addEventListener("click",function(){ var n=triviaIdx; if(TRIVIAS.length>1){ do{ n=Math.floor(Math.random()*TRIVIAS.length); }while(n===triviaIdx); } showTrivia(n); });
+  renderTrivia();
   document.querySelectorAll(".peekhead").forEach(function(btn){
     btn.addEventListener("click", function(){
       var card = btn.closest(".peekcard");

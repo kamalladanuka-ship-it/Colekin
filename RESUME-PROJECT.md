@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.67 | ✅ LIVE — merged via PR #58 (api kosmik 2,5x) |
+| `index.html` di `main` (live) | v0.68 | ✅ LIVE — merged via PR #59 (api kosmik di samping digedein) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -20,7 +20,8 @@
 | `index.html` v0.65 "Langkah Tanpa Angka" | v0.65 | ✅ LIVE — sudah merge via PR #56 (lihat baris live) |
 | `index.html` v0.66 "Api Kosmik di Samping" | v0.66 | ✅ LIVE — sudah merge via PR #57 (lihat baris live) |
 | `index.html` v0.67 "Api Kosmik 2,5x Gede" | v0.67 | ✅ LIVE — sudah merge via PR #58 (lihat baris live) |
-| `index.html` v0.68 "Api Kosmik di Samping, Bentuk Kecil" | v0.68 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.68 "Api Kosmik di Samping, Bentuk Kecil" | v0.68 | ✅ LIVE — sudah merge via PR #59 (lihat baris live) |
+| `index.html` v0.69 "Flashcard Trivia + Doodle Advance" | v0.69 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -334,7 +335,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Logo kosmik balik di samping, bentuk kecil** (feedback owner: "letaknya disamping aja kalo gitu kecil bentukannya"): hero Misi kembali jadi baris seperti v0.66 — logo api kosmik di kiri **digedein biar noticeable (248px**, ≤380px 204px; visual api ±156px) dengan tata letak wrap: angka streak + peringkat di kanan logo, status tim full-width di bawahnya (di layar kecil teks turun full-width di bawah logo); `viewBox` dirapatkan (`2 4 60 58`), ukuran 360px/300px v0.67 dicabut. Warna nebula per level, orbit+bintang, animasi 3D, peringkat, tanda mini anggota, dan panduan Ringkasan tidak berubah. `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.68)
+- **Flashcard trivia Rajin vs Mager + doodle profil advance** (feedback owner: tambah fitur flashcard/topik berhubungan dengan project, mis. orang rajin dan orang malas, tambah banyak trivia; logo doodle profil terlalu simpel, agak advance): kartu baru **"Flashcard: Rajin vs Mager"** (`#triviaCard`, peekcard di Ringkasan setelah panduan streak, sebelum Status terakhir; hanya tampil di stage 3) — 12 kartu trivia (`TRIVIAS`: tag Rajin/Mager/Trivia Colekin, depan pertanyaan/hook, belakang jawaban + tip) dengan tap buat balik kartu, tombol Sebelumnya/Acak/Berikutnya, counter "N / 12", animasi pop kecil (mati di reduced-motion). Kontennya nyambung ke fitur asli: freeze 1 nyawa, satu hari satu hitungan, beda streak vs best streak, api tim dari yang beres hari ini, plus tip rajin lawan mager (never zero, detoks timer, dicolok > alarm). Doodle avatar (`DOODLES`) diadvance: tiap ikon dapat detail kedua (wajah berambut+pipi+sparkle, bintang+titik orbit, petir+garis energi, hati+kilau, matahari berwajah, roket ganti spiral lama) dan ukuran render 26px → **34px**; assignment per anggota (hash id+nama) tetap. `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.69)
+
+- v0.69: `node --check` OK; cek statis PASS (badge v0.69, kartu trivia + 12 kartu + terdaftar di 2 daftar stage, CSS flashcard, doodle roket baru + avatar 34px, kosmik/Ringkasan/Status terakhir utuh) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (ditambah assertion trivia: sembunyi di stage 2, kartu 1/12 → next → flip jawaban → next reset flip) ALL PASS; smoke halaman PASS.
 
 - v0.68: `node --check` OK; cek statis PASS (badge v0.68, layout baris logo-di-kiri gede 248px/204px + viewBox `2 4 60 58`, tidak ada ikon 360px/300px, nebula/orbit/peringkat/Ringkasan utuh) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion viewBox/layout disesuaikan) ALL PASS; smoke halaman PASS.
 
@@ -358,8 +363,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.68 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.68 di HP asli** (hard-refresh sampai badge v0.68): logo api kosmik di kiri sekarang gede dan langsung notice (orbit+bintang ikut besar), angka streak + peringkat di kanannya, status tim full-width di bawahnya; warna nebula per level tetap.
+1. **Merge v0.69 ke `main`** (owner sudah bilang gas semua setelah dikerjakan) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.69 di HP asli** (hard-refresh sampai badge v0.69): Ringkasan — kartu "Flashcard: Rajin vs Mager" bisa dibuka, kartu bisa dibalik (tap), pindah kartu/akak jalan, counter 1–12; avatar anggota doodlenya lebih detail dan lebih besar (34px). Misi kosmik tidak berubah.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
