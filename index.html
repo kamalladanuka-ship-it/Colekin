@@ -633,7 +633,7 @@
   .teamflame .streakrank{flex:1 1 140px;align-self:center;order:2;text-align:left}
   .teamflame #teamFlameText{flex:1 1 100%;order:3;font-size:13.5px}
   @media (max-width:380px){.teamflame{padding:14px;gap:10px 12px}.teamflame .flameicon{width:204px;height:204px}.teamflame #streakDaysText{font-size:21px}}
-  /* v0.69 flashcard trivia rajin-mager + doodle profil lebih advance */
+  /* v0.71 flashcard trivia rajin-mager 36 kartu + teks simple per kartu */
   .trivia-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
   .triviacount{font-size:12px;font-weight:900;color:var(--muted)}
   .triviatag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#14231A;border:var(--border);border-radius:999px;padding:3px 9px}
@@ -641,6 +641,7 @@
   .trivia-card:active{transform:translate(1px,1px)}
   .trivia-face{display:block;font-size:17px;font-weight:900;line-height:1.4}
   .trivia-face.back{font-size:14.5px;font-weight:700}
+  .trivianote{margin:8px 0 0;font-size:13px;font-weight:800;line-height:1.35;color:var(--green)}
   .trivia-actions{display:flex;gap:8px;margin-top:10px}
   .trivia-actions .secondary{flex:1}
   @keyframes triviaPop{from{transform:scale(.98);opacity:.5}to{transform:scale(1);opacity:1}}
@@ -662,7 +663,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.69 · TRIVIA RAJIN–MAGER · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.71 · FLASHCARD DI MISI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -867,6 +868,17 @@
     </div>
   </section>
 
+  <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
+    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard: Rajin vs Mager</span><span class="peekteaser">Tap kartunya buat balik — dapat trivia &amp; tip</span></span><span class="pchev">⌄</span></button>
+    <div class="peekbody">
+      <div class="trivia-meta"><span class="triviacount" id="triviaCount">1 / 36</span><span class="triviatag" id="triviaTag">Rajin</span></div>
+      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack" hidden>…</span></button>
+      <p class="trivianote" id="triviaNote" hidden></p>
+      <p class="hint" id="triviaHint" style="margin:8px 0 0">Tap kartunya buat lihat jawaban + tipnya.</p>
+      <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn">← Sebelumnya</button><button type="button" class="secondary" id="triviaShuffleBtn">Acak</button><button type="button" class="secondary" id="triviaNextBtn">Berikutnya →</button></div>
+    </div>
+  </section>
+
   <section class="card peekcard open" id="missionCard" aria-label="Misi hari ini" hidden>
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Misi hari ini</span><span class="peekteaser" id="missionTeaser">Udah beres berapa orang?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
@@ -1017,16 +1029,6 @@
     </div>
   </section>
 
-  <section class="card peekcard" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
-    <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Flashcard: Rajin vs Mager</span><span class="peekteaser">Tap kartunya buat balik — dapat trivia &amp; tip</span></span><span class="pchev">⌄</span></button>
-    <div class="peekbody">
-      <div class="trivia-meta"><span class="triviacount" id="triviaCount">1 / 12</span><span class="triviatag" id="triviaTag">Rajin</span></div>
-      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack" hidden>…</span></button>
-      <p class="hint" id="triviaHint" style="margin:8px 0 0">Tap kartunya buat lihat jawaban + tipnya.</p>
-      <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn">← Sebelumnya</button><button type="button" class="secondary" id="triviaShuffleBtn">Acak</button><button type="button" class="secondary" id="triviaNextBtn">Berikutnya →</button></div>
-    </div>
-  </section>
-
   <section class="card peekcard" id="logCard" aria-label="Status terakhir" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Status terakhir</span><span class="peekteaser">Barusan ngapain aja mereka?</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
@@ -1146,7 +1148,9 @@
     var duelCard = document.getElementById("duelDetails");
     if(duelCard) duelCard.hidden = !(hasGroup && stage === 1 && mode === "synced");
     if(missionCard) missionCard.hidden = !(hasGroup && stage === 2);
-    ["recapCard","membersCard","boardCard","streakGuideCard","triviaCard","logCard"].forEach(function(id){
+    var triviaStageCard = document.getElementById("triviaCard");
+    if(triviaStageCard) triviaStageCard.hidden = !(hasGroup && stage === 2);
+    ["recapCard","membersCard","boardCard","streakGuideCard","logCard"].forEach(function(id){
       var el = document.getElementById(id);
       if(!el) return;
       if(id === "recapCard") el.hidden = !(hasGroup && stage === 3 && st && st.challengeDays);
@@ -3180,27 +3184,52 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
   document.getElementById("shareRecapIgBtn").addEventListener("click", function(){ copyRecapFor("IG"); });
   document.getElementById("shareRecapTiktokBtn").addEventListener("click", function(){ copyRecapFor("TikTok"); });
   var TRIVIAS=[
-    {tag:"Rajin",front:"“Rajin itu bukan soal mood. Lalu soal apa?”",back:"Soal sistem kecil yang diulang tiap hari: misi 15 menit, check-in, selesai. Mood naik-turun, sistemnya yang jalan."},
-    {tag:"Mager",front:"“Tanda mager paling halus itu apa?”",back:"Kata ‘nanti aja’ yang diulang tiap hari. Bukan malas total — cuma nunda terus sampai streak putus tanpa sadar."},
-    {tag:"Trivia Colekin",front:"“Di Colekin, freeze itu mulai dari berapa nyawa?”",back:"Satu nyawa. Bolong sehari masih ketolong sekali — habis itu streak mulai lagi dari 1."},
-    {tag:"Rajin",front:"“Pernah dengar trik ‘never zero’?”",back:"Seburuk apa pun hari itu, kerjain versi 2 menitnya. Yang dibunuh itu nolnya, bukan masalahnya harus selesai semua."},
-    {tag:"Mager",front:"“Kenapa scroll 1 jam terasa kayak 5 menit?”",back:"Feed didesain nggak ada habisnya — otakmu nggak dapat sinyal ‘selesai’. Makanya detoks scroll pakai timer, bukan niat doang."},
-    {tag:"Trivia Colekin",front:"“Check-in dua kali sehari bikin streak +2?”",back:"Nggak. Satu hari satu hitungan — yang dihitung hari beruntunnya, bukan jumlah tap-nya."},
-    {tag:"Rajin",front:"“Kenapa dicolok teman lebih ngefek dari alarm HP?”",back:"Alarm gampang dimatikan. Dicolok teman ada rasa dilihat satu grup — accountability sosial yang bikin gerak."},
-    {tag:"Mager",front:"“Musuh rajin itu sebenarnya bukan malas. Apa?”",back:"Perfeksionis: nunggu mood sempurna dan waktu kosong sempurna. Versi jelek yang dikerjain selalu ngalahin versi sempurna yang cuma direncanain."},
-    {tag:"Trivia Colekin",front:"“Bedanya streak sekarang sama best streak?”",back:"Streak sekarang = beruntun yang lagi jalan. Best streak = rekor terpanjang yang pernah kamu capai. Dua-duanya dipajang di badge anggota."},
-    {tag:"Rajin",front:"“Baru mulai dari nol itu harus berapa lama?”",back:"Kecil dulu: 15 menit gerak atau belajar fokus 25 menit. Yang penting hari ini keisi — streak butuh hari, bukan intensitas."},
-    {tag:"Mager",front:"“Bolong sekali = semua usaha hangus?”",back:"Belum tentu. Ada freeze yang nolong sekali, dan habis itu start lagi dari 1 juga bukan nol — poin, history, dan best streak kamu tetap ada."},
-    {tag:"Trivia Colekin",front:"“Api tim membara itu dihitung dari apa?”",back:"Dari jumlah anggota yang sudah beres hari ini — bukan dari streak pribadi. Satu orang beres duluan nyalain apinya buat semua."}
+    {tag:"Rajin",front:"“Rajin itu bukan soal mood. Lalu soal apa?”",back:"Soal sistem kecil yang diulang tiap hari: misi 15 menit, check-in, selesai. Mood naik-turun, sistemnya yang jalan.",note:"Mood naik-turun, sistem jalan terus."},
+    {tag:"Mager",front:"“Tanda mager paling halus itu apa?”",back:"Kata ‘nanti aja’ yang diulang tiap hari. Bukan malas total — cuma nunda terus sampai streak putus tanpa sadar.",note:"‘Nanti’ yang diulang = bolong."},
+    {tag:"Trivia Colekin",front:"“Di Colekin, freeze itu mulai dari berapa nyawa?”",back:"Satu nyawa. Bolong sehari masih ketolong sekali — habis itu streak mulai lagi dari 1.",note:"Freeze itu satu nyawa cadangan."},
+    {tag:"Rajin",front:"“Pernah dengar trik ‘never zero’?”",back:"Seburuk apa pun hari itu, kerjain versi 2 menitnya. Yang dibunuh itu nolnya, bukan masalahnya harus selesai semua.",note:"Versi 2 menit tetap ngalahin nol."},
+    {tag:"Mager",front:"“Kenapa scroll 1 jam terasa kayak 5 menit?”",back:"Feed didesain nggak ada habisnya — otakmu nggak dapat sinyal ‘selesai’. Makanya detoks scroll pakai timer, bukan niat doang.",note:"Timer dulu, baru scroll."},
+    {tag:"Trivia Colekin",front:"“Check-in dua kali sehari bikin streak +2?”",back:"Nggak. Satu hari satu hitungan — yang dihitung hari beruntunnya, bukan jumlah tap-nya.",note:"Satu hari, satu hitungan."},
+    {tag:"Rajin",front:"“Kenapa dicolok teman lebih ngefek dari alarm HP?”",back:"Alarm gampang dimatikan. Dicolok teman ada rasa dilihat satu grup — accountability sosial yang bikin gerak.",note:"Dilihat grup > dibunyikan alarm."},
+    {tag:"Mager",front:"“Musuh rajin itu sebenarnya bukan malas. Apa?”",back:"Perfeksionis: nunggu mood sempurna dan waktu kosong sempurna. Versi jelek yang dikerjain selalu ngalahin versi sempurna yang cuma direncanain.",note:"Versi jelek yang jalan > versi sempurna yang rencana."},
+    {tag:"Trivia Colekin",front:"“Bedanya streak sekarang sama best streak?”",back:"Streak sekarang = beruntun yang lagi jalan. Best streak = rekor terpanjang yang pernah kamu capai. Dua-duanya dipajang di badge anggota.",note:"Streak sekarang jalan vs rekor pribadi."},
+    {tag:"Rajin",front:"“Baru mulai dari nol itu harus berapa lama?”",back:"Kecil dulu: 15 menit gerak atau belajar fokus 25 menit. Yang penting hari ini keisi — streak butuh hari, bukan intensitas.",note:"Kecil dulu, yang penting hari ini keisi."},
+    {tag:"Mager",front:"“Bolong sekali = semua usaha hangus?”",back:"Belum tentu. Ada freeze yang nolong sekali, dan habis itu start lagi dari 1 juga bukan nol — poin, history, dan best streak kamu tetap ada.",note:"Freeze nolong sekali, lalu gas lagi."},
+    {tag:"Trivia Colekin",front:"“Api tim membara itu dihitung dari apa?”",back:"Dari jumlah anggota yang sudah beres hari ini — bukan dari streak pribadi. Satu orang beres duluan nyalain apinya buat semua.",note:"Api tim dari yang beres hari ini."},
+    {tag:"Rajin",front:"“Mulai 5 menit itu kedengaran sepele. Efeknya apa?”",back:"Otakmu dapat sinyal mulai, bukan harus selesai. Setelah jalan 5 menit, biasanya lanjut sendiri karena tugasnya sudah terasa ringan.",note:"Mulai kecil dulu, sisanya ngikut."},
+    {tag:"Mager",front:"“Tanda mager yang paling sering nyamar itu apa?”",back:"‘Santai dulu deh’ berkali-kali. Sekali santai itu istirahat, tapi kalau diulang tiap jam itu namanya ngebatalin misi pelan-pelan.",note:"Istirahat secukupnya, jangan jadi kabur."},
+    {tag:"Trivia Colekin",front:"“Badge streak di anggota muncul mulai kapan?”",back:"Mulai streak 3 hari. Di bawah itu tetap kelihatan di meta dan papan skor, tapi badge khusus baru nongol di angka 3.",note:"3 hari beruntun = badge pertama."},
+    {tag:"Rajin",front:"“Kenapa checklist harian lebih kuat dari semangat?”",back:"Checklist kelihatan dan bisa dicentang. Semangat hilang timbul, tapi kotak kosong itu ngingetin kamu tiap lihat HP.",note:"Yang kelihatan lebih gampang dikejar."},
+    {tag:"Mager",front:"“Kenapa rebahan habis makan itu berbahaya buat misi?”",back:"Badan lagi ngantuk dan otak cari alasan paling nyaman. Kalau misi ditunda sampai ‘nanti bangun’, seringnya kebablasan.",note:"Gerak dikit sebelum rebahan panjang."},
+    {tag:"Trivia Colekin",front:"“Level warna api naik di streak berapa aja?”",back:"1 kuning kecil, 3 merah nyala, 7 merah membara, 14 ungu kosmik, 30 biru menyala penuh. Di antaranya warna level terakhir yang kepakai.",note:"1–3–7–14–30, itu patokan warnanya."},
+    {tag:"Rajin",front:"“Rajin itu bakat atau hasil desain?”",back:"Lebih sering hasil desain: jamnya tetap, tempatnya tetap, dan tugasnya dibuat kecil. Orang rajin biasanya lingkungannya yang ngebantu.",note:"Bikin rutinitasnya gampang, bukan maksa niat."},
+    {tag:"Mager",front:"“Scroll itu hiburan atau jebakan?”",back:"Bisa hiburan kalau berhenti sesuai timer. Jadi jebakan kalau ‘satu video lagi’ beranak terus sampai misi lewat.",note:"Pakai timer, jangan pakai perasaan."},
+    {tag:"Trivia Colekin",front:"“Freeze di Colekin gunanya apa?”",back:"Nyawa cadangan buat bolong sehari. Kalau bolong lalu check-in lagi, freeze kepakai sekali dan streak lanjut tanpa hangus.",note:"Satu bolong ketolong, jangan boros."},
+    {tag:"Rajin",front:"“Kenapa habis check-in rasanya lega?”",back:"Karena hari ini sudah ada bukti kamu gerak. Lega itu bukan manja — itu sinyal sistemmu bekerja.",note:"Satu check-in = streak aman hari ini."},
+    {tag:"Mager",front:"“Kenapa mager sering menang di malam hari?”",back:"Karena energi habis dan otak hemat tenaga. Makanya misi versi mini sebelum malam lebih aman daripada nunggu niat muncul.",note:"Beresin versi mini sebelum malam."},
+    {tag:"Trivia Colekin",front:"“Kenapa uncheck-in nggak bisa buat farming streak?”",back:"Streak dihitung ulang dari history check-in. Jadi cabut-pasang centang nggak nambah hitungan hari beruntun.",note:"Hitungan hari, bukan jumlah tap."},
+    {tag:"Rajin",front:"“Timer 25 menit itu gunanya apa?”",back:"Timer bikin otak berhenti mikir ‘nanti kapan’. Kamu cuma kejar satu sesi pendek, lalu bebas istirahat.",note:"Fokus 25 menit, gas."},
+    {tag:"Mager",front:"“Kalau ada kata ‘besok aja’, apa artinya?”",back:"Seringnya hari ini lagi nggak mau mulai. Pecah misinya jadi 2 menit sekarang; besok biarin jadi urusan besok.",note:"2 menit sekarang > besok yang sempurna."},
+    {tag:"Trivia Colekin",front:"“Countdown streak berakhir dalam… itu patokannya apa?”",back:"Tengah malam server Jakarta. Makanya sebelum jam 00:00 itu waktu amankan check-in hari ini.",note:"Sebelum tengah malam = streak aman."},
+    {tag:"Rajin",front:"“Kalau lagi capek, rajinnya gimana?”",back:"Versi mini tetap dihitung: jalan sebentar, beresin satu sudut, atau belajar 10 menit. Capek bukan alasan nol, cuma alasan ngecilin dosis.",note:"Turunin dosis, jangan nol-in hari."},
+    {tag:"Mager",front:"“Kenapa nunggu mood bagus itu jebakan?”",back:"Mood bagus datangnya nggak terjadwal. Kalau semua nunggu mood, jadwalku kosong terus. Mulai kecil sering bikin mood ikut naik.",note:"Mood datang setelah mulai, bukan sebelumnya."},
+    {tag:"Trivia Colekin",front:"“Papan skor di Ringkasan ngitung apa?”",back:"Poin, streak, dan jumlah check-in anggota. Rankingnya nunjukin siapa yang konsisten, bukan siapa yang paling keras ngomong.",note:"Konsistensi yang naik podium."},
+    {tag:"Rajin",front:"“Kenapa konsistensi ngalahin ngebut sehari?”",back:"Streak ngitung hari beruntun, bukan drama satu hari. Ngebut sehari bikin capek; jalan kecil tiap hari bikin kebiasaan.",note:"Yang dihitung harinya, bukan gayanya."},
+    {tag:"Mager",front:"“Mager itu selalu berarti malas total?”",back:"Nggak. Kadang cuma capek, bingung mulai dari mana, atau misinya kegedean. Kecilin langkahnya, bukan musuhin diri sendiri.",note:"Kadang masalahnya di langkah pertama."},
+    {tag:"Trivia Colekin",front:"“Tombol colek gunanya apa?”",back:"Buat ngingetin anggota yang belum beres lewat WA atau link personal. Ngingetinnya dari data hari ini, bukan nebak siapa yang bolos.",note:"Belum beres? Colek aja."},
+    {tag:"Rajin",front:"“Apa hadiah paling realistis buat orang rajin?”",back:"Bukti yang kelihatan: poin naik, streak jalan, dan nama nggak ada di daftar belum beres. Kecil, tapi bikin nagih sehat.",note:"Progress kelihatan itu bakar semangat."},
+    {tag:"Mager",front:"“Apa yang bikin satu hari bolos jadi kebiasaan?”",back:"Bolong sekali terasa sepele, lalu otak belajar kalau bolong itu aman. Di sinilah freeze nolong sekali — habis itu jangan dibiasain.",note:"Bolong sekali oke, bolong berkali-kali bahaya."},
+    {tag:"Trivia Colekin",front:"“Kenapa grup butuh kode undangan?”",back:"Kode itu kunci masuk grupnya. Siapa pun yang punya link atau kode bisa gabung dan lihat progres misi bareng.",note:"Kode = kunci masuk grup."}
   ];
   var triviaIdx=0, triviaFlipped=false;
   function renderTrivia(){
     var t=TRIVIAS[triviaIdx]; if(!t) return;
-    var co=document.getElementById("triviaCount"), tg=document.getElementById("triviaTag"), fr=document.getElementById("triviaFront"), ba=document.getElementById("triviaBack"), card=document.getElementById("triviaCardFlip"), hint=document.getElementById("triviaHint");
+    var co=document.getElementById("triviaCount"), tg=document.getElementById("triviaTag"), fr=document.getElementById("triviaFront"), ba=document.getElementById("triviaBack"), card=document.getElementById("triviaCardFlip"), hint=document.getElementById("triviaHint"), note=document.getElementById("triviaNote");
     if(co) co.textContent=(triviaIdx+1)+" / "+TRIVIAS.length;
     if(tg) tg.textContent=t.tag;
     if(fr){ fr.textContent=t.front; fr.hidden=triviaFlipped; }
     if(ba){ ba.textContent=t.back; ba.hidden=!triviaFlipped; }
+    if(note){ note.textContent=t.note ? ("Simple-nya: " + t.note) : ""; note.hidden=!(triviaFlipped && t.note); }
     if(card){ card.setAttribute("aria-expanded", triviaFlipped?"true":"false"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); }
     if(hint) hint.textContent=triviaFlipped ? "Klik kartunya buat balik ke pertanyaan." : "Tap kartunya buat lihat jawaban + tipnya.";
   }
