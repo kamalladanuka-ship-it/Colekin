@@ -797,6 +797,11 @@
   .guide-tip{font-family:var(--font-hand);font-size:18px;font-weight:700}
   .peekteaser,#demoCaption{font-family:var(--font-hand);font-weight:600;font-size:17px}
   #triviaCard .hint{font-family:var(--font-hand);font-weight:700;font-size:16.5px}
+  /* v0.82 subcopy flashcard ditulis ulang (copy pendek + Caveat tinta ink) dan semua aksen Caveat pakai warna ink yang nyaman, bukan muted/hijau */
+  .trivia-head-sub{font-family:var(--font-hand);font-weight:700;font-size:20px;line-height:1.25;color:var(--ink)}
+  .trivianote{color:var(--ink);line-height:1.3}
+  .peekteaser,#demoCaption{color:var(--ink)}
+  #triviaCard .hint{color:var(--ink)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -813,7 +818,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.81 · SEMUA 5 FONT · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.82 · FLASHCARD RECEH · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1021,7 +1026,7 @@
   <section class="card peekcard open" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Flashcard</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager <span aria-hidden="true">✦</span></div><p class="trivia-head-sub">36 kartu selingan: yang rajin, yang mager, sama trivia Colekin</p></div>
+      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager <span aria-hidden="true">✦</span></div><p class="trivia-head-sub">Receh dulu, misi belakangan</p></div>
       <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
       <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard. Geser buat ganti kartu"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span><span class="trivia-shine" aria-hidden="true"></span></span><span class="triviatag incard" id="triviaTag">Rajin</span><span class="trivia-flipcue" id="triviaFlipcue" aria-hidden="true">↺ tap buat jawaban</span></button>
       <p class="trivianote" id="triviaNote" hidden></p>
