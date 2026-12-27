@@ -846,6 +846,18 @@
   @media (prefers-reduced-motion: reduce){
     .trivia-face.front:before,.trivia-face.front:after,.trivia-face.back:before,.trivia-flipcue,.triviatag.incard{animation:none!important}
   }
+  /* v0.85 stepper Grup/Misi/Status presisi: sama lebar (flex-basis 0 + min-width 0), sama tinggi, ikon+label center presisi, label tidak overflow, kontainer tidak kepotong tepi layar */
+  .phone{overflow-x:clip}
+  .stepper{box-sizing:border-box;width:100%;max-width:100%;padding:8px 2px 10px;top:8px}
+  .step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;box-shadow:0 2px 0 rgba(20,35,26,.15)}
+  .step .stepicon{flex:none}
+  .step .lbl{width:100%;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+  .step:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  :root[data-theme="dark"] .step{box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  @media (max-width:380px){
+    .stepper{gap:6px;padding-left:0;padding-right:0}
+    .step{padding:9px 4px;border-radius:12px;min-height:60px}
+  }
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -862,7 +874,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.84 · CLEAN LAGI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.85 · STEPPER PRESISI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
