@@ -45,7 +45,7 @@
 | `index.html` v0.91 "Misi Dulu, Flashcard Belakangan" | v0.91 | ✅ LIVE — sudah merge via PR #72 @ `c12bb5d` (lihat baris live) |
 | `index.html` v0.92 "Aturan Ringkas + Badge Turun" | v0.92 | ✅ LIVE — sudah merge via PR #73 @ `5a4c108` (lihat baris live) |
 | `index.html` v0.93 "Anggota Bisa Dilipat" | v0.93 | ✅ LIVE — sudah merge via PR #74 @ `3be320b` (lihat baris live) |
-| `index.html` v0.94 "Stepper Pill PNow" | v0.94 | ✅ LIVE — sudah merge via PR #75 @ `1c369c9` (lihat baris live) |
+| `index.html` v0.94 "Stepper Pill Penuh" | v0.94 | ✅ LIVE — sudah merge via PR #75 @ `1c369c9` (lihat baris live) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
