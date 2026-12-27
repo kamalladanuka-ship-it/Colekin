@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.7 | ✅ LIVE — v0.5.7 di v0.87 via PR #70 @ `f7ce957` (simpan `lastCheckinTime` untuk label Rajin/Lelet) |
-| `index.html` di `main` (live) | v0.98 | ✅ LIVE — merged via PR #78 @ `8681e0a` (tulisan countdown streak pendek persuasif); v0.97 via PR #77 @ `72bcc58`, v0.95 via PR #76 @ `9bbbdc9` |
+| `index.html` di `main` (live) | v1.02 | ✅ LIVE — merged via PR #79 @ `c263ee4` (api rapi + bar beranimasi + navigasi bawah/header sticky ramping); v0.98 via PR #78 @ `8681e0a`, v0.97 via PR #77 @ `72bcc58` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -50,10 +50,13 @@
 | `index.html` v0.96 "Kotak Api Rapi" | v0.96 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
 | `index.html` v0.97 "Tahap Misi Lengkap" | v0.97 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
 | `index.html` v0.98 "Tulisan Streak Singkat" | v0.98 | ✅ LIVE — sudah merge via PR #78 @ `8681e0a` (lihat baris live) |
-| `index.html` v0.99 "Api Abu Tegas + Glow Tim" | v0.99 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.00 "Bar Lime Hidup" | v1.00 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.01 "Nav Bawah + Header Sticky" | v1.01 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.02 "Bar Atas + Nav Dikecilin" | v1.02 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.99 "Api Abu Tegas + Glow Tim" | v0.99 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
+| `index.html` v1.00 "Bar Lime Hidup" | v1.00 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
+| `index.html` v1.01 "Nav Bawah + Header Sticky" | v1.01 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
+| `index.html` v1.02 "Bar Atas + Nav Dikecilin" | v1.02 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
+| `index.html` v1.03 "Fade Belakang Nav Bawah" | v1.03 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.04 "Logo Telunjuk" | v1.04 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.05 "Colek Langsung + Anti-Spam" | v1.05 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -433,8 +436,17 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Bar atas + menu bawah dikecilin** (instruksi owner: bagian menu dikecilin, logonya terlalu gede): logo "Colekin" khusus di dalam aplikasi (tahap 1–3, bar yang sticky) 44px→**30px** (landing/tahap 0 tetap 44px sebagai wajah brand); nav bawah dirampingkan — langkah min-height 54px→48px, ikon 26px→21px, label 13px→12px; padding bawah konten 104px→92px dan toast 96px→84px mengikuti tinggi nav baru. Badge kini `PROTOTYPE v1.02 · BAR RAMPING · SYNC ANTAR-HP` (PR #79 kini berisi v0.99–v1.02).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.02)
+- **Fade (scrim) di belakang nav bawah melayang** (feedback owner dari screenshot v1.02: "bagian menu ada warna hitam kok ga ilang" — yang hitam-oranye mengintip di bawah pill menu ternyata tombol Check-in oranye di belakang nav melayang, terlihat lewat celah bawah/samping; owner memilih opsi fade dari rekomendasi konsultan): ditambahkan `#navScrim` fixed di dasar layar (tinggi 132px, z-39 di bawah nav z-40) dengan `linear-gradient(to top, var(--bg) 45%, transparent)` — konten yang melintas di belakang nav memudar ke background dan hilang di zona bawah, nav tetap melayang pill seperti dipilih. Scrim ikut hidden di landing (tahap 0) bersama stepper. Badge kini `PROTOTYPE v1.03 · NAV FADE · SYNC ANTAR-HP`.
 
+- **Logo header baru: ikon telunjuk mengetuk + wordmark** (owner memilih arah telunjuk — sesuai nama Colekin dari "colek", tusuk pakai jari telunjuk, yang juga alasan nama project-nya): tombol logo kini berisi SVG vektor doodle jari telunjuk (badan jari + kuku + telapak, garis radiasi oranye di ujungnya) di kiri teks "Colekin" (Cole ink + kin oranye tetap). Ukuran ikon mengikuti font logo (`.82em`): landing 44px→±36px, in-app 30px→±25px. Warna ikon memakai variabel tema (`--ink`/`--orange`) sehingga ikut mode malam. Perilaku tombol (kembali ke landing) tidak berubah. Badge kini `PROTOTYPE v1.04 · LOGO TELUNJUK · SYNC ANTAR-HP` (PR #80 kini berisi v1.03+v1.04).
+
+- **Colek disatukan: satu tap = tercatat + WA langsung terbuka** (audit dari pertanyaan owner "fitur dicolekin udah bener belum?": tombol Colek dalam aplikasi sebelumnya hanya menaikkan angka di papan — colekannya tidak sampai ke HP orangnya saat itu juga; yang benar-benar tiba sebagai pesan hanya tombol WA kecil terpisah, dan teks WA-nya tidak naik level kalau yang ditekan cuma WA, jadi bisa 5x tap = status Darurat di papan tapi orangnya tidak menerima satu WA pun. Owner memilih "Satukan + anti-spam"): tombol WA kecil per anggota dihapus (tombol Colek kini sendiri, mengisi kolom aksi). `poke()` kini membuka tab WA kosong secara sinkron saat tap (tetap dalam gestur pengguna, lolos popup-blocker), mencatat colek ke server/lokal, lalu mengarahkan tab tersebut ke `wa.me` dengan teks `waTextForMember` dari state HASIL catat — level yang dikirim selalu terbaru, bukan hitungan sebelum tap. Kalau tab ke-block, ada toast pemberitahuan bahwa colekannya tetap tercatat. Jeda 15 detik per anggota (`pokeCooldowns`, dikunci langsung saat tap agar tap ganda saat request berjalan ikut tertahan, dibuka lagi hanya kalau pencatatan gagal) membuat level naik dari colekan yang berjarak, bukan spam tap beruntun; toast-nya memberi hitung mundur. Tombol "Colek balik" ikut disatukan: handler-nya kini `preventDefault` lalu memanggil `poke()` yang sama (sebelumnya klik membuka WA dari href hasil render — hitungan basi — SEKALIGUS mencatat, dua pintu). Catatan jujur: showcase demo di landing bukan mode colek interaktif (hanya animasi), jadi penyatuan berlaku untuk grup synced maupun lokal; cooldown 15 detik masih sebatas browser per perangkat (fase frontend) — penguncian server menyusul di fase backend. Badge kini `PROTOTYPE v1.05 · COLEK LANGSUNG · SYNC ANTAR-HP` (PR #80 kini berisi v1.03+v1.04+v1.05).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.05)
+
+- v1.05: harness ALL PASS (`poke()` menyatu tercatat+WA, `pokeCooldowns` 15 detik, tombol WA per anggota hilang).
+- v1.04: harness ALL PASS (`.logomark` SVG telunjuk di tombol logo).
+- v1.03: harness ALL PASS (`#navScrim` fixed + gradient fade, toggle bersama stepper).
 - v1.02: harness ALL PASS (logo in-app 30px, langkah nav 48px).
 - v1.01: harness ALL PASS (stepper fixed bawah + safe-area, topbar sticky tahap 1–3).
 - v1.00: harness ALL PASS (`.bar i` lime + `animation:barStripes`, keyframes ada).
@@ -507,7 +519,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **v0.98 sudah LIVE via PR #78 @ `8681e0a`** (v0.97 via PR #77 @ `72bcc58`). Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah stepper yang selesai (warna tetap) dan tombol check-in melayang bila relevan. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+1. **v1.02 sudah LIVE via PR #79 @ `c263ee4`** (v0.98 via PR #78 @ `8681e0a`). Navigasi kini dua bar permanen (logo sticky atas 30px + menu bawah fixed ramping). Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah nav yang selesai (warna tetap). Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
 2. **Cek visual v0.87 di HP asli** (hard-refresh sampai badge v0.87): kartu member — nama tidak terpotong, label Rajin/Lelet/Bolos di samping nama sesuai jam check-in (batas kerja 12.00 WIB), streak di bawah nama, poin/beres/dicolek sebaris penuh, 7 dots satu baris, kanan kartu "Beres" polos tanpa simbol. Cek juga visual v0.86 (ornamen bulat flashcard lebih cepat, flip tetap semula, tanpa bintang) dan stepper presisi v0.85 di lebar sempit.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
