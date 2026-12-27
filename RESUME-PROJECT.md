@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.7 | ✅ LIVE — v0.5.7 di v0.87 via PR #70 @ `f7ce957` (simpan `lastCheckinTime` untuk label Rajin/Lelet) |
-| `index.html` di `main` (live) | v0.97 | ✅ LIVE — merged via PR #77 @ `72bcc58` (kotak api ditata ulang + tahap Misi dilengkapi); v0.95 via PR #76 @ `9bbbdc9`, v0.94 via PR #75 @ `1c369c9` |
+| `index.html` di `main` (live) | v0.98 | ✅ LIVE — merged via PR #78 @ `8681e0a` (tulisan countdown streak pendek persuasif); v0.97 via PR #77 @ `72bcc58`, v0.95 via PR #76 @ `9bbbdc9` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -49,7 +49,7 @@
 | `index.html` v0.95 "Undang Rapi Satu Pintu" | v0.95 | ✅ LIVE — sudah merge via PR #76 @ `9bbbdc9` (lihat baris live) |
 | `index.html` v0.96 "Kotak Api Rapi" | v0.96 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
 | `index.html` v0.97 "Tahap Misi Lengkap" | v0.97 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
-| `index.html` v0.98 "Tulisan Streak Singkat" | v0.98 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.98 "Tulisan Streak Singkat" | v0.98 | ✅ LIVE — sudah merge via PR #78 @ `8681e0a` (lihat baris live) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -491,7 +491,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **v0.97 sudah LIVE via PR #77 @ `72bcc58`** (v0.95 via PR #76 @ `9bbbdc9`). Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah stepper yang selesai (warna tetap) dan tombol check-in melayang bila relevan. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+1. **v0.98 sudah LIVE via PR #78 @ `8681e0a`** (v0.97 via PR #77 @ `72bcc58`). Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah stepper yang selesai (warna tetap) dan tombol check-in melayang bila relevan. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
 2. **Cek visual v0.87 di HP asli** (hard-refresh sampai badge v0.87): kartu member — nama tidak terpotong, label Rajin/Lelet/Bolos di samping nama sesuai jam check-in (batas kerja 12.00 WIB), streak di bawah nama, poin/beres/dicolek sebaris penuh, 7 dots satu baris, kanan kartu "Beres" polos tanpa simbol. Cek juga visual v0.86 (ornamen bulat flashcard lebih cepat, flip tetap semula, tanpa bintang) dan stepper presisi v0.85 di lebar sempit.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
