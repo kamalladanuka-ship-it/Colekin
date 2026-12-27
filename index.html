@@ -1178,6 +1178,10 @@
   #members .meta{margin-top:auto}
   /* v1.29 streak pisah (owner): kartu streak div mandiri antar-section tanpa margin bawah — beri jarak standar 16px ke kartu berikutnya */
   .teamflame{margin-bottom:16px}
+  /* v1.30 dark demo + pulse (owner): pill CONTOH TAMPILAN terbaca di dark; glow pulse tombol Gas pakai bayangan gelap di dark */
+  :root[data-theme="dark"] .demo-live{background:var(--soft)}
+  @keyframes pulseGlowDark{0%,100%{box-shadow:3px 3px 0 rgba(0,0,0,.45)}50%{box-shadow:3px 3px 0 rgba(0,0,0,.45),0 0 0 6px rgba(255,122,69,.35)}}
+  :root[data-theme="dark"] .primary.pulse{animation-name:pulseGlowDark}
 </style>
 </head>
 <body>
@@ -1193,7 +1197,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.29 · STREAK PISAH · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.30 · DEMO JELAS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
