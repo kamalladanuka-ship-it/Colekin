@@ -1154,6 +1154,8 @@
   .leavebtn{margin:8px 0 0 auto}
   .mission-rule{margin:8px 0 0}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
+  /* v1.22 kotak kode di dark (owner): background hardcode #14231A menyatu dengan kartu di mode gelap — di dark pakai permukaan soft + border token + teks ink; mode terang tetap kotak gelap seperti semula */
+  :root[data-theme="dark"] .code{background:var(--soft);color:var(--ink);border:var(--border)}
 </style>
 </head>
 <body>
@@ -1169,7 +1171,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.21 · LANGSUNG WA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.22 · KODE JELAS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
