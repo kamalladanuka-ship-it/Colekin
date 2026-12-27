@@ -9,13 +9,14 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.62 | ✅ LIVE — merged via PR #53 (api streak gede + ikon langkah) |
+| `index.html` di `main` (live) | v0.63 | ✅ LIVE — merged via PR #54 (penjelasan streak di Kabar) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
 | `index.html` v0.61 "Mode Malam Rapi" | v0.61 | ✅ LIVE — sudah merge via PR #52 (lihat baris live) |
 | `index.html` v0.62 "Api Streak Gede + Ikon Langkah" | v0.62 | ✅ LIVE — sudah merge via PR #53 (lihat baris live) |
-| `index.html` v0.63 "Penjelasan Streak di Kabar" | v0.63 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.63 "Penjelasan Streak di Kabar" | v0.63 | ✅ LIVE — sudah merge via PR #54 (lihat baris live) |
+| `index.html` v0.64 "Api Makin Gede, Panduan Kabar Dihapus" | v0.64 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -319,7 +320,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Penjelasan streak lengkap pindah ke Kabar, ditingkatkan tampilannya** (feedback owner: "gas lanjut lu jelasin, dengan kayak tingkatkan juga"): di Misi, teks penjelasan panjang di bawah api diganti pointer pendek ("Penjelasan lengkap soal streak & freeze ada di Kabar.") supaya kartu api bersih. Di Kabar ada kartu baru **"Cara streak bekerja"** (`#streakGuideCard`, peekcard default ketutup, posisi setelah Papan skor sebelum Aktivitas) yang menjelaskan semuanya dengan visual: tangga 6 level warna api pakai mini-flame (0 padam abu → 1 kecil → 3 nyala → 7 gede → 14 kompor gas → 30 menyala penuh; ukuran api tetap, warna yang naik), dua kotak pembeda "Streak kamu" (pribadi beruntun) vs "Api tim" (yang beres hari ini), bagian **Freeze = nyawa cadangan** (mulai 1; bolong sehari ketolong tapi habis; lebih lama/habis = mulai lagi dari 1), dan aturan main (satu hari satu hitungan, uncheck-in dihitung ulang anti-farming, ganti hari patokan server Jakarta, beda streak sekarang vs best streak), ditutup tip lime "satu check-in sebelum tengah malam = streak aman". Kartu didaftarkan di daftar stage Kabar (`applyStage`) + `renderGroupPanel`; buka/tutup pakai handler peekcard lama. `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.63)
+- **Api streak makin gede + panduan Kabar dihapus** (feedback owner: "masih terlalu kecil streaknya" dan "penjelasan streak ada di Kabar dihapus aja"): ukuran api 168px → **224px** (≤380px: 152px → 196px) dan `viewBox` SVG dirapatkan (`11 8 42 52`) supaya gambar apinya benar-benar memenuhi kotak (±160px lebar visual, bukan kebanyakan margin kosong). Kartu "Cara streak bekerja" di Kabar **dihapus total** — HTML kartu, CSS `.guide-*`, dan pendaftaran id-nya di `applyStage`/`renderGroupPanel` dicabut semua; teks kecil di bawah api Misi balik ke satu baris penjelasan versi v0.62 ("Streak = hari beruntun… makin menyala warnanya; bolong pakai 1 nyawa freeze…"). Animasi 3D, ramp warna per level, ikon stepper, dan sticky tidak berubah. `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.64)
+
+- v0.64: `node --check` OK; cek statis PASS (badge v0.64, api 224px/196px + viewBox rapat, `streakGuideCard`/CSS panduan hilang total, flameinfo Misi pulih, animasi 3D + sticky + ikon utuh) + HTMLParser balance PASS; harness lama (`fake_test_v023`, `test_nav_v054`, `test_missionedit_v055`, `test_challengeedit_v056`, `test_v057a/b`, `test_grouptabs_v060`) ALL PASS (harness panduan v0.63 tidak dipakai lagi karena kartunya dihapus); smoke halaman PASS (badge v0.64, 224px, panduan 0).
 
 - v0.63: `node --check` OK; cek statis PASS (badge v0.63, kartu panduan setelah Papan skor sebelum Aktivitas, 6 baris level, flameinfo Misi pendek, kartu terdaftar di 2 daftar stage) + HTMLParser balance PASS; harness lama (`fake_test_v023`, `test_nav_v054`, `test_missionedit_v055`, `test_challengeedit_v056`, `test_v057a/b`, `test_grouptabs_v060`) ALL PASS; harness baru `/tmp/test_streakguide_v063.js` (kartu tampil hanya di stage 3, sembunyi di stage 1/2, isi lengkap) ALL PASS; smoke halaman PASS.
 
@@ -333,8 +338,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.63 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.63 di HP asli** (hard-refresh sampai badge v0.63): Kabar — kartu "Cara streak bekerja" ada setelah Papan skor dan bisa dibuka/ditutup (tangga 6 level warna, kotak streak kamu vs api tim, freeze, aturan main, tip lime); Misi — di bawah api sekarang satu baris pendek pengarah ke Kabar. Sekalian cek v0.62 kalau belum (api 3D + warna per level, ikon stepper, sticky) dan mode malam kartu panduan.
+1. **Merge v0.64 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.64 di HP asli** (hard-refresh sampai badge v0.64): Misi — api streak sekarang jauh lebih gede memenuhi kartu (semua level, animasi 3D + transisi warna tetap), teks kecil di bawah api satu baris penjelasan; Kabar — kartu "Cara streak bekerja" sudah tidak ada lagi.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
