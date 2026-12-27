@@ -205,7 +205,7 @@
     margin-top:12px;font-weight:900;font-size:14px;white-space:pre-line;
   }
   .recapstats{display:grid;gap:8px;margin-top:10px}
-  .recapstats div{background:#FFFCF5;border:2px solid #14231A22;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
+  .recapstats div{background:var(--surface2);border:2px solid #14231A22;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
   .recapstats b{color:var(--ink)}
   @keyframes pulseGlow{0%,100%{box-shadow:3px 3px 0 var(--ink)}50%{box-shadow:3px 3px 0 var(--ink),0 0 0 6px #FF6B3555}}
   .primary.pulse{animation:pulseGlow 1.1s ease-in-out infinite}
@@ -215,7 +215,7 @@
   .peekhead .ptitle{font-size:22px;font-weight:900;color:var(--ink);line-height:1.15;display:block}
   .peekhead .pchev{margin-left:auto;font-size:19px;font-weight:900;color:var(--orange);border:var(--border);border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--card);box-shadow:2px 2px 0 rgba(0,0,0,.35);flex:none;transition:transform .25s ease;padding-bottom:3px}
   .peekcard.open .pchev{transform:rotate(180deg)}
-  .peekteaser{display:block;font-size:14px;color:#5b6b60;font-weight:700;margin-top:5px}
+  .peekteaser{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-top:5px}
   .peekcard .peekbody{display:none;padding-top:12px}
   .peekcard.open .peekbody{display:block;animation:peekIn .28s ease}
   @keyframes peekIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -513,6 +513,24 @@
   #createForm .chips,#challengeForm .chips{margin:0}
   #createForm .tmpllabel,#challengeForm .tmpllabel{margin-top:6px}
   .sendbtn .wa-logo{color:currentColor}
+  /* v0.61 perbaikan mode malam: komponen yang ketinggalan tema gelap (teks terang di atas bg terang / bg variabel ink) */
+  :root[data-theme="dark"] .status{background:var(--surface2)}
+  :root[data-theme="dark"] .member.done .status{background:var(--green);color:#14231A}
+  :root[data-theme="dark"] .pill{background:var(--surface2);color:var(--ink)}
+  :root[data-theme="dark"] .pill.good{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .pill.hot{background:#3A2323}
+  :root[data-theme="dark"] .challenge{background:#050807;color:var(--ink)}
+  :root[data-theme="dark"] .you{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .memberActions .selfBtn{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .rank{color:#14231A}
+  :root[data-theme="dark"] .wa{color:#14231A}
+  :root[data-theme="dark"] .step.active,:root[data-theme="dark"] .step.done{background:var(--lime);color:#14231A}
+  :root[data-theme="dark"] .serverstatus.bad{background:#3A2323}
+  :root[data-theme="dark"] .board li,:root[data-theme="dark"] .log li,:root[data-theme="dark"] .landing ul.values li{border-color:#3A4A3F}
+  :root[data-theme="dark"] .member,:root[data-theme="dark"] .recapstats div{border-color:#3A4A3F}
+  :root[data-theme="dark"] .demo-row.pending .demo-state{background:var(--surface2);border-color:#3A4A3F}
+  :root[data-theme="dark"] .demo-row.done .demo-state{color:#14231A}
+  :root[data-theme="dark"] input::placeholder{color:var(--muted)}
   #refreshStateBtn{width:auto;margin-top:0}
   /* v0.37 Grup Aktif, Challenge & taruhan, Duel = kartu peekcard terpisah kayak Kabar */
 </style>
@@ -530,7 +548,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.60 · TAB GABUNG/BIKIN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.61 · MODE MALAM RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
