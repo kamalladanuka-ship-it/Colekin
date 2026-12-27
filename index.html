@@ -555,6 +555,8 @@
   .teamflame .flameinfo{font-size:12px;line-height:1.5;max-width:300px}
   @media (max-width:380px){.teamflame[data-lvl="5"] .flameicon{width:158px;height:158px}.teamflame[data-lvl="4"] .flameicon{width:146px;height:146px}.teamflame #streakDaysText{font-size:21px}}
   @media (prefers-reduced-motion: reduce){.teamflame .flameicon{animation:none!important}}
+  /* v0.62 sticky: stepper tetap nempel di atas saat Misi/Kabar panjang di-scroll (pilihan owner) */
+  .stepper{position:sticky;top:10px;z-index:25;background:var(--bg);padding:8px 0 10px;margin-bottom:6px}
 </style>
 </head>
 <body>
