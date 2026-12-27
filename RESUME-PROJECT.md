@@ -45,6 +45,7 @@
 | `index.html` v0.91 "Misi Dulu, Flashcard Belakangan" | v0.91 | ✅ LIVE — sudah merge via PR #72 @ `c12bb5d` (lihat baris live) |
 | `index.html` v0.92 "Aturan Ringkas + Badge Turun" | v0.92 | ✅ LIVE — sudah merge via PR #73 @ `5a4c108` (lihat baris live) |
 | `index.html` v0.93 "Anggota Bisa Dilipat" | v0.93 | ✅ LIVE — sudah merge via PR #74 @ `3be320b` (lihat baris live) |
+| `index.html` v0.94 "Stepper Pill Penuh" | v0.94 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -406,8 +407,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Audit UI/UX tahap terakhir: detail kartu anggota bisa dilipat** (bertahap sesuai pilihan owner): kartu anggota dirender ringkas secara default — avatar, nama, streak + label Rajin/Lelet/Bolos, dan tombol kanan (Beres/Check-in/Colek/WA) selalu terlihat; baris poin/beres/dicolek (+badge) dan 7 dots ada di balik tombol kecil "Detail ⌄" di samping streak. Status terbuka disimpan per id di variabel `expandedMembers` sehingga tetap terbuka saat render ulang sinkronisasi. Dengan ini audit UI/UX bertahap (hierarki Misi → aturan/badge → kartu anggota) selesai. Badge kini `PROTOTYPE v0.93 · ANGGOTA RINGKAS · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.93)
+- **Sudut stepper dibuat pill penuh + double-tap zoom dimatikan di tombol** (feedback owner dari screenshot zoom: sudut kotak Grup masih terlihat tajam tidak membulat walau sudah 20px di v0.90 — penyebabnya radius px tetap kecil dibanding tinggi tombol ±80px; screenshot juga terlihat ke-zoom kepan kanan akibat double-tap zoom Chrome): radius `.step` menjadi `999px` di semua lebar (termasuk media ≤380px) sehingga ujung tombol selalu setengah lingkaran mengikuti tingginya, seperti badge pill. Ditambahkan `button,a,[role="button"]{touch-action:manipulation}` agar ketukan cepat berulang tidak memicu zoom liar Chrome (flashcard yang butuh geser tidak diubah, sudah `pan-y`). Badge kini `PROTOTYPE v0.94 · PIL PENUH · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.94)
+
+- v0.94: harness ALL PASS (radius `.step` 999px, `touch-action:manipulation` pada tombol/link).
 - v0.93: harness ALL PASS (kartu anggota ter-render `collapsed` + tombol `data-mtoggle`, CSS lipat detail).
 - v0.92: harness ALL PASS (tombol tutup aturan + kunci `colekin_rules_closed`, CSS badge turun di tahap 1–3, teks aturan pendek).
 - v0.91: harness ALL PASS (misi terbuka duluan di tahap 2, flashcard tertutup di bawahnya — urutan DOM misi sebelum trivia).
