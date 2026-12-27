@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.55 | ✅ LIVE — merged via PR #46 (navigasi anti-nyangkut + pasca-kode) |
-| `index.html` v0.56 "Challenge di Balik Tombol Ubah" | v0.56 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.56 | ✅ LIVE — merged via PR #47 (form Challenge di balik tombol Ubah) |
+| `index.html` v0.57 "Api Streak Gede" | v0.57 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -302,8 +302,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Navigasi stepper diperkuat** (feedback owner: "ngebug lagi di bagian Grup Misi Kabar" → gejala dipilih: pindah menu nyangkut): logika stage dites semua permutasi Grup↔Misi↔Kabar di harness dan lolos, jadi titik rapuhnya ada di level tap HP asli — step masih `<div>`+`<span>` dan pindah ngandelin delegasi `closest()` di nav. Sekarang ketiga step adalah **`<button type="button">` asli** (reset font/color/appearance di CSS `.step`) dengan **listener langsung per tombol** (`stepTap`, `stopPropagation`) + delegasi nav tetap dipasang; `clickable` di `applyStage` disamakan sama handler (`n===1 || hasGroup`) biar nggak ada step available tapi `aria-disabled`; abis pindah menu halaman **scroll ke atas** (smooth, auto kalau reduced-motion). Perilaku stage & syarat grup tidak berubah.
 - **Editor pasca-kode dibalik maksud ubah** (klarifikasi owner sebelum merge: "udah ngisi data, kok di Misi sama Grup ngisi lagi? Duel antar grup bener tuh"): Duel memang data baru (kode lawan + durasi duel, belum pernah diisi pas bikin grup) jadi **tidak diubah**. Di **Misi**, pemilih kegiatan + jadwal sekarang di dalam `#missionEditBox` yang **hidden default** di belakang tombol **Ganti misi hari ini** (`setMissionEditOpen`; auto-tutup habis pilih preset/Pakai/Jadwalkan/Batalkan) — misi yang lagi jalan tetap tampil di judul kartu, nggak ada kesan ngisi ulang. Di **Grup**, teaser kartu Challenge sekarang dinamis (`#challengeTeaser` = durasi + taruhan yang lagi kepakai, keliatan walau kartu tertutup) plus baris `#challengeCurrent` "Sekarang kepakai: …" di dalam kartu; form di bawahnya murni revisi. Logika simpan misi/challenge tidak berubah. (Tes toggle sempat nangkep ekspresi buka/tutup kebalik — sudah dibenerin & lolos ulang.)
 - **Form Challenge disembunyikan di balik tombol Ubah** (feedback owner + screenshot: "masih double cuy" — kartu Challenge di Grup isinya form persis kayak pas bikin grup (durasi + taruhan + chips) dan ringkasan v0.55 malah nulis "taruhan belum diisi" jadi makin kerasa disuruh ngisi): sekarang form-nya (`#challengeForm`) dibungkus `#challengeEditBox` **hidden default** di belakang tombol **Ubah challenge** (`setChallengeEditOpen`, auto-tutup habis simpan; pola sama kayak pemilih Misi v0.55). Yang keliatan tanpa tap apa-apa cuma teaser dinamis + baris "Sekarang kepakai: …". Wording taruhan kosong dilembutkan jadi "belum disetel (santai, bisa diatur kapan aja lewat tombol Ubah)". Duel tidak diubah (data baru). Catatan dari screenshot: browser Lemur owner masih cache HTML lama (label BIKIN GRUP BARU / ATAU UDAH PUNYA KODE nggak keliatan) — hard-refresh sampai badge v0.56.
+- **Api streak ala TikTok di Misi** (feedback owner: streak di Misi kecil, minta kayak streak TikTok dari api kecil sampai kompor gas menyala + dijelasin guna streak): pill `.teamflame` 22px digedein jadi kartu api besar — ukuran api ngikut **streak pribadi** (`selfMember().streak`, level 0/1/3/7/14/30 hari → 38/44/52/60/70/80px, glow oranye naik per level, lvl5 & heat tim 3 flicker; `data-lvl` di-set `renderTeamFlame`, transisi width/height, mati di reduced-motion). Teksnya sekarang bertumpuk: **"Streak kamu: N hari — …"** (label level: padam/kecil/nyala/gede/"kayak kompor nyala"/penuh) + status api tim hari ini (tetap, dari `data-heat`) + info statis guna streak ("hari beruntun check-in; bolong pakai 1 nyawa freeze kalau masih ada" — sesuai logika `localToggle`/worker: freeze mulai 1, kepakai sekali buat nyelamatin streak). Countdown `streakCd` tidak berubah.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.56)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.57)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -313,8 +314,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.56 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.56 di HP asli** (hard-refresh sampai badge v0.56 — browser Lemur owner kemarin masih cache lama): buka kartu Challenge di Grup → isinya cuma ringkasan "Sekarang kepakai" + tombol **Ubah challenge** (form baru muncul pas tombol diteken, auto-tutup habis Simpan perubahan); Misi tetap di balik "Ganti misi hari ini"; Duel tetap; stepper tetap pindah cepat.
+1. **Merge v0.57 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.57 di HP asli** (hard-refresh sampai badge v0.57): Misi — api streak sekarang gede; bandingkan akun streak rendah (api kecil abu/oranye tipis) vs streak panjang (api 70–80px nyala "kayak kompor"); teks "Streak kamu: N hari" + status tim hari ini + penjelasan streak kebaca; Challenge tetap di balik Ubah, pemilih misi tetap di balik "Ganti misi hari ini", Duel tetap.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
