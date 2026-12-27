@@ -56,6 +56,7 @@
 | `index.html` v1.02 "Bar Atas + Nav Dikecilin" | v1.02 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
 | `index.html` v1.03 "Fade Belakang Nav Bawah" | v1.03 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.04 "Logo Telunjuk" | v1.04 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.05 "Colek Langsung + Anti-Spam" | v1.05 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -439,8 +440,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Logo header baru: ikon telunjuk mengetuk + wordmark** (owner memilih arah telunjuk — sesuai nama Colekin dari "colek", tusuk pakai jari telunjuk, yang juga alasan nama project-nya): tombol logo kini berisi SVG vektor doodle jari telunjuk (badan jari + kuku + telapak, garis radiasi oranye di ujungnya) di kiri teks "Colekin" (Cole ink + kin oranye tetap). Ukuran ikon mengikuti font logo (`.82em`): landing 44px→±36px, in-app 30px→±25px. Warna ikon memakai variabel tema (`--ink`/`--orange`) sehingga ikut mode malam. Perilaku tombol (kembali ke landing) tidak berubah. Badge kini `PROTOTYPE v1.04 · LOGO TELUNJUK · SYNC ANTAR-HP` (PR #80 kini berisi v1.03+v1.04).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.04)
+- **Colek disatukan: satu tap = tercatat + WA langsung terbuka** (audit dari pertanyaan owner "fitur dicolekin udah bener belum?": tombol Colek dalam aplikasi sebelumnya hanya menaikkan angka di papan — colekannya tidak sampai ke HP orangnya saat itu juga; yang benar-benar tiba sebagai pesan hanya tombol WA kecil terpisah, dan teks WA-nya tidak naik level kalau yang ditekan cuma WA, jadi bisa 5x tap = status Darurat di papan tapi orangnya tidak menerima satu WA pun. Owner memilih "Satukan + anti-spam"): tombol WA kecil per anggota dihapus (tombol Colek kini sendiri, mengisi kolom aksi). `poke()` kini membuka tab WA kosong secara sinkron saat tap (tetap dalam gestur pengguna, lolos popup-blocker), mencatat colek ke server/lokal, lalu mengarahkan tab tersebut ke `wa.me` dengan teks `waTextForMember` dari state HASIL catat — level yang dikirim selalu terbaru, bukan hitungan sebelum tap. Kalau tab ke-block, ada toast pemberitahuan bahwa colekannya tetap tercatat. Jeda 15 detik per anggota (`pokeCooldowns`, dikunci langsung saat tap agar tap ganda saat request berjalan ikut tertahan, dibuka lagi hanya kalau pencatatan gagal) membuat level naik dari colekan yang berjarak, bukan spam tap beruntun; toast-nya memberi hitung mundur. Tombol "Colek balik" ikut disatukan: handler-nya kini `preventDefault` lalu memanggil `poke()` yang sama (sebelumnya klik membuka WA dari href hasil render — hitungan basi — SEKALIGUS mencatat, dua pintu). Catatan jujur: showcase demo di landing bukan mode colek interaktif (hanya animasi), jadi penyatuan berlaku untuk grup synced maupun lokal; cooldown 15 detik masih sebatas browser per perangkat (fase frontend) — penguncian server menyusul di fase backend. Badge kini `PROTOTYPE v1.05 · COLEK LANGSUNG · SYNC ANTAR-HP` (PR #80 kini berisi v1.03+v1.04+v1.05).
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.05)
+
+- v1.05: harness ALL PASS (`poke()` menyatu tercatat+WA, `pokeCooldowns` 15 detik, tombol WA per anggota hilang).
 - v1.04: harness ALL PASS (`.logomark` SVG telunjuk di tombol logo).
 - v1.03: harness ALL PASS (`#navScrim` fixed + gradient fade, toggle bersama stepper).
 - v1.02: harness ALL PASS (logo in-app 30px, langkah nav 48px).

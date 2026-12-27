@@ -986,7 +986,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.04 · LOGO TELUNJUK · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.05 · COLEK LANGSUNG · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1381,6 +1381,7 @@
   var groupCode = null;
   var myId = null;
   var expandedMembers = {}; // v0.93 kartu anggota yang detailnya sedang dibuka, per id (bertahan saat render ulang)
+  var pokeCooldowns = {}; // v1.05 jeda 15 detik per anggota setelah dicolek (anti spam tap)
   var remoteState = null;
   var opponentState = null;
   var personalLink = false;
@@ -2643,8 +2644,8 @@
       }else if(m.done){
         actions = '<span class="memberDone">Beres</span>';
       }else{
-        actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>'
-          + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTextForMember(m, st))+'" target="_blank" rel="noopener">WA</a>';
+        /* v1.05 tombol WA kecil dihapus: tap Colek langsung mencatat + membuka WA dengan teks level terbaru (poke()) */
+        actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>';
       }
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+(expandedMembers[m.id] ? "" : " collapsed")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
@@ -2861,6 +2862,13 @@
     if(m.done){ toast(m.name + " udah beres, jangan dicolek terus."); return; }
     var actor = selfMember();
     if(actor && actor.id === m.id){ toast("Nggak bisa nyolek diri sendiri, kocak. Colek temen aja gas!"); return; }
+    var now = Date.now();
+    var lastPokeAt = pokeCooldowns[id] || 0;
+    var sisaCd = Math.ceil((15000 - (now - lastPokeAt)) / 1000);
+    if(lastPokeAt && sisaCd > 0){ toast("Sabar, " + m.name + " baru aja dicolek. " + sisaCd + " detik lagi baru bisa dicolek lagi."); return; }
+    pokeCooldowns[id] = now; // v1.05 anti spam: kunci langsung saat tap, dibuka lagi hanya kalau pencatatan gagal
+    var waWin = null;
+    try{ if(typeof window !== "undefined" && window.open) waWin = window.open("", "_blank"); }catch(e){}
     try{
       if(mode === "synced"){
         var data = await api("/api/groups/" + groupCode + "/poke", {method:"POST", body:jsonBody({memberId:id, actorId:myId})});
@@ -2870,7 +2878,7 @@
         if(actor && actor.id !== m.id) actor.sentPokes = (actor.sentPokes||0)+1;
         localAddLog(m.name + " kena colek ke-" + m.pokes + " (" + pokeLevelName(m.pokes) + ")" + (actor && actor.id!==m.id ? " sama " + actor.name : "") + ". Gas bergerak!");
         saveLocal();
-      }else{ return; }
+      }else{ delete pokeCooldowns[id]; if(waWin && !waWin.closed) waWin.close(); return; }
       ensureIdentity();
       refreshUI();
       playTok();
@@ -2880,7 +2888,16 @@
       if(row){ row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake"); }
       var n = updated ? updated.pokes : m.pokes;
       toast(m.name + " kena colek x" + n + " · " + pokeLevelName(n) + ". Gas!");
+      var waUrl = "https://wa.me/?text=" + encodeURIComponent(waTextForMember(updated || m, currentState()));
+      if(waWin && !waWin.closed){ waWin.location.href = waUrl; }
+      else{
+        var waWin2 = null;
+        try{ if(typeof window !== "undefined" && window.open) waWin2 = window.open(waUrl, "_blank"); }catch(e){}
+        if(!waWin2) toast("Colekan tercatat, tapi WA ke-block browser. Kirim manual ya — level " + pokeLevelName(n) + ".");
+      }
     }catch(e){
+      delete pokeCooldowns[id];
+      if(waWin && !waWin.closed) waWin.close();
       toast(e.message || "Gagal nyolek. Coba lagi ya.");
     }
   }
@@ -3388,7 +3405,8 @@
       toast(err.message || "Gagal akhiri duel.");
     }
   });
-  document.getElementById("pokeBackBtn").addEventListener("click", function(){
+  document.getElementById("pokeBackBtn").addEventListener("click", function(e){
+  if(e) e.preventDefault(); // v1.05 WA dibuka poke() dengan level terbaru, bukan href basi hasil render
   var id = this.getAttribute("data-target");
   if(id) poke(id);
 });
