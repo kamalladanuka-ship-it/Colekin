@@ -9,12 +9,13 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.61 | ✅ LIVE — merged via PR #52 (mode malam rapi) |
+| `index.html` di `main` (live) | v0.62 | ✅ LIVE — merged via PR #53 (api streak gede + ikon langkah) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
 | `index.html` v0.61 "Mode Malam Rapi" | v0.61 | ✅ LIVE — sudah merge via PR #52 (lihat baris live) |
-| `index.html` v0.62 "Api Streak Gede + Ikon Langkah" | v0.62 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.62 "Api Streak Gede + Ikon Langkah" | v0.62 | ✅ LIVE — sudah merge via PR #53 (lihat baris live) |
+| `index.html` v0.63 "Penjelasan Streak di Kabar" | v0.63 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -316,7 +317,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Rombak gambar streak + ikon stepper** (feedback owner: gambar streak sekarang kurang menarik, rombak nggak apa-apa; bagian Grup/Misi/Kabar kasih ikon juga): kartu api di Misi berubah dari baris (api kecil di kiri) jadi kolom tengah — api jadi pusat perhatian (ukuran tetap besar 168px di semua level — yang berubah warnanya: abu padam → oranye redup → oranye menyala, glow naik per level, lvl5/heat penuh tetap flicker), lapisan api disusun konsentris nempel dasar (outer `translate(-9 5) scale(2.6)`, mid `translate(4 21) scale(1.8)`, inner `translate(14 34) scale(1.15)`) dengan gradasi SVG per lapis (tetap palet oranye Colekin; level 0 tetap abu). Animasi 3D dibuat tanpa WebGL/dependency: kartu pakai `perspective`, api utuh mengambang miring lembut (`rotateX/rotateY/translateY`), dan tiap lapis SVG digerakkan beda kecepatan (luar sway, tengah sway balik, inti flicker) sebagai efek timbul/parallax — mati di reduced-motion, level penuh/heat penuh temponya lebih cepat. Teks streak (23px) + status api tim + penjelasan freeze sekarang kecil rapi tepat di bawah api. Stepper dapat ikon SVG sebaris: Grup = users, Misi = target, Kabar = lonceng (26px); nomor langkah jadi badge kecil di pojok kanan atas tombol. Stepper juga dibuat **sticky di atas** (`position:sticky;top:10px`, background mengikuti tema) supaya tetap terlihat saat Misi/Kabar panjang di-scroll. Semua id/`data-lvl`/`data-step` dan JS tidak berubah; `worker.js` tidak disentuh (masih fase frontend).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.62)
+- **Penjelasan streak lengkap pindah ke Kabar, ditingkatkan tampilannya** (feedback owner: "gas lanjut lu jelasin, dengan kayak tingkatkan juga"): di Misi, teks penjelasan panjang di bawah api diganti pointer pendek ("Penjelasan lengkap soal streak & freeze ada di Kabar.") supaya kartu api bersih. Di Kabar ada kartu baru **"Cara streak bekerja"** (`#streakGuideCard`, peekcard default ketutup, posisi setelah Papan skor sebelum Aktivitas) yang menjelaskan semuanya dengan visual: tangga 6 level warna api pakai mini-flame (0 padam abu → 1 kecil → 3 nyala → 7 gede → 14 kompor gas → 30 menyala penuh; ukuran api tetap, warna yang naik), dua kotak pembeda "Streak kamu" (pribadi beruntun) vs "Api tim" (yang beres hari ini), bagian **Freeze = nyawa cadangan** (mulai 1; bolong sehari ketolong tapi habis; lebih lama/habis = mulai lagi dari 1), dan aturan main (satu hari satu hitungan, uncheck-in dihitung ulang anti-farming, ganti hari patokan server Jakarta, beda streak sekarang vs best streak), ditutup tip lime "satu check-in sebelum tengah malam = streak aman". Kartu didaftarkan di daftar stage Kabar (`applyStage`) + `renderGroupPanel`; buka/tutup pakai handler peekcard lama. `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.63)
+
+- v0.63: `node --check` OK; cek statis PASS (badge v0.63, kartu panduan setelah Papan skor sebelum Aktivitas, 6 baris level, flameinfo Misi pendek, kartu terdaftar di 2 daftar stage) + HTMLParser balance PASS; harness lama (`fake_test_v023`, `test_nav_v054`, `test_missionedit_v055`, `test_challengeedit_v056`, `test_v057a/b`, `test_grouptabs_v060`) ALL PASS; harness baru `/tmp/test_streakguide_v063.js` (kartu tampil hanya di stage 3, sembunyi di stage 1/2, isi lengkap) ALL PASS; smoke halaman PASS.
 
 - v0.62: `node --check` OK; cek statis 14/14 PASS (badge v0.62, 3 ikon stepper, 3 gradasi api + animasi 3D (perspective, 3 keyframes, wrapper lapis), transform baru, layout kolom, ukuran api tetap 168px semua level (warna yang berubah), stepper sticky, semua id lama utuh) + HTMLParser balance PASS; harness `fake_test_v023`, `test_nav_v054`, `test_missionedit_v055`, `test_challengeedit_v056`, `test_v057a/b`, `test_grouptabs_v060` ALL PASS; smoke halaman PASS (badge v0.62, 3 stepicon, gradasi api).
 
@@ -328,8 +333,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.62 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.62 di HP asli** (hard-refresh sampai badge v0.62): Misi — api streak sekarang gede di tengah, beranimasi 3D (perspektif + lapisan bergerak beda kecepatan), dan teks streak/info tim kecil tepat di bawahnya, banner challenge tetap di bawah kartu api; stepper Grup/Misi/Kabar sekarang ada ikonnya (users/target/lonceng), nomor kecil di pojok, dan tetap nempel di atas saat scroll (sticky). Sekalian cek mode malam v0.61 kalau belum sempat (pill status, rekap, banner challenge, stepper kebaca di gelap).
+1. **Merge v0.63 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.63 di HP asli** (hard-refresh sampai badge v0.63): Kabar — kartu "Cara streak bekerja" ada setelah Papan skor dan bisa dibuka/ditutup (tangga 6 level warna, kotak streak kamu vs api tim, freeze, aturan main, tip lime); Misi — di bawah api sekarang satu baris pendek pengarah ke Kabar. Sekalian cek v0.62 kalau belum (api 3D + warna per level, ikon stepper, sticky) dan mode malam kartu panduan.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
