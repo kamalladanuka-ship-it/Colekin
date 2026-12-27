@@ -914,7 +914,7 @@
   #members .member:not(.collapsed) .membertoggle .chev{transform:rotate(180deg)}
   /* v0.94 tombol stepper pill penuh (radius mengikuti tinggi tombol, tidak terlihat tajam) + matikan double-tap zoom Chrome pada tombol/link */
   button,a,[role="button"]{touch-action:manipulation}
-  /* v0.95 tombol undang grup dirombak: Undang via WA primary full-width, Salin link + Share sejajar 50/50, Keluar grup terpisah kecil merah */
+  /* v0.95 tombol undang grup dirombak: Undang via WA primary full-width, Salin kode + Share kode sejajar 50/50, Keluar grup terpisah kecil merah */
   .group-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
   a.invite-primary{display:block;width:100%;box-sizing:border-box;text-align:center;border:var(--border);background:var(--orange);color:#14231A;font-weight:900;border-radius:999px;padding:12px 16px;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
   a.invite-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -1013,7 +1013,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.08 · COLEK ADA PREVIEW · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.09 · SHARE KODE · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1151,8 +1151,8 @@
       <div class="group-actions">
         <a class="invite-primary" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA">Undang via WA</a>
         <div class="invite-subrow">
-          <button type="button" class="secondary" id="copyInviteBtn" aria-label="Salin link undangan" title="Salin link undangan">Salin link</button>
-          <button type="button" class="secondary codeShareBtn" id="shareCodeBtn" aria-label="Share kode grup langsung" title="Share langsung"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
+          <button type="button" class="secondary" id="copyInviteBtn" aria-label="Salin kode grup" title="Salin kode grup">Salin kode</button>
+          <button type="button" class="secondary codeShareBtn" id="shareCodeBtn" aria-label="Share kode grup langsung" title="Share kode grup"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share kode</button>
         </div>
       </div>
       <button type="button" class="leavebtn" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup">Keluar grup</button>
@@ -1998,7 +1998,7 @@
     inviteWa.style.display = mode==="synced" ? "" : "none";
     if(mode==="synced"){
       var inviter = selfMember();
-      inviteWa.href = "https://wa.me/?text=" + encodeURIComponent("Gabung grup Colekin '" + (st.name || "Grup Colekin") + "' dari " + (inviter ? inviter.name : "teman") + " — misi hari ini: \"" + (st.mission || "belum disetel") + "\". Pakai link ini buat gabung: " + inviteLink() + " (kode " + groupCode + ")");
+      inviteWa.href = "https://wa.me/?text=" + encodeURIComponent("Gabung grup Colekin '" + (st.name || "Grup Colekin") + "' dari " + (inviter ? inviter.name : "teman") + " pakai kode " + groupCode + " — misi hari ini: \"" + (st.mission || "belum disetel") + "\". Buka link ini buat gabung: " + inviteLink());
     }
     document.getElementById("syncStatus").textContent = mode==="synced"
       ? "Sync aktif — perubahan teman muncul otomatis tiap beberapa detik."
@@ -2082,7 +2082,7 @@
     if(ch) lines.push(ch);
     if(st.punishment) lines.push("Taruhan grup: " + st.punishment);
     var link = inviteLink();
-    if(link) lines.push("Gabung grup: " + link + " (kode " + groupCode + ")");
+    if(link) lines.push("Gabung grup pakai kode " + groupCode + ": " + link);
     return lines.join("\n");
   }
   function streakLevelFor(s){ return s>=30?5:s>=14?4:s>=7?3:s>=3?2:s>=1?1:0; }
@@ -2297,7 +2297,7 @@
     recapCalloutLines(r, st).forEach(function(l){ lines.push(l); });
     if(st.punishment) lines.push("Taruhan: " + st.punishment + (r.lowest && r.rows.length > 1 ? " — kandidat kena: " + r.lowest.member.name : ""));
     var link = inviteLink();
-    if(link) lines.push("Gabung grup: " + link + " (kode " + groupCode + ")");
+    if(link) lines.push("Gabung grup pakai kode " + groupCode + ": " + link);
     return lines.join("\n");
   }
   function shortName(name, n){
@@ -2680,7 +2680,7 @@
       soloInvite.hidden = !solo;
       if(solo){
         var sw = document.getElementById("soloInviteWa"), iwa = document.getElementById("inviteWaBtn");
-        if(sw && iwa) sw.href = iwa.href;
+        if(sw && iwa){ sw.href = iwa.href; iwa.style.display = "none"; }
       }
     }
 
@@ -3179,16 +3179,15 @@
   document.getElementById("leaveBtn").addEventListener("click", leaveGroup);
   document.getElementById("copyInviteBtn").addEventListener("click", async function(){
     if(mode !== "synced" || !groupCode) return;
-    var link = location.href.split("?")[0].split("#")[0] + "?g=" + groupCode;
     try{
-      await navigator.clipboard.writeText(link);
-      toast("Link undangan tersalin. Kirim ke temanmu.");
+      await navigator.clipboard.writeText(groupCode);
+      toast("Kode grup tersalin. Kirim ke temanmu.");
     }catch(e){
       var ta = document.createElement("textarea");
-      ta.value = link;
+      ta.value = groupCode;
       document.body.appendChild(ta);
       ta.select();
-      try{ document.execCommand("copy"); toast("Link undangan tersalin. Kode: " + groupCode); }
+      try{ document.execCommand("copy"); toast("Kode grup tersalin: " + groupCode); }
       catch(err){ toast("Kode grup: " + groupCode); }
       ta.remove();
     }
@@ -3207,7 +3206,7 @@
     }
     try{
       await navigator.clipboard.writeText(text);
-      toast("Link + kode grup tersalin. Tempel & kirim ke temanmu.");
+      toast("Kode + link grup tersalin. Tempel & kirim ke temanmu.");
     }catch(e){
       toast("Kode grup: " + groupCode);
     }
@@ -3535,11 +3534,11 @@ async function copyMissionCaption(){
 }
 document.getElementById("shareIgBtn").addEventListener("click", async function(){
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks buat IG tersalin. Tempel di DM/story IG ya." : "Gagal nyalin teks. Pakai Salin link di kartu Grup Aktif ya.");
+  toast(ok ? "Teks buat IG tersalin. Tempel di DM/story IG ya." : "Gagal nyalin teks. Pakai Salin kode di kartu Grup Aktif ya.");
 });
 document.getElementById("shareTiktokBtn").addEventListener("click", async function(){
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin link di kartu Grup Aktif ya.");
+  toast(ok ? "Teks buat TikTok tersalin. Tempel di caption/DM TikTok ya." : "Gagal nyalin teks. Pakai Salin kode di kartu Grup Aktif ya.");
 });
 document.getElementById("missionShareToggle").addEventListener("click", function(){ toggleDynMenu("missionShareToggle", "missionShareMenu"); });
 document.getElementById("shareSocialBtn").addEventListener("click", async function(){
@@ -3550,7 +3549,7 @@ document.getElementById("shareSocialBtn").addEventListener("click", async functi
     return;
   }
   var ok = await copyMissionCaption();
-  toast(ok ? "Teks kabar misi tersalin. Tempel ke aplikasi pilihanmu ya." : "Browser ini nggak dukung share langsung. Pakai Salin link di kartu Grup Aktif ya.");
+  toast(ok ? "Teks kabar misi tersalin. Tempel ke aplikasi pilihanmu ya." : "Browser ini nggak dukung share langsung. Pakai Salin kode di kartu Grup Aktif ya.");
 });
 document.getElementById("refreshStateBtn").addEventListener("click", function(){
   if(mode === "synced"){ pollOnce(); toast("Menyegarkan kabar…"); }
