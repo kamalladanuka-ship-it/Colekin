@@ -8,7 +8,7 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.9 🔶 | 🔶 Menunggu gas merge PR ini — admin grup: gate `members|mission|agreehour|challenge` + action `transferadmin` + `adminId` dari pembuat; live sekarang v0.5.8 via PR #85 @ `b49ceb4` |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.9 ✅ | ✅ Live via PR #86 @ `ae2f3ed` — admin grup: gate `members|mission|agreehour|challenge` + action `transferadmin` + `adminId` dari pembuat, menggantikan v0.5.8 via PR #85 @ `b49ceb4` |
 | `index.html` di `main` (live) | v1.10 | ✅ LIVE — merged via PR #85 @ `b49ceb4` (jam kesepakatan grup); v1.09 via PR #84 @ `9205a7d`, v1.08 via PR #83 @ `e2a4111` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
@@ -62,12 +62,17 @@
 | `index.html` v1.08 "Colek Ada Preview" | v1.08 | ✅ LIVE — sudah merge via PR #83 @ `e2a4111` (lihat baris live) |
 | `index.html` v1.09 "Share Kode" | v1.09 | ✅ LIVE — sudah merge via PR #84 @ `9205a7d` (lihat baris live) |
 | `index.html` v1.10 "Jam Kesepakatan" | v1.10 | ✅ LIVE — sudah merge via PR #85 @ `b49ceb4` (lihat baris live) |
-| `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.12 "Grid Presisi" | v1.12 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.13 "Admin Grup" | v1.13 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.16 "Tanpa Hero" | v1.16 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.17 "Segmen Berbayangan" | v1.17 | 🔶 Preview di branch (keputusan owner: segmen saja, preview dulu sebelum merge) |
+| `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.12 "Grid Presisi" | v1.12 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.13 "Admin Grup" | v1.13 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.16 "Tanpa Hero" | v1.16 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.17 "Segmen Berbayangan" | v1.17 | ✅ Live via PR #86 @ `ae2f3ed` (preview disetujui owner: "gas semua") |
+| `index.html` v1.18 "Dark Rapi" | v1.18 | 🔶 Dibangun di branch — preview owner sebelum merge (full retune dark) |
+| `index.html` v1.19 "Tanpa Kotak Luar" | v1.19 | 🔶 Dibangun di branch — preview owner sebelum merge (bayangan dark + struktur anggota) |
+| `index.html` v1.20 "Jarak Presisi" | v1.20 | 🔶 Dibangun di branch — preview owner sebelum merge (audit jarak menyeluruh) |
+| `index.html` v1.21 "Langsung WA" | v1.21 | 🔶 Dibangun di branch — preview owner sebelum merge (colek mode share WA langsung) |
+| `index.html` v1.22 "Kode Jelas" | v1.22 | 🔶 Dibangun di branch — preview owner sebelum merge (kotak kode dark mode) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -475,8 +480,23 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Segmen berbayangan, kartu tetap flat (v1.17, preview owner):** owner bertanya kenapa tampilan sekarang lebih clean dari era 0.90-an dan soal bayangan hitam segmen yang hilang; setelah penjelasan (penyebabnya spec v1.06: bayangan hanya tombol utama, kartu/segmen flat) owner memilih via dialog: **bayangan dipasang di segmennya saja** (kotak tab Gabung/Bikin), dan **preview dulu** sebelum keputusan merge final. Diimplementasikan sebagai override akhir `.grouptabs{box-shadow:var(--shadow)}` (token 4px 4px 0 tinta, sama seperti asal-usul gaya lama) — kartu dan segmen lain tetap flat, tombol primary tetap seperti semula. Preview dijalankan dari branch ini untuk dicek owner di HP; keputusan lanjut/rollback setelah preview dilihat. Badge kini `PROTOTYPE v1.17 · SEGMENT BERBAYANGAN · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17)
+- **Dark mode full retune (v1.18, keputusan owner):** dari screenshot HP owner (badge v1.17 terkonfirmasi live) dark mode dinilai "katro": pil countdown `.streakcd.safe` krem-di-krem tak terbaca, ikon step "done" di nav bawah gelap samar, dan dekorasi `.bgfx` masih hidup 26% di dark. Owner memilih paket penuh via dialog. Isi: (1) palet dark diganti hangat netral — `--bg #171411`, `--card #23201B`, `--surface2 #1D1A16`, `--soft #2C2721`, `--ink #F4EEE3`, `--muted #B9AC9A`, `--border #4A4238`, `--green #45B87A`, `--danger #FFA294` (cast hijau pekat lama hilang, selaras identitas krem); (2) fix kontras hardcode versi light: `.streakcd.safe` → soft+ink, ikon `.step.done` → ink terang, grup dark lama (input/bar/step/secondary/`#222E27`) → token `var(--soft)`, `.pill` semua varian + `.rank` + `.miniadmin` + `.status` non-done → `var(--soft)`; (3) `.bgfx` display:none di dark. Light mode tidak berubah sama sekali. Badge kini `PROTOTYPE v1.18 · DARK RAPI · SYNC ANTAR-HP`. Preview lokal dijalankan untuk penilaian owner sebelum merge.
 
+- **Bayangan dark + struktur anggota dirapikan (v1.19, lanjutan v1.18 dalam PR #87):** dari screenshot live owner (masih v1.17), tata letak dinilai kacau: (1) semua bayangan keras berbasis `--ink` berbalik krem terang di dark → outline dobel menyala di tombol Colek/Check-in dan kartu sendiri; (2) border belang — `.trivia-face` dan kartu sendiri pakai tinta penuh, kartu lain token border redup; (3) kotak-di-dalam-kotak: kartu `#membersCard` berborder membungkus kartu anggota berborder. Owner memilih paket CSS + struktur. Isi: aturan dark baru mengarahkan semua bayangan keras (poke/wa/primary/secondary/invite-primary/focus/kartu-sheet) ke token `--shadow` hitam transparan (state `:active` 1px); `.trivia-face` border diganti `var(--border)`; `#membersCard{border:none;background:transparent;box-shadow:none}` sehingga hanya kartu anggotanya yang tampil sebagai kotak — di semua tema. Bayangan artistik 3D `.trivia-face` sengaja tidak disentuh. Badge kini `PROTOTYPE v1.19 · DARK RAPI · SYNC ANTAR-HP`. Preview diperbarui di branch; keputusan merge setelah owner menilai.
+
+- **Jarak presisi menyeluruh (v1.20, dalam PR #87):** owner minta jarak per segmen dan semuanya diatur sepresisi mungkin (lanjutan standar grid v1.12, kini diaudit total). Audit cascade-aware (selector dipecah per koma, pemenang dihitung dari specificity + urutan) menemukan **70 deklarasi margin/padding/gap efektif** yang belum kelipatan 4px dari 265 yang dicek — sisanya ternyata sudah benar dari blok v1.12, jadi tidak disentuh. Semua 70 dibulatkan ke kelipatan 4 terdekat (seri menjauhi nol) lewat satu blok override akhir `v1.20` dengan selector yang sama persis (tidak mengubah pemenang cascade yang sudah benar), plus **20 inline style** HTML/JS dibulatkan dengan cara yang sama. Cakupan: kartu anggota, pill/chip, guide box, landing demo, flashcard internal, toast, stepper, hint — border-radius dan offset posisi optik di luar cakupan (bukan jarak). Audit ulang pasca-perubahan: **0 deklarasi efektif belum presisi, 0 inline style belum presisi**. Badge kini `PROTOTYPE v1.20 · JARAK PRESISI · SYNC ANTAR-HP`.
+
+- **Colek langsung mode share WA (v1.21, dalam PR #87):** owner mengusulkan colek langsung mode share WA saja — user yang mengirim linknya. Sheet pratinjau v1.08 dihapus total (HTML `#pokeSheet` + listener + variabel target): tap Colek sekarang menjalankan `doPoke(id, "")` langsung — validasi beres/self/cooldown tetap, cooldown 15 detik dikunci saat tap, colek tercatat ke server, lalu `wa.me/?text=` terbuka membawa template pesan + link check-in pribadi anggota (`?g=…&m=…`), user memilih chat dan menekan Kirim sendiri di WA (tanpa itu, WA tidak bisa membidik nomor tujuan karena nomor anggota memang tidak disimpan). Toast diperjujur: "kena colek xN · … Kirim pesannya dari WA ya!" Kemampuan edit pesan sebelum kirim **dihapus sesuai pilihan owner** (sheet v1.08 direvisi). "Colek balik" ikut jalur langsung yang sama. Badge kini `PROTOTYPE v1.21 · LANGSUNG WA · SYNC ANTAR-HP`.
+
+- **Kotak kode jelas di dark (v1.22, dalam PR #87):** owner mengirim screenshot Grup aktif mode terang vs gelap (live v1.17) untuk dibandingkan dan diperbaiki. Mode terang bersih; mode gelap bermasalah di kontras (bayangan krem sudah difix v1.19 di preview, palet sudah v1.18) — satu yang belum: kotak kode `.code` background hardcode `#14231A` menyatu dengan kartu gelap tanpa border. Fix khusus dark: `.code{background:var(--soft);color:var(--ink);border:var(--border)}` — terpisah jelas dari kartu, hue selaras palet hangat. Mode terang sengaja tidak berubah (kotak gelap di atas kartu putih adalah jangkar visual yang bagus, sesuai keputusan owner lama "biarkan"). Gradasi `.bgfx` di mode terang juga dibiarkan (terlihat halus/sengaja di screenshot terang; yang bermasalah hanya blobnya di dark, sudah dimatikan v1.18). Screenshot owner sekaligus memverifikasi di grup asli: info admin read-only tampil untuk non-admin, jam kesepakatan di bawah kode grup. Badge kini `PROTOTYPE v1.22 · KODE JELAS · SYNC ANTAR-HP`.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22)
+
+- v1.22: harness ALL PASS (badge v1.22; aturan dark `.code` soft+border token ada; aturan `.code` light tidak berubah).
+- v1.21: harness ALL PASS (sheet colek tidak ada lagi di HTML/JS; tap Colek di smoke langsung mencatat + toast jujur tanpa membuka sheet; tombol Kirim sheet hilang).
+- v1.20: harness ALL PASS (badge v1.20; blok jarak presisi berisi hanya nilai kelipatan 4px — diverifikasi otomatis atas seluruh blok; audit cascade ulang 0 pelanggaran).
+- v1.19: harness ALL PASS (badge v1.19; override bayangan dark ke token `--shadow` + `:active` 1px; `.trivia-face` border token; `#membersCard` tanpa border/background/shadow).
+- v1.18: harness ALL PASS (badge v1.18; token palet dark baru; aturan dark `.streakcd.safe`/`.step.done .stepicon`/`.bgfx{display:none}`/grup `var(--soft)` ada; light mode token tidak tersentuh).
 - v1.17: harness ALL PASS (badge v1.17, `.grouptabs{box-shadow:var(--shadow)}` ada sebagai satu-satunya perubahan visual segmen; kartu lain tetap tanpa bayangan sesuai v1.06).
 - v1.16: harness ALL PASS (hero hilang total dari HTML+JS+CSS, tab Gabung/Bikin + panel tetap ada sebagai pemilih jalur, smoke init tetap bersih tanpa elemen hero).
 - v1.14: harness ALL PASS (tombol hero dobel hilang dari HTML+JS+CSS, jalur tab tetap ada, smoke init tetap bersih tanpa elemen hero).
