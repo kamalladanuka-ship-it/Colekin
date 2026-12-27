@@ -610,7 +610,7 @@
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
     <button type="button" class="step" data-step="1"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c1.2-3.2 3.4-4.8 6-4.8s4.8 1.6 6 4.8"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2 .3 3.6 1.8 4.4 4.3"/></svg><span class="lbl">Grup</span></button>
     <button type="button" class="step" data-step="2"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span class="lbl">Misi</span></button>
-    <button type="button" class="step" data-step="3"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="lbl">Kabar</span></button>
+    <button type="button" class="step" data-step="3"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="lbl">Ringkasan</span></button>
   </nav>
   <p class="stagehint" id="stageRules" hidden></p>
 
@@ -947,7 +947,7 @@
         <li><b>Satu hari satu hitungan.</b> Check-in dua kali di hari yang sama nggak nambah streak.</li>
         <li><b>Uncheck-in itu aman.</b> Streak dihitung ulang dari history, jadi nggak bisa farming bolak-balik.</li>
         <li><b>Ganti hari patokannya server (Jakarta).</b> Makanya di Misi ada hitung mundur “streak berakhir dalam…” — kejar sebelum tengah malam.</li>
-        <li><b>Streak sekarang vs best streak.</b> Badge di Kabar nunjukin streak beruntun kamu saat ini, plus rekor terpanjang yang pernah kamu capai.</li>
+        <li><b>Streak sekarang vs best streak.</b> Badge di Ringkasan nunjukin streak beruntun kamu saat ini, plus rekor terpanjang yang pernah kamu capai.</li>
       </ul>
       <p class="guide-tip">Intinya: satu check-in hari ini sebelum tengah malam = streak aman.</p>
     </div>
@@ -1058,7 +1058,7 @@
       var rulesText = {
         1: "Aturan Grup — gas bikin gengmu sendiri: tentuin namamu, atur challenge + taruhan si lelet, terus lempar link-nya ke grup chat. Temenmu tinggal klik, langsung masuk. No install, no ribet.",
         2: "Aturan Misi — satu hari, satu misi, jalan bareng semua. Beres? Check-in, streak aman. Belum beres? Kelihatan di depan semua orang — siap-siap dicolek. Bolong sehari, nyeselnya seminggu.",
-        3: "Aturan Kabar — semua orang ketahuan di sini: yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet. Mau namamu di atas? Gas, jangan bolong.",
+        3: "Aturan Ringkasan — semua orang ketahuan di sini: yang rajin naik podium, yang lelet kena sorot satu grup. Nggak ada tempat ngumpet. Mau namamu di atas? Gas, jangan bolong.",
       };
       stageRules.hidden = !(stage >= 1 && stage <= 3);
       if(rulesText[stage]) stageRules.textContent = rulesText[stage];
