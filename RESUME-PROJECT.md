@@ -9,8 +9,8 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.53 | ✅ LIVE — merged via PR #45 (contoh vs form asli + editor pasca-kode) |
-| `index.html` v0.55 "Navigasi Anti-Nyangkut" | v0.55 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.55 | ✅ LIVE — merged via PR #46 (navigasi anti-nyangkut + pasca-kode) |
+| `index.html` v0.56 "Challenge di Balik Tombol Ubah" | v0.56 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -301,8 +301,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Editor pasca-kode diperjelas bukan ngisi ulang** (klarifikasi owner: "habis Gas sekarang kan ngisi data, pas udah dapat kodenya masa isi data lagi?"): setelah bikin/gabung grup, `enterSynced` lompat ke Misi — di sana ada pemilih kegiatan, dan di Grup ada editor Challenge. Keduanya editor **opsional buat ngubah**, bukan keharusan ngisi dari nol. Sekarang: input misi di-`render()` **terisi misi yang lagi jalan** (`missionInput.value = st.mission`, kecuali lagi fokus ngetik) + hint "Misi di atas udah kepakai dari pas bikin grup. Ganti di sini cuma kalau mau ganti misi hari ini." Editor Challenge: hint diganti "Ini buat ngubah aja — durasi & taruhan udah keisi dari pas bikin grup" dan tombolnya jadi **Simpan perubahan** (nilainya memang sudah di-prefill `renderGroupPanel` dari state sejak dulu; wording-nya aja yang kayak form pertama). Logika simpan tidak berubah.
 - **Navigasi stepper diperkuat** (feedback owner: "ngebug lagi di bagian Grup Misi Kabar" → gejala dipilih: pindah menu nyangkut): logika stage dites semua permutasi Grup↔Misi↔Kabar di harness dan lolos, jadi titik rapuhnya ada di level tap HP asli — step masih `<div>`+`<span>` dan pindah ngandelin delegasi `closest()` di nav. Sekarang ketiga step adalah **`<button type="button">` asli** (reset font/color/appearance di CSS `.step`) dengan **listener langsung per tombol** (`stepTap`, `stopPropagation`) + delegasi nav tetap dipasang; `clickable` di `applyStage` disamakan sama handler (`n===1 || hasGroup`) biar nggak ada step available tapi `aria-disabled`; abis pindah menu halaman **scroll ke atas** (smooth, auto kalau reduced-motion). Perilaku stage & syarat grup tidak berubah.
 - **Editor pasca-kode dibalik maksud ubah** (klarifikasi owner sebelum merge: "udah ngisi data, kok di Misi sama Grup ngisi lagi? Duel antar grup bener tuh"): Duel memang data baru (kode lawan + durasi duel, belum pernah diisi pas bikin grup) jadi **tidak diubah**. Di **Misi**, pemilih kegiatan + jadwal sekarang di dalam `#missionEditBox` yang **hidden default** di belakang tombol **Ganti misi hari ini** (`setMissionEditOpen`; auto-tutup habis pilih preset/Pakai/Jadwalkan/Batalkan) — misi yang lagi jalan tetap tampil di judul kartu, nggak ada kesan ngisi ulang. Di **Grup**, teaser kartu Challenge sekarang dinamis (`#challengeTeaser` = durasi + taruhan yang lagi kepakai, keliatan walau kartu tertutup) plus baris `#challengeCurrent` "Sekarang kepakai: …" di dalam kartu; form di bawahnya murni revisi. Logika simpan misi/challenge tidak berubah. (Tes toggle sempat nangkep ekspresi buka/tutup kebalik — sudah dibenerin & lolos ulang.)
+- **Form Challenge disembunyikan di balik tombol Ubah** (feedback owner + screenshot: "masih double cuy" — kartu Challenge di Grup isinya form persis kayak pas bikin grup (durasi + taruhan + chips) dan ringkasan v0.55 malah nulis "taruhan belum diisi" jadi makin kerasa disuruh ngisi): sekarang form-nya (`#challengeForm`) dibungkus `#challengeEditBox` **hidden default** di belakang tombol **Ubah challenge** (`setChallengeEditOpen`, auto-tutup habis simpan; pola sama kayak pemilih Misi v0.55). Yang keliatan tanpa tap apa-apa cuma teaser dinamis + baris "Sekarang kepakai: …". Wording taruhan kosong dilembutkan jadi "belum disetel (santai, bisa diatur kapan aja lewat tombol Ubah)". Duel tidak diubah (data baru). Catatan dari screenshot: browser Lemur owner masih cache HTML lama (label BIKIN GRUP BARU / ATAU UDAH PUNYA KODE nggak keliatan) — hard-refresh sampai badge v0.56.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.55)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.56)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -312,8 +313,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.55 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.55 di HP asli** (hard-refresh): (a) tap stepper Grup→Misi→Kabar bolak-balik langsung pindah & ke atas; (b) Misi — pemilih kegiatan sekarang ketutup di belakang tombol "Ganti misi hari ini", buka/tutup jalan, pilih chip auto-tutup; (c) Grup — teaser kartu Challenge nunjukin durasi+taruhan yang lagi kepakai, di dalamnya ada baris "Sekarang kepakai: …"; (d) Duel tetap seperti sebelumnya.
+1. **Merge v0.56 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
+2. **Cek visual v0.56 di HP asli** (hard-refresh sampai badge v0.56 — browser Lemur owner kemarin masih cache lama): buka kartu Challenge di Grup → isinya cuma ringkasan "Sekarang kepakai" + tombol **Ubah challenge** (form baru muncul pas tombol diteken, auto-tutup habis Simpan perubahan); Misi tetap di balik "Ganti misi hari ini"; Duel tetap; stepper tetap pindah cepat.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
