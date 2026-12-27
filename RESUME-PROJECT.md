@@ -51,7 +51,7 @@
 | `index.html` v0.97 "Tahap Misi Lengkap" | v0.97 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
 | `index.html` v0.98 "Tulisan Streak Singkat" | v0.98 | ✅ LIVE — sudah merge via PR #78 @ `8681e0a` (lihat baris live) |
 | `index.html` v0.99 "Api Abu Tegas + Glow Tim" | v0.99 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.00 "Progress Bar Hijau" | v1.00 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.00 "Bar Lime Hidup" | v1.00 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -425,11 +425,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Api abu level-0 ditegaskan + glow hangat saat tim menyala penuh** (feedback owner dari screenshot v0.97 tahap Misi: api abu terlihat pudar seperti gambar rusak padahal teks di bawahnya "Api tim menyala penuh"; owner memilih keduanya dari opsi konsultan): isian abu level-0 digelapkan (`#71857A/#9AB0A3/#C4D2C9`, sebelumnya `#9AA79D/#B9C4BC/#D8DFD9`) dan opacity `.55`→`.82` sehingga status padam terbaca disengaja; saat `data-heat="3"` api dapat `drop-shadow` oranye hangat (`0 10px 22px rgba(255,107,53,.55)`) — badan api tetap mengikuti level streak pribadi. Bonus: suffix teks progres "— semua beres. Mantap." menjadi "— semua beres!" menghilangkan kata yatim "Mantap." di baris kedua. Badge kini `PROTOTYPE v0.99 · API NYALA · SYNC ANTAR-HP`.
 
-- **Isian progress bar misi diubah lime → hijau** (klarifikasi owner: dua elemen lime bertumpuk di bawah judul misi — progress bar dan pill countdown — yang satu terlihat seperti tabung kosong; owner menyerahkan pilihan ke rekomendasi assistant): `.bar i` kini `background:var(--green)` (konvensi progres positif), sehingga pill countdown tetap satu-satunya elemen lime di area itu dan tidak ada lagi dua batang lime bertumpuk yang membingungkan. Berlaku juga untuk bar di preview demo landing (kelas sama). Badge kini `PROTOTYPE v1.00 · BAR HIJAU · SYNC ANTAR-HP` (PR #79 kini berisi v0.99+v1.00).
+- **Progress bar tetap lime, dibedakan dari pill countdown lewat animasi** (klarifikasi owner: dua elemen lime bertumpuk di bawah judul misi — progress bar dan pill countdown; owner menyerahkan pilihan ke rekomendasi assistant, lalu merevisi: "warna tetap aja, bikin animasi aja"): isian `.bar i` kembali `var(--lime)` dengan **garis miring putih berjalan** (`repeating-linear-gradient` 45° + animasi `barStripes` 1s linear infinite, posisi digeser tepat satu periode 22.6px agar loop mulus), sehingga bar adalah elemen lime yang *bergerak* dan pill countdown yang diam — terbedakan oleh gerak, bukan warna. Animasi mati pada `prefers-reduced-motion`. Bar oranye di preview demo landing tidak terpengaruh (aturan `.demo-bar i` sendiri yang menang cascade). Badge kini `PROTOTYPE v1.00 · BAR HIDUP · SYNC ANTAR-HP` (PR #79 kini berisi v0.99+v1.00).
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v1.00)
 
-- v1.00: harness ALL PASS (isian `.bar i` hijau, bukan lime).
+- v1.00: harness ALL PASS (`.bar i` lime + `animation:barStripes`, keyframes ada).
 - v0.99: harness ALL PASS (glow heat-3, fill abu lvl-0 baru, suffix progres tanpa "Mantap.").
 - v0.98: harness ALL PASS (teks countdown pendek: aman/gas check-in/panik).
 - v0.97: harness ALL PASS (teaser misi bernama, teaser flashcard, tombol lanjut Status).

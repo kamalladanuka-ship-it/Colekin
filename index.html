@@ -63,7 +63,7 @@
   .codeShareBtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px}
   .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
   .bar{height:14px;border:var(--border);border-radius:999px;background:#fff;overflow:hidden;margin:12px 0 6px}
-  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .35s ease} /* v1.00 isian progres hijau: pill countdown lime di bawahnya jadi satu-satunya lime, tidak lagi dua batang lime bertumpuk */
+  .bar i{display:block;height:100%;width:0;background-color:var(--lime);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 8px,transparent 8px 16px);transition:width .35s ease;animation:barStripes 1s linear infinite} /* v1.00 revisi (owner): warna tetap lime, animasi garis berjalan saja */
   .stats{font-size:13px;color:var(--muted);font-weight:700}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
   .chip{
@@ -945,6 +945,9 @@
   .teamflame[data-lvl="0"] .flameicon .flame-mid path{fill:#9AB0A3}
   .teamflame[data-lvl="0"] .flameicon .flame-inner path{fill:#C4D2C9}
   .teamflame[data-heat="3"] .flameicon{filter:drop-shadow(0 10px 22px rgba(255,107,53,.55))}
+  /* v1.00 revisi: progress bar tetap lime, dibedakan dari pill countdown lewat animasi garis miring berjalan (bukan warna) */
+  @keyframes barStripes{from{background-position:0 0}to{background-position:22.6px 0}}
+  @media (prefers-reduced-motion: reduce){.bar i{animation:none}}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -961,7 +964,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.00 · BAR HIJAU · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.00 · BAR HIDUP · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
