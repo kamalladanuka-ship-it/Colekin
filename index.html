@@ -1004,7 +1004,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.06 · BUG & WARNA RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.07 · TEKS SOLO RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -2566,7 +2566,7 @@
     else if(heat===0) tx.textContent="Api tim masih padam — satu orang mulai, yang lain nyusul.";
     else if(heat===1) tx.textContent="Api tim mulai nyala: "+doneCount+"/"+total+" beres hari ini. Gas, nyusul!";
     else if(heat===2) tx.textContent="Api tim lagi membara: "+doneCount+"/"+total+" beres — kejar yang belum!";
-    else tx.textContent="Api tim menyala penuh: semua "+total+" orang udah beres hari ini!";
+    else tx.textContent= total===1 ? "Kamu udah beres. Ajak temen biar apinya rame." : "Api tim menyala penuh: semua "+total+" orang udah beres hari ini!";
   }
   function render(){
     var st = currentState();
@@ -2578,7 +2578,7 @@
     var pct = st.members.length ? Math.round((doneCount/total)*100) : 0;
     document.getElementById("barFill").style.width = pct + "%";
     document.getElementById("missionStats").textContent = st.members.length
-      ? (doneCount + " dari " + total + " orang udah beres (" + pct + "%)" + (doneCount===total ? " — semua beres!" : ""))
+      ? (total===1 && doneCount===1 ? "Kamu udah beres — 100%. Ajak temen biar apinya rame." : (doneCount + " dari " + total + " orang udah beres (" + pct + "%)" + (doneCount===total ? " — semua beres!" : "")))
       : "Belum ada anggota.";
     renderTeamFlame(st, doneCount, total);
     var mtEl = document.getElementById("missionTeaser");
