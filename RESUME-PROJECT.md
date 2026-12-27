@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.7 | ✅ LIVE — v0.5.7 di v0.87 via PR #70 @ `f7ce957` (simpan `lastCheckinTime` untuk label Rajin/Lelet) |
-| `index.html` di `main` (live) | v0.87 | ✅ LIVE — merged via PR #70 @ `f7ce957` (kartu profil clean + label jam check-in Rajin/Lelet/Bolos); v0.86 via PR #69 @ `7a5ecee`, v0.85 via PR #68 @ `447b390` |
+| `index.html` di `main` (live) | v0.90 | ✅ LIVE — merged via PR #71 @ `3cc31af` (label di samping streak + kartu seragam + sudut bulat); v0.87 via PR #70 @ `f7ce957`, v0.86 via PR #69 @ `7a5ecee` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -39,9 +39,10 @@
 | `index.html` v0.85 "Stepper Presisi" | v0.85 | ✅ LIVE — sudah merge via PR #68 @ `447b390` (lihat baris live) |
 | `index.html` v0.86 "Flashcard Clean Cepat Tanpa Bintang" | v0.86 | ✅ LIVE — sudah merge via PR #69 @ `7a5ecee` (lihat baris live) |
 | `index.html` v0.87 "Kartu Profil Clean + Label Jam" | v0.87 | ✅ LIVE — sudah merge via PR #70 @ `f7ce957` (lihat baris live) |
-| `index.html` v0.88 "Label di Samping Streak" | v0.88 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v0.89 "Kartu Seragam Putih" | v0.89 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v0.90 "Sudut Stepper Bulat" | v0.90 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.88 "Label di Samping Streak" | v0.88 | ✅ LIVE — sudah merge via PR #71 @ `3cc31af` (lihat baris live) |
+| `index.html` v0.89 "Kartu Seragam Putih" | v0.89 | ✅ LIVE — sudah merge via PR #71 @ `3cc31af` (lihat baris live) |
+| `index.html` v0.90 "Sudut Stepper Bulat" | v0.90 | ✅ LIVE — sudah merge via PR #71 @ `3cc31af` (lihat baris live) |
+| `index.html` v0.91 "Misi Dulu, Flashcard Belakangan" | v0.91 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -397,8 +398,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Sudut kotak stepper Grup/Misi/Status dibulatkan** (feedback owner dari screenshot zoom: sudut kotak terlihat tajam tidak membulat): radius `.step` dinaikkan 14px→20px (samakan `--radius` kartu lain), di layar ≤380px 12px→18px. Palet warna stepper (lime aktif+selesai, peach belum) dipertanyakan owner lalu dipilih **dibiarkan** apa adanya — tidak diubah. Badge kini `PROTOTYPE v0.90 · SUDUT BULAT · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.90)
+- **Hierarki tahap Misi dibalik: misi dulu** (audit UI/UX keseluruhan oleh assistant atas permintaan owner; owner memilih perbaikan bertahap mulai P1): urutan kartu di tahap 2 ditukar — "Misi hari ini" sekarang pertama dan **terbuka** secara default (tugas inti langsung terlihat: judul misi, progres, api tim, tombol check-in), Flashcard pindah ke bawahnya dalam keadaan **tertutup** sebagai selingan. Keputusan v0.76 (flashcard terbuka duluan, misi tertutup) dibalik. Tahap perbaikan berikutnya sesuai urutan audit: blok aturan 1 baris + badge prototype diturunkan, lalu kepadatan kartu anggota. Badge kini `PROTOTYPE v0.91 · MISI DULU · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.91)
+
+- v0.91: harness ALL PASS (misi terbuka duluan di tahap 2, flashcard tertutup di bawahnya — urutan DOM misi sebelum trivia).
 - v0.90: harness ALL PASS (radius `.step` 20px).
 - v0.89: harness ALL PASS (kulit Flashcard tanpa gradasi radial, variabel warna kartu dalam `--tc1/--tc2` tetap).
 - v0.88: harness ALL PASS (label Bolos ter-render di baris streak setelah streakcell, tidak lagi di memberhead).
@@ -459,7 +463,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **v0.87 sudah LIVE via PR #70 @ `f7ce957`** (v0.86 via PR #69 @ `7a5ecee`). Berikutnya tunggu feedback owner. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+1. **v0.90 sudah LIVE via PR #71 @ `3cc31af`** (v0.87 via PR #70 @ `f7ce957`). Berikutnya tunggu feedback owner. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
 2. **Cek visual v0.87 di HP asli** (hard-refresh sampai badge v0.87): kartu member — nama tidak terpotong, label Rajin/Lelet/Bolos di samping nama sesuai jam check-in (batas kerja 12.00 WIB), streak di bawah nama, poin/beres/dicolek sebaris penuh, 7 dots satu baris, kanan kartu "Beres" polos tanpa simbol. Cek juga visual v0.86 (ornamen bulat flashcard lebih cepat, flip tetap semula, tanpa bintang) dan stepper presisi v0.85 di lebar sempit.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
