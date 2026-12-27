@@ -63,6 +63,7 @@
 | `index.html` v1.09 "Share Kode" | v1.09 | ✅ LIVE — sudah merge via PR #84 @ `9205a7d` (lihat baris live) |
 | `index.html` v1.10 "Jam Kesepakatan" | v1.10 | ✅ LIVE — sudah merge via PR #85 @ `b49ceb4` (lihat baris live) |
 | `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.12 "Grid Presisi" | v1.12 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -460,8 +461,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Posisi Jam kesepakatan dinaikkan (v1.11, keputusan owner — ia sendiri tidak menemukan barisnya di posisi lama):** baris Jam kesepakatan dipindah dari paling bawah kartu Grup Aktif (di bawah "Keluar grup" + status sync) ke **tepat di bawah blok kode grup, sebelum tombol Undang via WA** — urutan baca kartu jadi identitas (nama+kode) → aturan grup (jam kesepakatan) → ajakan (WA/Salin kode/Share kode) → keluar grup + sync. Tab tetap Grup (pengaturan grup, konsisten dengan kartu Challenge); layar Misi tidak ditambah form apa pun. Murni pindah blok DOM, tanpa perubahan perilaku. Badge kini `PROTOTYPE v1.11 · JAM KESEPAKATAN PINDAH · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11)
+- **Grid/spasi presisi di semua layar (v1.12, instruksi owner):** blok CSS final "v1.12 grid presisi" mengunci ritme spasi ke **base grid 4px** — semua margin/padding/gap nilai efektifnya kelipatan 4px (terverifikasi otomatis di harness): tepi halaman 16px seragam (termasuk topbar sticky full-bleed −16px), padding kartu 16px, jarak antar-kartu 16px, isi kartu Misi gap 16px, gap dalam komponen 8/12px, kontrol utama (input, tombol primary/secondary, tombol WA undangan, tombol Beres/Colek anggota) min-height **48px** sejajar, padding kartu anggota seragam 12px dengan gap 8px (grid ≤380px dipertahankan), nav bawah padding/gap 8px dengan jarak bawah 12px dan toast tepat 12px di atasnya. Blok ditaruh terakhir di CSS agar menang dari aturan versi-versi sebelumnya tanpa mengacak file; urutan layar & aturan warna v1.06 tidak diubah; padding dalam wajah flashcard dipertahankan (isi teks panjang). Badge kini `PROTOTYPE v1.12 · GRID PRESISI · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12)
+
+- v1.12: harness ALL PASS (blok presisi ada; semua nilai margin/padding/gap di blok v1.12 kelipatan 4px; token --sp terdefinisi; kartu padding 16px).
 - v1.11: harness ALL PASS (urutan DOM: kode → Jam kesepakatan → Undang via WA; smoke UI simpan jam tetap jalan dari posisi baru).
 - v1.10: harness ALL PASS 62 (label Rajin/Lelet vs jam kesepakatan — sebelum jam = Rajin, sesudahnya = Lelet, belum diatur = patokan 12.00; UI simpan jam di mode lokal; action agreehour worker+server v0.5.8) + tes integrasi curl ke server.js lokal (set jam valid tersimpan, format salah ditolak 400); diverifikasi ulang di tree merge `b49ceb4`, badge & anchor tampil, 36 kartu utuh.
 - v1.09: harness ALL PASS 90 (label Salin kode/Share kode, handler clipboard hanya kode, WA kode-dulu, WA utama sembunyi saat solo); diverifikasi ulang di tree merge `9205a7d`, badge & anchor tampil, 36 kartu utuh, `worker.js` tidak disentuh.
