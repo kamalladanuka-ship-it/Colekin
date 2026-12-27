@@ -221,7 +221,7 @@
 
   /* v0.7 Alur Gas: stepper + landing */
   .stepper{display:flex;gap:8px;margin:0 0 16px}
-  .step{flex:1;border:var(--border);border-radius:14px;padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease;font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+  .step{flex:1;border:var(--border);border-radius:20px; /* v0.90 sudut tombol stepper dibulatkan samakan radius kartu */padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease;font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
   .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:13px;margin-bottom:4px}
   .step .lbl{display:block;font-size:13px;font-weight:900}
   .stagehint{background:var(--soft);border:var(--border);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13px;font-weight:700;line-height:1.45}
@@ -633,7 +633,7 @@
   .teamflame #teamFlameText{flex:1 1 100%;order:3;font-size:13.5px}
   @media (max-width:380px){.teamflame{padding:14px;gap:10px 12px}.teamflame .flameicon{width:204px;height:204px}.teamflame #streakDaysText{font-size:21px}}
   /* v0.76 flashcard kebuka duluan + background artistik simple + tag di dalam kartu + progress bar (isi 36 kartu tetap) */
-  #triviaCard{border:2px solid var(--ink);background-image:radial-gradient(circle at 6% 0%,rgba(255,107,53,.16),transparent 120px),radial-gradient(circle at 96% 100%,rgba(79,109,240,.14),transparent 130px),radial-gradient(circle,rgba(20,35,26,.10) 1.2px,transparent 1.3px),linear-gradient(150deg,var(--soft),var(--card) 62%);background-size:auto,auto,16px 16px,auto;box-shadow:4px 4px 0 rgba(20,35,26,.25)}
+  #triviaCard{border:2px solid var(--ink)} /* v0.89 kulit luar Flashcard putih polos seperti Misi hari ini (ikut .card); warna-warni hanya di kartu trivia dalam */
   .triviatag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#14231A;border:var(--border);border-radius:999px;padding:3px 10px;box-shadow:2px 2px 0 rgba(20,35,26,.3)}
   #triviaCard[data-tag="Mager"] .triviatag{background:#4F6DF0;color:#fff}
   .triviatag.incard{position:absolute;top:10px;right:10px;z-index:2;pointer-events:none}
@@ -657,7 +657,7 @@
   .trivia-actions .secondary{flex:1;border-radius:14px;box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;min-height:44px}
   .trivia-actions svg{width:22px;height:22px;display:block}
   #triviaShuffleBtn{background:var(--orange);color:#fff}
-  :root[data-theme="dark"] #triviaCard{background-image:radial-gradient(circle at 6% 0%,rgba(255,107,53,.20),transparent 120px),radial-gradient(circle at 96% 100%,rgba(79,109,240,.18),transparent 130px),radial-gradient(circle,rgba(255,255,255,.12) 1.2px,transparent 1.3px),linear-gradient(150deg,#26392C,var(--card) 62%);background-size:auto,auto,16px 16px,auto}
+  /* v0.89 background gradasi kartu Flashcard (mode malam) dihapus — seragam dengan Misi hari ini */
   :root[data-theme="dark"] .trivia-face.front{background:radial-gradient(circle at 88% 14%,var(--tc1) 0 25px,transparent 26px),radial-gradient(circle at 88% 14%,transparent 31px,var(--tc1) 32px 34px,transparent 35px),radial-gradient(circle at 10% 90%,var(--tc2) 0 17px,transparent 18px),repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.07) 18px 20px),linear-gradient(145deg,#2A3B2E,#1A221D 58%,#2A3B2E)}
   @media (max-width:380px){
     .trivia-inner{height:186px}
@@ -856,7 +856,7 @@
   :root[data-theme="dark"] .step{box-shadow:0 2px 0 rgba(0,0,0,.4)}
   @media (max-width:380px){
     .stepper{gap:6px;padding-left:0;padding-right:0}
-    .step{padding:9px 4px;border-radius:12px;min-height:60px}
+    .step{padding:9px 4px;border-radius:18px;min-height:60px}
   }
   /* v0.86 flashcard clean + tanpa bintang: subcopy Plus, pill Fredoka, teks kartu tanpa shadow; transisi flip tetap seperti semula (klarifikasi owner), yang dipercepat ornamen bulatnya */
   .trivia-head-sub{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:13.5px;line-height:1.35;color:var(--muted)}
@@ -877,7 +877,8 @@
   #members .memberdots{grid-column:1/-1;grid-row:3}
   #members .memberdots .dots{flex-wrap:nowrap}
   #members .memberfoot{display:none}
-  #members .memberhead .attlabel{margin-left:auto;flex:none}
+  #members .meta .attlabel{flex:none}
+  /* v0.88 label kehadiran (Rajin/Lelet/Bolos) pindah dari samping nama ke samping teks streak, nempel setelah streak */
   .attlabel{display:inline-flex;align-items:center;font-size:11px;font-weight:900;letter-spacing:.02em;border-radius:999px;padding:2px 9px;border:1.5px solid transparent;white-space:nowrap}
   .attlabel.rajin{background:#DFF2DF;color:#1F7A4D;border-color:#1F7A4D}
   .attlabel.lelet{background:#FFE8D6;color:#8A4B0F;border-color:#E8A19B}
@@ -911,7 +912,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.87 · PROFIL CLEAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.90 · SUDUT BULAT · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -2551,8 +2552,8 @@
       }
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
-        + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div>' + attLabel + '</div>'
-        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span></div></div>'
+        + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div></div>'
+        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span>' + attLabel + '</div></div>'
         + '<div class="memberActions">'+actions+'</div>'
         + '<div class="memberstats"><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span>' + badges + '</div>'
         + '<div class="memberdots">' + historyDots(m, st) + '</div>'
