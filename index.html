@@ -1087,7 +1087,7 @@
   /* v1.19 rapikan bayangan + struktur (owner): bayangan keras di dark pakai token --shadow hitam (bukan --ink yang berbalik krem terang); container anggota tanpa border */
   :root[data-theme="dark"] #members .member.self,:root[data-theme="dark"] #members .memberActions .poke,:root[data-theme="dark"] #members .memberActions .wa,:root[data-theme="dark"] .poke,:root[data-theme="dark"] .pokeRemind,:root[data-theme="dark"] .trivia-actions .secondary,:root[data-theme="dark"] .wa,:root[data-theme="dark"] button.primary,:root[data-theme="dark"] button.secondary,:root[data-theme="dark"] a.secondary,:root[data-theme="dark"] a.invite-primary,:root[data-theme="dark"] input[type="text"]:focus,:root[data-theme="dark"] input[type="time"]:focus,:root[data-theme="dark"] select:focus,:root[data-theme="dark"] .poke-sheet-card{box-shadow:var(--shadow)}
   :root[data-theme="dark"] .poke:active,:root[data-theme="dark"] .wa:active,:root[data-theme="dark"] button.primary:active,:root[data-theme="dark"] button.secondary:active,:root[data-theme="dark"] a.secondary:active,:root[data-theme="dark"] a.invite-primary:active{box-shadow:1px 1px 0 rgba(0,0,0,.45)}
-  #membersCard{border:none;background:transparent;box-shadow:none}
+  /* v1.27 kotak anggota pulih (owner): aturan tanpa-border v1.19 dicabut — #membersCard kembali jadi kartu biasa seperti Misi/Flashcard */
   /* v1.20 jarak presisi (owner): semua margin/padding/gap efektif kelipatan 4px — nilai yang belum presisi dibulatkan ke kelipatan 4 terdekat (seri menjauhi nol) */
   .coderow .code{margin:4px 0 0}
   .identityLabel{margin-top:16px}
@@ -1171,6 +1171,17 @@
   :root[data-theme="dark"] .code{background:linear-gradient(180deg,#2B2B29,var(--soft));color:var(--ink);border:var(--border)}
   :root[data-theme="dark"] button.secondary,:root[data-theme="dark"] a.secondary{background:linear-gradient(180deg,#2B2B29,var(--soft))}
   :root[data-theme="dark"] button.primary,:root[data-theme="dark"] a.invite-primary{background:linear-gradient(180deg,#F58A5F,var(--orange))}
+  /* v1.28 kartu anggota sama tinggi (owner): min-height seragam + baris meta dipin ke bawah */
+  #members .member{align-items:stretch;min-height:132px}
+  #members .avatar{align-self:center}
+  #members .memberActions{align-self:center}
+  #members .meta{margin-top:auto}
+  /* v1.29 streak pisah (owner): kartu streak div mandiri antar-section tanpa margin bawah — beri jarak standar 16px ke kartu berikutnya */
+  .teamflame{margin-bottom:16px}
+  /* v1.30 dark demo + pulse (owner): pill CONTOH TAMPILAN terbaca di dark; glow pulse tombol Gas pakai bayangan gelap di dark */
+  :root[data-theme="dark"] .demo-live{background:var(--soft)}
+  @keyframes pulseGlowDark{0%,100%{box-shadow:3px 3px 0 rgba(0,0,0,.45)}50%{box-shadow:3px 3px 0 rgba(0,0,0,.45),0 0 0 6px rgba(255,122,69,.35)}}
+  :root[data-theme="dark"] .primary.pulse{animation-name:pulseGlowDark}
 </style>
 </head>
 <body>
@@ -1186,7 +1197,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.26 · DARK LEMBUT · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.30 · DEMO JELAS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 

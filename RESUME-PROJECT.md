@@ -75,8 +75,12 @@
 | `index.html` v1.22 "Kode Jelas" | v1.22 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v1.23 "Streak Rapi" | v1.23 | ✅ Live via PR #88 @ `da1915b` |
 | `index.html` v1.24 "Dark Pekat" | v1.24 | ✅ Live via PR #88 @ `da1915b` |
-| `index.html` v1.25 "Dark Tenang" | v1.25 | 🔶 Dibangun di branch — preview owner sebelum merge (dark sederhana/eye-friendly) |
-| `index.html` v1.26 "Dark Lembut" | v1.26 | 🔶 Dibangun di branch — preview owner sebelum merge (gradasi lembut dark) |
+| `index.html` v1.25 "Dark Tenang" | v1.25 | ✅ Live via PR #89 @ `1d9f3b5` |
+| `index.html` v1.26 "Dark Lembut" | v1.26 | ✅ Live via PR #89 @ `1d9f3b5` |
+| `index.html` v1.27 "Kotak Anggota" | v1.27 | 🔶 Dibangun di branch — preview owner sebelum merge (kotak container anggota pulih) |
+| `index.html` v1.28 "Kartu Seragam" | v1.28 | 🔶 Dibangun di branch — preview owner sebelum merge (tinggi kartu anggota seragam) |
+| `index.html` v1.29 "Streak Pisah" | v1.29 | 🔶 Dibangun di branch — preview owner sebelum merge (jarak streak ke flashcard) |
+| `index.html` v1.30 "Demo Jelas" | v1.30 | 🔶 Dibangun di branch — preview owner sebelum merge (pill demo + pulse dark) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -502,8 +506,20 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Dark lembut bergradasi (v1.26, dalam PR #89):** owner menegaskan warna hitam harus lebih enak di mata dan kalau bisa gradasi/paduan warnanya lebih soft. Di atas palet netral v1.25, permukaan dark kini bergradasi halus vertikal: `.card`/`.stepper`/kartu anggota memudar dari `#232320` ke `var(--card)`; permukaan soft (kartu selesai, kotak kode, tombol sekunder) memudar dari `#2B2B29` ke `var(--soft)`; tombol primary oranye dapat highlight atas `#F58A5F` memudar ke token oranye. Glow streak v1.25 tidak diubah. Hasilnya hitam terasa berpadu lembut antarlapisan, bukan blok flat pekat — sekaligus tetap tenang. Khusus dark; light tidak berubah. Badge kini `PROTOTYPE v1.26 · DARK LEMBUT · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25+v1.26)
+- **Kotak anggota pulih (v1.27):** owner melihat bagian "Siapa aja hari ini?" saat tertutup melayang tanpa kotak (efek struktur v1.19) dan memilih via dialog: pulihkan kotak utuh. Aturan `#membersCard{border:none;background:transparent;box-shadow:none}` dicabut — container anggota kembali menjadi kartu biasa (border token + background kartu, gradasi dark v1.26 tetap berlaku), konsisten dengan kartu Misi dan Flashcard dalam keadaan terbuka maupun tertutup. Bagian lain v1.19 (bayangan dark ke token `--shadow`, border `.trivia-face` ke token) tidak berubah. Badge kini `PROTOTYPE v1.27 · KOTAK ANGGOTA · SYNC ANTAR-HP`.
 
+- **Kartu anggota sama tinggi (v1.28, dalam PR #90):** owner menunjukkan ukuran kotak Yayaya vs kartu miliknya di bawahnya tidak sama besar. Penyebab: isi `.meta` (streakcell + label status + jam + Detail) satu baris flex-wrap — pill "Belum check-in" yang panjang wrap ke baris kedua sehingga kartu Yayaya lebih tinggi satu baris pill dari kartu berlabel pendek ("Rajin"). Fix tanpa mengubah urutan isi: `#members .member{align-items:stretch;min-height:132px}`, avatar & aksi tetap rata tengah vertikal (`align-self:center`), dan `#members .meta{margin-top:auto}` memin baris meta ke bawah kartu — semua kartu anggota kini sama tinggi 132px (konten lebih tinggi, misalnya nama 2 baris, tetap tumbuh alami). Keadaan terbuka (stats/dots) tidak terpengaruh. Badge kini `PROTOTYPE v1.28 · KARTU SERAGAM · SYNC ANTAR-HP`.
+
+- **Streak pisah dari Flashcard (v1.29, dalam PR #90):** owner menunjukkan kotak streak dan Flashcard dempet seperti "kembar siam". Struktur HTML membenarkan: `.teamflame` adalah div mandiri di antara section `#membersCard` dan `#triviaCard`, dengan `margin-top` saja — tanpa `margin-bottom`, sementara `#triviaCard` juga tanpa margin atas, jadi jarak efektifnya 0px. Fix satu aturan: `.teamflame{margin-bottom:16px}` menyamakan ritme jarak antar-kartu standar (16px, grid v1.12/v1.20). Badge kini `PROTOTYPE v1.29 · STREAK PISAH · SYNC ANTAR-HP`.
+
+- **Demo jelas di dark (v1.30, dalam PR #90):** owner menunjuk screenshot landing live v1.26: pill "CONTOH TAMPILAN" di kartu demo nyaris tak terbaca (krem-di-krem) dan tombol Gas "Gas sekarang" punya crescent krem berdenyut di kanan bawah. Dua-duanya luput dari sapuan dark v1.18: (1) `.demo-live{background:#FFF9EF;color:var(--ink)}` — di dark bg krem hardcode + teks token ink yang berbalik krem terang; kini `:root[data-theme="dark"] .demo-live{background:var(--soft)}`. (2) Animasi `.primary.pulse` memakai `@keyframes pulseGlow` dengan bayangan `var(--ink)` (krem terang di dark) yang menimpa override bayangan statis v1.19 selama animasi berjalan; kini keyframes `pulseGlowDark` (bayangan hitam transparan + halo oranye diredam) dipakai khusus dark lewat `animation-name`. Light mode tidak berubah; denyut tombol Gas di light tetap persis semula. Badge kini `PROTOTYPE v1.30 · DEMO JELAS · SYNC ANTAR-HP`.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25+v1.26+v1.27+v1.28+v1.29+v1.30)
+
+- v1.30: harness ALL PASS (badge v1.30; `.demo-live` dark soft + keyframes `pulseGlowDark` dipakai `.primary.pulse` di dark).
+- v1.29: harness ALL PASS (badge v1.29; `.teamflame{margin-bottom:16px}` ada — streak terpisah 16px dari kartu berikutnya).
+- v1.28: harness ALL PASS (badge v1.28; `#members .member` min-height 132px + stretch, avatar/aksi center, meta margin-top auto).
+- v1.27: harness ALL PASS (badge v1.27; aturan tanpa-border `#membersCard` tidak ada lagi — container anggota kembali berkotak kartu biasa).
 - v1.26: harness ALL PASS (badge v1.26; gradasi lembut dark pada card/stepper/member/code/secondary/primary; kartu selesai memakai gradasi soft).
 - v1.25: harness ALL PASS (badge v1.25; token dark netral baru; kartu selesai dark datar tanpa tint hijau; glow streak diredam).
 - v1.24: harness ALL PASS (badge v1.24; token `--bg:#100E0B` + `--surface2:#171410`; `#triviaCard` border token; glow radial dark `.teamflame` ada).
