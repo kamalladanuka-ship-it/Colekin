@@ -1076,6 +1076,10 @@
     #members .avatar{width:40px;height:40px}
     .stepper{gap:8px;padding:8px}
   }
+  /* v1.13 admin grup: lencana admin + tombol jadikan admin */
+  .adminpill{background:var(--orange);color:#14231A}
+  .miniadmin{font-size:11px;font-weight:900;padding:4px 8px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}
+  #adminInfoLine{margin:0 0 12px}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -1092,7 +1096,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.12 · GRID PRESISI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.13 · ADMIN GRUP · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1179,6 +1183,8 @@
           <button type="button" class="chip movechip" data-move="Beresin kamar + gerak 15 menit">Beresin Kamar</button>
           <button type="button" class="chip movechip" data-move="Tanpa scroll 1 jam">Tanpa Scroll</button>
         </div>
+        <div class="tmpllabel">JAM KESEPAKATAN (BOLEH KOSONG):</div>
+        <input type="time" id="createAgreeHourInput" aria-label="Jam kesepakatan check-in (opsional)">
         <div class="tmpllabel">DURASI CHALLENGE:</div>
         <input type="hidden" id="createChallengeDays" value="7">
         <div class="chips" id="createDayChips" style="margin-top:2px">
@@ -1219,6 +1225,7 @@
     <div class="peekbody">
       <h2 id="groupNameTitle">Grup Colekin</h2>
       <p class="hint" id="identityLockedLine" style="margin-top:8px">Kamu masuk sebagai <b id="identityNameLine">…</b> di HP ini — terkunci satu HP satu nama, nggak bisa ganti-ganti.</p>
+      <p class="hint" id="adminInfoLine"></p>
       <div class="solo-invite" id="soloInvite" hidden>
         <p>Grup ini baru kamu doang nih. Undang teman biar ada yang bisa kamu colek — dan mereka bisa nyolek kamu balik.</p>
         <a class="invite-primary" id="soloInviteWa" href="#" target="_blank" rel="noopener">Undang via WA</a>
@@ -1764,6 +1771,7 @@
       startDate: today,
       punishment: "yang kalah traktir kopi",
       agreeHour: "",
+      adminId: "m1",
       duel: null,
       members: [
         {id:"m1", name:"Lo",    points:20, streak:3, bestStreak:3, totalCheckins:4, lastDate:shiftDate(today,-1), done:false, pokes:0, sentPokes:1, history:[shiftDate(today,-4),shiftDate(today,-3),shiftDate(today,-2),shiftDate(today,-1)], freezes:1},
@@ -1996,6 +2004,7 @@
     } else { st.duel = null; }
     if(!st.members) st.members = [];
     if(!st.log) st.log = [];
+    if(!st.adminId && st.members.length) st.adminId = st.members[0].id;
     st.members.forEach(function(m){
       if(m.sentPokes == null) m.sentPokes = 0;
       if(m.bestStreak == null) m.bestStreak = m.streak || 0;
@@ -2099,6 +2108,25 @@
     if(agreeInputEl && document.activeElement !== agreeInputEl) agreeInputEl.value = (st && typeof st.agreeHour === "string" && st.agreeHour) ? st.agreeHour : "12:00";
     var mrLineEl = document.getElementById("missionRuleLine");
     if(mrLineEl) mrLineEl.textContent = "Selesai = check-in sebelum hari berganti. Hari dihitung zona waktu Jakarta (WIB) — sama untuk semua anggota." + (agreeFmtVal ? " Jam kesepakatan grup: " + agreeFmtVal + " — sebelum itu Rajin, sesudahnya Lelet." : "");
+    var isAdmNow = isGroupAdmin(st);
+    var agreeBtnEl = document.getElementById("agreeHourSaveBtn");
+    if(agreeBtnEl) agreeBtnEl.style.display = isAdmNow ? "" : "none";
+    if(agreeInputEl) agreeInputEl.style.display = isAdmNow ? "" : "none";
+    var admInfoEl = document.getElementById("adminInfoLine");
+    if(admInfoEl){
+      var admM = (st && st.adminId) ? findMemberIn(st, st.adminId) : null;
+      admInfoEl.textContent = admM ? (isAdmNow ? "Kamu admin grup ini — jam, misi, taruhan, dan tambah anggota hanya bisa kamu ubah." : "Admin grup: " + admM.name + " — jam, misi, taruhan, dan tambah anggota hanya admin yang bisa ubah.") : "";
+    }
+    var metEl = document.getElementById("missionEditToggle");
+    if(metEl) metEl.style.display = isAdmNow ? "" : "none";
+    var mebEl = document.getElementById("missionEditBox");
+    if(mebEl && !isAdmNow) mebEl.hidden = true;
+    var cetEl = document.getElementById("challengeEditToggle");
+    if(cetEl) cetEl.style.display = isAdmNow ? "" : "none";
+    var cebEl = document.getElementById("challengeEditBox");
+    if(cebEl && !isAdmNow) cebEl.hidden = true;
+    var mfEl = document.getElementById("memberForm");
+    if(mfEl) mfEl.style.display = isAdmNow ? "" : "none";
     var chCur = document.getElementById("challengeCurrent");
     if(chCur) chCur.textContent = st.challengeDays ? ("Sekarang kepakai: " + (st.challengeDays === 1 ? "Sekali acara" : "Challenge " + st.challengeDays + " hari") + " • taruhan si lelet: " + (st.punishment || "belum disetel — wajib diatur lewat form Challenge di bawah")) : "Sekarang kepakai: Tanpa challenge. Tombol Ubah di bawah cuma kalau mau aktifin lagi.";
     var chTeaser = document.getElementById("challengeTeaser");
@@ -2215,6 +2243,7 @@
   function jakartaDayStr(ts){ try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ts)); }catch(e){ return ""; } }
   function jakartaMinutes(ts){ try{ var pp = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"numeric",minute:"numeric",hour12:false}).format(new Date(ts)).split(":"); return ((parseInt(pp[0],10)||0)%24)*60 + (parseInt(pp[1],10)||0); }catch(e){ var dd = new Date(ts); return dd.getHours()*60 + dd.getMinutes(); } }
   function agreeMinutes(st){ var raw = (st && typeof st.agreeHour === "string") ? st.agreeHour : ""; var mm9 = /^(\d{2}):(\d{2})$/.exec(raw); if(!mm9) return 720; var hh9 = +mm9[1], mn9 = +mm9[2]; return (hh9 <= 23 && mn9 <= 59) ? hh9*60 + mn9 : 720; }
+  function isGroupAdmin(st){ if(mode !== "synced") return true; return !!(st && st.adminId && st.adminId === myId); }
   function agreeFmt(st){ var raw = (st && typeof st.agreeHour === "string") ? st.agreeHour : ""; return /^\d{2}:\d{2}$/.test(raw) ? raw.replace(":", ".") : ""; }
   function attendanceLabel(m, st){
     if(!m.done){
@@ -2801,9 +2830,14 @@
       }
       var toggleBtn = '<button type="button" class="membertoggle" data-mtoggle="'+esc(m.id)+'" aria-expanded="'+(expandedMembers[m.id] ? "true" : "false")+'" aria-label="Detail '+esc(m.name)+'">Detail <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>';
       var you = (m.id===myId) ? '<span class="you">KAMU</span>' : "";
+      var adminPill = (st.adminId && m.id===st.adminId) ? '<span class="you adminpill">ADMIN</span>' : "";
       var badges = memberBadges(m).map(function(b){
         return '<span class="pill ' + esc(b.c) + '">' + esc(b.t) + '</span>';
       }).join("");
+      var transferBtn = "";
+      if(mode === "synced" && st.adminId && st.adminId === myId && m.id !== st.adminId){
+        transferBtn = '<button type="button" class="miniadmin" data-admin-transfer="'+esc(m.id)+'">Jadikan admin</button>';
+      }
       var actions;
       if(m.id === myId){
         actions = m.done
@@ -2817,10 +2851,10 @@
       }
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+(expandedMembers[m.id] ? "" : " collapsed")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
-        + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div></div>'
+        + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+adminPill+'</div></div>'
         + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span>' + attLabel + checkTime + toggleBtn + '</div></div>'
         + '<div class="memberActions">'+actions+'</div>'
-        + '<div class="memberstats"><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span>' + badges + '</div>'
+        + '<div class="memberstats"><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span>' + badges + transferBtn + '</div>'
         + '<div class="memberdots">' + historyDots(m, st) + '</div>'
         + '</li>';
     }).join("");
@@ -3100,7 +3134,7 @@
     var effectiveTs = whenAt === undefined ? curTs : whenAt;
     try{
       if(mode === "synced"){
-        var data = await api("/api/groups/" + groupCode + "/mission", {method:"POST", body:jsonBody({mission:text, scheduledAt:effectiveTs, actorName:self?self.name:""})});
+        var data = await api("/api/groups/" + groupCode + "/mission", {method:"POST", body:jsonBody({memberId:myId, mission:text, scheduledAt:effectiveTs, actorName:self?self.name:""})});
         remoteState = data.state;
       }else if(mode === "local"){
         localState.mission = text;
@@ -3122,7 +3156,7 @@
     var self = selfMember();
     try{
       if(mode === "synced"){
-        var data = await api("/api/groups/" + groupCode + "/agreehour", {method:"POST", body:jsonBody({agreeHour:raw, actorName:self?self.name:""})});
+        var data = await api("/api/groups/" + groupCode + "/agreehour", {method:"POST", body:jsonBody({memberId:myId, agreeHour:raw, actorName:self?self.name:""})});
         remoteState = normalizeState(data.state);
       }else if(mode === "local"){
         localState.agreeHour = raw;
@@ -3133,6 +3167,21 @@
       toast("Jam kesepakatan disimpan: " + raw.replace(":", ".") + ".");
     }catch(e){
       toast(e.message || "Gagal nyimpen jam kesepakatan.");
+    }
+  }
+
+  async function transferAdmin(targetId){
+    if(mode !== "synced") return;
+    var target = findMemberIn(currentState(), targetId);
+    if(!target) return;
+    if(!confirm("Jadikan " + target.name + " admin grup? Admin kamu pindah ke dia.")) return;
+    try{
+      var data = await api("/api/groups/" + groupCode + "/transferadmin", {method:"POST", body:jsonBody({memberId:myId, targetMemberId:targetId})});
+      remoteState = normalizeState(data.state);
+      refreshUI();
+      toast(target.name + " sekarang admin grup.");
+    }catch(e){
+      toast(e.message || "Gagal mindahin admin.");
     }
   }
 
@@ -3164,6 +3213,8 @@
     }
     var ab = e.target.closest("[data-absen]");
     if(ab && !ab.disabled){ toggleMember(ab.getAttribute("data-absen"), ab); return; }
+    var at = e.target.closest ? e.target.closest("[data-admin-transfer]") : null;
+    if(at && !at.disabled){ transferAdmin(at.getAttribute("data-admin-transfer")); return; }
     var p = e.target.closest("[data-poke]");
     if(p && !p.disabled){ poke(p.getAttribute("data-poke")); return; }
     var c = e.target.closest("[data-identity]");
@@ -3219,9 +3270,8 @@
     if(!name) return;
     try{
       if(mode === "synced"){
-        var data = await api("/api/groups/" + groupCode + "/members", {method:"POST", body:jsonBody({name:name})});
+        var data = await api("/api/groups/" + groupCode + "/members", {method:"POST", body:jsonBody({memberId:myId, name:name})});
         remoteState = data.state;
-        myId = data.memberId || myId;
       }else if(mode === "local"){
         if(localState.members.some(function(m){return m.name.toLowerCase()===name.toLowerCase();})){
           toast("Nama itu sudah ada di grup.");
@@ -3253,7 +3303,7 @@
     if(challengeDays > 0 && !punishment){ setGroupError("Challenge aktif, taruhan si lelet isi dulu ya — atau pilih Tanpa challenge."); var fp = document.getElementById("createPunishmentInput"); if(fp) fp.focus(); return; }
     setGroupError("");
     try{
-      var data = await api("/api/groups", {method:"POST", body:jsonBody({groupName:groupName, creatorName:creatorName, mission:mission, challengeName:challengeName, challengeDays:challengeDays, punishment:punishment})});
+      var data = await api("/api/groups", {method:"POST", body:jsonBody({groupName:groupName, creatorName:creatorName, mission:mission, challengeName:challengeName, challengeDays:challengeDays, punishment:punishment, agreeHour:((document.getElementById("createAgreeHourInput")||{}).value||"")})});
       enterSynced(data.state, data.memberId);
       toast("Grup " + data.state.name + " jadi. Kode: " + data.state.code);
     }catch(err){
@@ -3271,7 +3321,7 @@
       var data = await api("/api/groups/" + code);
       if(gen !== joinPreviewGen) return;
       var gst = data && data.state;
-      if(el && gst){ el.textContent = "Grup \"" + (gst.name || "Colekin") + "\" • Misi: \"" + (gst.mission || "—") + "\" • " + ((gst.members||[]).length) + " anggota. Masuk pakai nama kamu ya."; el.hidden = false; }
+      if(el && gst){ el.textContent = "Grup \"" + (gst.name || "Colekin") + "\" • Misi: \"" + (gst.mission || "—") + "\" • " + ((gst.members||[]).length) + " anggota" + (agreeFmt(gst) ? " • Jam kesepakatan: " + agreeFmt(gst) : "") + ". Masuk pakai nama kamu ya."; el.hidden = false; }
     }catch(e){ if(gen === joinPreviewGen && el) el.hidden = true; }
   });
   document.getElementById("joinForm").addEventListener("submit", async function(e){
@@ -3576,7 +3626,7 @@
     var self = selfMember();
     try{
       if(mode === "synced"){
-        var data = await api("/api/groups/" + groupCode + "/challenge", {method:"POST", body:jsonBody({challengeName:name, challengeDays:days, punishment:punishment, actorName:self?self.name:""})});
+        var data = await api("/api/groups/" + groupCode + "/challenge", {method:"POST", body:jsonBody({memberId:myId, challengeName:name, challengeDays:days, punishment:punishment, actorName:self?self.name:""})});
         remoteState = data.state;
       }else if(mode === "local"){
         var finalName = days > 0 ? (name || ("Challenge " + days + " hari")) : "";

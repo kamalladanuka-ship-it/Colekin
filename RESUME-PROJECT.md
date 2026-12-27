@@ -8,7 +8,7 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.8 | ✅ LIVE — v0.5.8 di v1.10 via PR #85 @ `b49ceb4` (action `agreehour` jam kesepakatan grup); sebelumnya v0.5.7 via PR #70 @ `f7ce957` |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.9 🔶 | 🔶 Menunggu gas merge PR ini — admin grup: gate `members|mission|agreehour|challenge` + action `transferadmin` + `adminId` dari pembuat; live sekarang v0.5.8 via PR #85 @ `b49ceb4` |
 | `index.html` di `main` (live) | v1.10 | ✅ LIVE — merged via PR #85 @ `b49ceb4` (jam kesepakatan grup); v1.09 via PR #84 @ `9205a7d`, v1.08 via PR #83 @ `e2a4111` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
@@ -64,6 +64,7 @@
 | `index.html` v1.10 "Jam Kesepakatan" | v1.10 | ✅ LIVE — sudah merge via PR #85 @ `b49ceb4` (lihat baris live) |
 | `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.12 "Grid Presisi" | v1.12 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.13 "Admin Grup" | v1.13 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -463,8 +464,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Grid/spasi presisi di semua layar (v1.12, instruksi owner):** blok CSS final "v1.12 grid presisi" mengunci ritme spasi ke **base grid 4px** — semua margin/padding/gap nilai efektifnya kelipatan 4px (terverifikasi otomatis di harness): tepi halaman 16px seragam (termasuk topbar sticky full-bleed −16px), padding kartu 16px, jarak antar-kartu 16px, isi kartu Misi gap 16px, gap dalam komponen 8/12px, kontrol utama (input, tombol primary/secondary, tombol WA undangan, tombol Beres/Colek anggota) min-height **48px** sejajar, padding kartu anggota seragam 12px dengan gap 8px (grid ≤380px dipertahankan), nav bawah padding/gap 8px dengan jarak bawah 12px dan toast tepat 12px di atasnya. Blok ditaruh terakhir di CSS agar menang dari aturan versi-versi sebelumnya tanpa mengacak file; urutan layar & aturan warna v1.06 tidak diubah; padding dalam wajah flashcard dipertahankan (isi teks panjang). Badge kini `PROTOTYPE v1.12 · GRID PRESISI · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12)
+- **Admin grup (v1.13, keputusan owner — 4 jawaban: jam disetel saat bikin grup; admin bisa dipindah; cakupan admin = jam+misi+taruhan+tambah anggota; penegakan UI+server):** pembuat grup otomatis admin (`adminId` = id pembuat di state; grup lama diturunkan dari anggota pertama oleh normalize). Yang hanya admin bisa ubah: **jam kesepakatan** (kini juga bisa diisi sejak form buat grup — field opsional, kosong = patokan 12.00; tampil di pratinjau gabung), **ganti misi**, **taruhan/challenge**, dan **tambah anggota langsung**; undangan via kode/link/WA tetap bebas untuk semua. Non-admin melihat info read-only ("Admin grup: <nama> — …hanya admin yang bisa ubah", lencana ADMIN di kartu anggota). **Admin bisa dipindah** lewat tombol "Jadikan admin" di kartu anggota (action `transferadmin`, hanya admin aktif). Server (`worker.js` **v0.5.9** + cermin `server.js`) menolak perubahan non-admin dengan 403 — catatan jujur: tanpa token rahasia per anggota (utang fase backend yang sudah tercatat), cek `memberId` ini masih bisa diakali yang paham API; UI gating mencegah perubahan tak sengaja oleh teman. Sekalian: handler lama yang memindahkan identitas HP ke anggota baru saat "tambah anggota" dicabut, supaya admin tidak terkunci keluar dari HP-nya sendiri setelah menambah anggota. Badge kini `PROTOTYPE v1.13 · ADMIN GRUP · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13)
+
+- v1.13: harness ALL PASS (admin: gate UI + transferadmin + pill ADMIN + jam di form buat grup; worker/server v0.5.9) + tes integrasi API lokal (non-admin ditolak 403 di agreehour/mission/challenge/members/transferadmin, admin lolos, transfer admin bekerja, join bebas tetap jalan).
 - v1.12: harness ALL PASS (blok presisi ada; semua nilai margin/padding/gap di blok v1.12 kelipatan 4px; token --sp terdefinisi; kartu padding 16px).
 - v1.11: harness ALL PASS (urutan DOM: kode → Jam kesepakatan → Undang via WA; smoke UI simpan jam tetap jalan dari posisi baru).
 - v1.10: harness ALL PASS 62 (label Rajin/Lelet vs jam kesepakatan — sebelum jam = Rajin, sesudahnya = Lelet, belum diatur = patokan 12.00; UI simpan jam di mode lokal; action agreehour worker+server v0.5.8) + tes integrasi curl ke server.js lokal (set jam valid tersimpan, format salah ditolak 400); diverifikasi ulang di tree merge `b49ceb4`, badge & anchor tampil, 36 kartu utuh.
@@ -563,7 +567,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## Arsitektur singkat
 
 - `index.html` — single-page app vanilla (tanpa framework/build). Invite link `?g=CODE`, personal link `?g=CODE&m=ID`. Session: `colekin_v02_session`, demo lokal: `colekin_v01`, stage v0.7: `colekin_stage`.
-- `worker.js` — Cloudflare Worker, KV binding `COLEKIN_DB`, satu blob `"db"` = `{groups:{}}`. Endpoint: `GET /api/health`, `POST /api/groups`, `GET /api/groups/:code`, `POST /api/groups/:code/{join|members|mission|agreehour|challenge|checkin|poke|duel|unduel|reset}`. Tanggal pakai timezone Asia/Jakarta. Freeze = `m.freezes` (default 1).
+- `worker.js` — Cloudflare Worker, KV binding `COLEKIN_DB`, satu blob `"db"` = `{groups:{}}`. Endpoint: `GET /api/health`, `POST /api/groups`, `GET /api/groups/:code`, `POST /api/groups/:code/{join|members|mission|agreehour|transferadmin|challenge|checkin|poke|duel|unduel|reset}`. Tanggal pakai timezone Asia/Jakarta. Freeze = `m.freezes` (default 1).
 - `server.js` — mirror Node lokal (port 8020, data di `data/db.json`) buat pengembangan offline; `worker.js` yang live.
 
 ## Catatan

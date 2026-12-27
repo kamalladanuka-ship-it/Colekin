@@ -91,6 +91,10 @@ function getGroup(code) {
   return db.groups[clean(code, 6).toUpperCase()];
 }
 
+function isAdmin(group, body) {
+  return Boolean(body && group.adminId && clean(body.memberId, 80) === group.adminId);
+}
+
 function findMember(group, id) {
   return group.members.find((m) => m.id === id);
 }
@@ -152,6 +156,7 @@ function normalizeGroup(group) {
   if (!group.startDate) group.startDate = today;
   if (group.punishment == null) group.punishment = "";
   if (typeof group.agreeHour !== "string") group.agreeHour = "";
+  if (!group.adminId && group.members && group.members.length) group.adminId = group.members[0].id;
   group.members.forEach((m) => {
     if (m.sentPokes == null) m.sentPokes = 0;
     if (m.bestStreak == null) m.bestStreak = m.streak || 0;
@@ -226,7 +231,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname.startsWith("/api/")) {
     if (req.method === "GET" && pathname === "/api/health") {
-      return sendJSON(res, 200, { ok: true, version: "0.5.8" });
+      return sendJSON(res, 200, { ok: true, version: "0.5.9" });
     }
 
     if (req.method === "POST" && parts.length === 2 && parts[1] === "groups") {
@@ -239,6 +244,8 @@ const server = http.createServer((req, res) => {
         const challengeName = clean(body.challengeName, 60);
         const challengeDays = allowedChallengeDays(body.challengeDays);
         const punishment = clean(body.punishment, 100);
+        const agreeRaw = clean(body.agreeHour, 5);
+        const agreeHour = /^\d{2}:\d{2}$/.test(agreeRaw) && +agreeRaw.slice(0, 2) <= 23 && +agreeRaw.slice(3, 5) <= 59 ? agreeRaw : "";
         if (challengeDays > 0 && !punishment) return fail(res, 400, "Challenge aktif, taruhan si lelet isi dulu ya.");
         const creator = { id: makeId("m"), name: creatorName, points: 0, streak: 0, bestStreak: 0, totalCheckins: 0, lastDate: null, done: false, pokes: 0, sentPokes: 0, history: [], freezes: 1 };
         const group = {
@@ -246,7 +253,8 @@ const server = http.createServer((req, res) => {
           name: groupName,
           mission: mission,
           scheduledAt: null,
-          agreeHour: "",
+          agreeHour: agreeHour,
+          adminId: creator.id,
           challengeName: challengeDays > 0 ? (challengeName || "Challenge " + challengeDays + " hari") : "",
           challengeDays: challengeDays,
           startDate: todayJakarta(),
@@ -289,6 +297,7 @@ const server = http.createServer((req, res) => {
           }
 
           if (action === "members") {
+            if (!isAdmin(group, body)) return fail(res, 403, "Cuma admin grup yang bisa nambahin anggota langsung. Undang teman lewat kode/link aja ya.");
             const name = clean(body.name, 24);
             if (!name) return fail(res, 400, "Isi nama anggota dulu ya.");
             if (nameTaken(group, name)) return fail(res, 400, "Nama itu sudah ada di grup.");
@@ -300,6 +309,7 @@ const server = http.createServer((req, res) => {
           }
 
           if (action === "mission") {
+            if (!isAdmin(group, body)) return fail(res, 403, "Cuma admin grup yang bisa ganti misi.");
             const mission = clean(body.mission, 80);
             if (!mission) return fail(res, 400, "Misinya kosong.");
             const actor = clean(body.actorName, 24);
@@ -316,6 +326,7 @@ const server = http.createServer((req, res) => {
           }
 
           if (action === "agreehour") {
+            if (!isAdmin(group, body)) return fail(res, 403, "Cuma admin grup yang bisa ngatur jam kesepakatan.");
             const raw = clean(body.agreeHour, 5);
             const hm = /^(\d{2}):(\d{2})$/.exec(raw);
             if (!hm || +hm[1] > 23 || +hm[2] > 59) return fail(res, 400, "Jam kesepakatannya formatnya JJ:MM ya.");
@@ -327,6 +338,7 @@ const server = http.createServer((req, res) => {
           }
 
           if (action === "challenge") {
+            if (!isAdmin(group, body)) return fail(res, 403, "Cuma admin grup yang bisa ngatur taruhan/challenge.");
             const challengeName = clean(body.challengeName, 60);
             const days = allowedChallengeDays(body.challengeDays);
             const punishment = clean(body.punishment, 100);
@@ -401,6 +413,18 @@ const server = http.createServer((req, res) => {
             }
             addLog(group, "Duel diakhiri" + (actor ? " sama " + actor : "") + ".");
             group.duel = null;
+            saveDB();
+            return sendJSON(res, 200, { state: stateCopy(group) });
+          }
+
+          if (action === "transferadmin") {
+            if (!isAdmin(group, body)) return fail(res, 403, "Cuma admin grup yang bisa mindahin admin.");
+            const target = findMember(group, clean(body.targetMemberId, 80));
+            if (!target) return fail(res, 404, "Anggota tujuan tidak ditemukan.");
+            if (target.id === group.adminId) return fail(res, 400, "Dia sudah jadi admin grup.");
+            const prevAdmin = findMember(group, group.adminId);
+            group.adminId = target.id;
+            addLog(group, "Admin grup dipindah" + (prevAdmin ? " dari " + prevAdmin.name : "") + " ke " + target.name + ".");
             saveDB();
             return sendJSON(res, 200, { state: stateCopy(group) });
           }
