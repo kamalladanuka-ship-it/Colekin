@@ -77,10 +77,10 @@
 | `index.html` v1.24 "Dark Pekat" | v1.24 | ✅ Live via PR #88 @ `da1915b` |
 | `index.html` v1.25 "Dark Tenang" | v1.25 | ✅ Live via PR #89 @ `1d9f3b5` |
 | `index.html` v1.26 "Dark Lembut" | v1.26 | ✅ Live via PR #89 @ `1d9f3b5` |
-| `index.html` v1.27 "Kotak Anggota" | v1.27 | 🔶 Dibangun di branch — preview owner sebelum merge (kotak container anggota pulih) |
-| `index.html` v1.28 "Kartu Seragam" | v1.28 | 🔶 Dibangun di branch — preview owner sebelum merge (tinggi kartu anggota seragam) |
-| `index.html` v1.29 "Streak Pisah" | v1.29 | 🔶 Dibangun di branch — preview owner sebelum merge (jarak streak ke flashcard) |
-| `index.html` v1.30 "Demo Jelas" | v1.30 | 🔶 Dibangun di branch — preview owner sebelum merge (pill demo + pulse dark) |
+| `index.html` v1.27 "Kotak Anggota" | v1.27 | ✅ Live via PR #90 @ `788f554` |
+| `index.html` v1.28 "Kartu Seragam" | v1.28 | ✅ Live via PR #90 @ `788f554` |
+| `index.html` v1.29 "Streak Pisah" | v1.29 | ✅ Live via PR #90 @ `788f554` |
+| `index.html` v1.30 "Demo Jelas" | v1.30 | ✅ Live via PR #90 @ `788f554` |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
