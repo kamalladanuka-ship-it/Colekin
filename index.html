@@ -533,6 +533,28 @@
   :root[data-theme="dark"] input::placeholder{color:var(--muted)}
   #refreshStateBtn{width:auto;margin-top:0}
   /* v0.37 Grup Aktif, Challenge & taruhan, Duel = kartu peekcard terpisah kayak Kabar */
+  /* v0.62 rombak streak + ikon stepper: api jadi pusat perhatian, info kecil di bawahnya; ikon di tiap langkah */
+  .step .stepicon{display:block;width:26px;height:26px;margin:2px auto 5px;color:var(--ink)}
+  .step .num{position:absolute;top:6px;right:6px;width:20px;height:20px;margin:0;font-size:11px;line-height:1}
+  .step.done .stepicon{color:var(--green)}
+  :root[data-theme="dark"] .step.active .stepicon,:root[data-theme="dark"] .step.done .stepicon{color:#14231A}
+  .teamflame{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 16px 18px;border-radius:24px;background:radial-gradient(circle at 50% 30%, #FFE8D6 0, var(--soft) 55%, var(--soft) 100%)}
+  :root[data-theme="dark"] .teamflame{background:radial-gradient(circle at 50% 30%, rgba(255,122,69,.24) 0, var(--soft) 58%, var(--soft) 100%)}
+  .teamflame .flameicon{width:104px;height:104px;opacity:.55;transform-origin:50% 85%}
+  .teamflame[data-lvl="1"] .flameicon{width:118px;height:118px;opacity:.92}
+  .teamflame[data-lvl="2"] .flameicon{width:134px;height:134px;opacity:1}
+  .teamflame[data-lvl="3"] .flameicon{width:148px;height:148px;filter:drop-shadow(0 12px 20px rgba(255,107,53,.45))}
+  .teamflame[data-lvl="4"] .flameicon{width:162px;height:162px;filter:drop-shadow(0 16px 26px rgba(255,107,53,.55))}
+  .teamflame[data-lvl="5"] .flameicon{width:176px;height:176px;filter:drop-shadow(0 20px 32px rgba(255,107,53,.65))}
+  .teamflame .flameicon .flame-outer path{fill:var(--orange);fill:url(#streakFlameOuter)}
+  .teamflame .flameicon .flame-mid path{fill:#FFC078;fill:url(#streakFlameMid)}
+  .teamflame .flameicon .flame-inner path{fill:#FFE8D6;fill:url(#streakFlameInner)}
+  .teamflame .flametext{align-items:center;gap:3px}
+  .teamflame #streakDaysText{font-size:23px;line-height:1.18}
+  .teamflame #teamFlameText{font-size:14px;line-height:1.4;max-width:300px}
+  .teamflame .flameinfo{font-size:12px;line-height:1.5;max-width:300px}
+  @media (max-width:380px){.teamflame[data-lvl="5"] .flameicon{width:158px;height:158px}.teamflame[data-lvl="4"] .flameicon{width:146px;height:146px}.teamflame #streakDaysText{font-size:21px}}
+  @media (prefers-reduced-motion: reduce){.teamflame .flameicon{animation:none!important}}
 </style>
 </head>
 <body>
@@ -548,7 +570,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.61 · MODE MALAM RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.62 · API STREAK GEDE · IKON LANGKAH · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -558,9 +580,9 @@
   </header>
 
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
-    <button type="button" class="step" data-step="1"><span class="num">1</span><span class="lbl">Grup</span></button>
-    <button type="button" class="step" data-step="2"><span class="num">2</span><span class="lbl">Misi</span></button>
-    <button type="button" class="step" data-step="3"><span class="num">3</span><span class="lbl">Kabar</span></button>
+    <button type="button" class="step" data-step="1"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c1.2-3.2 3.4-4.8 6-4.8s4.8 1.6 6 4.8"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2 .3 3.6 1.8 4.4 4.3"/></svg><span class="num">1</span><span class="lbl">Grup</span></button>
+    <button type="button" class="step" data-step="2"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span class="num">2</span><span class="lbl">Misi</span></button>
+    <button type="button" class="step" data-step="3"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="num">3</span><span class="lbl">Kabar</span></button>
   </nav>
   <p class="stagehint" id="stageRules" hidden></p>
 
@@ -760,7 +782,7 @@
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Streak berakhir dalam …</div>
-    <div class="teamflame" id="teamFlame" data-heat="0" data-lvl="0" role="status"><svg class="flameicon" viewBox="0 0 64 64" aria-hidden="true"><ellipse class="flamebase" cx="32" cy="57" rx="15" ry="4.5"/><g class="flame-outer" transform="translate(2 6) scale(2.3)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><g class="flame-mid" transform="translate(10 22) scale(1.55)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><g class="flame-inner" transform="translate(19 36) scale(0.85)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><ellipse class="flame-hi" cx="24" cy="30" rx="3.5" ry="8" transform="rotate(-16 24 30)"/></svg><span class="flametext"><span id="streakDaysText">Streak kamu: 0 hari</span><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span><span class="flameinfo">Streak = hari beruntun kamu check-in. Makin panjang, makin gede apinya; bolong pakai 1 nyawa freeze kalau masih ada.</span></span></div>
+    <div class="teamflame" id="teamFlame" data-heat="0" data-lvl="0" role="status"><svg class="flameicon" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="streakFlameOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF6B35"/></linearGradient><linearGradient id="streakFlameMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFC078"/></linearGradient><linearGradient id="streakFlameInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#FFE8D6"/></linearGradient></defs><ellipse class="flamebase" cx="32" cy="57" rx="16" ry="4.5"/><g class="flame-outer" transform="translate(-9 5) scale(2.6)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><g class="flame-mid" transform="translate(4 21) scale(1.8)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><g class="flame-inner" transform="translate(14 34) scale(1.15)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><ellipse class="flame-hi" cx="26" cy="28" rx="3" ry="7" transform="rotate(-16 26 28)"/></svg><span class="flametext"><span id="streakDaysText">Streak kamu: 0 hari</span><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span><span class="flameinfo">Streak = hari beruntun kamu check-in. Makin panjang, makin gede apinya; bolong pakai 1 nyawa freeze kalau masih ada.</span></span></div>
     <div class="streakcd sched" id="schedLine" role="status" hidden></div>
     <div class="challenge" id="challengeBanner" hidden></div>
     <div class="punishment" id="punishmentLine" hidden></div>

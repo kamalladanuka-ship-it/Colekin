@@ -9,11 +9,12 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.60 | ✅ LIVE — merged via PR #51 (tab Gabung/Bikin) |
+| `index.html` di `main` (live) | v0.61 | ✅ LIVE — merged via PR #52 (mode malam rapi) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
-| `index.html` v0.61 "Mode Malam Rapi" | v0.61 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.61 "Mode Malam Rapi" | v0.61 | ✅ LIVE — sudah merge via PR #52 (lihat baris live) |
+| `index.html` v0.62 "Api Streak Gede + Ikon Langkah" | v0.62 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -313,7 +314,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Daftar vs gabung jadi tab sebelahan + bisa digeser** (feedback owner: pisahkan daftar grup & gabung grup kayak sebelahan, orang yang tinggal gabung bisa geser): di kartu Grup tanpa grup sekarang ada tabbar segmen **Gabung | Bikin baru** (`#joinTabBtn`/`#createTabBtn`, `role=tablist`) dengan dua panel `#joinPanel`/`#createPanel` — hanya satu tampil (default **Gabung** kebuka, bikin baru hidden). Pindah panel lewat tap tab **atau geser horizontal** (`touchstart/touchend` passive, ambang 55px & dominan horizontal — scroll vertikal nggak keganggu), panel masuk dengan animasi geser halus 0,28s (mati di reduced-motion). `focusGroupForm` sekarang ikut mindahin panel yang benar sebelum fokus (hero "Punya kode?" → Gabung, hero/Gas → Bikin baru). Label "ATAU UDAH PUNYA KODE?" jadi "UDAH PUNYA KODE?". Semua id form tidak berubah; murni frontend.
 - **Mode malam diperbaiki** (feedback owner: "perbaiki mode malamnya"): audit CSS nemu komponen yang ketinggalan tema gelap karena `var(--ink)` kebalik di gelap (teks terang di atas bg terang / bg variabel ink) — pill `.status` anggota (bg `#fff` + teks terang), pill poin `.pill.good` (lime + teks terang), statistik rekap (bg `#FFFCF5` keputihan), banner `.challenge` (bg `var(--ink)` jadi terang + teks putih), label `.you`, tombol check-in sendiri `.selfBtn` (bg ink terang + teks putih), angka `.rank` di papan skor (lime + teks terang), step aktif/selesai yang lime-nya ketiban override `.step` gelap, WA button, teks teaser kartu (`#5b6b60` fixed, sekarang `var(--muted)`), status server bad, placeholder input, dan garis pemisah item yang pakai alpha ink gelap (nyaris tak terlihat di gelap). Fix: blok override `:root[data-theme="dark"]` di akhir stylesheet + 2 rule base diganti variabel tema (`peekteaser`→`var(--muted)`, `recapstats`→`var(--surface2)`). Mode terang nyaris tidak berubah. Murni CSS/frontend.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.61)
+- **Rombak gambar streak + ikon stepper** (feedback owner: gambar streak sekarang kurang menarik, rombak nggak apa-apa; bagian Grup/Misi/Kabar kasih ikon juga): kartu api di Misi berubah dari baris (api kecil di kiri) jadi kolom tengah — api jadi pusat perhatian (104px padam → 176px level penuh, glow naik per level, lvl5/heat penuh tetap flicker), lapisan api disusun konsentris nempel dasar (outer `translate(-9 5) scale(2.6)`, mid `translate(4 21) scale(1.8)`, inner `translate(14 34) scale(1.15)`) dengan gradasi SVG per lapis (tetap palet oranye Colekin; level 0 tetap abu). Teks streak (23px) + status api tim + penjelasan freeze sekarang kecil rapi tepat di bawah api. Stepper dapat ikon SVG sebaris: Grup = users, Misi = target, Kabar = lonceng (26px); nomor langkah jadi badge kecil di pojok kanan atas tombol. Semua id/`data-lvl`/`data-step` dan JS tidak berubah; `worker.js` tidak disentuh (masih fase frontend).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.62)
+
+- v0.62: `node --check` OK; cek statis 14/14 PASS (badge v0.62, 3 ikon stepper, 3 gradasi api, transform baru, layout kolom, ukuran lvl5 176px, semua id lama utuh) + HTMLParser balance PASS; harness `fake_test_v023`, `test_nav_v054`, `test_missionedit_v055`, `test_challengeedit_v056`, `test_v057a/b`, `test_grouptabs_v060` ALL PASS; smoke halaman PASS (badge v0.62, 3 stepicon, gradasi api).
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -323,8 +328,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.61 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.61 di HP asli** (hard-refresh sampai badge v0.61, lalu nyalakan mode malam 🌙): Kabar — pill status anggota, badge poin/streak, angka papan skor, dan statistik rekap sekarang terbaca jelas di gelap; Misi — banner challenge hitamnya kebaca, tombol check-in sendiri kontras; stepper aktif/selesai sekarang lime lagi di gelap (angka gelap di atasnya); teaser kartu tidak redup; placeholder input keliatan. Mode terang: cek sekilas tidak berubah.
+1. **Merge v0.62 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.62 di HP asli** (hard-refresh sampai badge v0.62): Misi — api streak sekarang gede di tengah dan teks streak/info tim kecil tepat di bawahnya, banner challenge tetap di bawah kartu api; stepper Grup/Misi/Kabar sekarang ada ikonnya (users/target/lonceng) dengan nomor kecil di pojok. Sekalian cek mode malam v0.61 kalau belum sempat (pill status, rekap, banner challenge, stepper kebaca di gelap).
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
