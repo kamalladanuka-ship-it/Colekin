@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.78 | ✅ LIVE — merged via PR #65 @ `21c20d5` (profil padat rapi) |
+| `index.html` di `main` (live) | v0.80 | ✅ LIVE — merged via PR #66 @ `9fb7dd4` (flashcard 5 font + 3D swipe/tilt) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -30,8 +30,9 @@
 | `index.html` v0.76 "Flashcard Kebuka + Auto" | v0.76 | ✅ LIVE — sudah merge via PR #63 @ `950b7bb` (lihat baris live) |
 | `index.html` v0.77 "Flashcard Playfun" | v0.77 | ✅ LIVE — sudah merge via PR #64 @ `f228261` (lihat baris live) |
 | `index.html` v0.78 "Profil Padat Rapi" | v0.78 | ✅ LIVE — sudah merge via PR #65 @ `21c20d5` (lihat baris live) |
-| `index.html` v0.79 "Flashcard 3D + Font Display" | v0.79 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge (satu PR #66 bareng v0.80) |
-| `index.html` v0.80 "Flashcard 5 Font" | v0.80 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge (satu PR #66 bareng v0.79) |
+| `index.html` v0.79 "Flashcard 3D + Font Display" | v0.79 | ✅ LIVE — sudah merge via PR #66 @ `9fb7dd4` (lihat baris live) |
+| `index.html` v0.80 "Flashcard 5 Font" | v0.80 | ✅ LIVE — sudah merge via PR #66 @ `9fb7dd4` (lihat baris live) |
+| `index.html` v0.81 "Semua Pakai 5 Font Flashcard" | v0.81 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -367,7 +368,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Flashcard pakai 5 font berbeda** (lanjutan feedback owner, satu PR #66 bareng v0.79; owner menyetujui font hybrid di luar flashcard): Fredoka untuk header dalam kartu “Rajin vs Mager ✦” (+ judul peekhead & hint tetap Fredoka), **Baloo 2** untuk muka depan/pertanyaan (playful, weight 700), **Nunito** untuk muka belakang/jawaban (rounded tapi paling terbaca buat kalimat panjang, weight 700), **Bangers** untuk pill tag kategori & pill cue tap (label pendek uppercase, ukuran 14px/13px karena Bangers kecil secara visual), dan **Caveat** untuk note “Simple-nya: …” (tulisan tangan kayak coretan sticky-note, ukuran digedein ke 17.5px/weight 700 biar kebaca). Kelima family ditambah ke satu link Google Fonts yang sama; fallback tiap elemen tetap Plus Jakarta Sans/system. Di luar flashcard tidak berubah: sistem hybrid v0.79 (display Fredoka, body Plus Jakarta Sans) tetap. Badge kini `PROTOTYPE v0.80 · FLASHCARD 5 FONT 3D · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.80)
+- **Seluruh project sekarang memakai sistem 5 font flashcard** (feedback owner: “untuk semua di project ini disesuaikan dengan font dari flashcard itu kayaknya seru”): tiap font dipakai sesuai peran asalnya di flashcard, bukan asal tempel. **Nunito** (dari muka belakang) naik jadi font body utama menggantikan Plus Jakarta Sans di seluruh UI — semua elemen yang `font-family:inherit`/tanpa stack sendiri (input, tombol sekunder, kartu, meta, daftar anggota, log) otomatis Nunito; Nunito dimuat lengkap 400/600/700/800/900. **Fredoka** tetap display (logo, `h2`, judul peekhead, tombol primary, angka streak, nomor peringkat `.rank`). **Baloo 2** buat judul pernyataan: semua `h1` (headline landing + judul misi), tagline, dan kode grup besar. **Bangers** buat label pendek uppercase saja: `.label`, badge prototipe, label KAMU, `.pill` badge anggota, pill status, tab Gabung/Bikin baru, dan label stepper Grup/Misi/Status (ukuran dinaikkan 12.5–16px + letterspacing karena Bangers kecil secara visual). **Caveat** buat aksen tulisan tangan pendek saja: judul panduan streak (`.guide-h` 21px), tip hijau (`.guide-tip` 18px), teaser peekhead, caption demo landing, dan hint geser flashcard (16.5–17px). Link Google Fonts disederhanakan jadi **tepat 5 family flashcard** (Plus Jakarta Sans tidak dimuat lagi; namanya masih tersisa sebagai fallback di stack-stack lama, tidak terpakai). Guardrail keterbacaan: Bangers/Caveat tidak pernah dipakai buat body/teks panjang, jadi seluruh aplikasi playful tapi teks panjang tetap Nunito yang terbaca. Logic tidak berubah; `worker.js` tidak disentuh. Badge kini `PROTOTYPE v0.81 · SEMUA 5 FONT · SYNC ANTAR-HP`.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.81)
+
+- v0.81: `node --check` OK; cek statis PASS (badge v0.81, link tepat 5 family tanpa Plus Jakarta, Nunito 400–900, var `--font-body/play/label/hand/display`, body override Nunito, h1+tag+code Baloo 2, grup label Bangers + ukuran per elemen, rank Fredoka, Caveat guide/teaser/caption/hint flashcard, 5 font flashcard & display hybrid & tap/3D/36 tetap, tanpa duplicate id) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: badge v0.81, link 5 font, body Nunito, h1 Baloo, label Bangers, Caveat accents) ALL PASS (98 PASS); smoke halaman PASS (`PORT=8053`, families=5, 36 kartu).
 
 - v0.80: `node --check` OK; cek statis PASS (badge v0.80, link Google Fonts memuat Baloo 2/Bangers/Caveat/Fredoka/Nunito/Plus Jakarta Sans masing-masing 1×, selector per elemen: header Fredoka, front Baloo 2 700, back Nunito 700, tag+cue Bangers 400 (.07em, 14px/13px), note Caveat 700 17.5px, body & font-display hybrid tetap, tap di section = 1×, swipe/tilt & 36 kartu tetap, tanpa duplicate id) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: link 5 font + selector tiap elemen; assertion swipe/cue v0.79 tetap) ALL PASS; smoke halaman PASS (`PORT=8052`, families=6, 36 kartu).
 
@@ -413,8 +418,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.80 ke `main` setelah owner bilang gas** — v0.79+v0.80 satu PR #66 (v0.78 sudah LIVE via PR #65 @ `21c20d5`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.80 di HP asli** (hard-refresh sampai badge v0.80): Misi — flashcard sekarang **5 font berbeda** (header Fredoka, pertanyaan Baloo 2, jawaban Nunito, pill tag/cue Bangers, note “Simple-nya” Caveat tulisan tangan); teks tap cuma sekali di pill dalam kartu; geser buat ganti kartu + tilt/shine 3D tetap jalan. Di luar flashcard hybrid tetap: judul/logo/tombol utama Fredoka, body Plus Jakarta Sans.
+1. **Merge v0.81 ke `main` setelah owner bilang gas** (v0.80 sudah LIVE via PR #66 @ `9fb7dd4`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.81 di HP asli** (hard-refresh sampai badge v0.81): seluruh aplikasi sekarang terasa flashcard — body Nunito yang bulat & ramah, judul utama Baloo 2, label-label pendek (stepper, badge, pill status, tab Gabung/Bikin) Bangers ala komik, dan teaser/panduan/caption Caveat tulisan tangan; logo & tombol utama tetap Fredoka. Yang perlu dicek mata: keterbacaan Bangers di pill status anggota yang panjang (“Belum beres · …”) dan Caveat di teaser kartu yang sempit — kalau ada yang kekecilan, bilang untuk dinaikkan ukurannya.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
 5. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**

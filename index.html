@@ -6,7 +6,7 @@
 <title>Colekin — pengingat yang nyolek balik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Bangers&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Bangers&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
@@ -777,6 +777,26 @@
   .triviatag{font-size:14px}
   .trivia-flipcue{font-size:13px}
   .trivianote{font-family:"Caveat","Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;font-size:17.5px;line-height:1.25}
+  /* v0.81 semua project pakai sistem 5 font flashcard: Nunito body utama, Fredoka display, Baloo 2 judul pernyataan, Bangers label pendek, Caveat aksen tulisan tangan */
+  :root{--font-display:"Fredoka","Nunito",system-ui,sans-serif;--font-body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-play:"Baloo 2","Nunito",system-ui,sans-serif;--font-label:"Bangers","Nunito",system-ui,sans-serif;--font-hand:"Caveat","Nunito",system-ui,sans-serif}
+  body{font-family:var(--font-body)}
+  h1{font-family:var(--font-play);font-weight:700}
+  .tag,.code{font-family:var(--font-play)}
+  .tag{font-weight:600}
+  .code{font-weight:700}
+  .label,.badge,.you,.pill,.status,.grouptab,.step .lbl{font-family:var(--font-label);font-weight:400}
+  .label{font-size:15px;letter-spacing:.08em}
+  .badge{font-size:13px;letter-spacing:.06em}
+  .you{font-size:12.5px;letter-spacing:.08em}
+  .pill{font-size:13px;letter-spacing:.04em}
+  .status{font-size:14px}
+  .grouptab{font-size:16px;letter-spacing:.03em}
+  .step .lbl{font-size:16px;letter-spacing:.05em}
+  .rank{font-family:var(--font-display);font-weight:600}
+  .guide-h{font-family:var(--font-hand);font-weight:700;font-size:21px}
+  .guide-tip{font-family:var(--font-hand);font-size:18px;font-weight:700}
+  .peekteaser,#demoCaption{font-family:var(--font-hand);font-weight:600;font-size:17px}
+  #triviaCard .hint{font-family:var(--font-hand);font-weight:700;font-size:16.5px}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -793,7 +813,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.80 · FLASHCARD 5 FONT 3D · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.81 · SEMUA 5 FONT · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
