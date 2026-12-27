@@ -6,7 +6,7 @@
 <title>Colekin — pengingat yang nyolek balik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Bangers&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Bangers&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
@@ -777,6 +777,42 @@
   .triviatag{font-size:14px}
   .trivia-flipcue{font-size:13px}
   .trivianote{font-family:"Caveat","Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;font-size:17.5px;line-height:1.25}
+  /* v0.81 semua project pakai sistem 5 font flashcard: Nunito body utama, Fredoka display, Baloo 2 judul pernyataan, Bangers label pendek, Caveat aksen tulisan tangan */
+  :root{--font-display:"Fredoka","Nunito",system-ui,sans-serif;--font-body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-play:"Baloo 2","Nunito",system-ui,sans-serif;--font-label:"Bangers","Nunito",system-ui,sans-serif;--font-hand:"Caveat","Nunito",system-ui,sans-serif}
+  body{font-family:var(--font-body)}
+  h1{font-family:var(--font-play);font-weight:700}
+  .tag,.code{font-family:var(--font-play)}
+  .tag{font-weight:600}
+  .code{font-weight:700}
+  .label,.badge,.you,.pill,.status,.grouptab,.step .lbl{font-family:var(--font-label);font-weight:400}
+  .label{font-size:15px;letter-spacing:.08em}
+  .badge{font-size:13px;letter-spacing:.06em}
+  .you{font-size:12.5px;letter-spacing:.08em}
+  .pill{font-size:13px;letter-spacing:.04em}
+  .status{font-size:14px}
+  .grouptab{font-size:16px;letter-spacing:.03em}
+  .step .lbl{font-size:16px;letter-spacing:.05em}
+  .rank{font-family:var(--font-display);font-weight:600}
+  .guide-h{font-family:var(--font-hand);font-weight:700;font-size:21px}
+  .guide-tip{font-family:var(--font-hand);font-size:18px;font-weight:700}
+  .peekteaser,#demoCaption{font-family:var(--font-hand);font-weight:600;font-size:17px}
+  #triviaCard .hint{font-family:var(--font-hand);font-weight:700;font-size:16.5px}
+  /* v0.82 subcopy flashcard ditulis ulang (copy pendek + Caveat tinta ink) dan semua aksen Caveat pakai warna ink yang nyaman, bukan muted/hijau */
+  .trivia-head-sub{font-family:var(--font-hand);font-weight:700;font-size:20px;line-height:1.25;color:var(--ink)}
+  .trivianote{color:var(--ink);line-height:1.3}
+  .peekteaser,#demoCaption{color:var(--ink)}
+  #triviaCard .hint{color:var(--ink)}
+  /* v0.83 isi flashcard lebih playfun + background 3D: Patrick Hand buat jawaban, efek stiker di teks, bevel kartu, bayangan dinamis ngikut tilt (--shx/--shy), parallax glyph latar (--px/--py), shine dua sisi */
+  .trivia-face.back{font-family:"Patrick Hand","Nunito",system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.38;letter-spacing:.01em;text-shadow:1.5px 1.5px 0 rgba(0,0,0,.22)}
+  .trivia-face.front{text-shadow:2px 2px 0 rgba(20,35,26,.16)}
+  .trivia-face{box-shadow:calc(5px + var(--shx,0px)) calc(7px + var(--shy,0px)) 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.14),inset 3px 0 6px rgba(255,255,255,.16),inset -3px 0 6px rgba(0,0,0,.08);transition:box-shadow .25s ease}
+  .trivia-face.front:before{transform:rotate(10deg) translate(var(--px,0px),var(--py,0px));transition:transform .18s ease-out}
+  .trivia-face.front:after{transform:translate(var(--npx,0px),var(--npy,0px));transition:transform .18s ease-out}
+  .trivia-shine.backshine{transform:rotateY(180deg) translateZ(2px);background:radial-gradient(circle at calc(100% - var(--gx,50%)) var(--gy,42%),rgba(255,255,255,.34),rgba(255,255,255,0) 46%)}
+  @media (prefers-reduced-motion: reduce){
+    .trivia-face{transition:none!important}
+    .trivia-face.front:before,.trivia-face.front:after{transition:none!important}
+  }
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -793,7 +829,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.80 · FLASHCARD 5 FONT 3D · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.83 · FLASHCARD PLAYFUN 3D · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1001,9 +1037,9 @@
   <section class="card peekcard open" id="triviaCard" aria-label="Flashcard trivia rajin dan mager" hidden>
     <button type="button" class="peekhead" aria-expanded="true"><span><span class="ptitle">Flashcard</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager <span aria-hidden="true">✦</span></div><p class="trivia-head-sub">36 kartu selingan: yang rajin, yang mager, sama trivia Colekin</p></div>
+      <div class="trivia-head"><div class="trivia-head-title">Rajin vs Mager <span aria-hidden="true">✦</span></div><p class="trivia-head-sub">Receh dulu, misi belakangan</p></div>
       <div class="triviabar" aria-hidden="true"><i id="triviaBarFill"></i></div>
-      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard. Geser buat ganti kartu"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span><span class="trivia-shine" aria-hidden="true"></span></span><span class="triviatag incard" id="triviaTag">Rajin</span><span class="trivia-flipcue" id="triviaFlipcue" aria-hidden="true">↺ tap buat jawaban</span></button>
+      <button type="button" class="trivia-card" id="triviaCardFlip" aria-expanded="false" aria-label="Balik kartu flashcard. Geser buat ganti kartu"><span class="trivia-inner"><span class="trivia-face front" id="triviaFront">…</span><span class="trivia-face back" id="triviaBack">…</span><span class="trivia-shine" aria-hidden="true"></span><span class="trivia-shine backshine" aria-hidden="true"></span></span><span class="triviatag incard" id="triviaTag">Rajin</span><span class="trivia-flipcue" id="triviaFlipcue" aria-hidden="true">↺ tap buat jawaban</span></button>
       <p class="trivianote" id="triviaNote" hidden></p>
       <p class="hint" id="triviaHint" style="margin:8px 0 0">Geser kartunya buat ganti kartu — tombol di bawah juga bisa.</p>
       <div class="trivia-actions"><button type="button" class="secondary" id="triviaPrevBtn" aria-label="Kartu sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg><span class="sr-only">Sebelumnya</span></button><button type="button" class="secondary" id="triviaShuffleBtn" aria-label="Acak" title="Acak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span class="sr-only">Acak</span></button><button type="button" class="secondary" id="triviaNextBtn" aria-label="Kartu berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg><span class="sr-only">Berikutnya</span></button></div>
@@ -3390,8 +3426,8 @@ document.getElementById("copyRecapBtn").addEventListener("click", async function
   /* v0.79 tilt 3D + swipe: hover mouse miringkan kartu, drag menggeser kartu lalu lepas buat ganti kartu; tap tanpa geser tetap flip lewat click di atas; click sesudah geser ditekan supaya kartu tidak ikut terbalik */
   var triviaDrag=null;
   function triviaSetVar(n,v){ if(triviaFlipEl&&triviaFlipEl.style&&triviaFlipEl.style.setProperty) triviaFlipEl.style.setProperty(n,v); }
-  function triviaTiltReset(){ if(!triviaFlipEl) return; triviaFlipEl.classList.remove("is-tilting"); triviaFlipEl.classList.remove("is-dragging"); triviaSetVar("--tx","0deg"); triviaSetVar("--ty","0deg"); triviaSetVar("--slide","0px"); triviaSetVar("--gx","50%"); triviaSetVar("--gy","42%"); }
-  function triviaTiltSet(rx,ry){ if(reduceMotion) return; var ty=rx*8*(triviaFlipped?-1:1), tx=-ry*6; triviaSetVar("--tx",tx.toFixed(2)+"deg"); triviaSetVar("--ty",ty.toFixed(2)+"deg"); triviaSetVar("--gx",((rx+1)*50).toFixed(1)+"%"); triviaSetVar("--gy",((ry+1)*50).toFixed(1)+"%"); }
+  function triviaTiltReset(){ if(!triviaFlipEl) return; triviaFlipEl.classList.remove("is-tilting"); triviaFlipEl.classList.remove("is-dragging"); triviaSetVar("--tx","0deg"); triviaSetVar("--ty","0deg"); triviaSetVar("--slide","0px"); triviaSetVar("--gx","50%"); triviaSetVar("--gy","42%"); triviaSetVar("--px","0px"); triviaSetVar("--py","0px"); triviaSetVar("--npx","0px"); triviaSetVar("--npy","0px"); triviaSetVar("--shx","0px"); triviaSetVar("--shy","0px"); }
+  function triviaTiltSet(rx,ry){ if(reduceMotion) return; var ty=rx*8*(triviaFlipped?-1:1), tx=-ry*6, px=rx*8, py=ry*6; triviaSetVar("--tx",tx.toFixed(2)+"deg"); triviaSetVar("--ty",ty.toFixed(2)+"deg"); triviaSetVar("--gx",((rx+1)*50).toFixed(1)+"%"); triviaSetVar("--gy",((ry+1)*50).toFixed(1)+"%"); triviaSetVar("--px",px.toFixed(1)+"px"); triviaSetVar("--py",py.toFixed(1)+"px"); triviaSetVar("--npx",(-px).toFixed(1)+"px"); triviaSetVar("--npy",(-py).toFixed(1)+"px"); triviaSetVar("--shx",(rx*7).toFixed(1)+"px"); triviaSetVar("--shy",(ry*5).toFixed(1)+"px"); }
   if(triviaFlipEl){
     triviaFlipEl.addEventListener("pointerdown",function(e){ triviaDrag={x:e.clientX||0,y:e.clientY||0,dx:0,dy:0}; try{ if(e.pointerId!=null&&triviaFlipEl.setPointerCapture) triviaFlipEl.setPointerCapture(e.pointerId); }catch(err){} });
     triviaFlipEl.addEventListener("pointermove",function(e){
