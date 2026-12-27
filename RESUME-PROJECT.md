@@ -75,8 +75,8 @@
 | `index.html` v1.22 "Kode Jelas" | v1.22 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v1.23 "Streak Rapi" | v1.23 | ✅ Live via PR #88 @ `da1915b` |
 | `index.html` v1.24 "Dark Pekat" | v1.24 | ✅ Live via PR #88 @ `da1915b` |
-| `index.html` v1.25 "Dark Tenang" | v1.25 | 🔶 Dibangun di branch — preview owner sebelum merge (dark sederhana/eye-friendly) |
-| `index.html` v1.26 "Dark Lembut" | v1.26 | 🔶 Dibangun di branch — preview owner sebelum merge (gradasi lembut dark) |
+| `index.html` v1.25 "Dark Tenang" | v1.25 | ✅ Live via PR #89 @ `1d9f3b5` |
+| `index.html` v1.26 "Dark Lembut" | v1.26 | ✅ Live via PR #89 @ `1d9f3b5` |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
