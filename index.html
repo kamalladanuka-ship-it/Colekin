@@ -6,7 +6,7 @@
 <title>Colekin — pengingat yang nyolek balik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Bangers&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
@@ -769,6 +769,14 @@
     .trivia-inner,.trivia-card.is-tilting .trivia-inner,.trivia-card.is-dragging .trivia-inner{transition:none!important}
     .trivia-shine{transition:none}
   }
+  /* v0.80 flashcard 5 font berbeda: Fredoka header display, Baloo 2 muka depan playful, Nunito jawaban paling terbaca, Bangers pill tag+cue buat label pendek, Caveat note tulisan tangan; peektitle+hint tetap Fredoka */
+  .trivia-head-title{font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif}
+  .trivia-face.front{font-family:"Baloo 2","Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-weight:700}
+  .trivia-face.back{font-family:"Nunito","Plus Jakarta Sans",system-ui,sans-serif;font-weight:700}
+  .triviatag,.trivia-flipcue{font-family:"Bangers","Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;letter-spacing:.07em}
+  .triviatag{font-size:14px}
+  .trivia-flipcue{font-size:13px}
+  .trivianote{font-family:"Caveat","Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;font-size:17.5px;line-height:1.25}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -785,7 +793,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.79 · FLASHCARD 3D · FONT DISPLAY · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.80 · FLASHCARD 5 FONT 3D · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
