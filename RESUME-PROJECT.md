@@ -49,6 +49,7 @@
 | `index.html` v0.95 "Undang Rapi Satu Pintu" | v0.95 | ✅ LIVE — sudah merge via PR #76 @ `9bbbdc9` (lihat baris live) |
 | `index.html` v0.96 "Kotak Api Rapi" | v0.96 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
 | `index.html` v0.97 "Tahap Misi Lengkap" | v0.97 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
+| `index.html` v0.98 "Tulisan Streak Singkat" | v0.98 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -418,8 +419,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Tahap Misi dilengkapi** (feedback owner dari screenshot tahap Misi saat kedua kartu tertutup: setengah layar kosong, kartu misi tertutup tidak menyebut nama misinya, Flashcard tanpa teaser; owner memilih "lengkapin semua"): (1) teaser kartu Misi kini memakai nama misi — "Nongki bareng 1 jam · 1/1 beres hari ini — lengkap, mantap!" (nama dipotong 30 karakter); (2) Flashcard diberi teaser "Receh dulu, misi belakangan" dan teasernya sembunyi saat terbuka sama seperti Misi (hindari duplikasi dengan subcopy di dalam); (3) tombol lanjut **"Siapa aja hari ini? — lihat Status →"** (`#nextStatusBtn`, gaya kartu border dashed) muncul di bawah Flashcard khusus tahap 2, menutup tahap yang tadinya berhenti di ruang kosong; kliknya memakai `stepTap(3)` yang sama dengan stepper. Badge kini `PROTOTYPE v0.97 · MISI LENGKAP · SYNC ANTAR-HP` (PR #77 kini berisi v0.96+v0.97).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.97)
+- **Tulisan pill countdown streak dipersingkat + dibuat persuasif** (instruksi owner, teks lime): versi lama "Streak berakhir dalam 05:52:34 — hari ini aman ✓" / "… — belum check-in hari ini" menjadi **"Streak aman hari ini ✓ · 05:52:34"** untuk yang sudah check-in (status baik di depan, timer tetap jalan; frasa lama juga menyesatkan karena streak tidak berakhir bila sudah check-in), **"Sisa 05:52:34 — gas check-in sebelum putus!"** untuk yang belum, dan **"Sisa … aja — gas check-in sekarang!"** saat panik (<2 jam). Placeholder awal diganti "Memuat streak…". Badge kini `PROTOTYPE v0.98 · STREAK SINGKAT · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.98)
+
+- v0.98: harness ALL PASS (teks countdown pendek: aman/gas check-in/panik).
 - v0.97: harness ALL PASS (teaser misi bernama, teaser flashcard, tombol lanjut Status).
 - v0.96: harness ALL PASS (api tengah 160px, teaser misi sembunyi saat terbuka, pesan hari pertama).
 - v0.95: harness ALL PASS (`invite-primary` WA, subrow salin+share, `leavebtn` terpisah).
