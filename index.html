@@ -6,7 +6,7 @@
 <title>Colekin — pengingat yang nyolek balik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Bangers&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Bangers&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
@@ -813,6 +813,39 @@
     .trivia-face{transition:none!important}
     .trivia-face.front:before,.trivia-face.front:after{transition:none!important}
   }
+  /* v0.84a clean lagi: project balik ke hybrid rapi pra-v0.81 (body Plus Jakarta Sans, display Fredoka); font flashcard 5 peran TETAP hanya di dalam kartu (Baloo2 depan, Patrick belakang, Bangers pill, Caveat subcopy+note) */
+  :root{--font-display:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;--font-body:"Plus Jakarta Sans",ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  body{font-family:var(--font-body)}
+  h1{font-family:var(--font-display);font-weight:600}
+  .tag{font-family:inherit}
+  .code{font-family:inherit;font-weight:900}
+  .label{font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.1em}
+  .badge{font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.08em}
+  .you{font-family:inherit;font-size:10px;font-weight:900;letter-spacing:.06em}
+  .pill{font-family:inherit;font-size:11px;font-weight:900;letter-spacing:.02em}
+  .status{font-family:inherit;font-size:12px;font-weight:900}
+  .grouptab{font-family:inherit;font-size:14px;font-weight:900;letter-spacing:normal}
+  .step .lbl{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:normal}
+  .rank{font-family:inherit;font-weight:800}
+  .guide-h{font-family:inherit;font-size:16px;font-weight:700}
+  .guide-tip{font-family:inherit;font-size:14px;font-weight:900}
+  .peekteaser{font-family:inherit;font-size:14px;font-weight:700;color:var(--muted)}
+  #demoCaption{font-family:inherit;font-size:13px;font-weight:600;color:var(--muted)}
+  #triviaCard .hint{font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--muted)}
+  /* v0.84b ornamen flashcard bergerak dinamis terus: glyph melayang (tetap parallax), cincin bernapas, bola muka belakang melayang, pill cue bobbing, pill tag goyang halus */
+  @keyframes triviaGlyphFloat{from{transform:rotate(10deg) translate(var(--px,0px),calc(var(--py,0px) - 3px))}to{transform:rotate(15deg) translate(var(--px,0px),calc(var(--py,0px) + 5px))}}
+  @keyframes triviaRingPulse{from{transform:translate(var(--npx,0px),var(--npy,0px)) scale(1)}to{transform:translate(var(--npx,0px),var(--npy,0px)) scale(1.1)}}
+  @keyframes triviaBallFloat{from{transform:translateY(0)}to{transform:translateY(10px)}}
+  @keyframes triviaCueBob{from{transform:translate(-50%,0)}to{transform:translate(-50%,-3px)}}
+  @keyframes triviaTagWiggle{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+  .trivia-face.front:before{animation:triviaGlyphFloat 3.2s ease-in-out infinite alternate}
+  .trivia-face.front:after{animation:triviaRingPulse 2.8s ease-in-out infinite alternate}
+  .trivia-face.back:before{content:"";position:absolute;z-index:-1;right:-16px;top:-20px;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:inset -7px -9px 0 rgba(255,255,255,.13);animation:triviaBallFloat 3.6s ease-in-out infinite alternate}
+  .trivia-flipcue{animation:triviaCueBob 1.9s ease-in-out infinite alternate}
+  .triviatag.incard{animation:triviaTagWiggle 2.4s ease-in-out infinite alternate}
+  @media (prefers-reduced-motion: reduce){
+    .trivia-face.front:before,.trivia-face.front:after,.trivia-face.back:before,.trivia-flipcue,.triviatag.incard{animation:none!important}
+  }
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -829,7 +862,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.83 · FLASHCARD PLAYFUN 3D · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.84 · CLEAN LAGI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
