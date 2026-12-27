@@ -21,7 +21,7 @@ PROMPT SELESAI
 
 Catatan konteks (opsional, ikut copy kalau AI-nya butuh konteks):
 
-Colekin adalah aplikasi check-in misi harian bareng teman/grup kecil. Fitur khasnya "colek": teman yang bolos diingatkan sampai beres, termasuk lewat WhatsApp. Tagline: "Gerak dikit tiap hari, bareng temanmu." Target pengguna: grup teman, mahasiswa, komunitas kecil. Nada brand santai, playful, hangat — bukan aplikasi korporat.
+Colekin adalah aplikasi check-in misi harian bareng teman/grup kecil. Latar masalahnya: niat baik sendirian gampang kendor — pengingat aplikasi terasa kaku dan gampang diabaikan, sementara grup chat tidak menunjukkan siapa yang sudah beres atau masih bolos. Colekin menjawabnya dengan akuntabilitas sosial yang ringan: misi dan progress terlihat semua anggota, dan teman yang bolos bisa dicolek (diingatkan dari manusia, termasuk lewat WhatsApp) sampai beres. Fitur khasnya "colek". Tagline: "Gerak dikit tiap hari, bareng temanmu." Target: grup teman, mahasiswa, komunitas kecil. Nada brand santai, playful, hangat — bukan aplikasi korporat.
 
 Palet resmi aplikasi:
 - Oranye utama: #FF6B35 (mode terang) / #FF7A45 (mode gelap)
