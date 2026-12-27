@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.7 | ✅ LIVE — v0.5.7 di v0.87 via PR #70 @ `f7ce957` (simpan `lastCheckinTime` untuk label Rajin/Lelet) |
-| `index.html` di `main` (live) | v0.93 | ✅ LIVE — merged via PR #74 @ `3be320b` (kartu anggota bisa dilipat, audit UI/UX tahap akhir); v0.92 via PR #73 @ `5a4c108`, v0.91 via PR #72 @ `c12bb5d` |
+| `index.html` di `main` (live) | v0.94 | ✅ LIVE — merged via PR #75 @ `1c369c9` (stepper pill penuh + anti double-tap zoom); v0.93 via PR #74 @ `3be320b`, v0.92 via PR #73 @ `5a4c108` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -45,7 +45,8 @@
 | `index.html` v0.91 "Misi Dulu, Flashcard Belakangan" | v0.91 | ✅ LIVE — sudah merge via PR #72 @ `c12bb5d` (lihat baris live) |
 | `index.html` v0.92 "Aturan Ringkas + Badge Turun" | v0.92 | ✅ LIVE — sudah merge via PR #73 @ `5a4c108` (lihat baris live) |
 | `index.html` v0.93 "Anggota Bisa Dilipat" | v0.93 | ✅ LIVE — sudah merge via PR #74 @ `3be320b` (lihat baris live) |
-| `index.html` v0.94 "Stepper Pill Penuh" | v0.94 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.94 "Stepper Pill Penuh" | v0.94 | ✅ LIVE — sudah merge via PR #75 @ `1c369c9` (lihat baris live) |
+| `index.html` v0.95 "Undang Rapi Satu Pintu" | v0.95 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -409,8 +410,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Sudut stepper dibuat pill penuh + double-tap zoom dimatikan di tombol** (feedback owner dari screenshot zoom: sudut kotak Grup masih terlihat tajam tidak membulat walau sudah 20px di v0.90 — penyebabnya radius px tetap kecil dibanding tinggi tombol ±80px; screenshot juga terlihat ke-zoom kepan kanan akibat double-tap zoom Chrome): radius `.step` menjadi `999px` di semua lebar (termasuk media ≤380px) sehingga ujung tombol selalu setengah lingkaran mengikuti tingginya, seperti badge pill. Ditambahkan `button,a,[role="button"]{touch-action:manipulation}` agar ketukan cepat berulang tidak memicu zoom liar Chrome (flashcard yang butuh geser tidak diubah, sudah `pan-y`). Badge kini `PROTOTYPE v0.94 · PIL PENUH · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.94)
+- **Tombol undang grup dirombak jadi satu pintu utama** (feedback owner dari screenshot kartu Grup aktif: tombol share ada dua dan susunan zigzag kurang rapi; sebagai konsultan UI/UX assistant memberi diagnosis + opsi, owner memilih "WA utama"): kode grup besar kini sendirian tanpa tombol nempel; **Undang via WA** jadi tombol primary hijau (`--green`) full-width; **Salin link + Share** sejajar 50/50 sebagai secondary di bawahnya; **Keluar grup** dipindah keluar kelompok undangan menjadi teks kecil merah bergaris bawah di kanan bawah (mengurangi risiko salah ketuk destruktif). Logika ketiganya (salin/share/WA href) tidak berubah. Badge kini `PROTOTYPE v0.95 · UNDANG RAPI · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.95)
+
+- v0.95: harness ALL PASS (`invite-primary` WA, subrow salin+share, `leavebtn` terpisah).
 - v0.94: harness ALL PASS (radius `.step` 999px, `touch-action:manipulation` pada tombol/link).
 - v0.93: harness ALL PASS (kartu anggota ter-render `collapsed` + tombol `data-mtoggle`, CSS lipat detail).
 - v0.92: harness ALL PASS (tombol tutup aturan + kunci `colekin_rules_closed`, CSS badge turun di tahap 1–3, teks aturan pendek).
@@ -475,7 +479,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **v0.93 sudah LIVE via PR #74 @ `3be320b`** (v0.92 via PR #73 @ `5a4c108`). Audit UI/UX bertahap selesai semua (hierarki Misi, aturan/badge, kartu anggota terlipat). Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah stepper yang selesai (warna tetap) dan tombol check-in melayang bila relevan. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+1. **v0.94 sudah LIVE via PR #75 @ `1c369c9`** (v0.93 via PR #74 @ `3be320b`). Audit UI/UX bertahap selesai semua, plus stepper pill penuh + anti double-tap zoom. Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah stepper yang selesai (warna tetap) dan tombol check-in melayang bila relevan. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
 2. **Cek visual v0.87 di HP asli** (hard-refresh sampai badge v0.87): kartu member — nama tidak terpotong, label Rajin/Lelet/Bolos di samping nama sesuai jam check-in (batas kerja 12.00 WIB), streak di bawah nama, poin/beres/dicolek sebaris penuh, 7 dots satu baris, kanan kartu "Beres" polos tanpa simbol. Cek juga visual v0.86 (ornamen bulat flashcard lebih cepat, flip tetap semula, tanpa bintang) dan stepper presisi v0.85 di lebar sempit.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
