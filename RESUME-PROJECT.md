@@ -54,6 +54,7 @@
 | `index.html` v1.00 "Bar Lime Hidup" | v1.00 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
 | `index.html` v1.01 "Nav Bawah + Header Sticky" | v1.01 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
 | `index.html` v1.02 "Bar Atas + Nav Dikecilin" | v1.02 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
+| `index.html` v1.03 "Fade Belakang Nav Bawah" | v1.03 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -433,8 +434,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Bar atas + menu bawah dikecilin** (instruksi owner: bagian menu dikecilin, logonya terlalu gede): logo "Colekin" khusus di dalam aplikasi (tahap 1–3, bar yang sticky) 44px→**30px** (landing/tahap 0 tetap 44px sebagai wajah brand); nav bawah dirampingkan — langkah min-height 54px→48px, ikon 26px→21px, label 13px→12px; padding bawah konten 104px→92px dan toast 96px→84px mengikuti tinggi nav baru. Badge kini `PROTOTYPE v1.02 · BAR RAMPING · SYNC ANTAR-HP` (PR #79 kini berisi v0.99–v1.02).
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.02)
+- **Fade (scrim) di belakang nav bawah melayang** (feedback owner dari screenshot v1.02: "bagian menu ada warna hitam kok ga ilang" — yang hitam-oranye mengintip di bawah pill menu ternyata tombol Check-in oranye di belakang nav melayang, terlihat lewat celah bawah/samping; owner memilih opsi fade dari rekomendasi konsultan): ditambahkan `#navScrim` fixed di dasar layar (tinggi 132px, z-39 di bawah nav z-40) dengan `linear-gradient(to top, var(--bg) 45%, transparent)` — konten yang melintas di belakang nav memudar ke background dan hilang di zona bawah, nav tetap melayang pill seperti dipilih. Scrim ikut hidden di landing (tahap 0) bersama stepper. Badge kini `PROTOTYPE v1.03 · NAV FADE · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.03)
+
+- v1.03: harness ALL PASS (`#navScrim` fixed + gradient fade, toggle bersama stepper).
 - v1.02: harness ALL PASS (logo in-app 30px, langkah nav 48px).
 - v1.01: harness ALL PASS (stepper fixed bawah + safe-area, topbar sticky tahap 1–3).
 - v1.00: harness ALL PASS (`.bar i` lime + `animation:barStripes`, keyframes ada).

@@ -961,6 +961,8 @@
   .stepper .lbl{font-size:12px}
   .phone{padding-bottom:92px}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  /* v1.03 fade di belakang nav bawah melayang: konten yang melintas di celah bawah/samping pill memudar ke background, tidak lagi mengintip keras */
+  .nav-scrim{position:fixed;left:0;right:0;bottom:0;height:132px;z-index:39;pointer-events:none;background:linear-gradient(to top,var(--bg) 45%,transparent 100%)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -977,7 +979,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.02 · BAR RAMPING · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.03 · NAV FADE · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -986,6 +988,7 @@
     </div>
   </header>
 
+  <div class="nav-scrim" id="navScrim" aria-hidden="true" hidden></div>
   <nav class="stepper" id="stepper" aria-label="Progres alur" hidden>
     <button type="button" class="step" data-step="1"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c1.2-3.2 3.4-4.8 6-4.8s4.8 1.6 6 4.8"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2 .3 3.6 1.8 4.4 4.3"/></svg><span class="lbl">Grup</span></button>
     <button type="button" class="step" data-step="2"><svg class="stepicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span class="lbl">Misi</span></button>
@@ -1449,6 +1452,8 @@
     var hasGroup = (mode === "synced" || mode === "local");
     if(landing) landing.hidden = stage !== 0;
     if(stepper) stepper.hidden = stage === 0;
+    var navScrim = document.getElementById("navScrim");
+    if(navScrim) navScrim.hidden = stage === 0;
     var stageRules = document.getElementById("stageRules");
     if(stageRules){
       var rulesClosed = false; try{ rulesClosed = localStorage.getItem("colekin_rules_closed") === "1"; }catch(e){}
