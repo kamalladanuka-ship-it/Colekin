@@ -79,6 +79,7 @@
 | `index.html` v1.26 "Dark Lembut" | v1.26 | ✅ Live via PR #89 @ `1d9f3b5` |
 | `index.html` v1.27 "Kotak Anggota" | v1.27 | 🔶 Dibangun di branch — preview owner sebelum merge (kotak container anggota pulih) |
 | `index.html` v1.28 "Kartu Seragam" | v1.28 | 🔶 Dibangun di branch — preview owner sebelum merge (tinggi kartu anggota seragam) |
+| `index.html` v1.29 "Streak Pisah" | v1.29 | 🔶 Dibangun di branch — preview owner sebelum merge (jarak streak ke flashcard) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -508,8 +509,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Kartu anggota sama tinggi (v1.28, dalam PR #90):** owner menunjukkan ukuran kotak Yayaya vs kartu miliknya di bawahnya tidak sama besar. Penyebab: isi `.meta` (streakcell + label status + jam + Detail) satu baris flex-wrap — pill "Belum check-in" yang panjang wrap ke baris kedua sehingga kartu Yayaya lebih tinggi satu baris pill dari kartu berlabel pendek ("Rajin"). Fix tanpa mengubah urutan isi: `#members .member{align-items:stretch;min-height:132px}`, avatar & aksi tetap rata tengah vertikal (`align-self:center`), dan `#members .meta{margin-top:auto}` memin baris meta ke bawah kartu — semua kartu anggota kini sama tinggi 132px (konten lebih tinggi, misalnya nama 2 baris, tetap tumbuh alami). Keadaan terbuka (stats/dots) tidak terpengaruh. Badge kini `PROTOTYPE v1.28 · KARTU SERAGAM · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25+v1.26+v1.27+v1.28)
+- **Streak pisah dari Flashcard (v1.29, dalam PR #90):** owner menunjukkan kotak streak dan Flashcard dempet seperti "kembar siam". Struktur HTML membenarkan: `.teamflame` adalah div mandiri di antara section `#membersCard` dan `#triviaCard`, dengan `margin-top` saja — tanpa `margin-bottom`, sementara `#triviaCard` juga tanpa margin atas, jadi jarak efektifnya 0px. Fix satu aturan: `.teamflame{margin-bottom:16px}` menyamakan ritme jarak antar-kartu standar (16px, grid v1.12/v1.20). Badge kini `PROTOTYPE v1.29 · STREAK PISAH · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25+v1.26+v1.27+v1.28+v1.29)
+
+- v1.29: harness ALL PASS (badge v1.29; `.teamflame{margin-bottom:16px}` ada — streak terpisah 16px dari kartu berikutnya).
 - v1.28: harness ALL PASS (badge v1.28; `#members .member` min-height 132px + stretch, avatar/aksi center, meta margin-top auto).
 - v1.27: harness ALL PASS (badge v1.27; aturan tanpa-border `#membersCard` tidak ada lagi — container anggota kembali berkotak kartu biasa).
 - v1.26: harness ALL PASS (badge v1.26; gradasi lembut dark pada card/stepper/member/code/secondary/primary; kartu selesai memakai gradasi soft).
