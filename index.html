@@ -1175,13 +1175,25 @@
   #members .member{align-items:stretch;min-height:132px}
   #members .avatar{align-self:center}
   #members .memberActions{align-self:center}
-  #members .meta{margin-top:auto}
+  #members .meta{margin-top:auto;}
   /* v1.29 streak pisah (owner): kartu streak div mandiri antar-section tanpa margin bawah — beri jarak standar 16px ke kartu berikutnya */
-  .teamflame{margin-bottom:16px}
+  .teamflame{margin-bottom:16px;}
   /* v1.30 dark demo + pulse (owner): pill CONTOH TAMPILAN terbaca di dark; glow pulse tombol Gas pakai bayangan gelap di dark */
   :root[data-theme="dark"] .demo-live{background:var(--soft)}
   @keyframes pulseGlowDark{0%,100%{box-shadow:3px 3px 0 rgba(0,0,0,.45)}50%{box-shadow:3px 3px 0 rgba(0,0,0,.45),0 0 0 6px rgba(255,122,69,.35)}}
   :root[data-theme="dark"] .primary.pulse{animation-name:pulseGlowDark}
+  /* v1.31 demo redup di dark (owner): palet demo terlalu terang untuk malam — aksen diredam ke token dark; light tidak berubah */
+  :root[data-theme="dark"] .demo-preview{background:linear-gradient(180deg,#232320,var(--card))}
+  :root[data-theme="dark"] .demo-preview::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.05) 48%,transparent 62%)}
+  :root[data-theme="dark"] .demo-row{background:transparent;border:var(--border)}
+  :root[data-theme="dark"] .demo-row .demo-state{border:var(--border)}
+  :root[data-theme="dark"] .demo-row.done .demo-state{background:var(--soft);color:var(--green)}
+  :root[data-theme="dark"] .demo-row.poke .demo-state{background:var(--soft);color:var(--orange)}
+  :root[data-theme="dark"] .demo-row.poke .demo-state::before{background:var(--orange)}
+  :root[data-theme="dark"] .demo-row.pending .demo-state{border:var(--border)}
+  :root[data-theme="dark"] .demo-live{border:var(--border)}
+  :root[data-theme="dark"] .demo-bar{background:var(--surface2)}
+  :root[data-theme="dark"] .demo-bar i{background-color:#C65F3A}
 </style>
 </head>
 <body>
@@ -1197,7 +1209,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.30 · DEMO JELAS · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.31 · DEMO REDUP · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
