@@ -9,14 +9,15 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.63 | ✅ LIVE — merged via PR #54 (penjelasan streak di Kabar) |
+| `index.html` di `main` (live) | v0.64 | ✅ LIVE — merged via PR #55 (api makin gede + teks Misi dihapus) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
 | `index.html` v0.61 "Mode Malam Rapi" | v0.61 | ✅ LIVE — sudah merge via PR #52 (lihat baris live) |
 | `index.html` v0.62 "Api Streak Gede + Ikon Langkah" | v0.62 | ✅ LIVE — sudah merge via PR #53 (lihat baris live) |
 | `index.html` v0.63 "Penjelasan Streak di Kabar" | v0.63 | ✅ LIVE — sudah merge via PR #54 (lihat baris live) |
-| `index.html` v0.64 "Api Makin Gede, Teks Penjelasan Misi Dihapus" | v0.64 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.64 "Api Makin Gede, Teks Penjelasan Misi Dihapus" | v0.64 | ✅ LIVE — sudah merge via PR #55 (lihat baris live) |
+| `index.html` v0.65 "Langkah Tanpa Angka" | v0.65 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -322,7 +323,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Api streak makin gede + teks penjelasan di Misi dihapus** (feedback owner: "masih terlalu kecil streaknya"; koreksi owner: yang dihapus cuma tulisan penjelasan streak **di Misi**, panduan di Kabar tetap): ukuran api 168px → **256px** (≤380px: 152px → 224px) dan `viewBox` SVG dirapatkan dua tahap (`0 0 64 64` → `11 8 42 52` → `12 8 40 52`) supaya gambar apinya benar-benar memenuhi kotak (±185px lebar visual, bukan kebanyakan margin kosong). Span `.flameinfo` (teks penjelasan/pointer di bawah api) **dihapus dari kartu api Misi** — di bawah api sekarang tinggal "Streak kamu: X hari" + status api tim. Kartu "Cara streak bekerja" di Kabar **tidak berubah dari v0.63** (sempat terhapus di commit pertama v0.64 lalu dikoreksi/dikembalikan persis). Animasi 3D, ramp warna per level, ikon stepper, dan sticky tidak berubah. `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.64)
+- **Angka stepper dihapus** (feedback owner: "angka pada grup misi dan kabar hapus aja"): badge nomor 1/2/3 di pojok tombol stepper dicabut (HTML + CSS positioning-nya); ikon + label Grup/Misi/Kabar tetap, urutan tetap dari `data-step` (JS tidak berubah). Label tahap terakhir diganti sesuai pilihan owner: **"Kabar" → "Ringkasan"** (label stepper + teks aturan stage + teks panduan streak; id/internal tetap). Kata "Status" dipakai di dalamnya sesuai pilihan owner: kartu aktivitas di Ringkasan diganti namanya jadi **"Status terakhir"** (judul + aria-label; id `logCard` tetap).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.65)
+
+- v0.65: `node --check` OK; cek statis PASS (badge v0.65, span nomor hilang total, label stepper Grup/Misi/Ringkasan, kartu Status terakhir, 3 ikon + `data-step` utuh) + HTMLParser balance PASS; harness `fake_test_v023`, `test_nav_v054`, `test_streakguide_v063`, `test_grouptabs_v060` ALL PASS; smoke halaman PASS.
 
 - v0.64: `node --check` OK; cek statis PASS (badge v0.64, api 256px/224px + viewBox rapat, panduan Kabar tetap ada persis v0.63, span flameinfo Misi hilang, animasi 3D + sticky + ikon utuh) + HTMLParser balance PASS; harness lama (`fake_test_v023`, `test_nav_v054`, `test_missionedit_v055`, `test_challengeedit_v056`, `test_v057a/b`, `test_grouptabs_v060`) ALL PASS; harness panduan `/tmp/test_streakguide_v063.js` ALL PASS lagi (kartu tampil hanya stage 3); smoke halaman PASS.
 
@@ -338,8 +343,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.64 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.64 di HP asli** (hard-refresh sampai badge v0.64): Misi — api streak jauh lebih gede memenuhi kartu (semua level, animasi 3D + transisi warna tetap) dan **tidak ada lagi teks penjelasan di bawah api** (tinggal angka streak + status tim); Kabar — kartu "Cara streak bekerja" tetap ada seperti v0.63.
+1. **Merge v0.65 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.65 di HP asli** (hard-refresh sampai badge v0.65): stepper sekarang Grup/Misi/Ringkasan (ikon + label saja, tanpa angka di pojok; "Kabar" sudah jadi "Ringkasan" sesuai pilihan owner), dan kartu aktivitas di Ringkasan sekarang bernama "Status terakhir".
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
