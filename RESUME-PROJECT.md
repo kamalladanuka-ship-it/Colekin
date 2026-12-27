@@ -41,6 +41,7 @@
 | `index.html` v0.87 "Kartu Profil Clean + Label Jam" | v0.87 | ✅ LIVE — sudah merge via PR #70 @ `f7ce957` (lihat baris live) |
 | `index.html` v0.88 "Label di Samping Streak" | v0.88 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.89 "Kartu Seragam Putih" | v0.89 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.90 "Sudut Stepper Bulat" | v0.90 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -394,8 +395,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Warna kulit luar Flashcard vs "Misi hari ini" diseragamkan putih** (feedback owner dari screenshot: Flashcard gradasi peach-biru + pola titik terlihat beda sendiri dari Misi hari ini yang putih polos; owner memilih opsi Flashcard jadi putih): background-image gradasi/glow/pola titik pada `#triviaCard` (terang + mode malam) dihapus sehingga kartu Flashcard mengikuti `.card` standar seperti Misi hari ini, termasuk shadow standar. Warna-warni dipertahankan hanya pada kartu trivia *di dalam* saat dibuka (gradasi per kategori `--tc1/--tc2`, ornamen bulat). Badge kini `PROTOTYPE v0.89 · KARTU SERAGAM · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.89)
+- **Sudut kotak stepper Grup/Misi/Status dibulatkan** (feedback owner dari screenshot zoom: sudut kotak terlihat tajam tidak membulat): radius `.step` dinaikkan 14px→20px (samakan `--radius` kartu lain), di layar ≤380px 12px→18px. Palet warna stepper (lime aktif+selesai, peach belum) dipertanyakan owner lalu dipilih **dibiarkan** apa adanya — tidak diubah. Badge kini `PROTOTYPE v0.90 · SUDUT BULAT · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.90)
+
+- v0.90: harness ALL PASS (radius `.step` 20px).
 - v0.89: harness ALL PASS (kulit Flashcard tanpa gradasi radial, variabel warna kartu dalam `--tc1/--tc2` tetap).
 - v0.88: harness ALL PASS (label Bolos ter-render di baris streak setelah streakcell, tidak lagi di memberhead).
 - v0.87: harness `/tmp/test_cosmic_v066.js` ALL PASS (128 PASS — termasuk unit label: 10.00 WIB=Rajin, 13.00 WIB=Lelet, belum hadir=Bolos; render Bolos; dots nowrap; Beres tanpa simbol ✓); `node --check` worker+server OK; HTMLParser PASS; 36 kartu tetap.
