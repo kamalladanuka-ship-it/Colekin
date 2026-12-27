@@ -1169,7 +1169,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.20 · JARAK PRESISI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.21 · LANGSUNG WA · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
@@ -1558,17 +1558,6 @@
       </div>
   </section>
 </main>
-<div class="poke-sheet" id="pokeSheet" hidden role="dialog" aria-label="Pratinjau pesan colek">
-  <div class="poke-sheet-card">
-    <b id="pokeSheetTitle">Colek teman</b>
-    <p class="hint" style="margin:8px 0 12px">Colekannya tercatat di grup. WhatsApp akan terbuka dengan pesan ini — pesannya baru terkirim setelah kamu tekan Kirim di WA. Edit dulu kalau mau.</p>
-    <textarea id="pokeSheetText" rows="4" maxlength="600" aria-label="Isi pesan colek"></textarea>
-    <div class="poke-sheet-btns">
-      <button type="button" class="secondary" id="pokeSheetCancel">Batal</button>
-      <button type="button" class="primary" id="pokeSheetSend">Colek &amp; buka WA</button>
-    </div>
-  </div>
-</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1585,7 +1574,6 @@
   var myId = null;
   var expandedMembers = {}; // v0.93 kartu anggota yang detailnya sedang dibuka, per id (bertahan saat render ulang)
   var pokeCooldowns = {}; // v1.05 jeda 15 detik per anggota setelah dicolek (anti spam tap)
-  var pokeSheetTarget = null; // v1.08 target colek yang sedang dipratinjau di sheet
   var remoteState = null;
   var opponentState = null;
   var personalLink = false;
@@ -3133,15 +3121,7 @@
     var lastPokeAt = pokeCooldowns[id] || 0;
     var sisaCd = Math.ceil((15000 - (now - lastPokeAt)) / 1000);
     if(lastPokeAt && sisaCd > 0){ toast("Sabar, " + m.name + " baru aja dicolek. " + sisaCd + " detik lagi baru bisa dicolek lagi."); return; }
-    var sim = Object.assign({}, m, {pokes: (m.pokes||0) + 1});
-    pokeSheetTarget = id;
-    var ta = document.getElementById("pokeSheetText");
-    if(ta) ta.value = waTextForMember(sim, st);
-    var ttl = document.getElementById("pokeSheetTitle");
-    if(ttl) ttl.textContent = "Colek " + m.name;
-    var sheet = document.getElementById("pokeSheet");
-    if(sheet) sheet.hidden = false;
-    if(ta && ta.focus) ta.focus();
+    doPoke(id, ""); // v1.21 mode share WA langsung (owner): colek tercatat + WA terbuka bawa pesan+link, user yang mengirim dari WA
   }
   async function doPoke(id, customText){
     var st = currentState();
@@ -3153,7 +3133,7 @@
     var lastPokeAt = pokeCooldowns[id] || 0;
     var sisaCd2 = Math.ceil((15000 - (now - lastPokeAt)) / 1000);
     if(lastPokeAt && sisaCd2 > 0){ toast("Sabar, " + m.name + " baru aja dicolek. " + sisaCd2 + " detik lagi baru bisa dicolek lagi."); return; }
-    pokeCooldowns[id] = now; // v1.08 anti spam: kunci di doPoke setelah pratinjau dikonfirmasi, dibuka lagi hanya kalau pencatatan gagal
+    pokeCooldowns[id] = now; // v1.21 anti spam: cooldown dikunci langsung saat dicolek, dibuka lagi hanya kalau pencatatan gagal
     var waWin = null;
     try{ if(typeof window !== "undefined" && window.open) waWin = window.open("", "_blank"); }catch(e){}
     try{
@@ -3174,7 +3154,7 @@
       var row = document.querySelector('[data-row="' + CSS.escape(id) + '"]');
       if(row){ row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake"); }
       var n = updated ? updated.pokes : m.pokes;
-      toast(m.name + " kena colek x" + n + " · " + pokeLevelName(n) + ". Gas!");
+      toast(m.name + " kena colek x" + n + " · " + pokeLevelName(n) + ". Kirim pesannya dari WA ya!");
       var waTextFinal = customText && String(customText).trim() ? String(customText).trim() : waTextForMember(updated || m, currentState());
       var waUrl = "https://wa.me/?text=" + encodeURIComponent(waTextFinal);
       if(waWin && !waWin.closed){ waWin.location.href = waUrl; }
@@ -3743,15 +3723,6 @@
   var id = this.getAttribute("data-target");
   if(id) poke(id);
 });
-  document.getElementById("pokeSheetCancel").addEventListener("click", function(){
-    var sh = document.getElementById("pokeSheet"); if(sh) sh.hidden = true; pokeSheetTarget = null;
-  });
-  document.getElementById("pokeSheetSend").addEventListener("click", function(){
-    var sh = document.getElementById("pokeSheet"); if(sh) sh.hidden = true;
-    var ta = document.getElementById("pokeSheetText");
-    var tid = pokeSheetTarget; pokeSheetTarget = null;
-    if(tid) doPoke(tid, ta ? ta.value : "");
-  });
 async function copyMissionCaption(){
   var text = progressText();
   var link = inviteLink();

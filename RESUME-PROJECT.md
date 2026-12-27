@@ -71,6 +71,7 @@
 | `index.html` v1.18 "Dark Rapi" | v1.18 | 🔶 Dibangun di branch — preview owner sebelum merge (full retune dark) |
 | `index.html` v1.19 "Tanpa Kotak Luar" | v1.19 | 🔶 Dibangun di branch — preview owner sebelum merge (bayangan dark + struktur anggota) |
 | `index.html` v1.20 "Jarak Presisi" | v1.20 | 🔶 Dibangun di branch — preview owner sebelum merge (audit jarak menyeluruh) |
+| `index.html` v1.21 "Langsung WA" | v1.21 | 🔶 Dibangun di branch — preview owner sebelum merge (colek mode share WA langsung) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -484,8 +485,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Jarak presisi menyeluruh (v1.20, dalam PR #87):** owner minta jarak per segmen dan semuanya diatur sepresisi mungkin (lanjutan standar grid v1.12, kini diaudit total). Audit cascade-aware (selector dipecah per koma, pemenang dihitung dari specificity + urutan) menemukan **70 deklarasi margin/padding/gap efektif** yang belum kelipatan 4px dari 265 yang dicek — sisanya ternyata sudah benar dari blok v1.12, jadi tidak disentuh. Semua 70 dibulatkan ke kelipatan 4 terdekat (seri menjauhi nol) lewat satu blok override akhir `v1.20` dengan selector yang sama persis (tidak mengubah pemenang cascade yang sudah benar), plus **20 inline style** HTML/JS dibulatkan dengan cara yang sama. Cakupan: kartu anggota, pill/chip, guide box, landing demo, flashcard internal, toast, stepper, hint — border-radius dan offset posisi optik di luar cakupan (bukan jarak). Audit ulang pasca-perubahan: **0 deklarasi efektif belum presisi, 0 inline style belum presisi**. Badge kini `PROTOTYPE v1.20 · JARAK PRESISI · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20)
+- **Colek langsung mode share WA (v1.21, dalam PR #87):** owner mengusulkan colek langsung mode share WA saja — user yang mengirim linknya. Sheet pratinjau v1.08 dihapus total (HTML `#pokeSheet` + listener + variabel target): tap Colek sekarang menjalankan `doPoke(id, "")` langsung — validasi beres/self/cooldown tetap, cooldown 15 detik dikunci saat tap, colek tercatat ke server, lalu `wa.me/?text=` terbuka membawa template pesan + link check-in pribadi anggota (`?g=…&m=…`), user memilih chat dan menekan Kirim sendiri di WA (tanpa itu, WA tidak bisa membidik nomor tujuan karena nomor anggota memang tidak disimpan). Toast diperjujur: "kena colek xN · … Kirim pesannya dari WA ya!" Kemampuan edit pesan sebelum kirim **dihapus sesuai pilihan owner** (sheet v1.08 direvisi). "Colek balik" ikut jalur langsung yang sama. Badge kini `PROTOTYPE v1.21 · LANGSUNG WA · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21)
+
+- v1.21: harness ALL PASS (sheet colek tidak ada lagi di HTML/JS; tap Colek di smoke langsung mencatat + toast jujur tanpa membuka sheet; tombol Kirim sheet hilang).
 - v1.20: harness ALL PASS (badge v1.20; blok jarak presisi berisi hanya nilai kelipatan 4px — diverifikasi otomatis atas seluruh blok; audit cascade ulang 0 pelanggaran).
 - v1.19: harness ALL PASS (badge v1.19; override bayangan dark ke token `--shadow` + `:active` 1px; `.trivia-face` border token; `#membersCard` tanpa border/background/shadow).
 - v1.18: harness ALL PASS (badge v1.18; token palet dark baru; aturan dark `.streakcd.safe`/`.step.done .stepicon`/`.bgfx{display:none}`/grup `var(--soft)` ada; light mode token tidak tersentuh).
