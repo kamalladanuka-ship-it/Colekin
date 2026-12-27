@@ -69,6 +69,7 @@
 | `index.html` v1.16 "Tanpa Hero" | v1.16 | ✅ Live via PR #86 @ `ae2f3ed` |
 | `index.html` v1.17 "Segmen Berbayangan" | v1.17 | ✅ Live via PR #86 @ `ae2f3ed` (preview disetujui owner: "gas semua") |
 | `index.html` v1.18 "Dark Rapi" | v1.18 | 🔶 Dibangun di branch — preview owner sebelum merge (full retune dark) |
+| `index.html` v1.19 "Tanpa Kotak Luar" | v1.19 | 🔶 Dibangun di branch — preview owner sebelum merge (bayangan dark + struktur anggota) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -478,8 +479,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Dark mode full retune (v1.18, keputusan owner):** dari screenshot HP owner (badge v1.17 terkonfirmasi live) dark mode dinilai "katro": pil countdown `.streakcd.safe` krem-di-krem tak terbaca, ikon step "done" di nav bawah gelap samar, dan dekorasi `.bgfx` masih hidup 26% di dark. Owner memilih paket penuh via dialog. Isi: (1) palet dark diganti hangat netral — `--bg #171411`, `--card #23201B`, `--surface2 #1D1A16`, `--soft #2C2721`, `--ink #F4EEE3`, `--muted #B9AC9A`, `--border #4A4238`, `--green #45B87A`, `--danger #FFA294` (cast hijau pekat lama hilang, selaras identitas krem); (2) fix kontras hardcode versi light: `.streakcd.safe` → soft+ink, ikon `.step.done` → ink terang, grup dark lama (input/bar/step/secondary/`#222E27`) → token `var(--soft)`, `.pill` semua varian + `.rank` + `.miniadmin` + `.status` non-done → `var(--soft)`; (3) `.bgfx` display:none di dark. Light mode tidak berubah sama sekali. Badge kini `PROTOTYPE v1.18 · DARK RAPI · SYNC ANTAR-HP`. Preview lokal dijalankan untuk penilaian owner sebelum merge.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18)
+- **Bayangan dark + struktur anggota dirapikan (v1.19, lanjutan v1.18 dalam PR #87):** dari screenshot live owner (masih v1.17), tata letak dinilai kacau: (1) semua bayangan keras berbasis `--ink` berbalik krem terang di dark → outline dobel menyala di tombol Colek/Check-in dan kartu sendiri; (2) border belang — `.trivia-face` dan kartu sendiri pakai tinta penuh, kartu lain token border redup; (3) kotak-di-dalam-kotak: kartu `#membersCard` berborder membungkus kartu anggota berborder. Owner memilih paket CSS + struktur. Isi: aturan dark baru mengarahkan semua bayangan keras (poke/wa/primary/secondary/invite-primary/focus/kartu-sheet) ke token `--shadow` hitam transparan (state `:active` 1px); `.trivia-face` border diganti `var(--border)`; `#membersCard{border:none;background:transparent;box-shadow:none}` sehingga hanya kartu anggotanya yang tampil sebagai kotak — di semua tema. Bayangan artistik 3D `.trivia-face` sengaja tidak disentuh. Badge kini `PROTOTYPE v1.19 · DARK RAPI · SYNC ANTAR-HP`. Preview diperbarui di branch; keputusan merge setelah owner menilai.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19)
+
+- v1.19: harness ALL PASS (badge v1.19; override bayangan dark ke token `--shadow` + `:active` 1px; `.trivia-face` border token; `#membersCard` tanpa border/background/shadow).
 - v1.18: harness ALL PASS (badge v1.18; token palet dark baru; aturan dark `.streakcd.safe`/`.step.done .stepicon`/`.bgfx{display:none}`/grup `var(--soft)` ada; light mode token tidak tersentuh).
 - v1.17: harness ALL PASS (badge v1.17, `.grouptabs{box-shadow:var(--shadow)}` ada sebagai satu-satunya perubahan visual segmen; kartu lain tetap tanpa bayangan sesuai v1.06).
 - v1.16: harness ALL PASS (hero hilang total dari HTML+JS+CSS, tab Gabung/Bikin + panel tetap ada sebagai pemilih jalur, smoke init tetap bersih tanpa elemen hero).

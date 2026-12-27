@@ -643,7 +643,7 @@
   .trivia-card:active{transform:translate(1px,1px)}
   .trivia-inner{display:block;position:relative;width:100%;height:168px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.3,1)}
   .trivia-card.flipped .trivia-inner{transform:rotateY(180deg)}
-  .trivia-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 20px 32px;border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .trivia-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 20px 32px;border:var(--border);border-radius:20px;box-shadow:4px 4px 0 var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
   .trivia-face.front{font-size:18px;font-weight:900;line-height:1.35;color:var(--ink);background:radial-gradient(circle at 88% 14%,var(--tc1) 0 25px,transparent 26px),radial-gradient(circle at 88% 14%,transparent 31px,var(--tc1) 32px 34px,transparent 35px),radial-gradient(circle at 10% 90%,var(--tc2) 0 17px,transparent 18px),repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.45) 18px 20px),linear-gradient(145deg,var(--tcsoft),#fff 58%,var(--tcsoft))}
   .trivia-face.front:before{content:"?";position:absolute;right:12px;top:-16px;font-size:76px;font-weight:900;line-height:1;color:var(--tc1);opacity:.16;transform:rotate(10deg)}
   .trivia-face.front:after{content:"";position:absolute;left:-20px;bottom:-22px;width:58px;height:58px;border:3px solid var(--tc2);border-radius:50%;opacity:.22}
@@ -1084,6 +1084,10 @@
   :root[data-theme="dark"] input[type="text"],:root[data-theme="dark"] input[type="time"],:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .bar,:root[data-theme="dark"] .step,:root[data-theme="dark"] .serverstatus,:root[data-theme="dark"] .demo-row,:root[data-theme="dark"] button.secondary,:root[data-theme="dark"] a.secondary,:root[data-theme="dark"] .step .num{background:var(--soft)}
   :root[data-theme="dark"] .pill:not(.hot):not(.good),:root[data-theme="dark"] .pill.good,:root[data-theme="dark"] .pill.hot,:root[data-theme="dark"] .rank,:root[data-theme="dark"] .miniadmin{background:var(--soft)}
   :root[data-theme="dark"] .member:not(.done) .status{background:var(--soft)}
+  /* v1.19 rapikan bayangan + struktur (owner): bayangan keras di dark pakai token --shadow hitam (bukan --ink yang berbalik krem terang); container anggota tanpa border */
+  :root[data-theme="dark"] #members .member.self,:root[data-theme="dark"] #members .memberActions .poke,:root[data-theme="dark"] #members .memberActions .wa,:root[data-theme="dark"] .poke,:root[data-theme="dark"] .pokeRemind,:root[data-theme="dark"] .trivia-actions .secondary,:root[data-theme="dark"] .wa,:root[data-theme="dark"] button.primary,:root[data-theme="dark"] button.secondary,:root[data-theme="dark"] a.secondary,:root[data-theme="dark"] a.invite-primary,:root[data-theme="dark"] input[type="text"]:focus,:root[data-theme="dark"] input[type="time"]:focus,:root[data-theme="dark"] select:focus,:root[data-theme="dark"] .poke-sheet-card{box-shadow:var(--shadow)}
+  :root[data-theme="dark"] .poke:active,:root[data-theme="dark"] .wa:active,:root[data-theme="dark"] button.primary:active,:root[data-theme="dark"] button.secondary:active,:root[data-theme="dark"] a.secondary:active,:root[data-theme="dark"] a.invite-primary:active{box-shadow:1px 1px 0 rgba(0,0,0,.45)}
+  #membersCard{border:none;background:transparent;box-shadow:none}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -1100,7 +1104,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.18 · DARK RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.19 · DARK RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 
