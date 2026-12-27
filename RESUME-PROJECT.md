@@ -66,7 +66,7 @@
 | `index.html` v1.12 "Grid Presisi" | v1.12 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.13 "Admin Grup" | v1.13 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.15 "Tanpa Tab" | v1.15 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.16 "Tanpa Hero" | v1.16 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -470,11 +470,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Satu jalur masuk (v1.14, instruksi owner: bagian daftar/gabung dobel):** di tab Grup sebelum gabung, dua pemilih jalur tampil bertumpuk — tombol hero "Buat grup challenge / Punya kode? Gabung" di header DAN tab Gabung/Bikin di atas panelnya — fungsinya sama persis. Tombol hero (beserta handler fokus, kode visibilitas di applyStage/renderGroupPanel, CSS .herocta/.heronote, dan catatan heronote yang sudah ada di landing) **dihapus**; tab Gabung/Bikin dipertahankan sebagai satu-satunya jalur. Yang dobel tapi fungsinya beda **dipertahankan** sesuai aturan owner: Undang via WA vs Salin kode vs Share kode, kabar misi WA vs share native, Segarkan kabar manual vs auto-sync, banner solo vs tombol WA utama (sudah saling mengunci sejak v1.09). Badge kini `PROTOTYPE v1.14 · SATU JALUR MASUK · SYNC ANTAR-HP`.
 
-- **Hero dipertahankan, tab dihapus (v1.15, revisi arah owner atas v1.14):** owner memutuskan sebaliknya dari v1.14 — bagian hero dipertahankan, bagian tab dihilangkan, tata letak disesuaikan. Tombol hero "Buat grup challenge / Punya kode? Gabung" kembali di header tab Grup (tampil sebelum gabung) dan sekarang menjadi **satu-satunya pemilih jalur**: status aktif ditandai tukar kelas primary (oranye)/secondary + `aria-pressed`, digerakkan `setGroupPanel` yang sama (klik hero, geser panel di layar sentuh, dan tombol Gas landing semua tetap jalan). Tab Gabung/Bikin beserta seluruh CSS grouptab/grouptabs dihapus total; hint kartu diperbarui ("Pilih jalurnya lewat tombol di atas, atau geser buat pindah — nggak perlu isi dua-duanya."). Hasil akhirnya tetap satu jalur masuk tanpa dobel, hanya pemilihnya tombol hero di atas kartu panel. Badge kini `PROTOTYPE v1.15 · TANPA TAB · SYNC ANTAR-HP`.
+- **Hero dihapus, tab dipertahankan — keputusan final (v1.16, menggantikan v1.15):** sempat dibalik di v1.15 (hero dipulihkan, tab dihapus), lalu owner minta pendapat senior dan memutuskan final: **bagian hero saja yang dihapus**. Perubahan v1.15 di-revert (`git revert 1ad4095`): tombol hero "Buat grup challenge / Punya kode? Gabung" hilang total dari header beserta handler fokus, kode visibilitas, dan CSS `.herocta`/`.heronote`; tab Gabung/Bikin di kartu grup kembali menjadi satu-satunya pemilih jalur, digerakkan `setGroupPanel` + geser panel seperti semula. Hasil akhir sama dengan v1.14, hanya nomor versinya naik ke v1.16 karena v1.15 sempat terbit di branch. Dobel yang fungsinya beda (WA vs Salin kode vs Share, Segarkan manual vs auto-sync, banner solo vs WA utama) tetap dipertahankan. Badge kini `PROTOTYPE v1.16 · TANPA HERO · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.15)
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16)
 
-- v1.15: harness ALL PASS (hero ada kembali & berfungsi sebagai pemilih — klik hero create/join mengganti panel + kelas status di smoke jsdom; tab Gabung/Bikin + CSS grouptab hilang total).
+- v1.16: harness ALL PASS (hero hilang total dari HTML+JS+CSS, tab Gabung/Bikin + panel tetap ada sebagai pemilih jalur, smoke init tetap bersih tanpa elemen hero).
 - v1.14: harness ALL PASS (tombol hero dobel hilang dari HTML+JS+CSS, jalur tab tetap ada, smoke init tetap bersih tanpa elemen hero).
 - v1.13: harness ALL PASS (admin: gate UI + transferadmin + pill ADMIN + jam di form buat grup; worker/server v0.5.9) + tes integrasi API lokal (non-admin ditolak 403 di agreehour/mission/challenge/members/transferadmin, admin lolos, transfer admin bekerja, join bebas tetap jalan).
 - v1.12: harness ALL PASS (blok presisi ada; semua nilai margin/padding/gap di blok v1.12 kelipatan 4px; token --sp terdefinisi; kartu padding 16px).
