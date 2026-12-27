@@ -65,6 +65,7 @@
 | `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.12 "Grid Presisi" | v1.12 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v1.13 "Admin Grup" | v1.13 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -466,8 +467,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Admin grup (v1.13, keputusan owner — 4 jawaban: jam disetel saat bikin grup; admin bisa dipindah; cakupan admin = jam+misi+taruhan+tambah anggota; penegakan UI+server):** pembuat grup otomatis admin (`adminId` = id pembuat di state; grup lama diturunkan dari anggota pertama oleh normalize). Yang hanya admin bisa ubah: **jam kesepakatan** (kini juga bisa diisi sejak form buat grup — field opsional, kosong = patokan 12.00; tampil di pratinjau gabung), **ganti misi**, **taruhan/challenge**, dan **tambah anggota langsung**; undangan via kode/link/WA tetap bebas untuk semua. Non-admin melihat info read-only ("Admin grup: <nama> — …hanya admin yang bisa ubah", lencana ADMIN di kartu anggota). **Admin bisa dipindah** lewat tombol "Jadikan admin" di kartu anggota (action `transferadmin`, hanya admin aktif). Server (`worker.js` **v0.5.9** + cermin `server.js`) menolak perubahan non-admin dengan 403 — catatan jujur: tanpa token rahasia per anggota (utang fase backend yang sudah tercatat), cek `memberId` ini masih bisa diakali yang paham API; UI gating mencegah perubahan tak sengaja oleh teman. Sekalian: handler lama yang memindahkan identitas HP ke anggota baru saat "tambah anggota" dicabut, supaya admin tidak terkunci keluar dari HP-nya sendiri setelah menambah anggota. Badge kini `PROTOTYPE v1.13 · ADMIN GRUP · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13)
+- **Satu jalur masuk (v1.14, instruksi owner: bagian daftar/gabung dobel):** di tab Grup sebelum gabung, dua pemilih jalur tampil bertumpuk — tombol hero "Buat grup challenge / Punya kode? Gabung" di header DAN tab Gabung/Bikin di atas panelnya — fungsinya sama persis. Tombol hero (beserta handler fokus, kode visibilitas di applyStage/renderGroupPanel, CSS .herocta/.heronote, dan catatan heronote yang sudah ada di landing) **dihapus**; tab Gabung/Bikin dipertahankan sebagai satu-satunya jalur. Yang dobel tapi fungsinya beda **dipertahankan** sesuai aturan owner: Undang via WA vs Salin kode vs Share kode, kabar misi WA vs share native, Segarkan kabar manual vs auto-sync, banner solo vs tombol WA utama (sudah saling mengunci sejak v1.09). Badge kini `PROTOTYPE v1.14 · SATU JALUR MASUK · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14)
+
+- v1.14: harness ALL PASS (tombol hero dobel hilang dari HTML+JS+CSS, jalur tab tetap ada, smoke init tetap bersih tanpa elemen hero).
 - v1.13: harness ALL PASS (admin: gate UI + transferadmin + pill ADMIN + jam di form buat grup; worker/server v0.5.9) + tes integrasi API lokal (non-admin ditolak 403 di agreehour/mission/challenge/members/transferadmin, admin lolos, transfer admin bekerja, join bebas tetap jalan).
 - v1.12: harness ALL PASS (blok presisi ada; semua nilai margin/padding/gap di blok v1.12 kelipatan 4px; token --sp terdefinisi; kartu padding 16px).
 - v1.11: harness ALL PASS (urutan DOM: kode → Jam kesepakatan → Undang via WA; smoke UI simpan jam tetap jalan dari posisi baru).

@@ -184,9 +184,6 @@
   .serverstatus{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;border:var(--border);border-radius:999px;padding:6px 11px;background:#fff}
   .serverstatus.ok{background:#FFF9EF}
   .serverstatus.bad{background:#FFE3E3;color:var(--danger)}
-  .herocta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .herocta .primary,.herocta .secondary{flex:1 1 160px;padding:14px 16px;font-size:16px}
-  .heronote{width:100%;margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:700}
   .spotlight{
     background:var(--soft);border:var(--border);border-radius:16px;padding:12px 14px;
     margin-top:12px;font-weight:800;font-size:14px;
@@ -1028,8 +1025,6 @@
   button.secondary,a.secondary{padding:12px 16px;min-height:48px}
   .chips{gap:8px;margin:12px 0 4px}
   .btnrow{gap:8px;margin:12px 0 4px}
-  .herocta{gap:12px;margin-top:16px}
-  .heronote{margin:4px 0 0}
   .code{margin:4px 0 8px;padding:12px 16px 12px 20px}
   .coderow{gap:12px}
   .codeShareBtn{gap:8px;padding:8px 16px}
@@ -1096,13 +1091,8 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.13 · ADMIN GRUP · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.14 · SATU JALUR MASUK · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
-    <div class="herocta" id="heroCta">
-      <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
-      <button type="button" class="secondary" id="heroJoinBtn">Punya kode? Gabung</button>
-      <p class="heronote">Gratis buat grup pertama · Tanpa install · Langsung jalan di browser</p>
-    </div>
   </header>
 
   <div class="nav-scrim" id="navScrim" aria-hidden="true" hidden></div>
@@ -1590,7 +1580,6 @@
     var st = currentState();
     var landing = document.getElementById("landingCard");
     var stepper = document.getElementById("stepper");
-    var heroCta = document.getElementById("heroCta");
     var groupCard = document.getElementById("groupCard");
     var missionCard = document.getElementById("missionCard");
     var hasGroup = (mode === "synced" || mode === "local");
@@ -1610,7 +1599,6 @@
       var rulesTextEl = document.getElementById("stageRulesText");
       if(rulesText[stage]){ if(rulesTextEl) rulesTextEl.textContent = rulesText[stage]; else stageRules.textContent = rulesText[stage]; }
     }
-    if(heroCta) heroCta.hidden = !(stage === 1 && !hasGroup);
     if(groupCard) groupCard.hidden = stage !== 1 || hasGroup;
     ["groupActiveCard","challengeCard"].forEach(function(id){
       var el = document.getElementById(id);
@@ -2077,7 +2065,6 @@
 
   function renderGroupPanel(){
     var none = mode === "none";
-    document.getElementById("heroCta").hidden = !none || stage !== 1;
     document.getElementById("groupNone").hidden = !none;
     document.getElementById("groupCard").hidden = !none || stage !== 1;
     ["groupActiveCard","challengeCard","duelDetails"].forEach(function(id){
@@ -3490,12 +3477,6 @@
       if(el){ try{ el.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} if(el.focus) el.focus({preventScroll:true}); }
     }, 350);
   }
-  document.getElementById("heroCreateBtn").addEventListener("click", function(){
-    focusGroupForm("groupNameInput");
-  });
-  document.getElementById("heroJoinBtn").addEventListener("click", function(){
-    focusGroupForm("joinCodeInput");
-  });
   document.getElementById("gasBtn").addEventListener("click", function(){
     if(mode === "synced" || mode === "local") setStage(Math.max(stage, 2));
     else setStage(Math.max(stage, 1));
