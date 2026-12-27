@@ -8,7 +8,7 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.9 🔶 | 🔶 Menunggu gas merge PR ini — admin grup: gate `members|mission|agreehour|challenge` + action `transferadmin` + `adminId` dari pembuat; live sekarang v0.5.8 via PR #85 @ `b49ceb4` |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.9 ✅ | ✅ Live via PR #86 @ `ae2f3ed` — admin grup: gate `members|mission|agreehour|challenge` + action `transferadmin` + `adminId` dari pembuat, menggantikan v0.5.8 via PR #85 @ `b49ceb4` |
 | `index.html` di `main` (live) | v1.10 | ✅ LIVE — merged via PR #85 @ `b49ceb4` (jam kesepakatan grup); v1.09 via PR #84 @ `9205a7d`, v1.08 via PR #83 @ `e2a4111` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
@@ -62,12 +62,12 @@
 | `index.html` v1.08 "Colek Ada Preview" | v1.08 | ✅ LIVE — sudah merge via PR #83 @ `e2a4111` (lihat baris live) |
 | `index.html` v1.09 "Share Kode" | v1.09 | ✅ LIVE — sudah merge via PR #84 @ `9205a7d` (lihat baris live) |
 | `index.html` v1.10 "Jam Kesepakatan" | v1.10 | ✅ LIVE — sudah merge via PR #85 @ `b49ceb4` (lihat baris live) |
-| `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.12 "Grid Presisi" | v1.12 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.13 "Admin Grup" | v1.13 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.16 "Tanpa Hero" | v1.16 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
-| `index.html` v1.17 "Segmen Berbayangan" | v1.17 | 🔶 Preview di branch (keputusan owner: segmen saja, preview dulu sebelum merge) |
+| `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.12 "Grid Presisi" | v1.12 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.13 "Admin Grup" | v1.13 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.16 "Tanpa Hero" | v1.16 | ✅ Live via PR #86 @ `ae2f3ed` |
+| `index.html` v1.17 "Segmen Berbayangan" | v1.17 | ✅ Live via PR #86 @ `ae2f3ed` (preview disetujui owner: "gas semua") |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
