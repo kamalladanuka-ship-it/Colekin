@@ -8,8 +8,8 @@
 | Komponen | Versi | Status |
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
-| `worker.js` (Cloudflare Worker + KV) | v0.5.8 🔶 | 🔶 Menunggu gas merge PR ini — action `agreehour` untuk jam kesepakatan grup; live sekarang v0.5.7 via PR #70 @ `f7ce957` |
-| `index.html` di `main` (live) | v1.09 | ✅ LIVE — merged via PR #84 @ `9205a7d` (share kode jadi utama); v1.08 via PR #83 @ `e2a4111`, v1.07 via PR #82 @ `aabde39` |
+| `worker.js` (Cloudflare Worker + KV) | v0.5.9 🔶 | 🔶 Menunggu gas merge PR ini — admin grup: gate `members|mission|agreehour|challenge` + action `transferadmin` + `adminId` dari pembuat; live sekarang v0.5.8 via PR #85 @ `b49ceb4` |
+| `index.html` di `main` (live) | v1.10 | ✅ LIVE — merged via PR #85 @ `b49ceb4` (jam kesepakatan grup); v1.09 via PR #84 @ `9205a7d`, v1.08 via PR #83 @ `e2a4111` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -61,7 +61,13 @@
 | `index.html` v1.07 "Teks Solo Rapi" | v1.07 | ✅ LIVE — sudah merge via PR #82 @ `aabde39` (lihat baris live) |
 | `index.html` v1.08 "Colek Ada Preview" | v1.08 | ✅ LIVE — sudah merge via PR #83 @ `e2a4111` (lihat baris live) |
 | `index.html` v1.09 "Share Kode" | v1.09 | ✅ LIVE — sudah merge via PR #84 @ `9205a7d` (lihat baris live) |
-| `index.html` v1.10 "Jam Kesepakatan" | v1.10 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.10 "Jam Kesepakatan" | v1.10 | ✅ LIVE — sudah merge via PR #85 @ `b49ceb4` (lihat baris live) |
+| `index.html` v1.11 "Jam Kesepakatan Pindah" | v1.11 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.12 "Grid Presisi" | v1.12 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.13 "Admin Grup" | v1.13 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.16 "Tanpa Hero" | v1.16 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.17 "Segmen Berbayangan" | v1.17 | 🔶 Preview di branch (keputusan owner: segmen saja, preview dulu sebelum merge) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -457,9 +463,27 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Jam kesepakatan grup (v1.10, keputusan owner: "Colekin pasti ada fitur waktunya"):** tiap grup kini punya jam kesepakatan check-in (`agreeHour` "JJ:MM" di state grup; kosong = patokan lama 12.00). Diatur dari kartu Grup Aktif (input jam + Simpan; semua anggota bisa mengubah — belum ada peran; tercatat di log). Label **Rajin/Lelet** sekarang membandingkan jam check-in WIB terhadap jam kesepakatan grup, bukan lagi angka 12:00 hardcoded; garis aturan di layar Misi menampilkan jam kesepakatan bila sudah diatur. Sentuhan backend **pertama sejak v0.87** atas izin eksplisit owner: action baru `agreehour` di `worker.js` (v0.5.7 → **v0.5.8**) + cermin `server.js`, mengikuti pola action `mission` persis (validasi JJ:MM di server, state utuh di KV). Aturan streak/hari tidak berubah: hari tetap tanggal kalender Jakarta dan check-in sebelum 24:00 tetap beres — jam kesepakatan adalah patokan label, bukan deadline. Badge kini `PROTOTYPE v1.10 · JAM KESEPAKATAN · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.10)
+- **Posisi Jam kesepakatan dinaikkan (v1.11, keputusan owner — ia sendiri tidak menemukan barisnya di posisi lama):** baris Jam kesepakatan dipindah dari paling bawah kartu Grup Aktif (di bawah "Keluar grup" + status sync) ke **tepat di bawah blok kode grup, sebelum tombol Undang via WA** — urutan baca kartu jadi identitas (nama+kode) → aturan grup (jam kesepakatan) → ajakan (WA/Salin kode/Share kode) → keluar grup + sync. Tab tetap Grup (pengaturan grup, konsisten dengan kartu Challenge); layar Misi tidak ditambah form apa pun. Murni pindah blok DOM, tanpa perubahan perilaku. Badge kini `PROTOTYPE v1.11 · JAM KESEPAKATAN PINDAH · SYNC ANTAR-HP`.
 
-- v1.10: harness ALL PASS (label Rajin/Lelet vs jam kesepakatan — sebelum jam = Rajin, sesudahnya = Lelet, belum diatur = patokan 12.00; UI simpan jam di mode lokal; action agreehour worker+server v0.5.8) + tes integrasi curl ke server.js lokal (set jam valid tersimpan, format salah ditolak 400).
+- **Grid/spasi presisi di semua layar (v1.12, instruksi owner):** blok CSS final "v1.12 grid presisi" mengunci ritme spasi ke **base grid 4px** — semua margin/padding/gap nilai efektifnya kelipatan 4px (terverifikasi otomatis di harness): tepi halaman 16px seragam (termasuk topbar sticky full-bleed −16px), padding kartu 16px, jarak antar-kartu 16px, isi kartu Misi gap 16px, gap dalam komponen 8/12px, kontrol utama (input, tombol primary/secondary, tombol WA undangan, tombol Beres/Colek anggota) min-height **48px** sejajar, padding kartu anggota seragam 12px dengan gap 8px (grid ≤380px dipertahankan), nav bawah padding/gap 8px dengan jarak bawah 12px dan toast tepat 12px di atasnya. Blok ditaruh terakhir di CSS agar menang dari aturan versi-versi sebelumnya tanpa mengacak file; urutan layar & aturan warna v1.06 tidak diubah; padding dalam wajah flashcard dipertahankan (isi teks panjang). Badge kini `PROTOTYPE v1.12 · GRID PRESISI · SYNC ANTAR-HP`.
+
+- **Admin grup (v1.13, keputusan owner — 4 jawaban: jam disetel saat bikin grup; admin bisa dipindah; cakupan admin = jam+misi+taruhan+tambah anggota; penegakan UI+server):** pembuat grup otomatis admin (`adminId` = id pembuat di state; grup lama diturunkan dari anggota pertama oleh normalize). Yang hanya admin bisa ubah: **jam kesepakatan** (kini juga bisa diisi sejak form buat grup — field opsional, kosong = patokan 12.00; tampil di pratinjau gabung), **ganti misi**, **taruhan/challenge**, dan **tambah anggota langsung**; undangan via kode/link/WA tetap bebas untuk semua. Non-admin melihat info read-only ("Admin grup: <nama> — …hanya admin yang bisa ubah", lencana ADMIN di kartu anggota). **Admin bisa dipindah** lewat tombol "Jadikan admin" di kartu anggota (action `transferadmin`, hanya admin aktif). Server (`worker.js` **v0.5.9** + cermin `server.js`) menolak perubahan non-admin dengan 403 — catatan jujur: tanpa token rahasia per anggota (utang fase backend yang sudah tercatat), cek `memberId` ini masih bisa diakali yang paham API; UI gating mencegah perubahan tak sengaja oleh teman. Sekalian: handler lama yang memindahkan identitas HP ke anggota baru saat "tambah anggota" dicabut, supaya admin tidak terkunci keluar dari HP-nya sendiri setelah menambah anggota. Badge kini `PROTOTYPE v1.13 · ADMIN GRUP · SYNC ANTAR-HP`.
+
+- **Satu jalur masuk (v1.14, instruksi owner: bagian daftar/gabung dobel):** di tab Grup sebelum gabung, dua pemilih jalur tampil bertumpuk — tombol hero "Buat grup challenge / Punya kode? Gabung" di header DAN tab Gabung/Bikin di atas panelnya — fungsinya sama persis. Tombol hero (beserta handler fokus, kode visibilitas di applyStage/renderGroupPanel, CSS .herocta/.heronote, dan catatan heronote yang sudah ada di landing) **dihapus**; tab Gabung/Bikin dipertahankan sebagai satu-satunya jalur. Yang dobel tapi fungsinya beda **dipertahankan** sesuai aturan owner: Undang via WA vs Salin kode vs Share kode, kabar misi WA vs share native, Segarkan kabar manual vs auto-sync, banner solo vs tombol WA utama (sudah saling mengunci sejak v1.09). Badge kini `PROTOTYPE v1.14 · SATU JALUR MASUK · SYNC ANTAR-HP`.
+
+- **Hero dihapus, tab dipertahankan — keputusan final (v1.16, menggantikan v1.15):** sempat dibalik di v1.15 (hero dipulihkan, tab dihapus), lalu owner minta pendapat senior dan memutuskan final: **bagian hero saja yang dihapus**. Perubahan v1.15 di-revert (`git revert 1ad4095`): tombol hero "Buat grup challenge / Punya kode? Gabung" hilang total dari header beserta handler fokus, kode visibilitas, dan CSS `.herocta`/`.heronote`; tab Gabung/Bikin di kartu grup kembali menjadi satu-satunya pemilih jalur, digerakkan `setGroupPanel` + geser panel seperti semula. Hasil akhir sama dengan v1.14, hanya nomor versinya naik ke v1.16 karena v1.15 sempat terbit di branch. Dobel yang fungsinya beda (WA vs Salin kode vs Share, Segarkan manual vs auto-sync, banner solo vs WA utama) tetap dipertahankan. Badge kini `PROTOTYPE v1.16 · TANPA HERO · SYNC ANTAR-HP`.
+
+- **Segmen berbayangan, kartu tetap flat (v1.17, preview owner):** owner bertanya kenapa tampilan sekarang lebih clean dari era 0.90-an dan soal bayangan hitam segmen yang hilang; setelah penjelasan (penyebabnya spec v1.06: bayangan hanya tombol utama, kartu/segmen flat) owner memilih via dialog: **bayangan dipasang di segmennya saja** (kotak tab Gabung/Bikin), dan **preview dulu** sebelum keputusan merge final. Diimplementasikan sebagai override akhir `.grouptabs{box-shadow:var(--shadow)}` (token 4px 4px 0 tinta, sama seperti asal-usul gaya lama) — kartu dan segmen lain tetap flat, tombol primary tetap seperti semula. Preview dijalankan dari branch ini untuk dicek owner di HP; keputusan lanjut/rollback setelah preview dilihat. Badge kini `PROTOTYPE v1.17 · SEGMENT BERBAYANGAN · SYNC ANTAR-HP`.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17)
+
+- v1.17: harness ALL PASS (badge v1.17, `.grouptabs{box-shadow:var(--shadow)}` ada sebagai satu-satunya perubahan visual segmen; kartu lain tetap tanpa bayangan sesuai v1.06).
+- v1.16: harness ALL PASS (hero hilang total dari HTML+JS+CSS, tab Gabung/Bikin + panel tetap ada sebagai pemilih jalur, smoke init tetap bersih tanpa elemen hero).
+- v1.14: harness ALL PASS (tombol hero dobel hilang dari HTML+JS+CSS, jalur tab tetap ada, smoke init tetap bersih tanpa elemen hero).
+- v1.13: harness ALL PASS (admin: gate UI + transferadmin + pill ADMIN + jam di form buat grup; worker/server v0.5.9) + tes integrasi API lokal (non-admin ditolak 403 di agreehour/mission/challenge/members/transferadmin, admin lolos, transfer admin bekerja, join bebas tetap jalan).
+- v1.12: harness ALL PASS (blok presisi ada; semua nilai margin/padding/gap di blok v1.12 kelipatan 4px; token --sp terdefinisi; kartu padding 16px).
+- v1.11: harness ALL PASS (urutan DOM: kode → Jam kesepakatan → Undang via WA; smoke UI simpan jam tetap jalan dari posisi baru).
+- v1.10: harness ALL PASS 62 (label Rajin/Lelet vs jam kesepakatan — sebelum jam = Rajin, sesudahnya = Lelet, belum diatur = patokan 12.00; UI simpan jam di mode lokal; action agreehour worker+server v0.5.8) + tes integrasi curl ke server.js lokal (set jam valid tersimpan, format salah ditolak 400); diverifikasi ulang di tree merge `b49ceb4`, badge & anchor tampil, 36 kartu utuh.
 - v1.09: harness ALL PASS 90 (label Salin kode/Share kode, handler clipboard hanya kode, WA kode-dulu, WA utama sembunyi saat solo); diverifikasi ulang di tree merge `9205a7d`, badge & anchor tampil, 36 kartu utuh, `worker.js` tidak disentuh.
 - v1.08: harness ALL PASS 85 (sheet pratinjau colek + doPoke via klik delegasi UI asli, pratinjau gabung, undangan konteks, jam check-in, garis aturan zona waktu); diverifikasi ulang di tree merge `e2a4111`, badge & anchor tampil, 36 kartu utuh, `worker.js` tidak disentuh.
 - v1.07: harness ALL PASS (kalimat solo owner di teks api tim & statistik misi).
@@ -555,7 +579,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## Arsitektur singkat
 
 - `index.html` — single-page app vanilla (tanpa framework/build). Invite link `?g=CODE`, personal link `?g=CODE&m=ID`. Session: `colekin_v02_session`, demo lokal: `colekin_v01`, stage v0.7: `colekin_stage`.
-- `worker.js` — Cloudflare Worker, KV binding `COLEKIN_DB`, satu blob `"db"` = `{groups:{}}`. Endpoint: `GET /api/health`, `POST /api/groups`, `GET /api/groups/:code`, `POST /api/groups/:code/{join|members|mission|challenge|checkin|poke|duel|unduel|reset}`. Tanggal pakai timezone Asia/Jakarta. Freeze = `m.freezes` (default 1).
+- `worker.js` — Cloudflare Worker, KV binding `COLEKIN_DB`, satu blob `"db"` = `{groups:{}}`. Endpoint: `GET /api/health`, `POST /api/groups`, `GET /api/groups/:code`, `POST /api/groups/:code/{join|members|mission|agreehour|transferadmin|challenge|checkin|poke|duel|unduel|reset}`. Tanggal pakai timezone Asia/Jakarta. Freeze = `m.freezes` (default 1).
 - `server.js` — mirror Node lokal (port 8020, data di `data/db.json`) buat pengembangan offline; `worker.js` yang live.
 
 ## Catatan
