@@ -922,6 +922,15 @@
   .invite-subrow>*{flex:1;justify-content:center}
   .leavebtn{display:block;margin:6px 0 0 auto;background:none;border:none;color:var(--danger);font:inherit;font-size:12.5px;font-weight:800;padding:8px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
   .leavebtn:focus-visible{outline:3px solid var(--orange);outline-offset:1px;border-radius:6px}
+  /* v0.96 kotak api ditata ulang: api di tengah atas (160px), teks full-width centered berurutan; teaser kartu Misi sembunyi saat terbuka (duplikasi progres) */
+  .teamflame{flex-direction:column;align-items:center;text-align:center;gap:8px}
+  .teamflame .flameicon{width:160px;height:160px;flex:none}
+  .teamflame .flametext{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+  .teamflame #streakDaysText{flex:none;order:1}
+  .teamflame .streakrank{flex:none;order:2;text-align:center}
+  .teamflame #teamFlameText{flex:none;order:3;max-width:440px}
+  #missionCard.open .peekteaser{display:none}
+  @media (max-width:380px){.teamflame .flameicon{width:128px;height:128px}.teamflame #streakDaysText{font-size:19px}}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -938,7 +947,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.95 · UNDANG RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.96 · API RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -2463,7 +2472,7 @@
     if(sdEl){
       if(!selfStreak) sdEl.textContent = "Streak kamu: — pilih diri kamu dulu di Grup";
       else if(sd===1) sdEl.textContent = "Streak kamu: 1 hari — api emas hari pertama";
-      else sdEl.textContent = "Streak kamu: " + sd + " hari " + ["— api masih padam","— kuning kecil","— merah nyala","— merah membara","— ungu kosmik","— biru menyala penuh!"][lvl] + (lvl>=5 ? "" : " · " + streakPct(sd) + "% ke biru penuh");
+      else sdEl.textContent = "Streak kamu: " + sd + " hari " + ["— hari pertamamu dimulai hari ini","— kuning kecil","— merah nyala","— merah membara","— ungu kosmik","— biru menyala penuh!"][lvl] + (lvl>=5 || sd===0 ? "" : " · " + streakPct(sd) + "% ke biru penuh");
     }
     var rkEl=document.getElementById("streakRankText");
     if(rkEl){
