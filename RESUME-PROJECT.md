@@ -70,6 +70,7 @@
 | `index.html` v1.17 "Segmen Berbayangan" | v1.17 | ✅ Live via PR #86 @ `ae2f3ed` (preview disetujui owner: "gas semua") |
 | `index.html` v1.18 "Dark Rapi" | v1.18 | 🔶 Dibangun di branch — preview owner sebelum merge (full retune dark) |
 | `index.html` v1.19 "Tanpa Kotak Luar" | v1.19 | 🔶 Dibangun di branch — preview owner sebelum merge (bayangan dark + struktur anggota) |
+| `index.html` v1.20 "Jarak Presisi" | v1.20 | 🔶 Dibangun di branch — preview owner sebelum merge (audit jarak menyeluruh) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -481,8 +482,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Bayangan dark + struktur anggota dirapikan (v1.19, lanjutan v1.18 dalam PR #87):** dari screenshot live owner (masih v1.17), tata letak dinilai kacau: (1) semua bayangan keras berbasis `--ink` berbalik krem terang di dark → outline dobel menyala di tombol Colek/Check-in dan kartu sendiri; (2) border belang — `.trivia-face` dan kartu sendiri pakai tinta penuh, kartu lain token border redup; (3) kotak-di-dalam-kotak: kartu `#membersCard` berborder membungkus kartu anggota berborder. Owner memilih paket CSS + struktur. Isi: aturan dark baru mengarahkan semua bayangan keras (poke/wa/primary/secondary/invite-primary/focus/kartu-sheet) ke token `--shadow` hitam transparan (state `:active` 1px); `.trivia-face` border diganti `var(--border)`; `#membersCard{border:none;background:transparent;box-shadow:none}` sehingga hanya kartu anggotanya yang tampil sebagai kotak — di semua tema. Bayangan artistik 3D `.trivia-face` sengaja tidak disentuh. Badge kini `PROTOTYPE v1.19 · DARK RAPI · SYNC ANTAR-HP`. Preview diperbarui di branch; keputusan merge setelah owner menilai.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19)
+- **Jarak presisi menyeluruh (v1.20, dalam PR #87):** owner minta jarak per segmen dan semuanya diatur sepresisi mungkin (lanjutan standar grid v1.12, kini diaudit total). Audit cascade-aware (selector dipecah per koma, pemenang dihitung dari specificity + urutan) menemukan **70 deklarasi margin/padding/gap efektif** yang belum kelipatan 4px dari 265 yang dicek — sisanya ternyata sudah benar dari blok v1.12, jadi tidak disentuh. Semua 70 dibulatkan ke kelipatan 4 terdekat (seri menjauhi nol) lewat satu blok override akhir `v1.20` dengan selector yang sama persis (tidak mengubah pemenang cascade yang sudah benar), plus **20 inline style** HTML/JS dibulatkan dengan cara yang sama. Cakupan: kartu anggota, pill/chip, guide box, landing demo, flashcard internal, toast, stepper, hint — border-radius dan offset posisi optik di luar cakupan (bukan jarak). Audit ulang pasca-perubahan: **0 deklarasi efektif belum presisi, 0 inline style belum presisi**. Badge kini `PROTOTYPE v1.20 · JARAK PRESISI · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20)
+
+- v1.20: harness ALL PASS (badge v1.20; blok jarak presisi berisi hanya nilai kelipatan 4px — diverifikasi otomatis atas seluruh blok; audit cascade ulang 0 pelanggaran).
 - v1.19: harness ALL PASS (badge v1.19; override bayangan dark ke token `--shadow` + `:active` 1px; `.trivia-face` border token; `#membersCard` tanpa border/background/shadow).
 - v1.18: harness ALL PASS (badge v1.18; token palet dark baru; aturan dark `.streakcd.safe`/`.step.done .stepicon`/`.bgfx{display:none}`/grup `var(--soft)` ada; light mode token tidak tersentuh).
 - v1.17: harness ALL PASS (badge v1.17, `.grouptabs{box-shadow:var(--shadow)}` ada sebagai satu-satunya perubahan visual segmen; kartu lain tetap tanpa bayangan sesuai v1.06).
