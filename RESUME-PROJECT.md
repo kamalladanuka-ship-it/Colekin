@@ -75,6 +75,7 @@
 | `index.html` v1.22 "Kode Jelas" | v1.22 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v1.23 "Streak Rapi" | v1.23 | ✅ Live via PR #88 @ `da1915b` |
 | `index.html` v1.24 "Dark Pekat" | v1.24 | ✅ Live via PR #88 @ `da1915b` |
+| `index.html` v1.25 "Dark Tenang" | v1.25 | 🔶 Dibangun di branch — preview owner sebelum merge (dark sederhana/eye-friendly) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -496,8 +497,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Dark lebih pekat + streak beda dari flashcard (v1.24, dalam PR #88):** owner menunjukkan kartu streak dan Flashcard di dark terasa "nyambung" warnanya, dan mengusulkan mode malam dibuat lebih gelap saja. Diagnosis: permukaan streak (`--soft` datar — glow oranye dark lama tertimpa aturan flat) dan kartu Flashcard (`--card`) nilainya hampir identik dan berdampingan, sementara border `#triviaCard` masih tinta penuh (krem menyala di dark). Fix: (1) token `--bg` digelapkan `#171411`→`#100E0B` dan `--surface2` `#1D1A16`→`#171410` — semua kartu pop dari latar, kartu/soft/ink tidak berubah; (2) glow radial oranye streak khusus dark dipulihkan (`rgba(255,122,69,.24)` di 16% 50%, sejajar ikon kiri layout baris v1.23) sehingga streak berkarakter hangat sedangkan Flashcard tetap datar; (3) border `#triviaCard` diganti `var(--border)` — di light identik (token border light = tinta yang sama), di dark tidak lagi menyala sendiri. Badge kini `PROTOTYPE v1.24 · DARK PEKAT · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24)
+- **Dark lebih sederhana (v1.25):** owner menilai palet pekat hangat v1.24 agak sakit mata/tidak enak. Penyederhanaan: hue cokelat hangat diganti netral charcoal abu (`--bg #131311`, `--card #1E1E1C`, `--surface2 #171716`, `--soft #262624`, `--border #3D3D3A`); teks dilembutkan `--ink #F4EEE3`→`#E6E1D8` dan `--muted #B9AC9A`→`#A8A49B` (kontras tetap aman, silau berkurang); oranye dark sedikit diredam `#FF7A45`→`#F2794E` dan glow streak diredam `.24`→`.14` rgba oranye baru; kartu anggota selesai yang semula hardcode hijau `#26392C` di dark kini datar `var(--soft)` + border token. Hijau semantik hanya tersisa pada status "Beres" sesuai spec. Badge kini `PROTOTYPE v1.25 · DARK TENANG · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25)
+
+- v1.25: harness ALL PASS (badge v1.25; token dark netral baru; kartu selesai dark datar tanpa tint hijau; glow streak diredam).
 - v1.24: harness ALL PASS (badge v1.24; token `--bg:#100E0B` + `--surface2:#171410`; `#triviaCard` border token; glow radial dark `.teamflame` ada).
 - v1.23: harness ALL PASS (badge v1.23; `.teamflame` row rata kiri + `#teamFlameText` rata kiri; nilai jarak di blok v1.23 kelipatan 4px).
 - v1.22: harness ALL PASS (badge v1.22; aturan dark `.code` soft+border token ada; aturan `.code` light tidak berubah).
