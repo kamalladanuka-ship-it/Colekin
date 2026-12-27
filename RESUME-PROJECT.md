@@ -74,6 +74,7 @@
 | `index.html` v1.21 "Langsung WA" | v1.21 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v1.22 "Kode Jelas" | v1.22 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v1.23 "Streak Rapi" | v1.23 | 🔶 Dibangun di branch — preview owner sebelum merge (layout baris kartu streak) |
+| `index.html` v1.24 "Dark Pekat" | v1.24 | 🔶 Dibangun di branch — preview owner sebelum merge (latar dark lebih gelap + glow streak) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -493,8 +494,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Streak sebaris (v1.23):** owner meminta cek tata letak bagian streak dari screenshot terang+gelap (keduanya menunjukkan masalah sama): judul & rank rata tengah tapi paragraf rata kiri (sumbu bertabrakan), ikon api terlepas di kiri atas dari blok teks tengah, dan ikon abu-abu level tim rendah berdampingan dengan teks "Api tim lagi membara". Penyebab: riwayat override cascade kartu `.teamflame` bertumpuk (dulu baris rata kiri, lalu kolom rata tengah di v0.9x). Owner memilih layout **baris** via dialog. Fix satu blok akhir: `.teamflame` kembali `flex-direction:row;align-items:center;text-align:left` dengan gap/padding 16px, `.flametext` rata kiri `flex:1`, `#teamFlameText` rata kiri tanpa max-width — ikon, judul, rank, dan paragraf kini satu sumbu kiri dan kartu lebih pendek. Warna/ukuran ikon per level (data-lvl) tidak diubah. Badge kini `PROTOTYPE v1.23 · STREAK RAPI · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23)
+- **Dark lebih pekat + streak beda dari flashcard (v1.24, dalam PR #88):** owner menunjukkan kartu streak dan Flashcard di dark terasa "nyambung" warnanya, dan mengusulkan mode malam dibuat lebih gelap saja. Diagnosis: permukaan streak (`--soft` datar — glow oranye dark lama tertimpa aturan flat) dan kartu Flashcard (`--card`) nilainya hampir identik dan berdampingan, sementara border `#triviaCard` masih tinta penuh (krem menyala di dark). Fix: (1) token `--bg` digelapkan `#171411`→`#100E0B` dan `--surface2` `#1D1A16`→`#171410` — semua kartu pop dari latar, kartu/soft/ink tidak berubah; (2) glow radial oranye streak khusus dark dipulihkan (`rgba(255,122,69,.24)` di 16% 50%, sejajar ikon kiri layout baris v1.23) sehingga streak berkarakter hangat sedangkan Flashcard tetap datar; (3) border `#triviaCard` diganti `var(--border)` — di light identik (token border light = tinta yang sama), di dark tidak lagi menyala sendiri. Badge kini `PROTOTYPE v1.24 · DARK PEKAT · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24)
+
+- v1.24: harness ALL PASS (badge v1.24; token `--bg:#100E0B` + `--surface2:#171410`; `#triviaCard` border token; glow radial dark `.teamflame` ada).
 - v1.23: harness ALL PASS (badge v1.23; `.teamflame` row rata kiri + `#teamFlameText` rata kiri; nilai jarak di blok v1.23 kelipatan 4px).
 - v1.22: harness ALL PASS (badge v1.22; aturan dark `.code` soft+border token ada; aturan `.code` light tidak berubah).
 - v1.21: harness ALL PASS (sheet colek tidak ada lagi di HTML/JS; tap Colek di smoke langsung mencatat + toast jujur tanpa membuka sheet; tombol Kirim sheet hilang).
