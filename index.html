@@ -671,6 +671,12 @@
     .triviabar i{transition:none}
   }
   .avatar svg{width:34px;height:34px}
+  /* v0.74 progres streak per persen menuju 30 hari; streak 1 hari (baru mulai hari ini) = api emas */
+  .teamflame[data-gold="1"] .flameicon .flame-outer path{fill:#F2B93B}
+  .teamflame[data-gold="1"] .flameicon .flame-mid path{fill:#FFD97A}
+  .teamflame[data-gold="1"] .flameicon .flame-inner path{fill:#FFF3C4}
+  .teamflame[data-gold="1"] .flameicon{filter:drop-shadow(0 0 14px rgba(242,185,59,.65))}
+  .streakmark.gold{filter:drop-shadow(0 0 3px rgba(242,185,59,.85))}
   /* v0.72 profil "Siapa aja hari ini?" dirapikan: kartu anggota grid 3 kolom, stat jadi chip sejajar, legend 7-hari cuma di baris pertama */
   #members{display:flex;flex-direction:column;gap:10px}
   #members .member{display:grid;grid-template-columns:52px minmax(0,1fr) 104px;align-items:center;gap:12px;margin:0;padding:12px 12px 12px 18px;border-radius:18px;border:2px solid #14231A26;box-shadow:3px 3px 0 rgba(20,35,26,.14);overflow:hidden}
@@ -732,7 +738,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.73 · FLASHCARD NYALA · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.74 · STREAK PERSEN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1073,7 +1079,7 @@
   <section class="card peekcard" id="streakGuideCard" aria-label="Cara streak bekerja" hidden>
     <button type="button" class="peekhead" aria-expanded="false"><span><span class="ptitle">Cara streak bekerja</span><span class="peekteaser">Freeze, level api, sama kenapa nggak boleh putus</span></span><span class="pchev">⌄</span></button>
     <div class="peekbody">
-      <p class="hint guide-intro">Streak itu jumlah hari <b>beruntun</b> kamu check-in. Apinya nggak makin gede — ukurannya tetap besar, <b>warnanya</b> yang naik dari abu sampai menyala penuh.</p>
+      <p class="hint guide-intro">Streak itu jumlah hari <b>beruntun</b> kamu check-in. Apinya nggak makin gede — ukurannya tetap besar, <b>warnanya</b> yang naik dari abu sampai menyala penuh. Api mini di daftar anggota terisi sesuai <b>persen progres menuju 30 hari</b>, dan streak 1 hari (baru mulai hari ini) ditandai <b>api emas</b>.</p>
       <div class="guide-levels" aria-label="Level api berdasarkan streak pribadi">
         <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#9AA79D" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>0 hari — Padam.</b> Baru mulai; apinya masih abu.</span></div>
         <div class="guide-level"><svg class="guideflame" viewBox="0 0 24 24" fill="#E8B34B" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span><b>1 hari — Kuning kecil.</b> Satu hari beruntun kebangun.</span></div>
@@ -1765,10 +1771,18 @@
     return lines.join("\n");
   }
   function streakLevelFor(s){ return s>=30?5:s>=14?4:s>=7?3:s>=3?2:s>=1?1:0; }
+  function streakPct(s){ return Math.min(100, Math.round((Math.max(0, s||0)/30)*100)); }
+  var streakMarkSeq=0;
   function streakMark(m){
     var cols=["#9AA79D","#E8B34B","#EE6B2F","#E64533","#9333C9","#4F6DF0"];
-    var lvl=streakLevelFor(m.streak||0);
-    return '<svg class="streakmark" viewBox="0 0 24 24" fill="'+cols[lvl]+'" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+    var s=m.streak||0;
+    var lvl=streakLevelFor(s);
+    var pct=streakPct(s);
+    var path='<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>';
+    if(s===1) return '<svg class="streakmark gold" viewBox="0 0 24 24" fill="#F2B93B" data-pct="3" aria-hidden="true">'+path+'</svg>';
+    if(lvl===0) return '<svg class="streakmark" viewBox="0 0 24 24" fill="'+cols[0]+'" data-pct="0" aria-hidden="true">'+path+'</svg>';
+    var gid="sm"+(++streakMarkSeq);
+    return '<svg class="streakmark" viewBox="0 0 24 24" data-pct="'+pct+'" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="'+cols[lvl]+'"/><stop offset="'+pct+'%" stop-color="'+cols[lvl]+'"/><stop offset="'+pct+'%" stop-color="#CBD5CE"/><stop offset="100%" stop-color="#CBD5CE"/></linearGradient></defs><path fill="url(#'+gid+')" d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
   }
   function memberBadges(m){
     var badges = [];
@@ -2220,8 +2234,14 @@
     var lvl = sd >= 30 ? 5 : sd >= 14 ? 4 : sd >= 7 ? 3 : sd >= 3 ? 2 : sd >= 1 ? 1 : 0;
     el.setAttribute("data-lvl", String(lvl));
     try{ el.dataset.lvl = String(lvl); }catch(e){}
+    el.setAttribute("data-gold", sd===1 ? "1" : "0");
+    try{ el.dataset.gold = (sd===1 ? "1" : "0"); }catch(e){}
     var sdEl = document.getElementById("streakDaysText");
-    if(sdEl) sdEl.textContent = selfStreak ? ("Streak kamu: " + sd + " hari " + ["— api masih padam","— kuning kecil","— merah nyala","— merah membara","— ungu kosmik","— biru menyala penuh!"][lvl]) : "Streak kamu: — pilih diri kamu dulu di Grup";
+    if(sdEl){
+      if(!selfStreak) sdEl.textContent = "Streak kamu: — pilih diri kamu dulu di Grup";
+      else if(sd===1) sdEl.textContent = "Streak kamu: 1 hari — api emas hari pertama ✦";
+      else sdEl.textContent = "Streak kamu: " + sd + " hari " + ["— api masih padam","— kuning kecil","— merah nyala","— merah membara","— ungu kosmik","— biru menyala penuh!"][lvl] + (lvl>=5 ? "" : " · " + streakPct(sd) + "% ke biru penuh");
+    }
     var rkEl=document.getElementById("streakRankText");
     if(rkEl){
       if(!selfStreak || !st.members.length) rkEl.textContent="";
@@ -2325,6 +2345,7 @@
     list.innerHTML = st.members.map(function(m,i){
       var level = pokeLevelName(m.pokes || 0);
       var hot = !m.done && ((m.pokes||0) >= 3 || isLateCritical());
+      var sfix = (m.streak===1 ? "emas" : streakPct(m.streak||0) + "%");
       var stLabel;
       if(m.done){ stLabel = '<span class="status">✓ Udah beres</span>'; }
       else if(isLateCritical()){ stLabel = '<span class="status level-hot">KRITIS · belum beres</span>'; }
@@ -2347,7 +2368,7 @@
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
         + '<div class="who"><div class="name">'+esc(m.name)+you+'</div>'
-        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari</b></span><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span></div>'
+        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span></div>'
         + '<div class="badges">' + stLabel + badges + '</div>' + historyDots(m, st) + '</div>'
         + '<div class="memberActions">'+actions+'</div>'
         + '</li>';

@@ -23,8 +23,9 @@
 | `index.html` v0.68 "Api Kosmik di Samping, Bentuk Kecil" | v0.68 | ✅ LIVE — sudah merge via PR #59 (lihat baris live) |
 | `index.html` v0.69 "Flashcard Trivia + Doodle Advance" | v0.69 | ✅ LIVE — sudah merge via PR #60 @ `86d1c9a` (lihat baris live) |
 | `index.html` v0.71 "Flashcard di Misi + 36 Trivia" | v0.71 | ✅ LIVE — sudah merge via PR #61 @ `f5c92ab` (lihat baris live) |
-| `index.html` v0.72 "Anggota Rapi" | v0.72 | 🔶 Masuk bareng v0.73 di PR #62, menunggu gas merge |
-| `index.html` v0.73 "Flashcard Nyala" | v0.73 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.72 "Anggota Rapi" | v0.72 | 🔶 Masuk bareng v0.73+v0.74 di PR #62, menunggu gas merge |
+| `index.html` v0.73 "Flashcard Nyala" | v0.73 | 🔶 Masuk bareng v0.74 di PR #62, menunggu gas merge |
+| `index.html` v0.74 "Streak Persen + Api Emas" | v0.74 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -346,7 +347,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Flashcard dirombak visualnya: flip 3D + warna per kategori** (feedback owner: flashcard terlalu monoton dan “AI banget”, bikin versi eye-catching): kartu trivia sekarang **beneran flip 3D** (`perspective` + `preserve-3d` + `backface-visibility`, class `flipped`, transisi 0,55s, mati di reduced-motion) menggantikan ganti-teks `hidden` lama. Muka depan gradient lembut + lingkaran dekor + watermark “?”; muka belakang gradient tegas (`--tc1→--tc2`) dengan teks putih. Tema digerakkan `data-tag` di section + kartu dari JS: **Rajin = oranye, Mager = ungu→biru, Trivia Colekin = hijau** (termasuk pill tag di meta). Ditambah **progress bar** tipis di bawah meta (lebar = nomor kartu/36), chip cue “↺ tap buat balik”, kotak note “Simple-nya” bergaya dashed, dan tombol Acak oranye tegas. Tinggi kartu tetap aman buat teks terpanjang (168px; 186px di ≤380px). Isi 36 kartu, logic flip/prev/acak/next, dan note simple tidak berubah; `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.73)
+- **Progres streak jadi persen + api emas buat hari pertama** (usulan owner: streak ditampilkan per persen; yang baru pakai hari ini dikasih ikon streak emas, sisanya mengikuti persen progres — lalu gas semua kalau mantap): helper baru `streakPct(s) = min(100, round(s/30×100))` — persen progres menuju 30 hari (biru penuh). **Api mini anggota & papan skor** (`streakMark`) sekarang terisi warna level dari bawah sebesar persennya (gradient hard-stop per kartu), bukan solid semua. **Streak tepat 1 hari** (baru mulai hari ini) jadi pengecualian emas: api mini solid `#F2B93B` berkilau (`streakmark gold`, chip terbaca “1 hari · emas”), dan hero Misi ikut emas hanya saat streak saya = 1 (`data-gold="1"` + teks “api emas hari pertama ✦”). Selain itu hero menulis persennya langsung (“Streak kamu: 7 hari — merah membara · 23% ke biru penuh”) dan chip anggota terbaca “14 hari · 47%”. Level warna lama (1/3/7/14/30) tidak berubah; panduan “Cara streak bekerja” ditambah penjelasan persen + api emas. `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.74)
+
+- v0.74: `node --check` OK; cek statis PASS (badge v0.74, helper `streakPct` ÷30, api mini gradient persen + `data-pct`, emas khusus streak 1 di mini/hero/chip, teks hero “% ke biru penuh”, CSS `data-gold`, panduan persen+emas, level warna lama utuh, flashcard 36 + anggota rapi tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: hero streak 3 = “10% ke biru penuh” + `data-gold=0`, api emas streak 1, `data-pct=47` untuk 14 hari, chip “14 hari · 47%” & “1 hari · emas”, warna level kini di gradient stop) ALL PASS; smoke halaman PASS (badge v0.74, helper+gold ada, 36 kartu tetap).
 
 - v0.73: `node --check` OK; cek statis PASS (badge v0.73, markup `trivia-inner` dua sisi, `preserve-3d`/`backface`/`flipped rotateY`, tema data-tag Rajin/Mager/Trivia Colekin di kartu + pill meta, progress bar `triviaBarFill`, flipcue, JS set `data-tag`+width bar+add/remove flipped, tidak ada lagi toggle hidden lama, reduced-motion + dark front, kartu tetap 36, grid anggota v0.72 tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: awal belum flipped + bar 3%, tap → class flipped + dua sisi di DOM + note tampil, next → flipped reset; assertion kosmik/anggota tetap) ALL PASS; smoke halaman PASS.
 
@@ -378,8 +383,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge PR #62 (v0.72 anggota rapi + v0.73 flashcard nyala) ke `main` setelah owner bilang gas** (v0.71 sudah LIVE via PR #61 @ `f5c92ab`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.73 di HP asli** (hard-refresh sampai badge v0.73): menu **Misi** — flashcard sekarang flip 3D beneran, warna muka kartu berganti per kategori (Rajin oranye / Mager ungu-biru / Trivia Colekin hijau), progress bar jalan ngikut nomor kartu, chip “↺ tap buat balik” kelihatan, jawaban + “Simple-nya” tetap muncul habis flip; Ringkasan — kartu "Siapa aja hari ini?" tetap rapi versi v0.72.
+1. **Merge PR #62 (v0.72 anggota rapi + v0.73 flashcard nyala + v0.74 streak persen) ke `main`** (owner sudah gas semua dengan syarat hasilnya mantap — tes PASS; v0.71 sudah LIVE via PR #61 @ `f5c92ab`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.74 di HP asli** (hard-refresh sampai badge v0.74): hero Misi — teks streak ada persennya (“· X% ke biru penuh”), dan kalau streak kamu baru 1 hari apinya emas + teks “api emas hari pertama”; Ringkasan — api mini anggota terisi warna dari bawah sepersen progresnya (chip “N hari · X%”), yang streak 1 hari apinya emas penuh. Flashcard flip 3D (v0.73) dan kartu anggota rapi (v0.72) tidak berubah.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
 5. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
