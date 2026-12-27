@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.76 | ✅ LIVE — merged via PR #63 @ `950b7bb` (menu Status + flashcard kebuka/auto) |
+| `index.html` di `main` (live) | v0.77 | ✅ LIVE — merged via PR #64 @ `f228261` (flashcard playfun) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -28,7 +28,8 @@
 | `index.html` v0.74 "Streak Persen + Api Emas" | v0.74 | ✅ LIVE — sudah merge via PR #62 @ `b1e5836` (lihat baris live) |
 | `index.html` v0.75 "Menu Jadi Status" | v0.75 | ✅ LIVE — sudah merge via PR #63 @ `950b7bb` (lihat baris live) |
 | `index.html` v0.76 "Flashcard Kebuka + Auto" | v0.76 | ✅ LIVE — sudah merge via PR #63 @ `950b7bb` (lihat baris live) |
-| `index.html` v0.77 "Flashcard Playfun" | v0.77 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.77 "Flashcard Playfun" | v0.77 | ✅ LIVE — sudah merge via PR #64 @ `f228261` (lihat baris live) |
+| `index.html` v0.78 "Profil Padat Rapi" | v0.78 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -358,7 +359,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Flashcard playfun: font Fredoka + 4 pola background + header masuk kartu** (feedback owner: fontnya dibikin playfun, backgroundnya juga playfun macam-macam, header trivia masukin ke dalam flashcard biar eye-catching): font khusus kartu **Fredoka** (ditambah ke link Google Fonts yang sama; font global app tetap Plus Jakarta Sans) dipakai di judul/header/teaser, muka depan-belakang, pill tag, chip cue, note, dan hint flashcard. **Header trivia pindah ke dalam**: peekhead luar tinggal label pendek “Flashcard” + chevron, sedangkan judul besar **“Rajin vs Mager ✦”** (garis bawah putus-putus warna kategori) + sub-teasernya sekarang band di dalam badan flashcard. Background jadi **macam-macam per kartu**: JS memasang `data-pattern` 0–3 bergilir mengikuti nomor kartu — pola 0 kilau diagonal + cincin blob, pola 1 confetti diagonal 45° + glyph ✦, pola 2 polkadot + glyph ☺, pola 3 garis vertikal + glyph ★ — di muka depan maupun belakang, tetap mengikuti warna kategori (`data-tag`) dan aman di dark mode (`--tcbg2`). Badan section juga dapat blob warna pojok + pola titik. Isi 36 kartu, flip 3D, auto-ganti 7 detik, dan ikon nav tidak berubah; `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.77)
+- **Profil "Siapa aja hari ini?" dipadatkan & disusun ulang** (feedback owner setelah gas v0.77: bagian profile masih berantakan dan banyak space kosong di dalamnya, susun jadi lebih rapi): penyebab ruang kosongnya — status pill bikin baris sendiri, dots 7 hari satu blok penuh, legend dots terulang, chip meta wrap karena kolom aksi lebar, dan tombol aksi tunggal melayang di tengah kolom tinggi. Sekarang: **status pill naik ke baris nama** (`.memberhead`: nama+KAMU rata kiri memendek, status rata kanan), **dots + badge jadi satu baris bawah** (`.memberfoot`), **legend dots dihapus dari tiap baris** (class `dotlabel` hilang total dari HTML/CSS/JS) dan pindah sekali ke hint atas kartu (“Dots di tiap baris = 7 hari terakhir (✓ beres · ✗ bolos · ring kuning = hari ini)”). Grid diperkecil (avatar 52→48px, kolom aksi 104→92px; ≤380px 44/82px), gap antar-kartu 10→8px, padding kartu lebih tipis, chip stat lebih rapat. Kolom aksi sekarang **stretch setinggi kartu** dengan tombol tunggal (`:only-child`) mengisi tinggi penuh — tidak ada lagi ruang kosong melayang. Logic & atribut handler (`data-poke`/`data-absen`/`data-identity`) tidak berubah; `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.78)
+
+- v0.78: `node --check` OK; cek statis PASS (badge v0.78, grid 48px/1fr/92px + kecil 44px/82px, gap list 8px, `.memberhead` status rata kanan di baris nama, `.memberfoot` dots+badge sebaris, render baru tanpa `<div class="badges">` lama, `dotlabel` = 0 di seluruh file, legenda dots sekali di hint, aksi stretch + `:only-child` isi tinggi, chip stat & data handler utuh, flashcard playfun 36 tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: memberhead/memberfoot render, tanpa dotlabel, grid 48px, aksi tunggal isi tinggi; assertion lama tetap) ALL PASS; smoke halaman PASS (`dotlabel=0`).
 
 - v0.77: `node --check` OK; cek statis PASS (badge v0.77, Fredoka di link + dipakai elemen kartu tapi font global tetap Jakarta, header luar pendek “Flashcard” + header dalam “Rajin vs Mager ✦”, CSS pola 0–3 front/back + glyph ✦/☺/★, blob section + dark, JS `data-pattern` di section+kartu, auto 7 detik + 36 kartu + label Status tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: pola awal 0 → kartu 2 pola 1, font Fredoka, header dalam kartu, pola ke-4 ada) ALL PASS; smoke halaman PASS (Fredoka=1 link, head ada, 36 kartu).
 
@@ -398,8 +403,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.77 ke `main` setelah owner bilang gas** (v0.76 sudah LIVE via PR #63 @ `950b7bb`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.77 di HP asli** (hard-refresh sampai badge v0.77): masuk Misi — flashcard fontnya **Fredoka** yang playful, header besar “Rajin vs Mager ✦” sekarang **di dalam** area flashcard (peekhead luar tinggal label “Flashcard”), dan **background kartunya ganti-ganti pola** tiap kartu (kilau diagonal → confetti ✦ → polkadot ☺ → garis vertikal ★ → berputar lagi) sambil warnanya tetap ngikut kategori; auto-ganti 7 detik + flip 3D tetap jalan.
+1. **Merge v0.78 ke `main` setelah owner bilang gas** (v0.77 sudah LIVE via PR #64 @ `f228261`) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.78 di HP asli** (hard-refresh sampai badge v0.78): Status — kartu **"Siapa aja hari ini?"** sekarang jauh lebih padat: status pill sebaris sama nama (kanan), chip stat sekali baris, dots + badge sebaris di bawah, tidak ada lagi legend dots berulang (legend cuma di hint atas kartu), dan tombol tunggal (Check-in/✓ Beres) mengisi tinggi kartu tanpa ruang kosong melayang. Flashcard playfun (v0.77) tidak berubah.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
 5. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
