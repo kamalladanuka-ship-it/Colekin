@@ -955,7 +955,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.97 · MISI LENGKAP · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.98 · STREAK SINGKAT · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1168,7 +1168,7 @@
     <h1 id="missionTitle">…</h1>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
-    <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Streak berakhir dalam …</div>
+    <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Memuat streak…</div>
     <div class="teamflame" id="teamFlame" data-heat="0" data-lvl="0" role="status"><svg class="flameicon" viewBox="2 4 60 58" aria-hidden="true"><defs><linearGradient id="streakFlameOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF6B35"/></linearGradient><linearGradient id="streakFlameMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFC078"/></linearGradient><linearGradient id="streakFlameInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#FFE8D6"/></linearGradient></defs><g class="flame-orbit" aria-hidden="true"><ellipse cx="32" cy="34" rx="27" ry="10" transform="rotate(-18 32 34)"/></g><g class="flame-stars" aria-hidden="true"><circle cx="9" cy="13" r="1.5"/><circle cx="55" cy="9" r="1.2"/><circle cx="58" cy="27" r="1.4"/><circle cx="6" cy="31" r="1.1"/><circle cx="52" cy="52" r="1.3"/><circle cx="12" cy="54" r="1.2"/></g><ellipse class="flamebase" cx="32" cy="57" rx="16" ry="4.5"/><g class="flame-anim anim-outer"><g class="flame-outer" transform="translate(-9 5) scale(2.6)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-mid"><g class="flame-mid" transform="translate(4 21) scale(1.8)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><g class="flame-anim anim-inner"><g class="flame-inner" transform="translate(14 34) scale(1.15)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></g><ellipse class="flame-hi" cx="26" cy="28" rx="3" ry="7" transform="rotate(-16 26 28)"/></svg><span class="flametext"><span id="streakDaysText">Streak kamu: 0 hari</span><span id="teamFlameText">Api tim masih padam — satu orang mulai, yang lain nyusul.</span><span id="streakRankText" class="streakrank"></span></span></div>
     <div class="streakcd sched" id="schedLine" role="status" hidden></div>
     <div class="challenge" id="challengeBanner" hidden></div>
@@ -1763,11 +1763,11 @@
     var self = null;
     try{ self = selfMember(); }catch(e){}
     if(self && self.done){
-      el.textContent = "Streak berakhir dalam " + remain + " — hari ini aman ✓";
+      el.textContent = "Streak aman hari ini ✓ · " + remain;
       el.classList.add("safe");
       el.classList.remove("panic");
     }else{
-      el.textContent = "Streak berakhir dalam " + remain + " — belum check-in hari ini";
+      el.textContent = h < 2 ? ("Sisa " + remain + " aja — gas check-in sekarang!") : ("Sisa " + remain + " — gas check-in sebelum putus!");
       el.classList.remove("safe");
       el.classList.toggle("panic", h < 2);
     }
