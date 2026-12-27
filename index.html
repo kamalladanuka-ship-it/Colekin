@@ -30,6 +30,8 @@
   [hidden]{display:none!important}
   .phone{max-width:520px;margin:0 auto;padding:20px 16px 48px}
   header{padding:6px 2px 18px}
+  main:not([data-stage="0"]) #taglineText,main:not([data-stage="0"]) #subText{display:none}
+  main:not([data-stage="0"]) header{padding-bottom:10px}
   .logo{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1;background:none;border:none;padding:0;color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
   .logo:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
   .logo span{color:var(--orange)}
@@ -522,7 +524,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.58 · API 3D COLEKIN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.59 · AUDIT TAMPILAN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -569,9 +571,16 @@
     <div id="groupNone">
       <div class="label">Masuk grup</div>
       <h2>Mulai dari grupmu</h2>
-      <p class="hint">Pilih salah satu jalannya: bikin grup baru di form atas, atau gabung pakai kode di form bawah. Nggak perlu isi dua-duanya.</p>
+      <p class="hint">Pilih salah satu jalannya: gabung pakai kode di form atas, atau bikin grup baru di form bawah. Nggak perlu isi dua-duanya.</p>
 
-      <div class="tmpllabel">BIKIN GRUP BARU:</div>
+      <div class="tmpllabel">ATAU UDAH PUNYA KODE?</div>
+      <p class="hint" style="margin:2px 0 0">Nama grup, misi, durasi, dan taruhan ngikut yang bikin grup. Kamu cukup isi kode + nama kamu.</p>
+      <form class="stack" id="joinForm">
+        <input type="text" id="joinCodeInput" class="codeinput" maxlength="6" placeholder="KODE" aria-label="Kode grup" autocomplete="off">
+        <input type="text" id="joinNameInput" maxlength="24" placeholder="Nama kamu di grup…" aria-label="Nama kamu untuk gabung">
+        <button class="secondary wide" type="submit" style="margin-top:2px">Gabung pakai kode</button>
+      </form>
+      <div class="tmpllabel" style="margin-top:16px">BIKIN GRUP BARU:</div>
       <form class="stack" id="createForm">
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
         <input type="text" id="creatorNameInput" maxlength="24" placeholder="Nama kamu… mis. Raka" aria-label="Nama kamu untuk grup baru">
@@ -621,13 +630,6 @@
         <button class="primary wide" type="submit" style="margin-top:2px">Buat grup baru</button>
       </form>
 
-      <div class="tmpllabel" style="margin-top:16px">ATAU UDAH PUNYA KODE?</div>
-      <p class="hint" style="margin:2px 0 0">Nama grup, misi, durasi, dan taruhan ngikut yang bikin grup. Kamu cukup isi kode + nama kamu.</p>
-      <form class="stack" id="joinForm">
-        <input type="text" id="joinCodeInput" class="codeinput" maxlength="6" placeholder="KODE" aria-label="Kode grup" autocomplete="off">
-        <input type="text" id="joinNameInput" maxlength="24" placeholder="Nama kamu di grup…" aria-label="Nama kamu untuk gabung">
-        <button class="secondary wide" type="submit" style="margin-top:2px">Gabung pakai kode</button>
-      </form>
 
       <button type="button" class="ghost" id="demoBtn">Coba demo 1 HP (tanpa sync)</button>
       <p class="error" id="groupError" role="alert"></p>
@@ -642,7 +644,7 @@
       <label class="identityLabel">Saya di HP ini
         <select id="identitySelect" aria-label="Pilih identitas saya di HP ini"></select>
       </label>
-      <p class="hint" id="identityHint" style="margin-top:8px">Tap avatar teman kalau mau nyamar jadi dia di HP ini. (Mode prototipe.)</p>
+      <p class="hint" id="identityHint" style="margin-top:8px">Pilih nama kamu di sini — atau tap avatar teman kalau HP ini lagi dipakai dia.</p>
       <div class="label" style="margin-top:8px">Kode grup</div>
       <div class="coderow">
         <div class="code" id="groupCodeBig">------</div>
@@ -1184,10 +1186,10 @@
     var el = document.getElementById("serverStatus");
     try{
       var data = await api("/api/health");
-      if(el){ el.textContent = "Server tersambung · v" + (data && data.version ? data.version : "?"); el.className = "serverstatus ok"; }
+      if(el){ el.textContent = "Server tersambung · v" + (data && data.version ? data.version : "?"); el.className = "serverstatus ok"; el.hidden = true; }
       return true;
     }catch(e){
-      if(el){ el.textContent = "Server tidak terjangkau — ini preview file statis. Buka Live Preview Colekin server v0.5 buat sync."; el.className = "serverstatus bad"; }
+      if(el){ el.textContent = "Server tidak terjangkau — ini preview file statis. Buka Live Preview Colekin server v0.5 buat sync."; el.className = "serverstatus bad"; el.hidden = false; }
       return false;
     }
   }
@@ -2579,7 +2581,7 @@
     if(card) card.scrollIntoView({behavior:"smooth", block:"start"});
     setTimeout(function(){
       var el = document.getElementById(inputId);
-      if(el) el.focus({preventScroll:true});
+      if(el){ try{ el.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} if(el.focus) el.focus({preventScroll:true}); }
     }, 350);
   }
   document.getElementById("heroCreateBtn").addEventListener("click", function(){

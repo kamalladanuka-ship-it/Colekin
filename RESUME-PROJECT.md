@@ -9,8 +9,9 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.57 | ✅ LIVE — merged via PR #48 (api streak gede ala TikTok) |
-| `index.html` v0.58 "Api 3D Colekin" | v0.58 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` di `main` (live) | v0.58 | ✅ LIVE — merged via PR #49 (api streak 3D berlapis) |
+| `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
+| `index.html` v0.59 "Audit Tampilan" | v0.59 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -22,6 +23,7 @@
 - **Jangan langsung produksi tanpa staging.** Rencana owner: fitur baru/bugfix dites dulu sama owner + orang terdekat di preview sebelum rilis — biar revisi bolak-balik muternya di staging, bukan di produksi (pelajaran dari revisi mikro pasca-merge v0.34–v0.40).
 - Siapin: blok `[env.preview]` di `wrangler.toml` (KV namespace terpisah khusus preview) + aktifkan **Workers Builds preview deployments** untuk branch arena/PR di dashboard Cloudflare (sekali klik, owner yang lakuin — agent dari sandbox nggak punya akses dashboard). Agent WAJIB mengingatkan owner soal ini begitu obrolan masuk ke "produksi/rilis/v1".
 - Terkait aturan tetap: **jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
+- **Urutan kerja owner (27 Des): frontend dulu, baru backend & DevOps.** Selesaikan/poles bagian depan (`index.html`: alur Grup→Misi→Kabar, animasi, visual) sampai owner bilang beres; setelah itu baru backend (token rahasia per anggota biar streak/check-in anti-curang, hardening API) dan DevOps (staging preview `[env.preview]` + KV terpisah + Workers Builds preview, monitoring). Selama fase frontend: jangan utak-atik `worker.js` kecuali bugfix mendesak.
 
 ## v0.7 "Alur Gas" (onboarding bertahap) — yang berubah
 
@@ -304,8 +306,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Form Challenge disembunyikan di balik tombol Ubah** (feedback owner + screenshot: "masih double cuy" — kartu Challenge di Grup isinya form persis kayak pas bikin grup (durasi + taruhan + chips) dan ringkasan v0.55 malah nulis "taruhan belum diisi" jadi makin kerasa disuruh ngisi): sekarang form-nya (`#challengeForm`) dibungkus `#challengeEditBox` **hidden default** di belakang tombol **Ubah challenge** (`setChallengeEditOpen`, auto-tutup habis simpan; pola sama kayak pemilih Misi v0.55). Yang keliatan tanpa tap apa-apa cuma teaser dinamis + baris "Sekarang kepakai: …". Wording taruhan kosong dilembutkan jadi "belum disetel (santai, bisa diatur kapan aja lewat tombol Ubah)". Duel tidak diubah (data baru). Catatan dari screenshot: browser Lemur owner masih cache HTML lama (label BIKIN GRUP BARU / ATAU UDAH PUNYA KODE nggak keliatan) — hard-refresh sampai badge v0.56.
 - **Api streak ala TikTok di Misi** (feedback owner: streak di Misi kecil, minta kayak streak TikTok dari api kecil sampai kompor gas menyala + dijelasin guna streak): pill `.teamflame` 22px digedein jadi kartu api besar — ukuran api ngikut **streak pribadi** (`selfMember().streak`, level 0/1/3/7/14/30 hari → 38/44/52/60/70/80px, glow oranye naik per level, lvl5 & heat tim 3 flicker; `data-lvl` di-set `renderTeamFlame`, transisi width/height, mati di reduced-motion). Teksnya sekarang bertumpuk: **"Streak kamu: N hari — …"** (label level: padam/kecil/nyala/gede/"kayak kompor nyala"/penuh) + status api tim hari ini (tetap, dari `data-heat`) + info statis guna streak ("hari beruntun check-in; bolong pakai 1 nyawa freeze kalau masih ada" — sesuai logika `localToggle`/worker: freeze mulai 1, kepakai sekali buat nyelamatin streak). Countdown `streakCd` tidak berubah.
 - **Api streak dibuat berlapis ala-3D sesuai palet Colekin** (feedback owner: "apinya modelan 3d gitulah tapi sesuai Colekin"): SVG api datu-warna (path Material `whatshot`) diganti tumpukan 3 lapis path yang sama dengan skala mengecil nempel dasar — luar `var(--orange)`, tengah `#FFC078`, inti `#FFE8D6` (semua warna palet yang sudah disetujui: oranye logo + peach avatar + soft) — plus ellipse **bayangan dasar** dan **sorot kilau** putih miring. Level 0 (padam) semua lapis jadi abu (`#9AA79D/#B9C4BC/#D8DFD9`, kilau meredup). Ukuran per level, glow, flicker, dan reduced-motion dari v0.57 tidak berubah; ikon api kecil di landing tidak disentuh. 3D beneran (WebGL) sengaja nggak dipakai — prototipe satu file tanpa dependency.
+- **Audit tampilan total (fase frontend)** (pilihan owner: audit semua layar, beresin yang paling janggal): (1) Di Grup tanpa grup, blok **gabung pakai kode naik ke atas** form bikin grup — sebelumnya orang yang bawa kode harus scroll melewati form bikin yang panjang; urutan hint dibalik, label BIKIN GRUP BARU dapat margin atas. `focusGroupForm` sekarang scroll ke input tujuan (bukan cuma kepala kartu) biar tombol hero "Punya kode? Gabung" mendarat tepat di form gabung. (2) Baris status server `Server tersambung · v0.5.6` sekarang **hidden saat sehat**, cuma muncul saat server tidak terjangkau. (3) Header di stage 1–3 diringkas: `#taglineText`/`#subText` disembunyikan (teksnya sisa scene demo landing yang muter — nggak konsisten antar-menu), padding bawah header dikecilkan; logo/tema/badge tetap. Bonus: hint identitas diganti bahasanya ("Pilih nama kamu di sini — atau tap avatar teman kalau HP ini lagi dipakai dia"), buang jargon "(Mode prototipe.)"/"nyamar". Murni frontend, `worker.js` tidak disentuh (sesuai urutan owner: frontend dulu, backend & DevOps belakangan — sudah dicatat di PENGINGAT). Catatan roadmap + baris live v0.58 ikut di commit ini.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.58)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.59)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -315,8 +318,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.58 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus.
-2. **Cek visual v0.58 di HP asli** (hard-refresh sampai badge v0.58): Misi — api streak sekarang berlapis (oranye luar, peach tengah, cream inti, ada kilau + bayangan dasar), warnanya tetap keluarga Colekin di mode terang & gelap; streak 0 tetap abu padam; ukuran per level tetap ngikut streak.
+1. **Merge v0.59 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.59 di HP asli** (hard-refresh sampai badge v0.59): (a) Grup tanpa grup — form "ATAU UDAH PUNYA KODE?" sekarang paling atas, kode langsung keliatan tanpa scroll panjang; tombol hero "Punya kode? Gabung" mendarat di form gabung; (b) baris "Server tersambung" sudah nggak nongol (muncul lagi cuma kalau server mati); (c) header Grup/Misi/Kabar ringkas — tagline landing hilang, langsung stepper + isi menu; (d) landing tetap sama; Misi/Kabar/Duel/Challenge-toggle tidak berubah.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
