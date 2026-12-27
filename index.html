@@ -221,7 +221,7 @@
 
   /* v0.7 Alur Gas: stepper + landing */
   .stepper{display:flex;gap:8px;margin:0 0 16px}
-  .step{flex:1;border:var(--border);border-radius:20px; /* v0.90 sudut tombol stepper dibulatkan samakan radius kartu */padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease;font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+  .step{flex:1;border:var(--border);border-radius:999px; /* v0.94 pill penuh: radius mengikuti tinggi tombol (20px di v0.90 masih terlihat tajam) */padding:10px 6px;text-align:center;background:#fff;font-weight:900;position:relative;transition:background .2s ease;font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
   .step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:13px;margin-bottom:4px}
   .step .lbl{display:block;font-size:13px;font-weight:900}
   .stagehint{background:var(--soft);border:var(--border);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13px;font-weight:700;line-height:1.45}
@@ -856,7 +856,7 @@
   :root[data-theme="dark"] .step{box-shadow:0 2px 0 rgba(0,0,0,.4)}
   @media (max-width:380px){
     .stepper{gap:6px;padding-left:0;padding-right:0}
-    .step{padding:9px 4px;border-radius:18px;min-height:60px}
+    .step{padding:9px 4px;border-radius:999px;min-height:60px}
   }
   /* v0.86 flashcard clean + tanpa bintang: subcopy Plus, pill Fredoka, teks kartu tanpa shadow; transisi flip tetap seperti semula (klarifikasi owner), yang dipercepat ornamen bulatnya */
   .trivia-head-sub{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:13.5px;line-height:1.35;color:var(--muted)}
@@ -911,6 +911,8 @@
   .membertoggle:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
   .membertoggle .chev{display:inline-block;line-height:1;transition:transform .2s ease}
   #members .member:not(.collapsed) .membertoggle .chev{transform:rotate(180deg)}
+  /* v0.94 tombol stepper pill penuh (radius mengikuti tinggi tombol, tidak terlihat tajam) + matikan double-tap zoom Chrome pada tombol/link */
+  button,a,[role="button"]{touch-action:manipulation}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -927,7 +929,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.93 · ANGGOTA RINGKAS · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.94 · PIL PENUH · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
