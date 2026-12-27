@@ -68,11 +68,11 @@
 | `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | ✅ Live via PR #86 @ `ae2f3ed` |
 | `index.html` v1.16 "Tanpa Hero" | v1.16 | ✅ Live via PR #86 @ `ae2f3ed` |
 | `index.html` v1.17 "Segmen Berbayangan" | v1.17 | ✅ Live via PR #86 @ `ae2f3ed` (preview disetujui owner: "gas semua") |
-| `index.html` v1.18 "Dark Rapi" | v1.18 | 🔶 Dibangun di branch — preview owner sebelum merge (full retune dark) |
-| `index.html` v1.19 "Tanpa Kotak Luar" | v1.19 | 🔶 Dibangun di branch — preview owner sebelum merge (bayangan dark + struktur anggota) |
-| `index.html` v1.20 "Jarak Presisi" | v1.20 | 🔶 Dibangun di branch — preview owner sebelum merge (audit jarak menyeluruh) |
-| `index.html` v1.21 "Langsung WA" | v1.21 | 🔶 Dibangun di branch — preview owner sebelum merge (colek mode share WA langsung) |
-| `index.html` v1.22 "Kode Jelas" | v1.22 | 🔶 Dibangun di branch — preview owner sebelum merge (kotak kode dark mode) |
+| `index.html` v1.18 "Dark Rapi" | v1.18 | ✅ Live via PR #87 @ `ec8ddc7` |
+| `index.html` v1.19 "Tanpa Kotak Luar" | v1.19 | ✅ Live via PR #87 @ `ec8ddc7` |
+| `index.html` v1.20 "Jarak Presisi" | v1.20 | ✅ Live via PR #87 @ `ec8ddc7` |
+| `index.html` v1.21 "Langsung WA" | v1.21 | ✅ Live via PR #87 @ `ec8ddc7` |
+| `index.html` v1.22 "Kode Jelas" | v1.22 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
