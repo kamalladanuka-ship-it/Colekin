@@ -323,11 +323,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Api streak makin gede + teks penjelasan di Misi dihapus** (feedback owner: "masih terlalu kecil streaknya"; koreksi owner: yang dihapus cuma tulisan penjelasan streak **di Misi**, panduan di Kabar tetap): ukuran api 168px → **256px** (≤380px: 152px → 224px) dan `viewBox` SVG dirapatkan dua tahap (`0 0 64 64` → `11 8 42 52` → `12 8 40 52`) supaya gambar apinya benar-benar memenuhi kotak (±185px lebar visual, bukan kebanyakan margin kosong). Span `.flameinfo` (teks penjelasan/pointer di bawah api) **dihapus dari kartu api Misi** — di bawah api sekarang tinggal "Streak kamu: X hari" + status api tim. Kartu "Cara streak bekerja" di Kabar **tidak berubah dari v0.63** (sempat terhapus di commit pertama v0.64 lalu dikoreksi/dikembalikan persis). Animasi 3D, ramp warna per level, ikon stepper, dan sticky tidak berubah. `worker.js` tidak disentuh.
 
-- **Angka stepper dihapus** (feedback owner: "angka pada grup misi dan kabar hapus aja"): badge nomor 1/2/3 di pojok tombol stepper dicabut (HTML + CSS positioning-nya); ikon + label Grup/Misi/Kabar tetap, urutan tetap dari `data-step` (JS tidak berubah). Label tahap terakhir diganti sesuai pilihan owner: **"Kabar" → "Ringkasan"** (label stepper + teks aturan stage + teks panduan streak; id/internal tetap). Kata "Status" tidak dipakai sebagai nama tahap — tempatnya lebih cocok di dalam Ringkasan sebagai label status per anggota/status terakhir.
+- **Angka stepper dihapus** (feedback owner: "angka pada grup misi dan kabar hapus aja"): badge nomor 1/2/3 di pojok tombol stepper dicabut (HTML + CSS positioning-nya); ikon + label Grup/Misi/Kabar tetap, urutan tetap dari `data-step` (JS tidak berubah). Label tahap terakhir diganti sesuai pilihan owner: **"Kabar" → "Ringkasan"** (label stepper + teks aturan stage + teks panduan streak; id/internal tetap). Kata "Status" dipakai di dalamnya sesuai pilihan owner: kartu aktivitas di Ringkasan diganti namanya jadi **"Status terakhir"** (judul + aria-label; id `logCard` tetap).
 
 ## Tes terakhir (27 Des 2026, lokal sandbox — v0.65)
 
-- v0.65: `node --check` OK; cek statis PASS (badge v0.65, span nomor hilang total, label stepper Grup/Misi/Ringkasan, 3 ikon + `data-step` utuh) + HTMLParser balance PASS; harness `fake_test_v023`, `test_nav_v054`, `test_streakguide_v063`, `test_grouptabs_v060` ALL PASS; smoke halaman PASS.
+- v0.65: `node --check` OK; cek statis PASS (badge v0.65, span nomor hilang total, label stepper Grup/Misi/Ringkasan, kartu Status terakhir, 3 ikon + `data-step` utuh) + HTMLParser balance PASS; harness `fake_test_v023`, `test_nav_v054`, `test_streakguide_v063`, `test_grouptabs_v060` ALL PASS; smoke halaman PASS.
 
 - v0.64: `node --check` OK; cek statis PASS (badge v0.64, api 256px/224px + viewBox rapat, panduan Kabar tetap ada persis v0.63, span flameinfo Misi hilang, animasi 3D + sticky + ikon utuh) + HTMLParser balance PASS; harness lama (`fake_test_v023`, `test_nav_v054`, `test_missionedit_v055`, `test_challengeedit_v056`, `test_v057a/b`, `test_grouptabs_v060`) ALL PASS; harness panduan `/tmp/test_streakguide_v063.js` ALL PASS lagi (kartu tampil hanya stage 3); smoke halaman PASS.
 
@@ -344,7 +344,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 ## Pending / next step
 
 1. **Merge v0.65 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.65 di HP asli** (hard-refresh sampai badge v0.65): stepper sekarang Grup/Misi/Ringkasan (ikon + label saja, tanpa angka di pojok; "Kabar" sudah jadi "Ringkasan" sesuai pilihan owner).
+2. **Cek visual v0.65 di HP asli** (hard-refresh sampai badge v0.65): stepper sekarang Grup/Misi/Ringkasan (ikon + label saja, tanpa angka di pojok; "Kabar" sudah jadi "Ringkasan" sesuai pilihan owner), dan kartu aktivitas di Ringkasan sekarang bernama "Status terakhir".
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
