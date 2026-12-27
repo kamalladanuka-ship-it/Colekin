@@ -37,6 +37,12 @@
   .logo span{color:var(--orange)}
   .tag{margin:8px 0 0;font-size:17px;font-weight:600}
   .sub{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+  .grouptabs{display:flex;gap:6px;background:var(--surface2);border:var(--border);border-radius:999px;padding:5px;margin:14px 0 6px}
+  .grouptab{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 8px;font:inherit;font-weight:900;font-size:14px;color:var(--muted);cursor:pointer}
+  .grouptab.active{background:var(--orange);color:#fff}
+  #joinPanel,#createPanel{animation:groupPanelIn .28s ease both}
+  @keyframes groupPanelIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){#joinPanel,#createPanel{animation:none}}
   .badge{
     display:inline-block;margin-top:12px;background:var(--ink);color:#fff;
     font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px;
@@ -524,7 +530,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.59 · AUDIT TAMPILAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.60 · TAB GABUNG/BIKIN · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -571,16 +577,22 @@
     <div id="groupNone">
       <div class="label">Masuk grup</div>
       <h2>Mulai dari grupmu</h2>
-      <p class="hint">Pilih salah satu jalannya: gabung pakai kode di form atas, atau bikin grup baru di form bawah. Nggak perlu isi dua-duanya.</p>
-
-      <div class="tmpllabel">ATAU UDAH PUNYA KODE?</div>
+      <p class="hint">Tinggal tap atau geser buat pindah jalur — nggak perlu isi dua-duanya.</p>
+      <div class="grouptabs" role="tablist" aria-label="Pilih jalur masuk grup">
+        <button type="button" class="grouptab active" id="joinTabBtn" role="tab" aria-selected="true" aria-controls="joinPanel">Gabung</button>
+        <button type="button" class="grouptab" id="createTabBtn" role="tab" aria-selected="false" aria-controls="createPanel" tabindex="-1">Bikin baru</button>
+      </div>
+      <div id="joinPanel" role="tabpanel">
+        <div class="tmpllabel">UDAH PUNYA KODE?</div>
       <p class="hint" style="margin:2px 0 0">Nama grup, misi, durasi, dan taruhan ngikut yang bikin grup. Kamu cukup isi kode + nama kamu.</p>
       <form class="stack" id="joinForm">
         <input type="text" id="joinCodeInput" class="codeinput" maxlength="6" placeholder="KODE" aria-label="Kode grup" autocomplete="off">
         <input type="text" id="joinNameInput" maxlength="24" placeholder="Nama kamu di grup…" aria-label="Nama kamu untuk gabung">
         <button class="secondary wide" type="submit" style="margin-top:2px">Gabung pakai kode</button>
       </form>
-      <div class="tmpllabel" style="margin-top:16px">BIKIN GRUP BARU:</div>
+      </div>
+      <div id="createPanel" role="tabpanel" hidden>
+        <div class="tmpllabel">BIKIN GRUP BARU:</div>
       <form class="stack" id="createForm">
         <input type="text" id="groupNameInput" maxlength="40" placeholder="Nama grup… mis. Kos Dahlia" aria-label="Nama grup">
         <input type="text" id="creatorNameInput" maxlength="24" placeholder="Nama kamu… mis. Raka" aria-label="Nama kamu untuk grup baru">
@@ -629,6 +641,7 @@
         </div>
         <button class="primary wide" type="submit" style="margin-top:2px">Buat grup baru</button>
       </form>
+      </div>
 
 
       <button type="button" class="ghost" id="demoBtn">Coba demo 1 HP (tanpa sync)</button>
@@ -2576,7 +2589,33 @@
     }, 350);
   });
 
+  function setGroupPanel(name){
+    var joinP = document.getElementById("joinPanel"), createP = document.getElementById("createPanel");
+    var joinB = document.getElementById("joinTabBtn"), createB = document.getElementById("createTabBtn");
+    var join = name !== "create";
+    if(joinP) joinP.hidden = !join;
+    if(createP) createP.hidden = join;
+    if(joinB){ joinB.classList.toggle("active", join); joinB.setAttribute("aria-selected", join ? "true" : "false"); joinB.tabIndex = join ? 0 : -1; }
+    if(createB){ createB.classList.toggle("active", !join); createB.setAttribute("aria-selected", !join ? "true" : "false"); createB.tabIndex = !join ? 0 : -1; }
+  }
+  document.getElementById("joinTabBtn").addEventListener("click", function(){ setGroupPanel("join"); });
+  document.getElementById("createTabBtn").addEventListener("click", function(){ setGroupPanel("create"); });
+  var groupSwipeX = null, groupSwipeY = null;
+  function groupSwipeStart(e){ var t = e.touches && e.touches[0]; if(!t) return; groupSwipeX = t.clientX; groupSwipeY = t.clientY; }
+  function groupSwipeEnd(e){
+    if(groupSwipeX == null) return;
+    var t = e.changedTouches && e.changedTouches[0]; var sx = groupSwipeX, sy = groupSwipeY; groupSwipeX = null;
+    if(!t) return;
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4){ if(dx < 0) setGroupPanel("create"); else setGroupPanel("join"); }
+  }
+  ["joinPanel","createPanel"].forEach(function(pid){
+    var pel = document.getElementById(pid);
+    if(pel && pel.addEventListener){ pel.addEventListener("touchstart", groupSwipeStart, {passive:true}); pel.addEventListener("touchend", groupSwipeEnd, {passive:true}); }
+  });
   function focusGroupForm(inputId){
+    if(inputId === "joinCodeInput" || inputId === "joinNameInput") setGroupPanel("join");
+    else if(inputId) setGroupPanel("create");
     var card = document.getElementById("groupCard");
     if(card) card.scrollIntoView({behavior:"smooth", block:"start"});
     setTimeout(function(){
