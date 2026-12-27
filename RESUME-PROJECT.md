@@ -55,6 +55,7 @@
 | `index.html` v1.01 "Nav Bawah + Header Sticky" | v1.01 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
 | `index.html` v1.02 "Bar Atas + Nav Dikecilin" | v1.02 | ✅ LIVE — sudah merge via PR #79 @ `c263ee4` (lihat baris live) |
 | `index.html` v1.03 "Fade Belakang Nav Bawah" | v1.03 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.04 "Logo Telunjuk" | v1.04 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -436,8 +437,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Fade (scrim) di belakang nav bawah melayang** (feedback owner dari screenshot v1.02: "bagian menu ada warna hitam kok ga ilang" — yang hitam-oranye mengintip di bawah pill menu ternyata tombol Check-in oranye di belakang nav melayang, terlihat lewat celah bawah/samping; owner memilih opsi fade dari rekomendasi konsultan): ditambahkan `#navScrim` fixed di dasar layar (tinggi 132px, z-39 di bawah nav z-40) dengan `linear-gradient(to top, var(--bg) 45%, transparent)` — konten yang melintas di belakang nav memudar ke background dan hilang di zona bawah, nav tetap melayang pill seperti dipilih. Scrim ikut hidden di landing (tahap 0) bersama stepper. Badge kini `PROTOTYPE v1.03 · NAV FADE · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.03)
+- **Logo header baru: ikon telunjuk mengetuk + wordmark** (owner memilih arah telunjuk — sesuai nama Colekin dari "colek", tusuk pakai jari telunjuk, yang juga alasan nama project-nya): tombol logo kini berisi SVG vektor doodle jari telunjuk (badan jari + kuku + telapak, garis radiasi oranye di ujungnya) di kiri teks "Colekin" (Cole ink + kin oranye tetap). Ukuran ikon mengikuti font logo (`.82em`): landing 44px→±36px, in-app 30px→±25px. Warna ikon memakai variabel tema (`--ink`/`--orange`) sehingga ikut mode malam. Perilaku tombol (kembali ke landing) tidak berubah. Badge kini `PROTOTYPE v1.04 · LOGO TELUNJUK · SYNC ANTAR-HP` (PR #80 kini berisi v1.03+v1.04).
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.04)
+
+- v1.04: harness ALL PASS (`.logomark` SVG telunjuk di tombol logo).
 - v1.03: harness ALL PASS (`#navScrim` fixed + gradient fade, toggle bersama stepper).
 - v1.02: harness ALL PASS (logo in-app 30px, langkah nav 48px).
 - v1.01: harness ALL PASS (stepper fixed bawah + safe-area, topbar sticky tahap 1–3).
