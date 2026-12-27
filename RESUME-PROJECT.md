@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.7 | ✅ LIVE — v0.5.7 di v0.87 via PR #70 @ `f7ce957` (simpan `lastCheckinTime` untuk label Rajin/Lelet) |
-| `index.html` di `main` (live) | v1.06 | ✅ LIVE — merged via PR #81 @ `bf72523` (audit owner: bug + layar Misi & Check-in + warna/bingkai + form); v1.05 via PR #80 @ `35249d4`, v1.02 via PR #79 @ `c263ee4` |
+| `index.html` di `main` (live) | v1.07 | ✅ LIVE — merged via PR #82 @ `aabde39` (kalimat grup solo); v1.06 via PR #81 @ `bf72523`, v1.05 via PR #80 @ `35249d4` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -58,7 +58,8 @@
 | `index.html` v1.04 "Logo Telunjuk" | v1.04 | ✅ LIVE — sudah merge via PR #80 @ `35249d4` (lihat baris live) |
 | `index.html` v1.05 "Colek Langsung + Anti-Spam" | v1.05 | ✅ LIVE — sudah merge via PR #80 @ `35249d4` (lihat baris live) |
 | `index.html` v1.06 "Bug & Warna Rapi" | v1.06 | ✅ LIVE — sudah merge via PR #81 @ `bf72523` (lihat baris live) |
-| `index.html` v1.07 "Teks Solo Rapi" | v1.07 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v1.07 "Teks Solo Rapi" | v1.07 | ✅ LIVE — sudah merge via PR #82 @ `aabde39` (lihat baris live) |
+| `index.html` v1.08 "Colek Ada Preview" | v1.08 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -448,8 +449,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Kalimat grup solo diperbaiki** (feedback owner: "semua 1 orang udah beres" janggal): untuk grup 1 orang yang sudah beres, teks api tim kini persis kalimat owner **"Kamu udah beres. Ajak temen biar apinya rame."**, dan baris statistik misi menjadi "Kamu udah beres — 100%. Ajak temen biar apinya rame." Grup >1 orang tidak berubah. Badge kini `PROTOTYPE v1.07 · TEKS SOLO RAPI · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.07)
+- **Rekonsiliasi dokumen rekomendasi produk owner** (`REKOMENDASI-PRODUK.md` dari upload owner — dokumen strategi/UX, dinyatakan sendiri bukan audit teknis, jadi tiap poin dicocokkan ke kode): yang ternyata **sudah ada** (mayoritas kritik 1/3/4/6 sudah dikerjakan v1.06: urutan Misi misi→check-in→anggota→streak kecil, label Belum vs Bolos, cooldown colek 15 detik, aturan warna, identitas terkunci) tidak dikerjakan ulang. Yang **baru dikerjakan di v1.08**: (a) Kritik 2 inti — colek kini membuka **sheet pratinjau** berisi pesan yang bisa diedit sebelum WA kebuka (`poke()` hanya membuka sheet; pencatatan + WA terjadi di `doPoke()` setelah dikonfirmasi, cooldown terkunci di titik itu), dengan penjelasan jujur bahwa pesan baru terkirim setelah tombol Kirim ditekan di WA — sekaligus menutup celah "pesan terkirim" yang belum terkonfirmasi; (b) Alur gabung — form gabung kini menampilkan **pratinjau grup** (nama grup, misi, jumlah anggota) setelah kode 6 karakter valid, sebelum nama dimasukkan; (c) Teks undangan WA kini menyebut **pengundang + misi hari ini**; (d) **Jam check-in** (WIB) tampil di kartu anggota yang sudah beres; (e) Garis aturan di layar Misi: selesai = check-in sebelum hari berganti, hari dihitung zona waktu Jakarta; (f) Kartu panduan streak kini menjelaskan poin (**+10 per check-in**, −10 batal) sebagai urutan papan skor, bukan mata uang. **Ditunda sadar (ranah backend/keputusan owner, bukan frontend)**: mute/ppreferensi pengingat, peran & izin grup, jeda/izin misi, metrik produk (Bagian 11), status undangan terkirim/dibuka — semua butuh data & validasi server. Fitur "eksperimen" dokumen (leaderboard, duel, flashcard) sudah live dari keputusan owner sebelumnya dan tidak dihapus. Badge kini `PROTOTYPE v1.08 · COLEK ADA PREVIEW · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.08)
+
+- v1.08: harness ALL PASS (sheet pratinjau colek + doPoke, pratinjau gabung, undangan konteks, jam check-in, garis aturan zona waktu).
 - v1.07: harness ALL PASS (kalimat solo owner di teks api tim & statistik misi).
 - v1.06: harness ALL PASS (toast tak terlihat saat kosong, step aktif tunggal oranye, label Belum/Bolos per deadline kemarin, identitas terkunci, membersCard di layar Misi, lime luar flashcard hilang).
 - v1.05: harness ALL PASS (`poke()` menyatu tercatat+WA, `pokeCooldowns` 15 detik, tombol WA per anggota hilang).

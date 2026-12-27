@@ -988,6 +988,15 @@
   #teamFlame .flametext{font-size:13px}
   #teamFlame #streakDaysText{font-size:16px}
   :root[data-theme="dark"] #teamFlame{background:var(--card)}
+  /* v1.08 sheet pratinjau colek + jam check-in + garis aturan misi */
+  .poke-sheet{position:fixed;inset:0;z-index:55;background:rgba(20,35,26,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+  .poke-sheet-card{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:16px;width:min(488px,100%);box-shadow:4px 4px 0 var(--ink)}
+  .poke-sheet-card textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:14px;resize:vertical}
+  .poke-sheet-btns{display:flex;gap:8px;margin-top:12px}
+  .poke-sheet-btns>*{flex:1}
+  .checktime{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap}
+  .mission-rule{margin:6px 0 0;font-size:11.5px}
+  :root[data-theme="dark"] .poke-sheet-card{background:var(--card)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -1004,7 +1013,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.07 · TEKS SOLO RAPI · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.08 · COLEK ADA PREVIEW · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1063,6 +1072,7 @@
       <form class="stack" id="joinForm">
         <input type="text" id="joinCodeInput" class="codeinput" maxlength="6" placeholder="KODE" aria-label="Kode grup" autocomplete="off">
         <input type="text" id="joinNameInput" maxlength="24" placeholder="Nama kamu di grup…" aria-label="Nama kamu untuk gabung">
+        <p class="hint" id="joinPreview" hidden></p>
         <button class="secondary wide" type="submit" style="margin-top:2px">Gabung pakai kode</button>
       </form>
       </div>
@@ -1220,6 +1230,7 @@
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="stats" id="missionStats"></div>
     <div class="streakcd" id="streakCd" role="status" title="Ketuk buat bunyi panik">Memuat streak…</div>
+    <p class="hint mission-rule">Selesai = check-in sebelum hari berganti. Hari dihitung zona waktu Jakarta (WIB) — sama untuk semua anggota.</p>
     <div class="pokeRemind" id="pokeRemind" hidden>
       <span id="pokeRemindText">Kamu udah dicolek — gas beresin sekarang!</span>
     </div>
@@ -1362,6 +1373,7 @@
       <div class="guide-two">
         <div class="guide-box"><b>Streak kamu</b>Hitungan pribadi: berapa hari beruntun <i>kamu</i> check-in. Ini yang bikin warna api kamu naik.</div>
         <div class="guide-box"><b>Api tim</b>Hitungan hari ini: berapa orang yang sudah beres. Ini yang bikin api tim membara di Misi.</div>
+        <div class="guide-box"><b>Poin</b>+10 tiap check-in beres (batal check-in −10). Buat urutan papan skor — bukan mata uang, tidak bisa ditukar apa-apa.</div>
       </div>
       <h3 class="guide-h">Freeze = nyawa cadangan</h3>
       <p class="hint">Setiap anggota mulai punya <b>1 freeze</b>. Kalau kamu bolong sehari lalu check-in lagi, freeze kepakai sekali dan streak kamu lanjut — tapi nyawanya habis. Kalau freeze sudah habis atau bolongnya lebih lama dari itu, streak mulai lagi dari 1 dan apinya balik abu.</p>
@@ -1384,6 +1396,17 @@
       </div>
   </section>
 </main>
+<div class="poke-sheet" id="pokeSheet" hidden role="dialog" aria-label="Pratinjau pesan colek">
+  <div class="poke-sheet-card">
+    <b id="pokeSheetTitle">Colek teman</b>
+    <p class="hint" style="margin:6px 0 10px">Colekannya tercatat di grup. WhatsApp akan terbuka dengan pesan ini — pesannya baru terkirim setelah kamu tekan Kirim di WA. Edit dulu kalau mau.</p>
+    <textarea id="pokeSheetText" rows="4" maxlength="600" aria-label="Isi pesan colek"></textarea>
+    <div class="poke-sheet-btns">
+      <button type="button" class="secondary" id="pokeSheetCancel">Batal</button>
+      <button type="button" class="primary" id="pokeSheetSend">Colek &amp; buka WA</button>
+    </div>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1400,6 +1423,7 @@
   var myId = null;
   var expandedMembers = {}; // v0.93 kartu anggota yang detailnya sedang dibuka, per id (bertahan saat render ulang)
   var pokeCooldowns = {}; // v1.05 jeda 15 detik per anggota setelah dicolek (anti spam tap)
+  var pokeSheetTarget = null; // v1.08 target colek yang sedang dipratinjau di sheet
   var remoteState = null;
   var opponentState = null;
   var personalLink = false;
@@ -1973,7 +1997,8 @@
     var inviteWa = document.getElementById("inviteWaBtn");
     inviteWa.style.display = mode==="synced" ? "" : "none";
     if(mode==="synced"){
-      inviteWa.href = "https://wa.me/?text=" + encodeURIComponent("Gabung grup Colekin '" + (st.name || "Grup Colekin") + "' pakai link ini: " + inviteLink() + " (kode " + groupCode + ")");
+      var inviter = selfMember();
+      inviteWa.href = "https://wa.me/?text=" + encodeURIComponent("Gabung grup Colekin '" + (st.name || "Grup Colekin") + "' dari " + (inviter ? inviter.name : "teman") + " — misi hari ini: \"" + (st.mission || "belum disetel") + "\". Pakai link ini buat gabung: " + inviteLink() + " (kode " + groupCode + ")");
     }
     document.getElementById("syncStatus").textContent = mode==="synced"
       ? "Sync aktif — perubahan teman muncul otomatis tiap beberapa detik."
@@ -2666,6 +2691,15 @@
       var sfix = (m.streak===1 ? "emas" : streakPct(m.streak||0) + "%");
       var att = attendanceLabel(m, st);
       var attLabel = '<span class="attlabel ' + att.c + '">' + esc(att.t) + '</span>';
+      var checkTime = "";
+      if(m.done){
+        var cts = m.lastCheckinTime || 0;
+        if(!cts && st.log){
+          var ctd = todayJakarta();
+          for(var ci=0;ci<st.log.length;ci++){ var cl = st.log[ci]; if(cl && cl.time && (cl.text||"").indexOf(m.name)===0 && (cl.text||"").indexOf("udah check-in")>0 && jakartaDayStr(cl.time)===ctd){ cts = cl.time; break; } }
+        }
+        if(cts){ try{ checkTime = ' <span class="checktime">' + new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(cts)) + '</span>'; }catch(e){} }
+      }
       var toggleBtn = '<button type="button" class="membertoggle" data-mtoggle="'+esc(m.id)+'" aria-expanded="'+(expandedMembers[m.id] ? "true" : "false")+'" aria-label="Detail '+esc(m.name)+'">Detail <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></button>';
       var you = (m.id===myId) ? '<span class="you">KAMU</span>' : "";
       var badges = memberBadges(m).map(function(b){
@@ -2685,7 +2719,7 @@
       return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+(expandedMembers[m.id] ? "" : " collapsed")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
         + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div></div>'
-        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span>' + attLabel + toggleBtn + '</div></div>'
+        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span>' + attLabel + checkTime + toggleBtn + '</div></div>'
         + '<div class="memberActions">'+actions+'</div>'
         + '<div class="memberstats"><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span>' + badges + '</div>'
         + '<div class="memberdots">' + historyDots(m, st) + '</div>'
@@ -2890,7 +2924,7 @@
     }
   }
 
-  async function poke(id){
+  function poke(id){
     var st = currentState();
     var m = findMemberIn(st, id);
     if(!m) return;
@@ -2901,7 +2935,27 @@
     var lastPokeAt = pokeCooldowns[id] || 0;
     var sisaCd = Math.ceil((15000 - (now - lastPokeAt)) / 1000);
     if(lastPokeAt && sisaCd > 0){ toast("Sabar, " + m.name + " baru aja dicolek. " + sisaCd + " detik lagi baru bisa dicolek lagi."); return; }
-    pokeCooldowns[id] = now; // v1.05 anti spam: kunci langsung saat tap, dibuka lagi hanya kalau pencatatan gagal
+    var sim = Object.assign({}, m, {pokes: (m.pokes||0) + 1});
+    pokeSheetTarget = id;
+    var ta = document.getElementById("pokeSheetText");
+    if(ta) ta.value = waTextForMember(sim, st);
+    var ttl = document.getElementById("pokeSheetTitle");
+    if(ttl) ttl.textContent = "Colek " + m.name;
+    var sheet = document.getElementById("pokeSheet");
+    if(sheet) sheet.hidden = false;
+    if(ta && ta.focus) ta.focus();
+  }
+  async function doPoke(id, customText){
+    var st = currentState();
+    var m = findMemberIn(st, id);
+    if(!m || m.done) return;
+    var actor = selfMember();
+    if(actor && actor.id === m.id){ toast("Nggak bisa nyolek diri sendiri, kocak. Colek temen aja gas!"); return; }
+    var now = Date.now();
+    var lastPokeAt = pokeCooldowns[id] || 0;
+    var sisaCd2 = Math.ceil((15000 - (now - lastPokeAt)) / 1000);
+    if(lastPokeAt && sisaCd2 > 0){ toast("Sabar, " + m.name + " baru aja dicolek. " + sisaCd2 + " detik lagi baru bisa dicolek lagi."); return; }
+    pokeCooldowns[id] = now; // v1.08 anti spam: kunci di doPoke setelah pratinjau dikonfirmasi, dibuka lagi hanya kalau pencatatan gagal
     var waWin = null;
     try{ if(typeof window !== "undefined" && window.open) waWin = window.open("", "_blank"); }catch(e){}
     try{
@@ -2923,7 +2977,8 @@
       if(row){ row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake"); }
       var n = updated ? updated.pokes : m.pokes;
       toast(m.name + " kena colek x" + n + " · " + pokeLevelName(n) + ". Gas!");
-      var waUrl = "https://wa.me/?text=" + encodeURIComponent(waTextForMember(updated || m, currentState()));
+      var waTextFinal = customText && String(customText).trim() ? String(customText).trim() : waTextForMember(updated || m, currentState());
+      var waUrl = "https://wa.me/?text=" + encodeURIComponent(waTextFinal);
       if(waWin && !waWin.closed){ waWin.location.href = waUrl; }
       else{
         var waWin2 = null;
@@ -3087,6 +3142,19 @@
     }
   });
 
+  var joinPreviewGen = 0;
+  document.getElementById("joinCodeInput").addEventListener("input", async function(){
+    var code = cleanCode(this.value);
+    var el = document.getElementById("joinPreview");
+    var gen = ++joinPreviewGen;
+    if(code.length !== 6){ if(el) el.hidden = true; return; }
+    try{
+      var data = await api("/api/groups/" + code);
+      if(gen !== joinPreviewGen) return;
+      var gst = data && data.state;
+      if(el && gst){ el.textContent = "Grup \"" + (gst.name || "Colekin") + "\" • Misi: \"" + (gst.mission || "—") + "\" • " + ((gst.members||[]).length) + " anggota. Masuk pakai nama kamu ya."; el.hidden = false; }
+    }catch(e){ if(gen === joinPreviewGen && el) el.hidden = true; }
+  });
   document.getElementById("joinForm").addEventListener("submit", async function(e){
     e.preventDefault();
     var code = cleanCode(document.getElementById("joinCodeInput").value);
@@ -3443,6 +3511,15 @@
   var id = this.getAttribute("data-target");
   if(id) poke(id);
 });
+  document.getElementById("pokeSheetCancel").addEventListener("click", function(){
+    var sh = document.getElementById("pokeSheet"); if(sh) sh.hidden = true; pokeSheetTarget = null;
+  });
+  document.getElementById("pokeSheetSend").addEventListener("click", function(){
+    var sh = document.getElementById("pokeSheet"); if(sh) sh.hidden = true;
+    var ta = document.getElementById("pokeSheetText");
+    var tid = pokeSheetTarget; pokeSheetTarget = null;
+    if(tid) doPoke(tid, ta ? ta.value : "");
+  });
 async function copyMissionCaption(){
   var text = progressText();
   var link = inviteLink();
