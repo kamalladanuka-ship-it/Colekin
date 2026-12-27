@@ -50,6 +50,7 @@
 | `index.html` v0.96 "Kotak Api Rapi" | v0.96 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
 | `index.html` v0.97 "Tahap Misi Lengkap" | v0.97 | ✅ LIVE — sudah merge via PR #77 @ `72bcc58` (lihat baris live) |
 | `index.html` v0.98 "Tulisan Streak Singkat" | v0.98 | ✅ LIVE — sudah merge via PR #78 @ `8681e0a` (lihat baris live) |
+| `index.html` v0.99 "Api Abu Tegas + Glow Tim" | v0.99 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -421,8 +422,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Tulisan pill countdown streak dipersingkat + dibuat persuasif** (instruksi owner, teks lime): versi lama "Streak berakhir dalam 05:52:34 — hari ini aman ✓" / "… — belum check-in hari ini" menjadi **"Streak aman hari ini ✓ · 05:52:34"** untuk yang sudah check-in (status baik di depan, timer tetap jalan; frasa lama juga menyesatkan karena streak tidak berakhir bila sudah check-in), **"Sisa 05:52:34 — gas check-in sebelum putus!"** untuk yang belum, dan **"Sisa … aja — gas check-in sekarang!"** saat panik (<2 jam). Placeholder awal diganti "Memuat streak…". Badge kini `PROTOTYPE v0.98 · STREAK SINGKAT · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.98)
+- **Api abu level-0 ditegaskan + glow hangat saat tim menyala penuh** (feedback owner dari screenshot v0.97 tahap Misi: api abu terlihat pudar seperti gambar rusak padahal teks di bawahnya "Api tim menyala penuh"; owner memilih keduanya dari opsi konsultan): isian abu level-0 digelapkan (`#71857A/#9AB0A3/#C4D2C9`, sebelumnya `#9AA79D/#B9C4BC/#D8DFD9`) dan opacity `.55`→`.82` sehingga status padam terbaca disengaja; saat `data-heat="3"` api dapat `drop-shadow` oranye hangat (`0 10px 22px rgba(255,107,53,.55)`) — badan api tetap mengikuti level streak pribadi. Bonus: suffix teks progres "— semua beres. Mantap." menjadi "— semua beres!" menghilangkan kata yatim "Mantap." di baris kedua. Badge kini `PROTOTYPE v0.99 · API NYALA · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.99)
+
+- v0.99: harness ALL PASS (glow heat-3, fill abu lvl-0 baru, suffix progres tanpa "Mantap.").
 - v0.98: harness ALL PASS (teks countdown pendek: aman/gas check-in/panik).
 - v0.97: harness ALL PASS (teaser misi bernama, teaser flashcard, tombol lanjut Status).
 - v0.96: harness ALL PASS (api tengah 160px, teaser misi sembunyi saat terbuka, pesan hari pertama).

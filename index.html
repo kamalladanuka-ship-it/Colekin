@@ -939,6 +939,12 @@
   .stage-next-title{font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:16px}
   .stage-next-sub{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
   :root[data-theme="dark"] .stage-next{box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  /* v0.99 api level-0 ditegaskan (tidak pudar seperti gambar rusak) + glow hangat saat api tim menyala penuh (heat 3); badan api tetap mengikuti level pribadi */
+  .teamflame[data-lvl="0"] .flameicon{opacity:.82}
+  .teamflame[data-lvl="0"] .flameicon .flame-outer path{fill:#71857A}
+  .teamflame[data-lvl="0"] .flameicon .flame-mid path{fill:#9AB0A3}
+  .teamflame[data-lvl="0"] .flameicon .flame-inner path{fill:#C4D2C9}
+  .teamflame[data-heat="3"] .flameicon{filter:drop-shadow(0 10px 22px rgba(255,107,53,.55))}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -955,7 +961,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.98 · STREAK SINGKAT · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.99 · API NYALA · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -2513,7 +2519,7 @@
     var pct = st.members.length ? Math.round((doneCount/total)*100) : 0;
     document.getElementById("barFill").style.width = pct + "%";
     document.getElementById("missionStats").textContent = st.members.length
-      ? (doneCount + " dari " + total + " orang udah beres (" + pct + "%)" + (doneCount===total ? " — semua beres. Mantap." : ""))
+      ? (doneCount + " dari " + total + " orang udah beres (" + pct + "%)" + (doneCount===total ? " — semua beres!" : ""))
       : "Belum ada anggota.";
     renderTeamFlame(st, doneCount, total);
     var mtEl = document.getElementById("missionTeaser");
