@@ -73,8 +73,8 @@
 | `index.html` v1.20 "Jarak Presisi" | v1.20 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v1.21 "Langsung WA" | v1.21 | ✅ Live via PR #87 @ `ec8ddc7` |
 | `index.html` v1.22 "Kode Jelas" | v1.22 | ✅ Live via PR #87 @ `ec8ddc7` |
-| `index.html` v1.23 "Streak Rapi" | v1.23 | 🔶 Dibangun di branch — preview owner sebelum merge (layout baris kartu streak) |
-| `index.html` v1.24 "Dark Pekat" | v1.24 | 🔶 Dibangun di branch — preview owner sebelum merge (latar dark lebih gelap + glow streak) |
+| `index.html` v1.23 "Streak Rapi" | v1.23 | ✅ Live via PR #88 @ `da1915b` |
+| `index.html` v1.24 "Dark Pekat" | v1.24 | ✅ Live via PR #88 @ `da1915b` |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
