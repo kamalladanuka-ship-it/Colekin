@@ -39,6 +39,7 @@
 | `index.html` v0.85 "Stepper Presisi" | v0.85 | ✅ LIVE — sudah merge via PR #68 @ `447b390` (lihat baris live) |
 | `index.html` v0.86 "Flashcard Clean Cepat Tanpa Bintang" | v0.86 | ✅ LIVE — sudah merge via PR #69 @ `7a5ecee` (lihat baris live) |
 | `index.html` v0.87 "Kartu Profil Clean + Label Jam" | v0.87 | ✅ LIVE — sudah merge via PR #70 @ `f7ce957` (lihat baris live) |
+| `index.html` v0.88 "Label di Samping Streak" | v0.88 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -388,8 +389,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Kartu profil member dirombak clean + label kehadiran dari jam check-in** (feedback owner dari screenshot baris member "pudin" yang aneh — nama terpotong "pu…", chip meluber, 7 dots jadi 2 baris, blok hijau "Udah beres" raksasa mencuri ruang): layout baru per kartu — avatar kiri; nama di samping avatar agak ke tengah dengan **label kehadiran di kanan nama**; tepat di bawah nama streak; baris penuh poin/beres/dicolek; paling bawah 7 dots **satu baris** (nowrap); kanan kartu kata polos **"Beres"** tanpa simbol bila sudah beres, tombol Colek/WA compact bila belum. Label dari jam check-in WIB sesuai jawaban owner: sebelum 12.00 = **Rajin**, 12.00 ke atas = **Lelet**, belum hadir = **Bolos** untuk semua peringkat. Data baru `lastCheckinTime` disimpan saat check-in di browser + worker (`toggleCheck`, worker naik 0.5.7; server lokal sama), dikosongkan saat batal check-in; fallback data lama dari waktu log grup hari ini, bila tidak ada keduanya label netral "Beres". Threshold 12.00 WIB adalah asumsi kerja assistant yang dinyatakan ke owner. Badge kini `PROTOTYPE v0.87 · PROFIL CLEAN · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.87)
+- **Label kehadiran dipindah dari samping nama ke samping streak** (koreksi owner setelah v0.87: "tulisan bolos itu disamping streak aja deh"; dikonfirmasi owner: semua label pindah, posisi nempel setelah teks streak): Rajin/Lelet/Bolos kini tampil tepat di kanan pill streak di bawah nama; baris nama bersih (nama + KAMU saja) sehingga tidak ada risiko terpotong. Logika label dari jam check-in tidak berubah. Badge kini `PROTOTYPE v0.88 · LABEL DI STREAK · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.88)
+
+- v0.88: harness ALL PASS (label Bolos ter-render di baris streak setelah streakcell, tidak lagi di memberhead).
 - v0.87: harness `/tmp/test_cosmic_v066.js` ALL PASS (128 PASS — termasuk unit label: 10.00 WIB=Rajin, 13.00 WIB=Lelet, belum hadir=Bolos; render Bolos; dots nowrap; Beres tanpa simbol ✓); `node --check` worker+server OK; HTMLParser PASS; 36 kartu tetap.
 - v0.86: `node --check` OK; cek statis PASS (badge v0.86, glyph ✦/★ = 0 di file, judul tanpa span bintang, pola glyph “!”/“●”, story canvas + streak teks bersih, bg star jadi lingkaran, link 5 family tanpa Bangers, subcopy Plus clean, pill Fredoka efektif + ukuran baru, text-shadow muka depan/belakang none, durasi flip asli .55s dipertahankan + ornamen dipercepat (glyph 1.9s, cincin 1.7s, bola 2.1s, cue 1.2s, tag 1.5s), Baloo/Patrick/Caveat-note/Fredoka header + stepper presisi + ornamen bergerak + 36 kartu tetap, tanpa duplicate id) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion baru: tanpa bintang, bg lingkaran, flip asli tetap + ornamen cepat, subcopy Plus, teks tanpa shadow, link tanpa Bangers, pill Fredoka) ALL PASS (120 PASS); smoke halaman PASS (`PORT=8058`, starGlyph=0, flip .38s ada, families=5).
 
