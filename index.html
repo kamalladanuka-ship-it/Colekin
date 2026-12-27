@@ -16,9 +16,9 @@
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#101613; --ink:#EDF3EC; --card:#1A221D; --surface2:#141B17; --orange:#FF7A45;
-    --green:#3DB371; --soft:#222E27; --lime:#D7E85C; --muted:#B7C9BB;
-    --danger:#FF9B8F; --border:2px solid #37473D; --shadow:4px 4px 0 rgba(0,0,0,.45);
+    --bg:#171411; --ink:#F4EEE3; --card:#23201B; --surface2:#1D1A16; --orange:#FF7A45;
+    --green:#45B87A; --soft:#2C2721; --lime:#D7E85C; --muted:#B9AC9A;
+    --danger:#FFA294; --border:2px solid #4A4238; --shadow:4px 4px 0 rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -1077,6 +1077,13 @@
   #adminInfoLine{margin:0 0 12px}
   /* v1.17 segmen berbayangan (owner, preview): kotak tab Gabung/Bikin dapat bayangan hitam keras token --shadow seperti tombol primary; kartu lain tetap flat v1.06 */
   .grouptabs{box-shadow:var(--shadow)}
+  /* v1.18 dark mode retune (owner, full): palet gelap hangat netral (token di atas) + fix kontras hardcode versi light + bgfx mati di dark */
+  :root[data-theme="dark"] .streakcd.safe{background:var(--soft);color:var(--ink)}
+  :root[data-theme="dark"] .step.done .stepicon{color:var(--ink)}
+  :root[data-theme="dark"] .bgfx{display:none}
+  :root[data-theme="dark"] input[type="text"],:root[data-theme="dark"] input[type="time"],:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .bar,:root[data-theme="dark"] .step,:root[data-theme="dark"] .serverstatus,:root[data-theme="dark"] .demo-row,:root[data-theme="dark"] button.secondary,:root[data-theme="dark"] a.secondary,:root[data-theme="dark"] .step .num{background:var(--soft)}
+  :root[data-theme="dark"] .pill:not(.hot):not(.good),:root[data-theme="dark"] .pill.good,:root[data-theme="dark"] .pill.hot,:root[data-theme="dark"] .rank,:root[data-theme="dark"] .miniadmin{background:var(--soft)}
+  :root[data-theme="dark"] .member:not(.done) .status{background:var(--soft)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -1093,7 +1100,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.17 · SEGMENT BERBAYANGAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.18 · DARK RAPI · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
   </header>
 

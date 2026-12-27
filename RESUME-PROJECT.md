@@ -68,6 +68,7 @@
 | `index.html` v1.14 "Satu Jalur Masuk" | v1.14 | ✅ Live via PR #86 @ `ae2f3ed` |
 | `index.html` v1.16 "Tanpa Hero" | v1.16 | ✅ Live via PR #86 @ `ae2f3ed` |
 | `index.html` v1.17 "Segmen Berbayangan" | v1.17 | ✅ Live via PR #86 @ `ae2f3ed` (preview disetujui owner: "gas semua") |
+| `index.html` v1.18 "Dark Rapi" | v1.18 | 🔶 Dibangun di branch — preview owner sebelum merge (full retune dark) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -475,8 +476,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Segmen berbayangan, kartu tetap flat (v1.17, preview owner):** owner bertanya kenapa tampilan sekarang lebih clean dari era 0.90-an dan soal bayangan hitam segmen yang hilang; setelah penjelasan (penyebabnya spec v1.06: bayangan hanya tombol utama, kartu/segmen flat) owner memilih via dialog: **bayangan dipasang di segmennya saja** (kotak tab Gabung/Bikin), dan **preview dulu** sebelum keputusan merge final. Diimplementasikan sebagai override akhir `.grouptabs{box-shadow:var(--shadow)}` (token 4px 4px 0 tinta, sama seperti asal-usul gaya lama) — kartu dan segmen lain tetap flat, tombol primary tetap seperti semula. Preview dijalankan dari branch ini untuk dicek owner di HP; keputusan lanjut/rollback setelah preview dilihat. Badge kini `PROTOTYPE v1.17 · SEGMENT BERBAYANGAN · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17)
+- **Dark mode full retune (v1.18, keputusan owner):** dari screenshot HP owner (badge v1.17 terkonfirmasi live) dark mode dinilai "katro": pil countdown `.streakcd.safe` krem-di-krem tak terbaca, ikon step "done" di nav bawah gelap samar, dan dekorasi `.bgfx` masih hidup 26% di dark. Owner memilih paket penuh via dialog. Isi: (1) palet dark diganti hangat netral — `--bg #171411`, `--card #23201B`, `--surface2 #1D1A16`, `--soft #2C2721`, `--ink #F4EEE3`, `--muted #B9AC9A`, `--border #4A4238`, `--green #45B87A`, `--danger #FFA294` (cast hijau pekat lama hilang, selaras identitas krem); (2) fix kontras hardcode versi light: `.streakcd.safe` → soft+ink, ikon `.step.done` → ink terang, grup dark lama (input/bar/step/secondary/`#222E27`) → token `var(--soft)`, `.pill` semua varian + `.rank` + `.miniadmin` + `.status` non-done → `var(--soft)`; (3) `.bgfx` display:none di dark. Light mode tidak berubah sama sekali. Badge kini `PROTOTYPE v1.18 · DARK RAPI · SYNC ANTAR-HP`. Preview lokal dijalankan untuk penilaian owner sebelum merge.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18)
+
+- v1.18: harness ALL PASS (badge v1.18; token palet dark baru; aturan dark `.streakcd.safe`/`.step.done .stepicon`/`.bgfx{display:none}`/grup `var(--soft)` ada; light mode token tidak tersentuh).
 - v1.17: harness ALL PASS (badge v1.17, `.grouptabs{box-shadow:var(--shadow)}` ada sebagai satu-satunya perubahan visual segmen; kartu lain tetap tanpa bayangan sesuai v1.06).
 - v1.16: harness ALL PASS (hero hilang total dari HTML+JS+CSS, tab Gabung/Bikin + panel tetap ada sebagai pemilih jalur, smoke init tetap bersih tanpa elemen hero).
 - v1.14: harness ALL PASS (tombol hero dobel hilang dari HTML+JS+CSS, jalur tab tetap ada, smoke init tetap bersih tanpa elemen hero).
