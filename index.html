@@ -63,7 +63,7 @@
   .codeShareBtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px}
   .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
   .bar{height:14px;border:var(--border);border-radius:999px;background:#fff;overflow:hidden;margin:12px 0 6px}
-  .bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .35s ease}
+  .bar i{display:block;height:100%;width:0;background-color:var(--lime);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 8px,transparent 8px 16px);transition:width .35s ease;animation:barStripes 1s linear infinite} /* v1.00 revisi (owner): warna tetap lime, animasi garis berjalan saja */
   .stats{font-size:13px;color:var(--muted);font-weight:700}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
   .chip{
@@ -939,13 +939,34 @@
   .stage-next-title{font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:16px}
   .stage-next-sub{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
   :root[data-theme="dark"] .stage-next{box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  /* v0.99 api level-0 ditegaskan (tidak pudar seperti gambar rusak) + glow hangat saat api tim menyala penuh (heat 3); badan api tetap mengikuti level pribadi */
+  .teamflame[data-lvl="0"] .flameicon{opacity:.82}
+  .teamflame[data-lvl="0"] .flameicon .flame-outer path{fill:#71857A}
+  .teamflame[data-lvl="0"] .flameicon .flame-mid path{fill:#9AB0A3}
+  .teamflame[data-lvl="0"] .flameicon .flame-inner path{fill:#C4D2C9}
+  .teamflame[data-heat="3"] .flameicon{filter:drop-shadow(0 10px 22px rgba(255,107,53,.55))}
+  /* v1.00 revisi: progress bar tetap lime, dibedakan dari pill countdown lewat animasi garis miring berjalan (bukan warna) */
+  @keyframes barStripes{from{background-position:0 0}to{background-position:22.6px 0}}
+  @media (prefers-reduced-motion: reduce){.bar i{animation:none}}
+  /* v1.01 navigasi dua bar permanen: baris logo sticky di atas (tahap 1-3, topbar di luar header agar sticky sepanjang main) + stepper jadi nav bawah melayang */
+  main:not([data-stage="0"]) .topbar{position:sticky;top:0;z-index:30;background:var(--bg);margin:-10px -16px 0;padding:10px 16px 8px;box-shadow:0 1px 0 rgba(20,35,26,.08)}
+  .stepper{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(488px,calc(100% - 32px));max-width:none;z-index:40;background:var(--card);border:var(--border);border-radius:999px;padding:6px;gap:6px;margin:0;box-shadow:0 10px 24px rgba(20,35,26,.18)}
+  .stepper .step{min-height:54px;padding:6px 4px;box-shadow:none}
+  .phone{padding-bottom:104px}
+  #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60}
+  /* v1.02 bar atas + menu bawah dikecilin: logo in-app 30px (landing tetap 44px), nav bawah ramping ikon 21px */
+  main:not([data-stage="0"]) .logo{font-size:30px}
+  .stepper .step{min-height:48px;padding:5px 4px}
+  .stepper .stepicon{width:21px;height:21px;margin:1px auto 3px}
+  .stepper .lbl{font-size:12px}
+  .phone{padding-bottom:92px}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
 <body>
 <main class="phone" data-stage="0">
   <div class="bgfx" id="bgfx" data-scene="0" aria-hidden="true"><i></i><i></i><i></i><b></b><span class="bglayer bgl-grup"><span class="bgshape bub" style="left:5%;top:10%;width:34px;height:34px;border-color:rgba(255,107,53,.42);animation-duration:8s"></span><span class="bgshape star" style="left:89%;top:8%;width:15px;height:15px;background:rgba(255,107,53,.55);animation-duration:5s"></span><span class="bgshape bub" style="left:90%;top:60%;width:24px;height:24px;border-color:rgba(215,232,92,.60);animation-duration:6.5s;animation-delay:-2s"></span><span class="bgshape dot" style="left:6%;top:68%;width:7px;height:7px;animation-duration:4s"></span><span class="bgshape star" style="left:74%;top:6%;width:11px;height:11px;background:rgba(215,232,92,.70);animation-duration:6s;animation-delay:-1.5s"></span><span class="bgshape dot" style="left:90%;top:36%;width:6px;height:6px;animation-duration:3.6s;animation-delay:-1s"></span></span><span class="bglayer bgl-misi"><span class="bgshape star" style="left:6%;top:9%;width:13px;height:13px;background:rgba(215,232,92,.65);animation-duration:5.5s;animation-delay:-1s"></span><span class="bgshape bub" style="left:87%;top:18%;width:30px;height:30px;border-color:rgba(215,232,92,.55);animation-duration:7s"></span><span class="bgshape dot" style="left:8%;top:56%;width:7px;height:7px;animation-duration:4.2s;animation-delay:-2s"></span><span class="bgshape bub" style="left:89%;top:74%;width:22px;height:22px;border-color:rgba(31,122,77,.26);animation-duration:8.5s;animation-delay:-3s"></span><span class="bgshape star" style="left:7%;top:84%;width:12px;height:12px;background:rgba(255,107,53,.50);animation-duration:6.5s;animation-delay:-2.5s"></span><span class="bgshape dot" style="left:91%;top:42%;width:6px;height:6px;animation-duration:3.8s"></span></span><span class="bglayer bgl-kabar"><span class="bgshape bub" style="left:4%;top:13%;width:28px;height:28px;border-color:rgba(255,107,53,.38);animation-duration:7.5s;animation-delay:-1s"></span><span class="bgshape star" style="left:90%;top:9%;width:14px;height:14px;background:rgba(255,107,53,.55);animation-duration:5s;animation-delay:-2s"></span><span class="bgshape dot" style="left:7%;top:64%;width:7px;height:7px;animation-duration:4s;animation-delay:-1.2s"></span><span class="bgshape bub" style="left:85%;top:76%;width:36px;height:36px;border-color:rgba(31,122,77,.24);animation-duration:9s;animation-delay:-4s"></span><span class="bgshape star" style="left:70%;top:5%;width:11px;height:11px;background:rgba(215,232,92,.65);animation-duration:6s"></span><span class="bgshape dot" style="left:92%;top:34%;width:6px;height:6px;animation-duration:3.4s;animation-delay:-2.2s"></span></span></div>
-  <header>
     <div class="topbar">
       <button type="button" class="logo" id="homeLogo" aria-label="Colekin — kembali ke landing" title="Balik ke landing">Cole<span>kin</span></button>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode siang/malam" title="Mode siang/malam">
@@ -953,9 +974,10 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
     </div>
+  <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.98 · STREAK SINGKAT · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.02 · BAR RAMPING · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -2513,7 +2535,7 @@
     var pct = st.members.length ? Math.round((doneCount/total)*100) : 0;
     document.getElementById("barFill").style.width = pct + "%";
     document.getElementById("missionStats").textContent = st.members.length
-      ? (doneCount + " dari " + total + " orang udah beres (" + pct + "%)" + (doneCount===total ? " — semua beres. Mantap." : ""))
+      ? (doneCount + " dari " + total + " orang udah beres (" + pct + "%)" + (doneCount===total ? " — semua beres!" : ""))
       : "Belum ada anggota.";
     renderTeamFlame(st, doneCount, total);
     var mtEl = document.getElementById("missionTeaser");
