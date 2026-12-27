@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.65 | ✅ LIVE — merged via PR #56 (tanpa angka + Ringkasan + Status terakhir) |
+| `index.html` di `main` (live) | v0.66 | ✅ LIVE — merged via PR #57 (api kosmik di samping) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -18,7 +18,8 @@
 | `index.html` v0.63 "Penjelasan Streak di Kabar" | v0.63 | ✅ LIVE — sudah merge via PR #54 (lihat baris live) |
 | `index.html` v0.64 "Api Makin Gede, Teks Penjelasan Misi Dihapus" | v0.64 | ✅ LIVE — sudah merge via PR #55 (lihat baris live) |
 | `index.html` v0.65 "Langkah Tanpa Angka" | v0.65 | ✅ LIVE — sudah merge via PR #56 (lihat baris live) |
-| `index.html` v0.66 "Api Kosmik di Samping" | v0.66 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.66 "Api Kosmik di Samping" | v0.66 | ✅ LIVE — sudah merge via PR #57 (lihat baris live) |
+| `index.html` v0.67 "Api Kosmik 2,5x Gede" | v0.67 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -328,7 +329,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Api streak jadi api kosmik di samping tulisan** (pilihan owner: bentuk api kosmik + logo di samping tulisan; warna kuning→merah→ungu→biru kayak cahaya bintang di tata surya): hero Misi balik jadi baris — logo api di kiri (168px; ≤380px 132px), teks streak/status tim/peringkat di kanannya. Warna api per level sekarang nebula: 0 abu padam, 1 kuning (`#E8B34B`), 2 oranye-merah (`#EE6B2F`), 3 merah (`#E64533`), 4 ungu (`#9333C9`), 5 biru menyala (`#4F6DF0`); glow drop-shadow mengikuti warna level. Ditambah orbit putus-putus miring mengelilingi api + 6 bintang kecil berkelip (sway/twinkle, mati di reduced-motion); label level di teks ikut warna ("kuning kecil" … "biru menyala penuh!"). Di bawah teks api ada baris peringkat baru `#streakRankText` ("Streak terpanjang di grup — pertahanin!" / "Peringkat streak #N dari M di grup."). Tiap anggota di Ringkasan (daftar "Siapa aja hari ini?" + Papan skor) dapat tanda api mini `streakMark(m)` sewarna level streak-nya buat dibandingin antar-user. Baris level di panduan "Cara streak bekerja" ikut diwarnai ulang + label disesuaikan. Animasi 3D lapisan, sticky, dan ikon stepper tidak berubah. `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.66)
+- **Logo streak digedein ±2,5×** (feedback owner: "logo streaknya digedein lahh 2,5x lipat dari yang sekarang"): kotak ikon 168px → **360px** (layar ≤380px: 132px → 300px) dan `viewBox` dirapatkan lagi ke konten orbit+api (`0 2 64 60` → `4 6 56 56`), jadi gambar apinya sekarang ±242px lebar (dari ±99px di v0.66, ±2,4× visual; orbit ±355px). Karena ukuran segini tidak muat di samping teks, hero Misi balik jadi **kolom tengah** (logo kosmik di atas, teks streak/status tim/peringkat di bawahnya, rata tengah) — warna nebula, orbit+bintang, animasi 3D, tanda mini anggota, dan panduan Ringkasan tidak berubah. `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.67)
+
+- v0.67: `node --check` OK; cek statis PASS (badge v0.67, ikon 360px/300px + viewBox `4 6 56 56`, layout kolom tengah, orbit/bintang + nebula + peringkat utuh, Ringkasan tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion viewBox/ukuran disesuaikan) ALL PASS; smoke halaman PASS.
 
 - v0.66: `node --check` OK; cek statis PASS (badge v0.66, viewBox kosmik + orbit/bintang, fill nebula per level, layout baris logo-di-kiri, span peringkat, panduan diwarnai ulang, Ringkasan tanpa angka tetap) + HTMLParser balance PASS; harness baru `/tmp/test_cosmic_v066.js` ALL PASS (label level 2 "merah nyala", peringkat #2 dari 3, tanda mini kuning/merah/ungu render di daftar anggota + papan skor); smoke halaman PASS (badge, orbit, peringkat, panduan).
 
@@ -348,8 +353,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.66 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.66 di HP asli** (hard-refresh sampai badge v0.66): Misi — logo api kosmik sekarang di kiri teks (orbit + bintang kelihatan, warna naik kuning→merah→ungu→biru sesuai streak, ada baris peringkat streak di grup); Ringkasan — tiap anggota ada api mini sewarna streak-nya di daftar dan papan skor, panduan streak warnanya sudah nebula.
+1. **Merge v0.67 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.67 di HP asli** (hard-refresh sampai badge v0.67): logo api kosmik sekarang ±2,5× lebih gede dari v0.66 dan balik di tengah atas kartu (orbit+bintang ikut membesar, tidak kepotong layar), teks streak/status tim/peringkat rata tengah di bawahnya; warna nebula per level tetap.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
