@@ -904,6 +904,13 @@
   main:not([data-stage="0"]) .badge{background:transparent;border:none;box-shadow:none;color:var(--muted);font-size:10.5px;padding:0;margin-top:8px}
   :root[data-theme="dark"] main:not([data-stage="0"]) .badge{background:transparent;border:none;color:var(--muted)}
   main:not([data-stage="0"]) .serverstatus{font-size:10.5px;color:var(--muted);border:none;background:transparent;padding:0;margin-top:2px}
+  /* v0.93 audit UI/UX tahap terakhir: detail kartu anggota (poin/beres/dicolek + 7 dots) bisa dilipat; ringkasan nama+streak+label selalu terlihat */
+  #members .member.collapsed .memberstats,#members .member.collapsed .memberdots{display:none}
+  .membertoggle{display:inline-flex;align-items:center;gap:2px;font:inherit;font-size:12px;font-weight:900;color:var(--muted);background:transparent;border:none;border-radius:999px;padding:8px 10px;margin:-5px -4px -5px 0;cursor:pointer}
+  .membertoggle:hover{color:var(--ink)}
+  .membertoggle:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+  .membertoggle .chev{display:inline-block;line-height:1;transition:transform .2s ease}
+  #members .member:not(.collapsed) .membertoggle .chev{transform:rotate(180deg)}
   @media (prefers-reduced-motion: reduce){.trivia-card.pop{animation:none!important}}
 </style>
 </head>
@@ -920,7 +927,7 @@
     </div>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v0.92 · ATURAN RINGKAS · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v0.93 · ANGGOTA RINGKAS · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1309,6 +1316,7 @@
   var mode = "none"; // none | local | synced
   var groupCode = null;
   var myId = null;
+  var expandedMembers = {}; // v0.93 kartu anggota yang detailnya sedang dibuka, per id (bertahan saat render ulang)
   var remoteState = null;
   var opponentState = null;
   var personalLink = false;
@@ -2550,6 +2558,7 @@
       var sfix = (m.streak===1 ? "emas" : streakPct(m.streak||0) + "%");
       var att = attendanceLabel(m, st);
       var attLabel = '<span class="attlabel ' + att.c + '">' + esc(att.t) + '</span>';
+      var toggleBtn = '<button type="button" class="membertoggle" data-mtoggle="'+esc(m.id)+'" aria-expanded="'+(expandedMembers[m.id] ? "true" : "false")+'" aria-label="Detail '+esc(m.name)+'">Detail <span class="chev">⌄</span></button>';
       var you = (m.id===myId) ? '<span class="you">KAMU</span>' : "";
       var badges = memberBadges(m).map(function(b){
         return '<span class="pill ' + esc(b.c) + '">' + esc(b.t) + '</span>';
@@ -2565,10 +2574,10 @@
         actions = '<button type="button" class="poke" data-poke="'+esc(m.id)+'">Colek</button>'
           + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTextForMember(m, st))+'" target="_blank" rel="noopener">WA</a>';
       }
-      return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+'" data-row="'+esc(m.id)+'">'
+      return '<li class="member'+(m.done?" done":"")+(m.id===myId?" self":"")+(hot?" hot":"")+(expandedMembers[m.id] ? "" : " collapsed")+'" data-row="'+esc(m.id)+'">'
         + '<div class="avatar" data-identity="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Jadikan '+esc(m.name)+' sebagai saya" style="background:'+colorFor(avatarSeed(m))+'">'+avatarDoodle(m)+'</div>'
         + '<div class="who"><div class="memberhead"><div class="name">'+esc(m.name)+you+'</div></div>'
-        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span>' + attLabel + '</div></div>'
+        + '<div class="meta"><span class="stat streakcell">'+streakMark(m)+'<b>'+m.streak+' hari · '+sfix+'</b></span>' + attLabel + toggleBtn + '</div></div>'
         + '<div class="memberActions">'+actions+'</div>'
         + '<div class="memberstats"><span class="stat"><b>'+m.points+'</b> poin</span><span class="stat"><b>'+(m.totalCheckins||0)+'x</b> beres</span><span class="stat"><b>'+m.pokes+'x</b> dicolek</span>' + badges + '</div>'
         + '<div class="memberdots">' + historyDots(m, st) + '</div>'
@@ -2847,6 +2856,16 @@
   });
 
   document.getElementById("members").addEventListener("click", function(e){
+    var tg = e.target.closest ? e.target.closest("[data-mtoggle]") : null;
+    if(tg){
+      var tid = tg.getAttribute("data-mtoggle");
+      var openNow = !expandedMembers[tid];
+      if(openNow) expandedMembers[tid] = true; else delete expandedMembers[tid];
+      tg.setAttribute("aria-expanded", openNow ? "true" : "false");
+      var li = tg.closest ? tg.closest("li.member") : null;
+      if(li) li.classList.toggle("collapsed", !openNow);
+      return;
+    }
     var ab = e.target.closest("[data-absen]");
     if(ab && !ab.disabled){ toggleMember(ab.getAttribute("data-absen"), ab); return; }
     var p = e.target.closest("[data-poke]");
