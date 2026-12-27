@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.66 | ✅ LIVE — merged via PR #57 (api kosmik di samping) |
+| `index.html` di `main` (live) | v0.67 | ✅ LIVE — merged via PR #58 (api kosmik 2,5x) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -19,7 +19,8 @@
 | `index.html` v0.64 "Api Makin Gede, Teks Penjelasan Misi Dihapus" | v0.64 | ✅ LIVE — sudah merge via PR #55 (lihat baris live) |
 | `index.html` v0.65 "Langkah Tanpa Angka" | v0.65 | ✅ LIVE — sudah merge via PR #56 (lihat baris live) |
 | `index.html` v0.66 "Api Kosmik di Samping" | v0.66 | ✅ LIVE — sudah merge via PR #57 (lihat baris live) |
-| `index.html` v0.67 "Api Kosmik 2,5x Gede" | v0.67 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.67 "Api Kosmik 2,5x Gede" | v0.67 | ✅ LIVE — sudah merge via PR #58 (lihat baris live) |
+| `index.html` v0.68 "Api Kosmik di Samping, Bentuk Kecil" | v0.68 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -331,7 +332,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Logo streak digedein ±2,5×** (feedback owner: "logo streaknya digedein lahh 2,5x lipat dari yang sekarang"): kotak ikon 168px → **360px** (layar ≤380px: 132px → 300px) dan `viewBox` dirapatkan lagi ke konten orbit+api (`0 2 64 60` → `4 6 56 56`), jadi gambar apinya sekarang ±242px lebar (dari ±99px di v0.66, ±2,4× visual; orbit ±355px). Karena ukuran segini tidak muat di samping teks, hero Misi balik jadi **kolom tengah** (logo kosmik di atas, teks streak/status tim/peringkat di bawahnya, rata tengah) — warna nebula, orbit+bintang, animasi 3D, tanda mini anggota, dan panduan Ringkasan tidak berubah. `worker.js` tidak disentuh.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.67)
+- **Logo kosmik balik di samping, bentuk kecil** (feedback owner: "letaknya disamping aja kalo gitu kecil bentukannya"): hero Misi kembali jadi baris seperti v0.66 — logo api kosmik di kiri (**168px**, ≤380px 132px), teks streak/status tim/peringkat di kanannya; `viewBox` balik longgar (`0 2 64 60`), ukuran 360px/300px v0.67 dicabut. Warna nebula per level, orbit+bintang, animasi 3D, peringkat, tanda mini anggota, dan panduan Ringkasan tidak berubah. `worker.js` tidak disentuh.
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.68)
+
+- v0.68: `node --check` OK; cek statis PASS (badge v0.68, layout baris logo-di-kiri, tidak ada ikon 360px/300px, viewBox `0 2 64 60`, nebula/orbit/peringkat/Ringkasan utuh) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion viewBox/layout disesuaikan) ALL PASS; smoke halaman PASS.
 
 - v0.67: `node --check` OK; cek statis PASS (badge v0.67, ikon 360px/300px + viewBox `4 6 56 56`, layout kolom tengah, orbit/bintang + nebula + peringkat utuh, Ringkasan tetap) + HTMLParser balance PASS; harness `/tmp/test_cosmic_v066.js` (assertion viewBox/ukuran disesuaikan) ALL PASS; smoke halaman PASS.
 
@@ -353,8 +358,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.67 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.67 di HP asli** (hard-refresh sampai badge v0.67): logo api kosmik sekarang ±2,5× lebih gede dari v0.66 dan balik di tengah atas kartu (orbit+bintang ikut membesar, tidak kepotong layar), teks streak/status tim/peringkat rata tengah di bawahnya; warna nebula per level tetap.
+1. **Merge v0.68 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.68 di HP asli** (hard-refresh sampai badge v0.68): logo api kosmik sekarang balik di samping tulisan dengan bentuk kecil (teks streak/status tim/peringkat di kanan, muat dan terbaca), orbit+bintang dan warna nebula per level tetap; Ringkasan tidak berubah.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
