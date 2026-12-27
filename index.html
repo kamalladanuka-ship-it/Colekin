@@ -1017,7 +1017,7 @@
   <header>
     <p class="tag" id="taglineText">Gerak dikit tiap hari, bareng temanmu.</p>
     <p class="sub" id="subText">Tulis misi hari ini, centang kalau sudah beres. Yang belum beres kelihatan — dan bisa langsung kamu colek.</p>
-    <span class="badge">PROTOTYPE v1.10 · JAM KESEPAKATAN · SYNC ANTAR-HP</span>
+    <span class="badge">PROTOTYPE v1.11 · JAM KESEPAKATAN PINDAH · SYNC ANTAR-HP</span>
     <br><span class="serverstatus" id="serverStatus">Mengecek server…</span>
     <div class="herocta" id="heroCta">
       <button type="button" class="primary" id="heroCreateBtn">Buat grup challenge</button>
@@ -1152,6 +1152,14 @@
       <div class="coderow">
         <div class="code" id="groupCodeBig">------</div>
       </div>
+      <div class="agreehour-row" id="agreeHourRow">
+        <div>
+          <div class="label">Jam kesepakatan</div>
+          <p class="hint" id="agreeHourInfo" style="margin:2px 0 0">Check-in sebelum jam ini dicap Rajin, sesudahnya Lelet.</p>
+        </div>
+        <input type="time" id="agreeHourInput" aria-label="Jam kesepakatan check-in (JJ:MM)">
+        <button type="button" class="secondary" id="agreeHourSaveBtn">Simpan</button>
+      </div>
       <div class="group-actions">
         <a class="invite-primary" id="inviteWaBtn" href="#" target="_blank" rel="noopener" aria-label="Undang via WA" title="Undang via WA">Undang via WA</a>
         <div class="invite-subrow">
@@ -1161,14 +1169,6 @@
       </div>
       <button type="button" class="leavebtn" id="leaveBtn" aria-label="Keluar grup" title="Keluar grup">Keluar grup</button>
       <p class="hint" id="syncStatus" style="margin-bottom:0">Sync aktif — perubahan teman muncul otomatis tiap beberapa detik.</p>
-      <div class="agreehour-row" id="agreeHourRow">
-        <div>
-          <div class="label">Jam kesepakatan</div>
-          <p class="hint" id="agreeHourInfo" style="margin:2px 0 0">Check-in sebelum jam ini dicap Rajin, sesudahnya Lelet.</p>
-        </div>
-        <input type="time" id="agreeHourInput" aria-label="Jam kesepakatan check-in (JJ:MM)">
-        <button type="button" class="secondary" id="agreeHourSaveBtn">Simpan</button>
-      </div>
       <p class="error" id="groupErrorActive" role="alert"></p>
     </div>
   </section>
