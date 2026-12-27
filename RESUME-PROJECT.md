@@ -9,7 +9,7 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.7 | ✅ LIVE — v0.5.7 di v0.87 via PR #70 @ `f7ce957` (simpan `lastCheckinTime` untuk label Rajin/Lelet) |
-| `index.html` di `main` (live) | v0.94 | ✅ LIVE — merged via PR #75 @ `1c369c9` (stepper pill penuh + anti double-tap zoom); v0.93 via PR #74 @ `3be320b`, v0.92 via PR #73 @ `5a4c108` |
+| `index.html` di `main` (live) | v0.95 | ✅ LIVE — merged via PR #76 @ `9bbbdc9` (tombol undang grup satu pintu WA); v0.94 via PR #75 @ `1c369c9`, v0.93 via PR #74 @ `3be320b` |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
 | `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
 | `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | ✅ LIVE — sudah merge via PR #51 (lihat baris live) |
@@ -46,7 +46,9 @@
 | `index.html` v0.92 "Aturan Ringkas + Badge Turun" | v0.92 | ✅ LIVE — sudah merge via PR #73 @ `5a4c108` (lihat baris live) |
 | `index.html` v0.93 "Anggota Bisa Dilipat" | v0.93 | ✅ LIVE — sudah merge via PR #74 @ `3be320b` (lihat baris live) |
 | `index.html` v0.94 "Stepper Pill Penuh" | v0.94 | ✅ LIVE — sudah merge via PR #75 @ `1c369c9` (lihat baris live) |
-| `index.html` v0.95 "Undang Rapi Satu Pintu" | v0.95 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.95 "Undang Rapi Satu Pintu" | v0.95 | ✅ LIVE — sudah merge via PR #76 @ `9bbbdc9` (lihat baris live) |
+| `index.html` v0.96 "Kotak Api Rapi" | v0.96 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
+| `index.html` v0.97 "Tahap Misi Lengkap" | v0.97 | 🔶 Selesai dibangun & dites lokal, menunggu gas merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -412,8 +414,14 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Tombol undang grup dirombak jadi satu pintu utama** (feedback owner dari screenshot kartu Grup aktif: tombol share ada dua dan susunan zigzag kurang rapi; sebagai konsultan UI/UX assistant memberi diagnosis + opsi, owner memilih "WA utama"): kode grup besar kini sendirian tanpa tombol nempel; **Undang via WA** jadi tombol primary hijau (`--green`) full-width; **Salin link + Share** sejajar 50/50 sebagai secondary di bawahnya; **Keluar grup** dipindah keluar kelompok undangan menjadi teks kecil merah bergaris bawah di kanan bawah (mengurangi risiko salah ketuk destruktif). Logika ketiganya (salin/share/WA href) tidak berubah. Badge kini `PROTOTYPE v0.95 · UNDANG RAPI · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.95)
+- **Kotak api tim ditata ulang + pesan dibuat konsisten** (feedback owner dari screenshot tahap Misi; sebagai konsultan UI/UX assistant memberi diagnosis, owner memilih "beresi dua-duanya"): layout `.teamflame` berubah dari baris wrap (api 248px memakan lebar, teks streak terjepit kolom sempit, teks peringkat melayang di tengah) menjadi **kolom tengah** — api di atas tengah berukuran 160px (128px di layar ≤380px), di bawahnya teks streak, peringkat, dan teks tim full-width berurutan-type centered. Ukuran api 248px dari v0.68 dikecilkan sesuai persetujuan owner di pilihan ini. Pesan streak 0 hari diubah dari "api masih padam · 0% ke biru penuh" menjadi **"hari pertamamu dimulai hari ini"** (persen disembunyikan untuk 0 hari) supaya tidak kontradiktif dengan "Api tim menyala penuh" saat tim sudah beres. Teaser header kartu Misi disembunyikan saat kartu terbuka (`#missionCard.open .peekteaser{display:none}`) karena progres yang sama sudah tercantum di isi. Badge kini `PROTOTYPE v0.96 · API RAPI · SYNC ANTAR-HP`.
 
+- **Tahap Misi dilengkapi** (feedback owner dari screenshot tahap Misi saat kedua kartu tertutup: setengah layar kosong, kartu misi tertutup tidak menyebut nama misinya, Flashcard tanpa teaser; owner memilih "lengkapin semua"): (1) teaser kartu Misi kini memakai nama misi — "Nongki bareng 1 jam · 1/1 beres hari ini — lengkap, mantap!" (nama dipotong 30 karakter); (2) Flashcard diberi teaser "Receh dulu, misi belakangan" dan teasernya sembunyi saat terbuka sama seperti Misi (hindari duplikasi dengan subcopy di dalam); (3) tombol lanjut **"Siapa aja hari ini? — lihat Status →"** (`#nextStatusBtn`, gaya kartu border dashed) muncul di bawah Flashcard khusus tahap 2, menutup tahap yang tadinya berhenti di ruang kosong; kliknya memakai `stepTap(3)` yang sama dengan stepper. Badge kini `PROTOTYPE v0.97 · MISI LENGKAP · SYNC ANTAR-HP` (PR #77 kini berisi v0.96+v0.97).
+
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.97)
+
+- v0.97: harness ALL PASS (teaser misi bernama, teaser flashcard, tombol lanjut Status).
+- v0.96: harness ALL PASS (api tengah 160px, teaser misi sembunyi saat terbuka, pesan hari pertama).
 - v0.95: harness ALL PASS (`invite-primary` WA, subrow salin+share, `leavebtn` terpisah).
 - v0.94: harness ALL PASS (radius `.step` 999px, `touch-action:manipulation` pada tombol/link).
 - v0.93: harness ALL PASS (kartu anggota ter-render `collapsed` + tombol `data-mtoggle`, CSS lipat detail).
@@ -479,7 +487,7 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **v0.94 sudah LIVE via PR #75 @ `1c369c9`** (v0.93 via PR #74 @ `3be320b`). Audit UI/UX bertahap selesai semua, plus stepper pill penuh + anti double-tap zoom. Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah stepper yang selesai (warna tetap) dan tombol check-in melayang bila relevan. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+1. **v0.95 sudah LIVE via PR #76 @ `9bbbdc9`** (v0.94 via PR #75 @ `1c369c9`). Berikutnya tunggu feedback owner; saran audit P3 yang belum dikerjakan: ikon centang di langkah stepper yang selesai (warna tetap) dan tombol check-in melayang bila relevan. Pola tetap: merge hanya setelah owner bilang gas, habis merge branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
 2. **Cek visual v0.87 di HP asli** (hard-refresh sampai badge v0.87): kartu member — nama tidak terpotong, label Rajin/Lelet/Bolos di samping nama sesuai jam check-in (batas kerja 12.00 WIB), streak di bawah nama, poin/beres/dicolek sebaris penuh, 7 dots satu baris, kanan kartu "Beres" polos tanpa simbol. Cek juga visual v0.86 (ornamen bulat flashcard lebih cepat, flip tetap semula, tanpa bintang) dan stepper presisi v0.85 di lebar sempit.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. **Ide trivia AI otomatis (fase backend, belum dikerjakan — owner sudah konfirmasi jalur AI memang di backend)**: generate pool trivia baru pakai AI dari worker/server (bukan dari frontend; API key wajib di secret server), simpan/cache hasilnya, frontend tinggal mengambil pool itu. Wajib ada prompt tema Rajin vs Mager + fakta Colekin, limit biaya/panggilan, cek duplikat, dan moderasi sebelum tayang. Jangan taruh API key AI di `index.html`.
