@@ -9,9 +9,10 @@
 |---|---|---|
 | Live URL | — | https://colekin.kamalladanuka.workers.dev |
 | `worker.js` (Cloudflare Worker + KV) | v0.5.6 | ✅ LIVE — merged via PR #23 · v0.5.5 di v0.32, v0.5.6 di v0.41 (durasi 1 hari) (validasi taruhan action challenge) |
-| `index.html` di `main` (live) | v0.58 | ✅ LIVE — merged via PR #49 (api streak 3D berlapis) |
+| `index.html` di `main` (live) | v0.59 | ✅ LIVE — merged via PR #50 (audit tampilan frontend) |
 | `index.html` v0.58 "Api 3D Colekin" | v0.58 | ✅ LIVE — sudah merge via PR #49 (lihat baris live) |
-| `index.html` v0.59 "Audit Tampilan" | v0.59 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
+| `index.html` v0.59 "Audit Tampilan" | v0.59 | ✅ LIVE — sudah merge via PR #50 (lihat baris live) |
+| `index.html` v0.60 "Tab Gabung/Bikin" | v0.60 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -307,8 +308,9 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 - **Api streak ala TikTok di Misi** (feedback owner: streak di Misi kecil, minta kayak streak TikTok dari api kecil sampai kompor gas menyala + dijelasin guna streak): pill `.teamflame` 22px digedein jadi kartu api besar — ukuran api ngikut **streak pribadi** (`selfMember().streak`, level 0/1/3/7/14/30 hari → 38/44/52/60/70/80px, glow oranye naik per level, lvl5 & heat tim 3 flicker; `data-lvl` di-set `renderTeamFlame`, transisi width/height, mati di reduced-motion). Teksnya sekarang bertumpuk: **"Streak kamu: N hari — …"** (label level: padam/kecil/nyala/gede/"kayak kompor nyala"/penuh) + status api tim hari ini (tetap, dari `data-heat`) + info statis guna streak ("hari beruntun check-in; bolong pakai 1 nyawa freeze kalau masih ada" — sesuai logika `localToggle`/worker: freeze mulai 1, kepakai sekali buat nyelamatin streak). Countdown `streakCd` tidak berubah.
 - **Api streak dibuat berlapis ala-3D sesuai palet Colekin** (feedback owner: "apinya modelan 3d gitulah tapi sesuai Colekin"): SVG api datu-warna (path Material `whatshot`) diganti tumpukan 3 lapis path yang sama dengan skala mengecil nempel dasar — luar `var(--orange)`, tengah `#FFC078`, inti `#FFE8D6` (semua warna palet yang sudah disetujui: oranye logo + peach avatar + soft) — plus ellipse **bayangan dasar** dan **sorot kilau** putih miring. Level 0 (padam) semua lapis jadi abu (`#9AA79D/#B9C4BC/#D8DFD9`, kilau meredup). Ukuran per level, glow, flicker, dan reduced-motion dari v0.57 tidak berubah; ikon api kecil di landing tidak disentuh. 3D beneran (WebGL) sengaja nggak dipakai — prototipe satu file tanpa dependency.
 - **Audit tampilan total (fase frontend)** (pilihan owner: audit semua layar, beresin yang paling janggal): (1) Di Grup tanpa grup, blok **gabung pakai kode naik ke atas** form bikin grup — sebelumnya orang yang bawa kode harus scroll melewati form bikin yang panjang; urutan hint dibalik, label BIKIN GRUP BARU dapat margin atas. `focusGroupForm` sekarang scroll ke input tujuan (bukan cuma kepala kartu) biar tombol hero "Punya kode? Gabung" mendarat tepat di form gabung. (2) Baris status server `Server tersambung · v0.5.6` sekarang **hidden saat sehat**, cuma muncul saat server tidak terjangkau. (3) Header di stage 1–3 diringkas: `#taglineText`/`#subText` disembunyikan (teksnya sisa scene demo landing yang muter — nggak konsisten antar-menu), padding bawah header dikecilkan; logo/tema/badge tetap. Bonus: hint identitas diganti bahasanya ("Pilih nama kamu di sini — atau tap avatar teman kalau HP ini lagi dipakai dia"), buang jargon "(Mode prototipe.)"/"nyamar". Murni frontend, `worker.js` tidak disentuh (sesuai urutan owner: frontend dulu, backend & DevOps belakangan — sudah dicatat di PENGINGAT). Catatan roadmap + baris live v0.58 ikut di commit ini.
+- **Daftar vs gabung jadi tab sebelahan + bisa digeser** (feedback owner: pisahkan daftar grup & gabung grup kayak sebelahan, orang yang tinggal gabung bisa geser): di kartu Grup tanpa grup sekarang ada tabbar segmen **Gabung | Bikin baru** (`#joinTabBtn`/`#createTabBtn`, `role=tablist`) dengan dua panel `#joinPanel`/`#createPanel` — hanya satu tampil (default **Gabung** kebuka, bikin baru hidden). Pindah panel lewat tap tab **atau geser horizontal** (`touchstart/touchend` passive, ambang 55px & dominan horizontal — scroll vertikal nggak keganggu), panel masuk dengan animasi geser halus 0,28s (mati di reduced-motion). `focusGroupForm` sekarang ikut mindahin panel yang benar sebelum fokus (hero "Punya kode?" → Gabung, hero/Gas → Bikin baru). Label "ATAU UDAH PUNYA KODE?" jadi "UDAH PUNYA KODE?". Semua id form tidak berubah; murni frontend.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v0.59)
+## Tes terakhir (27 Des 2026, lokal sandbox — v0.60)
 
 - `node --check` script di `index.html` → OK.
 - Cek konsistensi statis: **4/4 template nyambung** — teks misi tiap template ada persis di chip kegiatan (14 chip), dan durasi tiap template (7/30/14/7) ada di dropdown `#createChallengeDays`.
@@ -318,8 +320,8 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 ## Pending / next step
 
-1. **Merge v0.59 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
-2. **Cek visual v0.59 di HP asli** (hard-refresh sampai badge v0.59): (a) Grup tanpa grup — form "ATAU UDAH PUNYA KODE?" sekarang paling atas, kode langsung keliatan tanpa scroll panjang; tombol hero "Punya kode? Gabung" mendarat di form gabung; (b) baris "Server tersambung" sudah nggak nongol (muncul lagi cuma kalau server mati); (c) header Grup/Misi/Kabar ringkas — tagline landing hilang, langsung stepper + isi menu; (d) landing tetap sama; Misi/Kabar/Duel/Challenge-toggle tidak berubah.
+1. **Merge v0.60 ke `main`** (menunggu aba-aba owner) → Cloudflare Workers Builds auto-deploy ±1 menit. Pola tetap: habis merge, branch remote `arena/...` langsung dihapus. Fase berjalan: **frontend dulu**; backend & DevOps belakangan (lihat PENGINGAT).
+2. **Cek visual v0.60 di HP asli** (hard-refresh sampai badge v0.60): menu Grup tanpa grup — tab **Gabung | Bikin baru** sebelahan di atas; default Gabung kebuka; tap tab lawan pindah panel; geser kiri/kanan di dalam panel juga pindah; tombol hero "Punya kode? Gabung" mendarat di panel Gabung, "Buat grup challenge"/Gas mendarat di panel Bikin baru. Sisanya (header ringkas, status server, Misi/Kabar/Duel) tetap.
 3. **Tes sync HP kedua** di live (grup `NWU65J`): HP-1 check-in, HP-2 harus ke-update ≤3 detik tanpa refresh.
 4. Setelah itu baru pertimbangkan iteration berikutnya. **Jangan naik production/v1 sebelum ada grup nyata yang bertahan/mau membayar.**
 
