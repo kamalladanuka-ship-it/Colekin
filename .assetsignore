@@ -1,0 +1,3 @@
+# Folder project lain di repo ini — jangan ikut ter-deploy/ter-serve
+# oleh Cloudflare Worker Colekin (assets.directory = "." di wrangler.toml).
+sambatkos/
