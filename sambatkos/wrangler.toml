@@ -1,0 +1,16 @@
+# SambatKos — konfigurasi Cloudflare Worker (repo SambatKos sendiri).
+# File ini (bersama index.html + worker.js) nanti jadi root repo SambatKos.
+name = "sambatkos"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "SAMBATKOS_DB"
+# Belum diisi: buat KV namespace dulu, lalu isi id-nya di sini.
+#   npx wrangler kv namespace create SAMBATKOS_DB
+# Wrangler juga bisa membuat otomatis saat deploy pertama bila baris id dikosongkan
+# pada versi Wrangler tertentu — cek output deploy-nya.

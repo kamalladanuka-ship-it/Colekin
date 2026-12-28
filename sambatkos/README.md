@@ -1,14 +1,21 @@
 # SambatKos
 
-Tempat anak kos **sambat & curhat** — tanpa nama asli, tanpa judgement.
-Slogan kerja: *“Sambat dikit, lega banyak.”*
+Papan laporan **privat** untuk satu kos/rumah bersama. Anggota menulis
+masalah (judul + kategori + cerita) dengan nama samaran, anggota lain bisa
+memberi tanda **“Sama-sama mengalami”**, dan pengurus memperbarui status
+penanganannya (**Baru → Dalam proses → Selesai**). Masalah tidak hilang di
+chat dan tidak berubah menjadi ajang saling menyerang.
 
-> Folder ini **terpisah dari Colekin**. File Colekin tetap di root repo
-> (`index.html`, `worker.js`, `server.js`, dst di `../`). SambatKos hidup di
-> folder `sambatkos/` ini sendiri dan **tidak ikut deploy Colekin**
-> (lihat `../.assetsignore` dan `../PROJECTS.md`).
+> **Bukan feed publik.** Laporan hanya terlihat anggota ruang kosnya.
+> Baca dulu [`RESUME-SAMBATKOS.md`](./RESUME-SAMBATKOS.md) (brief resmi dari
+> sesi lama) dan [`PRD-TEKNIS.md`](./PRD-TEKNIS.md) (keputusan stack, schema,
+> kontrak API, rencana QA).
+>
+> Folder ini disiapkan menjadi **repo GitHub SambatKos sendiri, terpisah dari
+> Colekin**. Di repo Colekin folder ini masih staging dan masuk
+> `../.assetsignore` supaya tidak ikut deploy Worker Colekin.
 
-## Jalanin lokal
+## Jalanin lokal (demo frontend)
 
 ```bash
 cd sambatkos
@@ -16,34 +23,37 @@ node server.js          # atau: PORT=9000 node server.js
 # buka http://localhost:8021
 ```
 
-Tanpa dependency — Node >=18 saja. Alternatif tanpa server: buka langsung
-`index.html` di browser (data tetap tersimpan via `localStorage`).
+Tanpa dependency — Node >=18 saja; atau buka langsung `index.html`.
+Demo v0.2 memakai `localStorage` dan **mensimulasikan** peran
+(Anggota/Pengurus) — di backend peran ditentukan token moderator dari server.
+
+## Deploy nanti (di repo SambatKos sendiri)
+
+```bash
+# 1) buat KV:  npx wrangler kv namespace create SAMBATKOS_DB
+# 2) isi database_id di wrangler.toml
+# 3) push repo SambatKos ke GitHub -> Cloudflare Workers Builds
+#    worker.js melayani /api/*, sisanya static assets dari folder ini.
+```
+
+Detail endpoint & schema: `PRD-TEKNIS.md`. **Belum di-deploy** dari sesi ini.
 
 ## Isi folder
 
 | File | Fungsi |
 |---|---|
-| `index.html` | Aplikasi SambatKos (single-page, vanilla, tanpa build) |
-| `server.js` | Server statis lokal port 8021 (khusus folder ini) |
+| `index.html` | Frontend MVP v0.2 (vanilla, mobile-first, sidebar desktop) |
+| `worker.js` | Backend Cloudflare Worker: ruang, gabung, laporan, vote, status moderator, moderasi |
+| `wrangler.toml` | Konfigurasi Worker `sambatkos` + KV `SAMBATKOS_DB` (id belum diisi) |
+| `server.js` | Server statis lokal port 8021 untuk demo offline |
+| `RESUME-SAMBATKOS.md` | Resume resmi + log sesi |
+| `PRD-TEKNIS.md` | Keputusan stack/schema/API/auth + rencana QA |
 | `README.md` | Dokumen ini |
-| `RESUME-SAMBATKOS.md` | Resume sesi: status, keputusan, pending — **baca ini dulu tiap lanjut sesi** |
 
-## Fitur v0.1 (sesi baru, 2026-12-28)
+## Fitur MVP
 
-- Feed sambatan per kategori: Kamar & Fasilitas, Temen Sekamar, Ibu/Owner Kos,
-  Makanan & Dapur, Uang & Bayar Kos, Lingkungan, Kangen Rumah, Lainnya.
-- Posting anonim: nama samaran opsional (kosong = nama acak), mood emoji.
-- Tombol **Relate** (❤️) dan **Sahut** (komentar anonim per sambatan).
-- Cari + filter kategori, statistik sambatan/relate/sahutan, tema terang/gelap.
-- Data masih **`localStorage` di browser masing-masing** — belum sync antar-HP,
-  belum ada backend. Itu langkah berikutnya (sengaja, prototype dulu).
-
-Key `localStorage`: `sambatkos_posts_v1`, `sambatkos_alias`,
-`sambatkos_reacted_v1`, `sambatkos_myids_v1`, `sambatkos_theme`.
-
-## Status & lanjut sesi
-
-Detail status, keputusan folder, dan pending dari sesi sebelumnya ada di
-[`RESUME-SAMBATKOS.md`](./RESUME-SAMBATKOS.md). Kalau kamu punya catatan/resume
-dari sesi SambatKos sebelumnya, tempel ke file itu — nanti sesi ini lanjut
-persis dari situ, bukan mulai ulang.
+- Satu ruang kos privat; gabung pakai kode ruang (backend) / demo lokal.
+- Buat laporan: judul, kategori, cerita wajib; peringatan data pribadi; error terhubung ke field.
+- Daftar laporan: kategori, judul, status, vote, waktu; filter kategori/status; loading, empty, error, sukses.
+- Vote “Sama-sama mengalami” 1× per anggota, bisa dibatalkan.
+- Status hanya oleh moderator, tercatat di timeline; laporkan & hapus konten oleh pengurus.

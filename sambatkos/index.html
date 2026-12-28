@@ -3,416 +3,551 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SambatKos — tempat anak kos sambat</title>
-<meta name="description" content="SambatKos: tempat anak kos sambat & curhat tanpa nama, tanpa judgement.">
+<title>SambatKos — papan laporan kos privat</title>
+<meta name="description" content="SambatKos: papan laporan privat satu kos. Tulis masalah, beri tanda sama-sama mengalami, pengurus memperbarui status penanganan.">
 <style>
   :root{
     color-scheme:light;
-    --bg:#FFF4E6; --ink:#1D2430; --card:#FFFFFF; --surface2:#FFFBF3;
-    --orange:#FF6B35; --teal:#0E9594; --yellow:#FFC53D; --pink:#FF8FAB;
-    --muted:#5B6472; --danger:#B3261E; --border:2px solid #1D2430;
-    --shadow:4px 4px 0 #1D2430; --radius:20px;
-  }
-  :root[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:#14161A; --ink:#EDEBE6; --card:#1E2128; --surface2:#191C22;
-    --orange:#FF8A5C; --teal:#3EC6C5; --yellow:#FFC53D; --pink:#FF8FAB;
-    --muted:#A7ADB8; --danger:#F2A199; --border:2px solid #EDEBE6;
-    --shadow:4px 4px 0 #000;
+    --bg:#EEF2F6; --ink:#1E293B; --muted:#5B6B80; --card:#FFFFFF;
+    --surface:#F8FAFC; --line:#CBD5E1; --teal:#0F766E; --teal2:#0D9488;
+    --amber:#F59E0B; --amber-bg:#FEF3C7; --green-bg:#DCFCE7; --blue-bg:#E0F2FE;
+    --red:#B91C1C; --red-bg:#FEE2E2; --radius:16px;
+    --shadow:0 1px 3px rgba(15,23,42,.10), 0 8px 24px rgba(15,23,42,.06);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Plus Jakarta Sans",ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    line-height:1.45;
+    font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.5;
   }
   [hidden]{display:none!important}
-  .phone{max-width:520px;margin:0 auto;padding:20px 16px 56px}
-  header{padding:4px 0 14px}
-  .toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .logo{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1;background:none;border:none;padding:0;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left}
-  .logo span{color:var(--orange)}
-  .tag{margin:8px 0 0;font-size:16px;font-weight:700}
-  .sub{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
-  .iconbtn{flex:0 0 auto;border:var(--border);background:var(--card);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
-  .badge{display:inline-block;margin-top:12px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px}
-  .card{background:var(--card);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 18px}
-  .label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  h2{font-size:20px;margin:0 0 4px}
-  .hint{color:var(--muted);font-size:13px;margin:0 0 12px;font-weight:600}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 0 18px}
-  .stat{background:var(--surface2);border:var(--border);border-radius:16px;padding:10px 8px;text-align:center}
-  .stat b{display:block;font-size:20px;line-height:1.1}
-  .stat span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  label.f{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 64px}
+  /* header */
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;padding:4px 0 16px}
+  .logo{font-size:32px;font-weight:900;letter-spacing:-.5px;line-height:1;margin:0}
+  .logo span{color:var(--teal)}
+  .tagline{margin:6px 0 0;color:var(--muted);font-size:14px;font-weight:600;max-width:560px}
+  .roomchip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;box-shadow:var(--shadow)}
+  .roomchip .dot{width:9px;height:9px;border-radius:50%;background:var(--teal2)}
+  .roomchip code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1px 7px}
+  /* layout */
+  .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+  aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:16px;min-width:0}
+  main{min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:0 0 16px}
+  aside .card{margin:0}
+  h2{font-size:18px;margin:0 0 6px}
+  h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 10px;font-weight:600}
+  .notice{background:var(--amber-bg);border:1px solid var(--amber);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin:0 0 14px}
+  /* forms */
+  label.f{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
   label.f:first-of-type{margin-top:0}
   input[type="text"],input[type="search"],textarea,select{
-    width:100%;border:var(--border);border-radius:14px;background:var(--surface2);color:var(--ink);
-    padding:12px 13px;font:inherit;font-size:15px;font-weight:600;outline:none;
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+    padding:11px 12px;font:inherit;font-size:15px;font-weight:600;outline:none;
   }
-  textarea{min-height:96px;resize:vertical}
-  input:focus,textarea:focus,select:focus{box-shadow:3px 3px 0 var(--teal)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:var(--border);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-  .chip.active{background:var(--yellow);color:#1D2430}
-  .chip.cat.active{background:var(--teal);color:#fff}
-  .btn{border:var(--border);border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);background:var(--orange);color:#1D2430;width:100%;margin-top:16px}
-  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  textarea{min-height:104px;resize:vertical}
+  input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+  [aria-invalid="true"]{border-color:var(--red)!important}
+  .field-err{color:var(--red);font-size:13px;font-weight:700;margin:6px 0 0;min-height:0}
+  .field-err:empty{display:none}
+  .btn{border:none;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;background:var(--teal);color:#fff;width:100%}
+  .btn:hover{background:var(--teal2)}
+  .btn:active{transform:translateY(1px)}
+  .btn.secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn.danger{background:var(--red-bg);color:var(--red);border:1.5px solid var(--red)}
+  .btn.small{width:auto;padding:9px 16px;font-size:14px}
   .btn:disabled{opacity:.55;cursor:not-allowed}
-  .error{color:var(--danger);font-weight:800;font-size:14px;min-height:20px;margin:10px 0 0}
-  .feedhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:4px 0 12px}
+  /* chips & stats */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip:focus-visible,.btn:focus-visible,.votebtn:focus-visible,.cardlink:focus-visible{outline:3px solid rgba(13,148,136,.45);outline-offset:2px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+  .stat b{display:block;font-size:19px;line-height:1.15}
+  .stat span{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  /* report cards */
+  .feedhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 12px}
   .feedhead h2{margin:0}
-  .post{padding:16px}
-  .posthead{display:flex;gap:10px;align-items:flex-start}
-  .avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:var(--border);background:var(--pink);color:#1D2430;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
-  .postmeta{min-width:0;flex:1}
-  .alias{font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .when{color:var(--muted);font-size:12px;font-weight:700}
-  .pill{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;background:var(--yellow);color:#1D2430;white-space:nowrap}
-  .pill.catp{background:var(--teal);color:#fff;border-color:var(--ink)}
-  .mood{margin-left:6px;background:var(--surface2)}
-  .body{margin:10px 0 4px;font-size:15px;font-weight:600;white-space:pre-wrap;word-break:break-word}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .actbtn{border:var(--border);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer}
-  .actbtn.on{background:var(--pink);color:#1D2430}
-  .actbtn.danger{margin-left:auto;color:var(--danger)}
-  .comments{border-top:2px dashed var(--muted);margin-top:14px;padding-top:12px}
-  .comment{display:flex;gap:8px;margin:0 0 10px}
-  .comment .avatar{width:32px;height:32px;font-size:13px}
-  .comment .cbub{background:var(--surface2);border:2px solid var(--ink);border-radius:14px;padding:8px 11px;flex:1;min-width:0}
-  .comment .calias{font-weight:900;font-size:12px}
-  .comment .ctext{font-size:14px;font-weight:600;white-space:pre-wrap;word-break:break-word}
-  .commentform{display:flex;gap:8px;margin-top:6px}
-  .commentform input[type="text"]{flex:1;padding:9px 11px;font-size:14px}
-  .commentform .send{flex:0 0 auto;border:var(--border);border-radius:12px;background:var(--teal);color:#fff;font:inherit;font-weight:900;padding:9px 14px;cursor:pointer}
-  .empty{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px}
-  .empty .big{font-size:38px;display:block;margin-bottom:8px}
-  footer{color:var(--muted);font-size:12px;font-weight:600;text-align:center;margin-top:8px}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 18px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:20}
+  .count{color:var(--muted);font-size:13px;font-weight:800}
+  .report{padding:16px}
+  .reporttop{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 8px}
+  .pill{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.03em;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .pill.cat{background:var(--blue-bg)}
+  .pill.st-baru{background:var(--amber-bg);border-color:var(--amber)}
+  .pill.st-proses{background:var(--blue-bg);border-color:var(--teal2)}
+  .pill.st-selesai{background:var(--green-bg)}
+  .report h3.cardtitle{font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 4px}
+  .story{margin:0;font-size:14.5px;font-weight:600;color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:9px}
+  .time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .votebtn{border:1.5px solid var(--teal);background:var(--card);color:var(--teal);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+  .votebtn.on{background:var(--teal);color:#fff}
+  .cardlink{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+  /* skeleton / empty */
+  .skel{border-radius:10px;background:linear-gradient(100deg,#E2E8F0 40%,#F1F5F9 50%,#E2E8F0 60%);background-size:200% 100%;animation:shimmer 1.1s infinite;height:16px;margin:10px 0}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  .empty{text-align:left}
+  .empty .big{font-size:15px;font-weight:800}
+  /* dialog detail */
+  dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(94vw,600px);max-height:88vh;box-shadow:var(--shadow);color:var(--ink)}
+  dialog::backdrop{background:rgba(15,23,42,.5)}
+  .dialogbody{padding:20px;overflow:auto;max-height:88vh}
+  .dialogbody h2{margin:8px 0 6px;font-size:21px}
+  .dialogbody .fullstory{white-space:pre-wrap;font-size:15px;font-weight:600;color:#334155}
+  .closeRow{display:flex;justify-content:flex-end}
+  .xbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;width:38px;height:38px;font-size:17px;font-weight:900;cursor:pointer;color:var(--ink)}
+  .timeline{margin:12px 0;padding:0;list-style:none}
+  .timeline li{display:flex;gap:10px;font-size:13.5px;font-weight:700;padding:7px 0;border-top:1px dashed var(--line)}
+  .timeline .tdot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid var(--card);margin-top:6px}
+  .timeline li:last-child .tdot{background:var(--teal)}
+  .modbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px}
+  .flagbox{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:30}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+  footer{color:var(--muted);font-size:12px;font-weight:600;text-align:center;margin-top:10px}
+  @media (max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    aside{position:static}
+    .logo{font-size:27px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
-<div class="phone">
-  <header>
-    <div class="toprow">
-      <div>
-        <button class="logo" id="logoBtn" type="button">Sambat<span>Kos</span></button>
-        <p class="tag">Sambat dikit, lega banyak.</p>
-        <p class="sub">Tempat anak kos sambat &amp; curhat — tanpa nama asli, tanpa judgement.</p>
-      </div>
-      <button class="iconbtn" id="themeBtn" type="button" aria-label="Ganti tema" title="Ganti tema">🌙</button>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="logo">Sambat<span>Kos</span></p>
+      <p class="tagline">Papan laporan privat satu kos — masalah tercatat, statusnya jelas, bukan ajang saling serang.</p>
     </div>
-    <span class="badge">PROTOTYPE v0.1 · SESI BARU · FOLDER TERPISAH</span>
+    <span class="roomchip"><span class="dot" aria-hidden="true"></span> Ruang <b>Kos Melati</b><code>MELATI</code></span>
   </header>
 
-  <div class="stats" aria-label="Ringkasan">
-    <div class="stat"><b id="statPosts">0</b><span>Sambatan</span></div>
-    <div class="stat"><b id="statRelates">0</b><span>Relate</span></div>
-    <div class="stat"><b id="statReplies">0</b><span>Sahutan</span></div>
+  <p class="notice" role="note">Ini <b>demo lokal v0.2</b>: data tersimpan di browser kamu saja. Di versi backend, laporan hanya bisa dibuka anggota ruang ini (kode ruang + token anggota). Nama &amp; isi laporan di sini contoh fiktif.</p>
+
+  <div class="layout">
+    <aside aria-label="Ruang, identitas, dan filter">
+      <section class="card">
+        <h3>Identitas kamu di ruang ini</h3>
+        <label class="f" for="aliasInput">Nama samaran</label>
+        <input type="text" id="aliasInput" maxlength="30" placeholder="mis. Penghuni Kamar 04" autocomplete="off" aria-describedby="aliasErr">
+        <p class="field-err" id="aliasErr"></p>
+        <label class="f" for="roleSelect">Peran (demo lokal)</label>
+        <select id="roleSelect" aria-describedby="roleHint">
+          <option value="member">Anggota</option>
+          <option value="moderator">Pengurus / moderator (demo)</option>
+        </select>
+        <p class="hint" id="roleHint" style="margin-top:8px">Pemilih peran ini simulasi. Di backend, peran ditentukan server dari token moderator — anggota tidak bisa memilih jadi pengurus.</p>
+      </section>
+
+      <section class="card">
+        <h3>Ringkasan laporan</h3>
+        <div class="stats">
+          <div class="stat"><b id="statBaru">0</b><span>Baru</span></div>
+          <div class="stat"><b id="statProses">0</b><span>Dalam proses</span></div>
+          <div class="stat"><b id="statSelesai">0</b><span>Selesai</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Filter kategori</h3>
+        <div class="chips" id="filterCats" role="group" aria-label="Filter kategori"></div>
+        <h3 style="margin-top:16px">Filter status</h3>
+        <div class="chips" id="filterStatuses" role="group" aria-label="Filter status"></div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="card" aria-labelledby="formTitle">
+        <h2 id="formTitle">Buat sambatan</h2>
+        <p class="hint">Satu masalah, satu laporan. Tulis yang jelas dan tidak menyerang pribadi.</p>
+        <p class="notice" style="margin-bottom:0">Jangan tulis alamat, nomor HP, atau data pribadi.</p>
+
+        <label class="f" for="titleInput">Judul masalah</label>
+        <input type="text" id="titleInput" maxlength="80" placeholder="mis. Air mati tiap pagi" autocomplete="off" aria-describedby="titleErr">
+        <p class="field-err" id="titleErr"></p>
+
+        <label class="f" for="categorySelect">Kategori</label>
+        <select id="categorySelect" aria-describedby="categoryErr">
+          <option value="">Pilih kategori…</option>
+        </select>
+        <p class="field-err" id="categoryErr"></p>
+
+        <label class="f" for="storyInput">Cerita singkat</label>
+        <textarea id="storyInput" maxlength="1000" placeholder="Ceritakan masalahnya: sejak kapan, dampaknya apa, bagian mana yang mengganggu aktivitas kos." aria-describedby="storyErr"></textarea>
+        <p class="field-err" id="storyErr"></p>
+
+        <button class="btn" id="submitBtn" type="button" style="margin-top:14px">Buat sambatan</button>
+      </section>
+
+      <div class="feedhead">
+        <h2>Laporan di ruang ini</h2>
+        <span class="count" id="feedCount"></span>
+      </div>
+      <div id="feed" aria-live="polite"></div>
+      <section class="card empty" id="emptyState" hidden>
+        <p class="big" style="margin:0">Belum ada sambatan. Kalau ada masalah di kos, mulai dari sini.</p>
+      </section>
+
+      <footer>SambatKos v0.2 · papan privat satu kos · frontend demo lokal — backend Worker+KV disiapkan terpisah (lihat <span class="time">PRD-TEKNIS.md</span>).</footer>
+    </main>
   </div>
-
-  <section class="card" aria-labelledby="formTitle">
-    <h2 id="formTitle">Sambat sekarang</h2>
-    <p class="hint">Nggak usah pakai nama asli. Sebut aja samaran — atau biarin kosong, kami kasih nama acak.</p>
-
-    <label class="f" for="aliasInput">Nama samaran (opsional)</label>
-    <input type="text" id="aliasInput" maxlength="30" placeholder="mis. Anak Rantau, Kos Sebelah…" autocomplete="off">
-
-    <label class="f">Kategori</label>
-    <div class="chips" id="catChips" role="group" aria-label="Pilih kategori"></div>
-    <input type="hidden" id="catInput" value="Kamar &amp; Fasilitas">
-
-    <label class="f">Lagi ngerasain apa?</label>
-    <div class="chips" id="moodChips" role="group" aria-label="Pilih mood"></div>
-    <input type="hidden" id="moodInput" value="Kesel">
-
-    <label class="f" for="textInput">Isi sambatan</label>
-    <textarea id="textInput" maxlength="500" placeholder="Ceritain… temen sekamar ngorok nge-bass jam 2 pagi? air kos mati lagi? tulis aja di sini."></textarea>
-    <p class="error" id="formError" role="alert"></p>
-    <button class="btn" id="submitBtn" type="button">Kirim sambatan</button>
-  </section>
-
-  <div class="feedhead">
-    <h2>Feed sambatan</h2>
-    <span class="label" id="feedCount"></span>
-  </div>
-
-  <div class="card" style="padding:14px">
-    <label class="f" for="searchInput" style="margin-top:0">Cari sambatan</label>
-    <input type="search" id="searchInput" placeholder="Cari kata… mis. bocor, ngorok, telat" autocomplete="off">
-    <label class="f">Filter kategori</label>
-    <div class="chips" id="filterChips" role="group" aria-label="Filter kategori"></div>
-  </div>
-
-  <main id="feed" aria-live="polite"></main>
-  <div class="card empty" id="emptyState" hidden>
-    <span class="big">🫥</span>
-    Belum ada sambatan di sini.<br>Jadi yang pertama sambat — semua orang lagi nahan.
-  </div>
-
-  <footer>
-    Data prototype ini tersimpan di browser kamu saja (belum sync antar-HP).<br>
-    SambatKos v0.1 — folder <b>sambatkos/</b>, terpisah dari Colekin di root repo.
-  </footer>
 </div>
+
+<dialog id="detailDialog" aria-labelledby="detailTitle">
+  <div class="dialogbody">
+    <div class="closeRow"><button class="xbtn" id="detailClose" type="button" aria-label="Tutup detail">×</button></div>
+    <div id="detailPills"></div>
+    <h2 id="detailTitle"></h2>
+    <p class="meta" id="detailMeta"></p>
+    <p class="fullstory" id="detailStory"></p>
+    <div class="actions">
+      <button type="button" class="votebtn" id="detailVote"></button>
+    </div>
+
+    <h3 style="margin-top:18px">Timeline status</h3>
+    <ul class="timeline" id="detailTimeline"></ul>
+
+    <div class="modbox" id="modBox" hidden>
+      <h3 style="color:var(--ink)">Kontrol pengurus</h3>
+      <label class="f" for="statusSelect">Ubah status laporan</label>
+      <select id="statusSelect">
+        <option>Baru</option>
+        <option>Dalam proses</option>
+        <option>Selesai</option>
+      </select>
+      <div class="actions">
+        <button type="button" class="btn small" id="saveStatusBtn">Simpan status</button>
+        <button type="button" class="btn small danger" id="deleteReportBtn">Hapus laporan</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Perubahan status tercatat di timeline dengan nama pengurus dan waktu.</p>
+    </div>
+
+    <div class="flagbox">
+      <h3 style="color:var(--ink)">Laporkan konten</h3>
+      <p class="hint">Kalau isi laporan menyerang pribadi atau melanggar, laporkan — pengurus yang menindaklanjuti.</p>
+      <label class="f" for="flagReason">Alasan laporan</label>
+      <input type="text" id="flagReason" maxlength="300" placeholder="mis. Menyebut nama dan menuduh tanpa bukti" aria-describedby="flagErr">
+      <p class="field-err" id="flagErr"></p>
+      <button type="button" class="btn secondary small" id="flagBtn" style="margin-top:10px">Laporkan konten ini</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
   "use strict";
-  var LS_POSTS = "sambatkos_posts_v1";
-  var LS_ALIAS = "sambatkos_alias";
-  var LS_REACTED = "sambatkos_reacted_v1";
-  var LS_MINE = "sambatkos_myids_v1";
-  var LS_THEME = "sambatkos_theme";
+  var LS_POSTS = "sambatkos2_reports_v1";
+  var LS_IDENTITY = "sambatkos2_identity_v1";
 
-  var CATS = ["Kamar & Fasilitas","Temen Sekamar","Ibu/Owner Kos","Makanan & Dapur","Uang & Bayar Kos","Lingkungan","Kangen Rumah","Lainnya"];
-  var MOODS = [
-    {name:"Kesel", emoji:"😡"},
-    {name:"Sedih", emoji:"🥲"},
-    {name:"Gerah", emoji:"😤"},
-    {name:"Ngakak", emoji:"😂"},
-    {name:"Kangen Rumah", emoji:"🏠"},
-    {name:"Lega", emoji:"😮‍💨"}
-  ];
-  var ALIASES = ["Anak Rantau","Kos Sebelah","Tetangga Kamar 04","Penyintas Lantai 3","Tim Dapur Umum","Anak Kos Senja","Penghuni Ujung Gang","Korban Air Mati"];
+  var CATEGORIES = ["Fasilitas","Kebersihan","Keamanan","Kebisingan","Owner/Pengurus","Keuangan","Lainnya"];
+  var STATUSES = ["Baru","Dalam proses","Selesai"];
 
   function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
-  function moodEmoji(name){
-    for (var i=0;i<MOODS.length;i++) if (MOODS[i].name===name) return MOODS[i].emoji;
-    return "💬";
-  }
-  function relTime(ts){
-    var d = Date.now()-ts;
-    if (d < 60*1000) return "baru aja";
-    if (d < 3600*1000) return Math.max(1,Math.floor(d/60000)) + " mnt lalu";
-    if (d < 86400*1000) return Math.floor(d/3600000) + " jam lalu";
-    if (d < 172800*1000) return "kemarin";
-    var t = new Date(ts);
-    return t.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+  function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
+  function fmtTime(ts){
+    return new Date(ts).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
   }
   function loadJSON(key, fallback){
-    try { var v = JSON.parse(localStorage.getItem(key)); return (v===null||v===undefined)?fallback:v; }
+    try{ var v = JSON.parse(localStorage.getItem(key)); return (v===null||v===undefined)?fallback:v; }
     catch(e){ return fallback; }
   }
-  function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+  function saveJSON(key,val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+  function statusClass(s){ return s==="Baru" ? "st-baru" : (s==="Dalam proses" ? "st-proses" : "st-selesai"); }
 
-  function seedPosts(){
+  function seedReports(){
     var now = Date.now();
-    function p(alias,cat,mood,text,agoH,relates,replies){
-      return { id:uid()+alias, alias:alias, cat:cat, mood:mood, text:text, ts:now-agoH*3600000, relates:relates,
-               replies:(replies||[]).map(function(r){ return {id:uid()+r[0], alias:r[0], text:r[1], ts:now-agoH*3600000+600000}; }) };
-    }
+    function hist(list){ return list.map(function(x){ return {status:x[0], by:x[1], at:now - x[2]*3600000}; }); }
     return [
-      p("Anak Rantau","Kamar & Fasilitas","Kesel","Air kos mati lagi jam 9 pagi. Jam 9. Jam 9 PAGI. Mau mandi kuliah aja nggak bisa, mana kos sebelah airnya ngalir deras banget. Sambat ke owner cuma dijawab 'sabar ya kak' 🙂",3,24,
-        [["Tetangga Kamar 04","Sabar kak, lantai 3 sini juga mati dari subuh. Kita senasib 🙏"],["Tim Dapur Umum","Di gang sebelah ngalir kak, numpang wudhu di sana aja dulu"]]),
-      p("Penyintas Lantai 3","Temen Sekamar","Sedih","Temen sekamar ngoroknya bukan main. Jam 2 pagi kayak ada basshead di sebelah kasur. Udah pakai earplug masih tembus. Ada yang punya tips selain pindah kos??",7,41,
-        [["Anak Kos Senja","Tipsnya: rekam, putar balik besok paginya jam 5. Biar relate."]]),
-      p("Korban Air Mati","Lingkungan","Gerah","Kos baru pindah 2 minggu, atapnya bocor halus. Tiap hujan gerimis, lantai selalu ada genangan mini. Kata owner 'memang tipe bagus itu, adem'. ADem dari mana 😭",26,18,[]),
-      p("Anak Kos Senja","Kangen Rumah","Sedih","Baru ngeh pas masak indomie pakai telur: di rumah selalu ada yang masakin. Di kos, telur pecah di kresek dua minggu lalu masih belum dibuang. Kangen rumah berat banget malam ini.",32,57,
-        [["Penghuni Ujung Gang","Sama kaaak. Telur itu kita kubur bareng aja besok."]]),
-      p("Tim Dapur Umum","Makanan & Dapur","Ngakak","Ada yang ninggalin mi instan matang di panci dapur umum dari 3 hari lalu. Sekarang mi-nya udah punya kehidupan sendiri. OWNER MINTA DIKLARIFIKASI SIAPA PELAKUNYA",50,73,
-        [["Kos Sebelah","Itu bukan mi lagi kak, itu penghuni baru. Kasih nama aja."]])
+      { id:uid()+"a", title:"Air mati tiap pagi bikin telat mandi", category:"Fasilitas",
+        story:"Seminggu terakhir air di lantai 2 mati hampir tiap pagi sekitar jam 6–8. Banyak penghuni telat kuliah/kerja karena antre di kamar mandi lantai 1. Mohon dicek tandon dan jadwal pengisiannya, terima kasih.",
+        authorId:"seed1", authorAlias:"Penghuni Kamar 04", status:"Baru", votes:["s1","s2","s3","s4","s5","s6"],
+        flags:[], statusHistory:hist([["Baru","Penghuni Kamar 04",30]]), createdAt:now-30*3600000, updatedAt:now-30*3600000, deleted:false },
+      { id:uid()+"b", title:"Sampah menumpuk di lorong lantai 2", category:"Kebersihan",
+        story:"Tong sampah lorong lantai 2 sudah penuh dan baunya masuk ke kamar nomor 5 dan 6. Sudah beberapa hari tidak diangkut. Minta jadwal angkut ditambah atau tong dipindah agak jauh dari pintu kamar.",
+        authorId:"seed2", authorAlias:"Penghuni Kamar 06", status:"Dalam proses", votes:["s2","s3","s7","s8"],
+        flags:[], statusHistory:hist([["Baru","Penghuni Kamar 06",72],["Dalam proses","Pengurus Kos",50]]), createdAt:now-72*3600000, updatedAt:now-50*3600000, deleted:false },
+      { id:uid()+"c", title:"Gerbang utama sering tidak terkunci malam hari", category:"Keamanan",
+        story:"Beberapa malam gerbang utama masih terbuka setelah jam 22.00. Saya sudah dua kali mengunci sendiri, tapi besoknya terbuka lagi. Usul ada jadwal piket pengunci atau kunci dipasang pengingat.",
+        authorId:"seed3", authorAlias:"Penghuni Kamar 01", status:"Baru", votes:["s1","s4","s9"],
+        flags:[], statusHistory:hist([["Baru","Penghuni Kamar 01",96]]), createdAt:now-96*3600000, updatedAt:now-96*3600000, deleted:false },
+      { id:uid()+"d", title:"Lampu lorong lantai 3 mati total", category:"Fasilitas",
+        story:"Lampu lorong lantai 3 mati sejak Selasa. Gelap sekali kalau pulang malam dan rawan tersandung. Terima kasih sudah diganti hari Kamis — laporan ditutup, sekarang sudah terang lagi.",
+        authorId:"seed4", authorAlias:"Penghuni Kamar 11", status:"Selesai", votes:["s2","s5","s6","s7","s8","s10","s11","s12"],
+        flags:[], statusHistory:hist([["Baru","Penghuni Kamar 11",120],["Dalam proses","Pengurus Kos",100],["Selesai","Pengurus Kos",84]]), createdAt:now-120*3600000, updatedAt:now-84*3600000, deleted:false }
     ];
   }
 
-  var posts = loadJSON(LS_POSTS, null);
-  if (!Array.isArray(posts)) { posts = seedPosts(); saveJSON(LS_POSTS, posts); }
-  var reacted = loadJSON(LS_REACTED, {});
-  var mine = loadJSON(LS_MINE, []);
-  var openComments = {};
-  var filterCat = "Semua";
-  var query = "";
-
-  /* chips: kategori form */
-  function buildChips(containerId, items, inputId, cls, renderLabel){
-    var box = $(containerId); box.innerHTML = "";
-    items.forEach(function(item, idx){
-      var name = renderLabel.value(item);
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "chip " + cls;
-      b.textContent = renderLabel.label(item);
-      b.setAttribute("data-value", name);
-      if (idx===0) b.classList.add("active");
-      b.addEventListener("click", function(){
-        box.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
-        b.classList.add("active");
-        $(inputId).value = name;
-      });
-      box.appendChild(b);
-    });
+  var reports = loadJSON(LS_POSTS, null);
+  if (!Array.isArray(reports)) { reports = seedReports(); saveJSON(LS_POSTS, reports); }
+  var identity = loadJSON(LS_IDENTITY, null);
+  if (!identity || !identity.memberId) {
+    identity = { memberId: uid(), alias: "", role: "member" };
+    saveJSON(LS_IDENTITY, identity);
   }
-  buildChips("catChips", CATS, "catInput", "cat", {value:function(c){return c;}, label:function(c){return c;}});
-  buildChips("moodChips", MOODS, "moodInput", "", {value:function(m){return m.name;}, label:function(m){return m.emoji+" "+m.name;}});
+  var filterCat = "Semua", filterStatus = "Semua";
+  var detailId = null;
+  var loadingTimer = null;
 
-  function renderFilters(){
-    var box = $("filterChips"); box.innerHTML = "";
-    ["Semua"].concat(CATS).forEach(function(c){
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "chip cat" + (c===filterCat?" active":"");
-      b.textContent = c;
-      b.addEventListener("click", function(){ filterCat = c; renderFilters(); render(); });
-      box.appendChild(b);
-    });
+  function isMod(){ return identity.role === "moderator"; }
+  function voted(r){ return r.votes.indexOf(identity.memberId) !== -1; }
+  function visible(){ return reports.filter(function(r){ return !r.deleted; }); }
+  function filtered(){
+    return visible().filter(function(r){
+      if (filterCat !== "Semua" && r.category !== filterCat) return false;
+      if (filterStatus !== "Semua" && r.status !== filterStatus) return false;
+      return true;
+    }).sort(function(a,b){ return b.createdAt - a.createdAt; });
   }
-
+  function saveIdentity(){
+    identity.alias = $("aliasInput").value.trim();
+    identity.role = $("roleSelect").value;
+    saveJSON(LS_IDENTITY, identity);
+  }
   function toast(msg){
     var t = $("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  function setErr(inputId, errId, msg){
+    var input = $(inputId), e = $(errId);
+    if (msg){ input.setAttribute("aria-invalid","true"); e.textContent = msg; }
+    else { input.removeAttribute("aria-invalid"); e.textContent = ""; }
+    return !msg;
   }
 
-  function visiblePosts(){
-    var q = query.trim().toLowerCase();
-    return posts.filter(function(p){
-      if (filterCat!=="Semua" && p.cat!==filterCat) return false;
-      if (!q) return true;
-      return (p.text+" "+p.alias+" "+p.cat+" "+p.mood).toLowerCase().indexOf(q) !== -1;
-    }).slice().sort(function(a,b){ return b.ts-a.ts; });
+  /* ---------- filter chips ---------- */
+  function buildFilterChips(boxId, items, get, set){
+    var box = $(boxId); box.innerHTML = "";
+    items.forEach(function(name){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (get()===name ? " active" : "");
+      b.textContent = name;
+      b.addEventListener("click", function(){ set(name); renderFilters(); renderList(true); });
+      box.appendChild(b);
+    });
+  }
+  function renderFilters(){
+    buildFilterChips("filterCats", ["Semua"].concat(CATEGORIES), function(){return filterCat;}, function(v){filterCat=v;});
+    buildFilterChips("filterStatuses", ["Semua"].concat(STATUSES), function(){return filterStatus;}, function(v){filterStatus=v;});
   }
 
+  /* ---------- stats ---------- */
   function renderStats(){
-    var relates = posts.reduce(function(s,p){ return s+(p.relates||0); },0);
-    var replies = posts.reduce(function(s,p){ return s+((p.replies||[]).length); },0);
-    $("statPosts").textContent = posts.length;
-    $("statRelates").textContent = relates;
-    $("statReplies").textContent = replies;
+    var v = visible();
+    $("statBaru").textContent = v.filter(function(r){return r.status==="Baru";}).length;
+    $("statProses").textContent = v.filter(function(r){return r.status==="Dalam proses";}).length;
+    $("statSelesai").textContent = v.filter(function(r){return r.status==="Selesai";}).length;
   }
 
-  function render(){
+  /* ---------- list ---------- */
+  function skeleton(){
+    return '<section class="card report" aria-hidden="true"><div class="skel" style="width:45%"></div><div class="skel" style="width:80%;height:20px"></div><div class="skel"></div><div class="skel" style="width:60%"></div></section>';
+  }
+  function renderList(withLoading){
     renderStats();
-    var list = visiblePosts();
-    var feed = $("feed"); feed.innerHTML = "";
-    $("feedCount").textContent = list.length + " sambatan";
-    $("emptyState").hidden = list.length!==0;
-
-    list.forEach(function(p){
-      var card = document.createElement("article");
-      card.className = "card post";
-      var isMine = mine.indexOf(p.id) !== -1;
-      var inisial = (p.alias||"?").trim().charAt(0).toUpperCase() || "?";
-      var replies = p.replies||[];
-      var isOpen = !!openComments[p.id];
-
-      var commentsHtml = replies.map(function(r){
-        return '<div class="comment"><div class="avatar" aria-hidden="true">'+esc((r.alias||"?").trim().charAt(0).toUpperCase()||"?")+'</div>'+
-               '<div class="cbub"><div class="calias">'+esc(r.alias)+' · '+esc(relTime(r.ts))+'</div><div class="ctext">'+esc(r.text)+'</div></div></div>';
+    var feed = $("feed");
+    function paint(){
+      var list = filtered();
+      $("feedCount").textContent = list.length + " laporan";
+      $("emptyState").hidden = list.length !== 0;
+      feed.innerHTML = list.map(function(r){
+        var mine = voted(r);
+        return '<article class="card report">'+
+          '<div class="reporttop"><span class="pill cat">'+esc(r.category)+'</span><span class="pill '+statusClass(r.status)+'">'+esc(r.status)+'</span></div>'+
+          '<h3 class="cardtitle">'+esc(r.title)+'</h3>'+
+          '<p class="story">'+esc(r.story)+'</p>'+
+          '<p class="meta">'+esc(r.authorAlias)+' · <span class="time">'+esc(fmtTime(r.createdAt))+'</span></p>'+
+          '<div class="actions">'+
+            '<button type="button" class="votebtn'+(mine?" on":"")+'" data-vote="'+esc(r.id)+'" aria-pressed="'+(mine?"true":"false")+'">✓ Sama-sama mengalami · '+r.votes.length+'</button>'+
+            '<button type="button" class="cardlink" data-detail="'+esc(r.id)+'">Lihat detail</button>'+
+          '</div></article>';
       }).join("");
-      if (!replies.length) commentsHtml = '<p class="hint" style="margin:0">Belum ada sahutan. Sahut duluan, jangan cuma dibaca.</p>';
-
-      card.innerHTML =
-        '<div class="posthead">'+
-          '<div class="avatar" aria-hidden="true">'+esc(inisial)+'</div>'+
-          '<div class="postmeta"><div class="alias">'+esc(p.alias)+(isMine?' <span class="label">(kamu)</span>':'')+'</div>'+
-          '<div class="when">'+esc(relTime(p.ts))+'</div></div>'+
-          '<span><span class="pill catp">'+esc(p.cat)+'</span><span class="pill mood">'+esc(moodEmoji(p.mood))+" "+esc(p.mood)+'</span></span>'+
-        '</div>'+
-        '<div class="body">'+esc(p.text)+'</div>'+
-        '<div class="actions">'+
-          '<button type="button" class="actbtn relate'+(reacted[p.id]?" on":"")+'" data-id="'+esc(p.id)+'">❤️ Relate · '+(p.relates||0)+'</button>'+
-          '<button type="button" class="actbtn togglec" data-id="'+esc(p.id)+'">💬 Sahut · '+replies.length+'</button>'+
-          (isMine?'<button type="button" class="actbtn danger dele" data-id="'+esc(p.id)+'">Hapus</button>':'')+
-        '</div>'+
-        '<div class="comments" '+(isOpen?"":"hidden")+'>'+commentsHtml+
-          '<form class="commentform" data-id="'+esc(p.id)+'">'+
-            '<input type="text" class="ctextin" maxlength="300" placeholder="Sahut sebagai '+(p.alias==='Anak Rantau'?'Anak Rantau':'teman kos')+'…" aria-label="Isi sahutan">'+
-            '<button type="submit" class="send">Sahut</button>'+
-          '</form>'+
-        '</div>';
-
-      feed.appendChild(card);
-    });
-
-    feed.querySelectorAll(".relate").forEach(function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-id");
-        var p = posts.find(function(x){ return x.id===id; });
-        if (!p) return;
-        if (reacted[id]) { p.relates = Math.max(0,(p.relates||0)-1); delete reacted[id]; }
-        else { p.relates = (p.relates||0)+1; reacted[id] = true; }
-        saveJSON(LS_POSTS, posts); saveJSON(LS_REACTED, reacted); render();
+      feed.querySelectorAll("[data-vote]").forEach(function(b){
+        b.addEventListener("click", function(){ toggleVote(b.getAttribute("data-vote")); });
       });
-    });
-    feed.querySelectorAll(".togglec").forEach(function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-id");
-        openComments[id] = !openComments[id]; render();
+      feed.querySelectorAll("[data-detail]").forEach(function(b){
+        b.addEventListener("click", function(){ openDetail(b.getAttribute("data-detail")); });
       });
-    });
-    feed.querySelectorAll(".dele").forEach(function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-id");
-        if (!confirm("Hapus sambatan ini?")) return;
-        posts = posts.filter(function(x){ return x.id!==id; });
-        mine = mine.filter(function(x){ return x!==id; });
-        delete reacted[id]; delete openComments[id];
-        saveJSON(LS_POSTS, posts); saveJSON(LS_MINE, mine); saveJSON(LS_REACTED, reacted);
-        render(); toast("Sambatan dihapus. Lega lagi dikit.");
-      });
-    });
-    feed.querySelectorAll(".commentform").forEach(function(f){
-      f.addEventListener("submit", function(ev){
-        ev.preventDefault();
-        var id = f.getAttribute("data-id");
-        var inp = f.querySelector(".ctextin");
-        var text = (inp.value||"").trim();
-        if (!text){ inp.focus(); return; }
-        var p = posts.find(function(x){ return x.id===id; });
-        if (!p) return;
-        var alias = (localStorage.getItem(LS_ALIAS)||"").trim() || ALIASES[Math.floor(Math.random()*ALIASES.length)];
-        p.replies = p.replies||[];
-        p.replies.push({id:uid(), alias:alias, text:text, ts:Date.now()});
-        openComments[id] = true;
-        saveJSON(LS_POSTS, posts); render(); toast("Sahutan terkirim.");
-      });
-    });
+    }
+    if (withLoading){
+      feed.innerHTML = skeleton();
+      $("emptyState").hidden = true;
+      clearTimeout(loadingTimer);
+      loadingTimer = setTimeout(paint, 220);
+    } else paint();
   }
+
+  function toggleVote(id){
+    var r = reports.find(function(x){ return x.id===id; });
+    if (!r) return;
+    var i = r.votes.indexOf(identity.memberId);
+    if (i === -1) r.votes.push(identity.memberId); else r.votes.splice(i,1);
+    saveJSON(LS_POSTS, reports);
+    renderList(false);
+    if (detailId === id && $("detailDialog").open) paintDetail(r);
+  }
+
+  /* ---------- detail ---------- */
+  function paintDetail(r){
+    $("detailPills").innerHTML = '<span class="pill cat">'+esc(r.category)+'</span> <span class="pill '+statusClass(r.status)+'">'+esc(r.status)+'</span>';
+    $("detailTitle").textContent = r.title;
+    $("detailMeta").textContent = r.authorAlias + " · " + fmtTime(r.createdAt);
+    $("detailStory").textContent = r.story;
+    var vb = $("detailVote");
+    vb.textContent = "✓ Sama-sama mengalami · " + r.votes.length;
+    vb.classList.toggle("on", voted(r));
+    vb.setAttribute("aria-pressed", voted(r) ? "true" : "false");
+    $("detailTimeline").innerHTML = r.statusHistory.map(function(h){
+      return '<li><span class="tdot" aria-hidden="true"></span><span><b>'+esc(h.status)+'</b> oleh '+esc(h.by)+' · <span class="time">'+esc(fmtTime(h.at))+'</span></span></li>';
+    }).join("");
+    $("modBox").hidden = !isMod();
+    $("statusSelect").value = r.status;
+    var already = (r.flags||[]).some(function(f){ return f.by === identity.memberId; });
+    $("flagBtn").disabled = already;
+    $("flagBtn").textContent = already ? "Sudah kamu laporkan" : "Laporkan konten ini";
+    $("flagErr").textContent = "";
+    $("flagReason").removeAttribute("aria-invalid");
+  }
+  function openDetail(id){
+    var r = reports.find(function(x){ return x.id===id && !x.deleted; });
+    if (!r) return;
+    detailId = id;
+    $("flagReason").value = "";
+    paintDetail(r);
+    var d = $("detailDialog");
+    try {
+      if (typeof d.showModal === "function" && !d.open) d.showModal();
+      else if (!d.open) d.setAttribute("open","");
+    } catch(e){ d.setAttribute("open",""); }
+    $("detailClose").focus();
+  }
+  function closeDetail(){
+    var d = $("detailDialog");
+    try {
+      if (typeof d.close === "function" && d.open) d.close();
+      else d.removeAttribute("open");
+    } catch(e){ d.removeAttribute("open"); }
+    detailId = null;
+  }
+  $("detailClose").addEventListener("click", closeDetail);
+  $("detailVote").addEventListener("click", function(){ if (detailId) toggleVote(detailId); });
+
+  $("saveStatusBtn").addEventListener("click", function(){
+    if (!isMod()){ toast("Hanya pengurus yang bisa mengubah status."); return; }
+    var r = reports.find(function(x){ return x.id===detailId; });
+    if (!r) return;
+    var next = $("statusSelect").value;
+    if (next === r.status){ toast("Status belum berubah."); return; }
+    var ts = Date.now();
+    r.status = next;
+    r.statusHistory.push({status:next, by: identity.alias || "Pengurus Kos", at: ts});
+    r.updatedAt = ts;
+    saveJSON(LS_POSTS, reports);
+    paintDetail(r); renderList(false);
+    toast("Status diperbarui: " + next + ".");
+  });
+
+  $("deleteReportBtn").addEventListener("click", function(){
+    if (!isMod()){ toast("Hanya pengurus yang bisa menghapus laporan."); return; }
+    var r = reports.find(function(x){ return x.id===detailId; });
+    if (!r) return;
+    if (!confirm("Hapus laporan ini dari ruang? Anggota tidak akan melihatnya lagi.")) return;
+    r.deleted = true; r.updatedAt = Date.now();
+    saveJSON(LS_POSTS, reports);
+    closeDetail(); renderList(false);
+    toast("Laporan dihapus.");
+  });
+
+  $("flagBtn").addEventListener("click", function(){
+    var r = reports.find(function(x){ return x.id===detailId; });
+    if (!r) return;
+    var reason = $("flagReason").value.trim();
+    var ok = true;
+    ok = setErr("flagReason","flagErr", reason.length < 5 ? "Alasan laporan wajib diisi (minimal 5 karakter)." : "") && ok;
+    if (!ok){ $("flagReason").focus(); return; }
+    r.flags = r.flags || [];
+    r.flags.push({by: identity.memberId, reason: reason, at: Date.now()});
+    r.updatedAt = Date.now();
+    saveJSON(LS_POSTS, reports);
+    paintDetail(r);
+    toast("Laporan konten tercatat. Pengurus akan meninjaunya.");
+  });
+
+  /* ---------- form buat laporan ---------- */
+  var catSelect = $("categorySelect");
+  CATEGORIES.forEach(function(c){
+    var o = document.createElement("option"); o.value = c; o.textContent = c; catSelect.appendChild(o);
+  });
 
   $("submitBtn").addEventListener("click", function(){
-    var err = $("formError"); err.textContent = "";
-    var text = $("textInput").value.trim();
-    if (text.length < 8){ err.textContent = "Sambatannya kependekan — tulis minimal 8 karakter, curhatnya yang bener. 😅"; $("textInput").focus(); return; }
-    var alias = $("aliasInput").value.trim();
-    if (alias) localStorage.setItem(LS_ALIAS, alias);
-    else alias = ALIASES[Math.floor(Math.random()*ALIASES.length)];
-    var p = {
-      id: uid(), alias: alias, cat: $("catInput").value || "Lainnya",
-      mood: $("moodInput").value || "Kesel", text: text,
-      ts: Date.now(), relates: 0, replies: []
-    };
-    posts.unshift(p); mine.push(p.id);
-    saveJSON(LS_POSTS, posts); saveJSON(LS_MINE, mine);
-    $("textInput").value = "";
-    filterCat = "Semua"; query = ""; $("searchInput").value = "";
-    renderFilters(); render();
-    toast("Sambatan terkirim sebagai " + alias + ".");
-    window.scrollTo({top: document.body.scrollHeight, behavior:"smooth"});
+    saveIdentity();
+    var title = $("titleInput").value.trim();
+    var category = catSelect.value;
+    var story = $("storyInput").value.trim();
+    var alias = identity.alias;
+    var ok = true, firstBad = null;
+    function mark(inputId, errId, msg){
+      var good = setErr(inputId, errId, msg);
+      if (!good && !firstBad) firstBad = inputId;
+      ok = good && ok;
+    }
+    mark("aliasInput","aliasErr", alias.length < 2 ? "Isi nama samaran dulu (minimal 2 karakter)." : "");
+    mark("titleInput","titleErr",
+      title.length === 0 ? "Judul wajib diisi. Lengkapi bagian yang masih kosong." :
+      (title.length < 5 ? "Judul terlalu pendek (minimal 5 karakter)." :
+      (title.length > 80 ? "Judul maksimal 80 karakter." : "")));
+    mark("categorySelect","categoryErr", category ? "" : "Pilih kategori masalahnya.");
+    mark("storyInput","storyErr",
+      story.length === 0 ? "Cerita wajib diisi. Lengkapi bagian yang masih kosong." :
+      (story.length < 10 ? "Cerita terlalu pendek (minimal 10 karakter)." : ""));
+    if (!ok){ $(firstBad).focus(); return; }
+
+    var ts = Date.now();
+    reports.unshift({
+      id: uid(), title: title, category: category, story: story,
+      authorId: identity.memberId, authorAlias: alias,
+      status: "Baru", votes: [], flags: [],
+      statusHistory: [{status:"Baru", by: alias, at: ts}],
+      createdAt: ts, updatedAt: ts, deleted: false
+    });
+    saveJSON(LS_POSTS, reports);
+    $("titleInput").value = ""; catSelect.value = ""; $("storyInput").value = "";
+    ["titleInput","categorySelect","storyInput"].forEach(function(id){
+      $(id).removeAttribute("aria-invalid");
+    });
+    $("titleErr").textContent = $("categoryErr").textContent = $("storyErr").textContent = "";
+    filterCat = "Semua"; filterStatus = "Semua";
+    renderFilters(); renderList(false);
+    toast("Sambatan terkirim. Status: Baru.");
+    var fh = document.querySelector(".feedhead");
+    if (fh && typeof fh.scrollIntoView === "function") fh.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
-  $("searchInput").addEventListener("input", function(e){ query = e.target.value; render(); });
-  $("logoBtn").addEventListener("click", function(){ window.scrollTo({top:0,behavior:"smooth"}); });
-
-  function applyTheme(preferDark){
-    if (preferDark) document.documentElement.setAttribute("data-theme","dark");
-    else document.documentElement.removeAttribute("data-theme");
-    $("themeBtn").textContent = preferDark ? "☀️" : "🌙";
-  }
-  var savedTheme = localStorage.getItem(LS_THEME);
-  var dark = savedTheme ? savedTheme==="dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  applyTheme(dark);
-  $("themeBtn").addEventListener("click", function(){
-    dark = !dark; applyTheme(dark); localStorage.setItem(LS_THEME, dark?"dark":"light");
+  /* ---------- identity ---------- */
+  $("aliasInput").value = identity.alias || "";
+  $("roleSelect").value = identity.role || "member";
+  $("aliasInput").addEventListener("change", function(){ saveIdentity(); renderList(false); });
+  $("roleSelect").addEventListener("change", function(){
+    saveIdentity();
+    toast(isMod() ? "Mode demo: kamu sekarang berperan sebagai pengurus." : "Mode demo: kamu sekarang berperan sebagai anggota.");
+    if (detailId && $("detailDialog").open){
+      var r = reports.find(function(x){ return x.id===detailId; });
+      if (r) paintDetail(r);
+    }
   });
-
-  var savedAlias = localStorage.getItem(LS_ALIAS);
-  if (savedAlias) $("aliasInput").value = savedAlias;
 
   renderFilters();
-  render();
+  renderList(true); // loading skeleton awal
 })();
 </script>
 </body>
