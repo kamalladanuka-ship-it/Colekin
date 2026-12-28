@@ -81,6 +81,7 @@
 | `index.html` v1.28 "Kartu Seragam" | v1.28 | ✅ Live via PR #90 @ `788f554` |
 | `index.html` v1.29 "Streak Pisah" | v1.29 | ✅ Live via PR #90 @ `788f554` |
 | `index.html` v1.30 "Demo Jelas" | v1.30 | ✅ Live via PR #90 @ `788f554` |
+| `index.html` v1.31 "Demo Redup" | v1.31 | 🔶 Dibangun di branch — preview owner sebelum merge (palet demo landing diredam di dark) |
 | `index.html` v0.43 "Absen & Colek Jelas" | v0.43 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.42 "Tanda Check-in" | v0.42 | 🔶 Selesai dibangun & dites lokal, menunggu merge |
 | `index.html` v0.41 "Tanda 7 Hari" | v0.41 | ✅ LIVE — sudah merge via PR #34 (lihat baris live) |
@@ -514,8 +515,11 @@ Versi: badge v0.32, worker/server health **0.5.5**.
 
 - **Demo jelas di dark (v1.30, dalam PR #90):** owner menunjuk screenshot landing live v1.26: pill "CONTOH TAMPILAN" di kartu demo nyaris tak terbaca (krem-di-krem) dan tombol Gas "Gas sekarang" punya crescent krem berdenyut di kanan bawah. Dua-duanya luput dari sapuan dark v1.18: (1) `.demo-live{background:#FFF9EF;color:var(--ink)}` — di dark bg krem hardcode + teks token ink yang berbalik krem terang; kini `:root[data-theme="dark"] .demo-live{background:var(--soft)}`. (2) Animasi `.primary.pulse` memakai `@keyframes pulseGlow` dengan bayangan `var(--ink)` (krem terang di dark) yang menimpa override bayangan statis v1.19 selama animasi berjalan; kini keyframes `pulseGlowDark` (bayangan hitam transparan + halo oranye diredam) dipakai khusus dark lewat `animation-name`. Light mode tidak berubah; denyut tombol Gas di light tetap persis semula. Badge kini `PROTOTYPE v1.30 · DEMO JELAS · SYNC ANTAR-HP`.
 
-## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25+v1.26+v1.27+v1.28+v1.29+v1.30)
+- **Demo redup di dark (v1.31, dalam PR baru):** owner: warna bagian demo paletnya terang banget, minta diredupkan agar enak dibaca malam. Diagnosis: kartu demo di dark sudah surface gelap, tapi aksennya masih palet terang — (1) cincin pill `.demo-state`/`.demo-live` memakai border `var(--ink)` yang di dark berbalik krem terang (nyala di tiap pill); (2) isi pill Beres hijau token & Dicolek oranye token jenuh; (3) baris demo masih blok `var(--soft)` berborder tint hijau lama `#33473A`; (4) sweep shine putih `.10` tiap 4,5 dtk; (5) isi bar progres oranye penuh. Fix khusus dark di akhir `<style>` (light tidak berubah): kartu demo memakai gradasi kartu aplikasi v1.26 (`#232320`→`var(--card)`); baris transparan ber-border token; pill state diredam ke bahasa state kartu anggota asli — done: bg `var(--soft)` + teks `var(--green)`, poke: bg `var(--soft)` + teks `var(--orange)` (dot status ikut oranye), pending tetap surface2 + muted; semua border pill ke `var(--border)`; track bar ke `var(--surface2)`, isi bar ke oranye redup `#C65F3A`; shine diturunkan ke `.05`. Tombol Gas (primary global) sengaja tidak disentuh — itu warna aksi aplikasi, bukan aksen demo. Badge kini `PROTOTYPE v1.31 · DEMO REDUP · SYNC ANTAR-HP`.
 
+## Tes terakhir (27 Des 2026, lokal sandbox — v1.11+v1.12+v1.13+v1.14+v1.16+v1.17+v1.18+v1.19+v1.20+v1.21+v1.22+v1.23+v1.24+v1.25+v1.26+v1.27+v1.28+v1.29+v1.30+v1.31)
+
+- v1.31: harness ALL PASS (badge v1.31; override dark demo redup — baris transparan token, pill soft+teks berwarna, border token, bar oranye redup).
 - v1.30: harness ALL PASS (badge v1.30; `.demo-live` dark soft + keyframes `pulseGlowDark` dipakai `.primary.pulse` di dark).
 - v1.29: harness ALL PASS (badge v1.29; `.teamflame{margin-bottom:16px}` ada — streak terpisah 16px dari kartu berikutnya).
 - v1.28: harness ALL PASS (badge v1.28; `#members .member` min-height 132px + stretch, avatar/aksi center, meta margin-top auto).
