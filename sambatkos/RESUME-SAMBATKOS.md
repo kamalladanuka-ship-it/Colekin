@@ -1,67 +1,146 @@
-# SambatKos — Resume Sesi
+# SambatKos — Resume Project / Handoff
 
-> Baca file ini **paling pertama** tiap mau lanjut sesi SambatKos.
-> File ini sengaja terpisah dari `../RESUME-PROJECT.md` (resume Colekin) —
-> project beda, folder beda, resume beda. Jangan dicampur.
+> Dokumen ini untuk dipindahkan ke sesi atau project SambatKos yang baru.
+>
+> SambatKos harus punya repository GitHub terpisah dari Colekin.
+>
+> **Status awal dokumen ini:** Planned — konsep dan wireframe statis, belum implementasi, deploy, atau push dari sesi lama.
+>
+> **Update sesi 2026-12-28 (branch `arena/963663e4-colekin`):** resume asli dari sesi lama di bawah ini disimpan apa adanya sebagai sumber kebenaran. Keputusan stack/schema/API sudah dikunci di `PRD-TEKNIS.md`, frontend demo lokal sudah diselaraskan ke spek ini di `index.html` (v0.2), backend Worker+KV sudah disiapkan di `worker.js` + `wrangler.toml`, dan folder ini disiapkan untuk dipisahkan menjadi repo GitHub SambatKos sendiri. **Status: implementasi MVP berjalan — belum deploy.** File `SAMBATKOS-WIREFRAME.html` dari sesi lama **belum ditemukan** di repo/sesi ini; wireframe perlu di-upload owner kalau masih ada, atau digantikan implementasi v0.2 ini.
 
-## Status terakhir
+**Tanggal:** 28 Desember 2026
 
-- **2026-12-28 — Sesi dilanjutkan / dibuka lagi di folder terpisah.**
-  Sesi “sambat kos” sebelumnya **tidak ada jejaknya di repo Colekin ini**
-  (sudah dicek: tidak ada file/branch/kata “sambat” di seluruh repo, dan
-  satu-satunya repo GitHub owner adalah Colekin). Jadi konteks sesi lama
-  belum kebawa ke sini. Folder `sambatkos/` dibuat bersih sebagai rumah baru
-  sesi ini (lihat “Keputusan folder” di bawah).
-- **Yang sudah dibuat di sesi ini (v0.1):**
-  - `sambatkos/index.html` — aplikasi prototype: feed sambatan anonim per
-    kategori, mood emoji, tombol Relate ❤️, komentar “Sahut”, cari + filter,
-    tema terang/gelap, 5 sambatan contoh awal (fiktif, boleh dihapus kapan aja).
-  - `sambatkos/server.js` — server statis lokal port **8021** (Colekin di root
-    tetap port 8020, tidak bentrok).
-  - `sambatkos/README.md` — cara jalanin + peta isi folder.
-  - Root repo: `PROJECTS.md` (peta folder antar-project) + `.assetsignore`
-    (isi `sambatkos/`) supaya folder ini **tidak ikut ter-deploy** ke Worker
-    Colekin, dan catatan kecil di `README.md` root.
-- **Belum dikerjakan / menunggu owner:** isi sesi SambatKos *sebelumnya*
-  (fitur apa saja yang sudah disepakati/dibuat, nama & konsep final, dsb).
-  → **Tempel resume/catatan sesi lama ke file ini**, nanti dikembangkan di
-  atas v0.1 di atas — jangan mulai dari nol lagi.
-- Data v0.1 masih `localStorage` per-browser. Belum ada backend/sync.
+**Nama kerja:** SambatKos (belum final)
 
-## Keputusan folder (2026-12-28)
+## 1. Ringkasan
 
-- Colekin **tetap di root repo** — tidak dipindah. Alasan: `wrangler.toml`
-  Colekin memakai `directory = "."`, memindah Colekin ke subfolder akan
-  merusak deploy live https://colekin.kamalladanuka.workers.dev.
-- SambatKos tinggal di **`sambatkos/`** — folder sendiri, file sendiri,
-  resume sendiri, port sendiri (8021). Root repo = khusus Colekin.
-- `../.assetsignore` berisi `sambatkos/` agar Cloudflare Worker Colekin
-  tidak menyajikan file SambatKos ke publik.
-- Project baru berikutnya: buat folder baru sejajar (`projects/<nama>/`
-  atau `<nama>/`), jangan taruh file project lain di root Colekin.
-- Kalau SambatKos mau jadi repo GitHub sendiri nanti: folder ini tinggal
-  di-push sebagai repo baru (isinya sudah self-contained:
-  `index.html` + `server.js` + docs). Tidak ada ketergantungan ke file root.
+SambatKos adalah papan laporan privat untuk satu kos atau rumah bersama. Anggota menulis masalah dengan kategori yang jelas, anggota lain bisa memberi tanda “sama-sama mengalami”, dan pengurus kos memperbarui status penanganan. Tujuannya: masalah tidak hilang di chat dan tidak berubah menjadi ajang saling menyerang.
 
-## Pending / next step
+## 2. Target dan asumsi awal
 
-1. **Owner tempel konteks sesi SambatKos sebelumnya** ke resume ini
-   (fitur yang sudah disepakati, yang sudah jalan, yang mau diubah).
-   Habis itu rapikan v0.1 mengikuti konteks tersebut.
-2. Putuskan backend SambatKos (sync antar-HP): pertimbangkan lagi pola yang
-   sama seperti Colekin (Worker + KV gratis tanpa kartu kredit) vs mulai
-   dari `localStorage` dulu. Belum diputuskan — jangan bikin backend sebelum
-   konsep sesi lama ketempel di sini.
-3. Bersihkan 5 sambatan contoh di `seedPosts()` setelah owner selesai nilai
-   tampilan (atau biarkan sebagai pemancing feed pertama).
-4. Hosting SambatKos sendiri (pisah dari Worker Colekin) — baru dibahas
-   setelah backend diputuskan.
+- **Target user:** penghuni kos atau rumah bersama.
+- **Moderator:** pengurus kos yang mengatur status dan moderasi.
+- **Platform:** web responsif, mobile-first.
+- **Asumsi MVP:** satu ruang kos privat, autentikasi sederhana, nama samaran, tanpa notifikasi.
+- **Belum diketahui:** kebutuhan banyak kos, opsi anonim di dalam ruang, dan notifikasi.
+- **Repo GitHub:** targetnya repo terpisah dari Colekin; dari sesi ini belum dibuat atau di-push.
 
-## Aturan main folder ini
+## 3. Masalah dan solusi
 
-- Semua kerja SambatKos masuk ke folder `sambatkos/`. Jangan taruh file
-  SambatKos di root repo (root = Colekin).
-- Tiap perubahan berarti di SambatKos, update resume ini (bagian “Status
-  terakhir” + baris baru bertanggal), sama seperti pola `RESUME-PROJECT.md`
-  di Colekin.
-- Jangan sentuh file Colekin di root kecuali diminta eksplisit untuk Colekin.
+Masalah kos sering tersebar di chat, terlupakan, atau berubah menjadi persoalan personal. SambatKos memberi satu tempat untuk mencatat masalah, menunjukkan dukungan dari anggota lain, dan melacak status sampai selesai.
+
+## 4. Alur utama
+
+1. Anggota membuka ruang kos.
+2. Anggota membuat laporan dengan kategori, judul, dan cerita singkat.
+3. Anggota lain melihat laporan dan memberi vote “sama-sama mengalami”.
+4. Moderator mengubah status laporan.
+5. Semua anggota melihat status dan waktu pembaruan.
+
+## 5. Scope
+
+| Bagian | Isi |
+|---|---|
+| MVP | Satu ruang kos privat; autentikasi sederhana; buat/lihat laporan; filter kategori/status; vote satu kali per anggota; status oleh moderator; laporkan atau hapus konten. |
+| Next | Tautan undangan, rekap mingguan, pengaturan ruang, notifikasi. |
+| Out of scope | Feed publik, pembayaran, AI, aplikasi native, posting anonim publik, chat. |
+
+## 6. Peran dan aturan inti
+
+| Peran | Bisa |
+|---|---|
+| Anggota | Membuat laporan, melihat laporan ruang, vote/batal vote, melaporkan konten. |
+| Moderator | Semua aksi anggota, mengubah status, menghapus konten yang melanggar. |
+
+- Judul, kategori, dan cerita wajib; batas panjang akan ditentukan saat implementasi.
+- Jangan meminta atau menampilkan alamat, nomor HP, atau data pribadi.
+- Gunakan nama samaran; laporan hanya terlihat oleh anggota ruang.
+- Vote hanya satu per anggota per laporan dan bisa dibatalkan.
+- Status MVP: **Baru**, **Dalam proses**, **Selesai**. Status hanya diubah moderator dan tercatat waktunya.
+- Konten yang menyerang pribadi dapat dilaporkan dan dihapus oleh moderator.
+
+## 7. Arah visual dan teks
+
+- Konsep: **papan kos yang rapi dan santai**, bukan forum toksik.
+- Warna: slate gelap untuk teks, abu-abu dingin untuk permukaan, teal untuk aksi utama, amber untuk status.
+- Font: sans-serif untuk UI; monospace opsional untuk timestamp.
+- Layout: mobile-first; desktop memakai sidebar + feed; satu tombol utama “Buat sambatan”.
+- Copy form dan status bersifat langsung serta jelas.
+
+Contoh copy:
+
+- CTA: `Buat sambatan`
+- Empty: `Belum ada sambatan. Kalau ada masalah di kos, mulai dari sini.`
+- Peringatan: `Jangan tulis alamat, nomor HP, atau data pribadi.`
+- Error: `Judul wajib diisi. Lengkapi bagian yang masih kosong.`
+
+## 8. Wireframe awal
+
+Wireframe statis sudah disusun di sesi lama sebagai `SAMBATKOS-WIREFRAME.html`. Isinya empat layar:
+
+1. Beranda desktop: sidebar, filter, ringkasan, dan daftar laporan.
+2. Beranda mobile: aksi utama, filter, dan kartu laporan.
+3. Formulir laporan mobile: kategori, judul, cerita, nama samaran, peringatan data pribadi.
+4. Detail laporan: vote, status, timeline, dan kontrol moderator.
+
+Semua nama, angka, dan isi laporan di wireframe adalah contoh, bukan data produk.
+
+## 9. Data dan teknis
+
+- Stack, database, penyedia autentikasi, dan URL repo belum diputuskan. *(Diperbarui sesi ini → lihat `PRD-TEKNIS.md`: frontend vanilla + Cloudflare Worker + KV, auth kode ruang + token anggota.)*
+- Data inti yang perlu dirancang: ruang, anggota, laporan, vote, dan riwayat/status laporan.
+- Jangan menganggap stack atau schema sudah dipilih. *(Diperbarui sesi ini → keputusan sudah diambil di `PRD-TEKNIS.md` sesi 2026-12-28.)*
+- Rencana berikutnya: validasi brief, tentukan stack/schema, susun kontrak API dan rencana QA, lalu implementasi bertahap.
+
+## 10. Kriteria selesai MVP
+
+- Anggota bisa membuat laporan dengan validasi yang jelas.
+- Daftar laporan menampilkan kategori, judul, status, vote, dan waktu.
+- Filter kategori/status bekerja; loading, empty, error, dan sukses state tersedia.
+- Vote tidak bisa digandakan oleh satu akun.
+- Moderator bisa mengubah status; anggota tidak bisa.
+- Laporan tidak terlihat oleh pengguna di luar ruang.
+- Layout dicek pada 360px dan 1440px, tanpa overflow horizontal.
+- Tombol dan form bisa dipakai dengan keyboard; error terhubung ke field.
+
+## 11. Risiko dan mitigasi
+
+- **Penyalahgunaan/moderasi:** batasi visibilitas, sediakan laporan dan hapus konten.
+- **Partisipasi rendah:** mulai dari satu kos dan alur sesingkat mungkin.
+- **Status ambigu:** moderator wajib mengupdate status dan waktu.
+- **Data pribadi:** larang kontak/alamat di form dan berikan peringatan.
+
+## 12. Langkah berikutnya
+
+1. Validasi brief dan wireframe di sesi/project baru.
+2. Putuskan repo tujuan, stack, autentikasi, dan schema data.
+3. Susun PRD teknis serta rencana QA.
+4. Implementasi MVP bertahap.
+5. Push atau deploy hanya setelah ada persetujuan dan verifikasi.
+
+## Prompt singkat untuk sesi baru
+
+```text
+Lanjutkan project SambatKos dari resume ini. Targetnya repo GitHub terpisah dari Colekin. Status saat ini Planned: brief dan wireframe statis sudah disusun, tetapi belum ada implementasi, repo baru, atau deploy dari sesi lama. Validasi konsep dan asumsi, lalu tentukan stack dan schema sebelum coding. MVP: ruang privat, laporan, vote unik, status moderator, dan moderasi. Jangan menganggap fitur sudah ada.
+```
+
+## Log update sesi
+
+### 2026-12-28 — Resume diterima & diatur (branch `arena/963663e4-colekin`)
+
+Keputusan owner di sesi ini: konsep = papan privat sesuai resume ini (bukan feed publik), fokus = semuanya (MVP + repo sendiri + backend), bahan sesi lama = resume di atas.
+
+Yang dikerjakan sesi ini:
+
+- Resume asli di atas disimpan sebagai sumber kebenaran; status Planned lama **tidak** lagi menggambarkan keadaan — implementasi v0.2 dimulai.
+- `PRD-TEKNIS.md` — keputusan stack (vanilla + Cloudflare Worker + KV), schema data, kontrak API, model auth kode ruang + token anggota, batas validasi, dan rencana QA terikat ke kriteria selesai MVP bagian 10.
+- `index.html` **ditulis ulang ke v0.2** sesuai spek: satu ruang privat (demo lokal “Kos Melati”), identitas nama samaran + peran demo Anggota/Pengurus, form dengan judul/kategori/cerita wajib + peringatan data pribadi, daftar laporan (kategori, judul, status, vote, waktu), filter kategori/status, detail + timeline status, vote 1× per anggota, kontrol moderator, laporkan/hapus. Feed publik, komentar/chat, dan mood lama **dihapus**. Demo lokal memakai `localStorage` — ini simulasi frontend, bukan bukti backend sudah live.
+- `worker.js` + `wrangler.toml` — backend Worker+KV siap deploy di repo SambatKos sendiri (endpoint sesuai kontrak di PRD). **Belum di-deploy** dari sesi ini.
+- Folder ini disiapkan self-contained untuk menjadi repo GitHub SambatKos terpisah dari Colekin.
+- File wireframe `SAMBATKOS-WIREFRAME.html` **belum ditemukan** (sudah dicari di repo ini); bila owner masih punya, upload untuk dibandingkan dengan v0.2.
+
+Yang belum / menunggu:
+
+- Deploy Worker SambatKos + pembuatan KV namespace (butuh akses Cloudflare owner / `wrangler login`).
+- Repo GitHub SambatKos terpisah: folder ini sudah siap dipush sebagai repo baru; setelah repo itu jadi rumah resmi, folder `sambatkos/` di repo Colekin diganti pointer agar benar-benar terpisah total.
+- Auth asli menggantikan simulasi peran demo lokal (peran ditentukan token moderator dari server, bukan pilihan bebas).
