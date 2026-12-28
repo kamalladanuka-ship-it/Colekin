@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SambatKos — tempat anak kos sambat</title>
+<meta name="description" content="SambatKos: tempat anak kos sambat & curhat tanpa nama, tanpa judgement.">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#FFF4E6; --ink:#1D2430; --card:#FFFFFF; --surface2:#FFFBF3;
+    --orange:#FF6B35; --teal:#0E9594; --yellow:#FFC53D; --pink:#FF8FAB;
+    --muted:#5B6472; --danger:#B3261E; --border:2px solid #1D2430;
+    --shadow:4px 4px 0 #1D2430; --radius:20px;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#14161A; --ink:#EDEBE6; --card:#1E2128; --surface2:#191C22;
+    --orange:#FF8A5C; --teal:#3EC6C5; --yellow:#FFC53D; --pink:#FF8FAB;
+    --muted:#A7ADB8; --danger:#F2A199; --border:2px solid #EDEBE6;
+    --shadow:4px 4px 0 #000;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.45;
+  }
+  [hidden]{display:none!important}
+  .phone{max-width:520px;margin:0 auto;padding:20px 16px 56px}
+  header{padding:4px 0 14px}
+  .toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .logo{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1;background:none;border:none;padding:0;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left}
+  .logo span{color:var(--orange)}
+  .tag{margin:8px 0 0;font-size:16px;font-weight:700}
+  .sub{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+  .iconbtn{flex:0 0 auto;border:var(--border);background:var(--card);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+  .badge{display:inline-block;margin-top:12px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px}
+  .card{background:var(--card);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 18px}
+  .label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  h2{font-size:20px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px;font-weight:600}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 0 18px}
+  .stat{background:var(--surface2);border:var(--border);border-radius:16px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-size:20px;line-height:1.1}
+  .stat span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  label.f{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  label.f:first-of-type{margin-top:0}
+  input[type="text"],input[type="search"],textarea,select{
+    width:100%;border:var(--border);border-radius:14px;background:var(--surface2);color:var(--ink);
+    padding:12px 13px;font:inherit;font-size:15px;font-weight:600;outline:none;
+  }
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus,select:focus{box-shadow:3px 3px 0 var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:var(--border);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .chip.active{background:var(--yellow);color:#1D2430}
+  .chip.cat.active{background:var(--teal);color:#fff}
+  .btn{border:var(--border);border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);background:var(--orange);color:#1D2430;width:100%;margin-top:16px}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .error{color:var(--danger);font-weight:800;font-size:14px;min-height:20px;margin:10px 0 0}
+  .feedhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:4px 0 12px}
+  .feedhead h2{margin:0}
+  .post{padding:16px}
+  .posthead{display:flex;gap:10px;align-items:flex-start}
+  .avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:var(--border);background:var(--pink);color:#1D2430;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+  .postmeta{min-width:0;flex:1}
+  .alias{font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .when{color:var(--muted);font-size:12px;font-weight:700}
+  .pill{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;background:var(--yellow);color:#1D2430;white-space:nowrap}
+  .pill.catp{background:var(--teal);color:#fff;border-color:var(--ink)}
+  .mood{margin-left:6px;background:var(--surface2)}
+  .body{margin:10px 0 4px;font-size:15px;font-weight:600;white-space:pre-wrap;word-break:break-word}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .actbtn{border:var(--border);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer}
+  .actbtn.on{background:var(--pink);color:#1D2430}
+  .actbtn.danger{margin-left:auto;color:var(--danger)}
+  .comments{border-top:2px dashed var(--muted);margin-top:14px;padding-top:12px}
+  .comment{display:flex;gap:8px;margin:0 0 10px}
+  .comment .avatar{width:32px;height:32px;font-size:13px}
+  .comment .cbub{background:var(--surface2);border:2px solid var(--ink);border-radius:14px;padding:8px 11px;flex:1;min-width:0}
+  .comment .calias{font-weight:900;font-size:12px}
+  .comment .ctext{font-size:14px;font-weight:600;white-space:pre-wrap;word-break:break-word}
+  .commentform{display:flex;gap:8px;margin-top:6px}
+  .commentform input[type="text"]{flex:1;padding:9px 11px;font-size:14px}
+  .commentform .send{flex:0 0 auto;border:var(--border);border-radius:12px;background:var(--teal);color:#fff;font:inherit;font-weight:900;padding:9px 14px;cursor:pointer}
+  .empty{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px}
+  .empty .big{font-size:38px;display:block;margin-bottom:8px}
+  footer{color:var(--muted);font-size:12px;font-weight:600;text-align:center;margin-top:8px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 18px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:20}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="toprow">
+      <div>
+        <button class="logo" id="logoBtn" type="button">Sambat<span>Kos</span></button>
+        <p class="tag">Sambat dikit, lega banyak.</p>
+        <p class="sub">Tempat anak kos sambat &amp; curhat — tanpa nama asli, tanpa judgement.</p>
+      </div>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Ganti tema" title="Ganti tema">🌙</button>
+    </div>
+    <span class="badge">PROTOTYPE v0.1 · SESI BARU · FOLDER TERPISAH</span>
+  </header>
+
+  <div class="stats" aria-label="Ringkasan">
+    <div class="stat"><b id="statPosts">0</b><span>Sambatan</span></div>
+    <div class="stat"><b id="statRelates">0</b><span>Relate</span></div>
+    <div class="stat"><b id="statReplies">0</b><span>Sahutan</span></div>
+  </div>
+
+  <section class="card" aria-labelledby="formTitle">
+    <h2 id="formTitle">Sambat sekarang</h2>
+    <p class="hint">Nggak usah pakai nama asli. Sebut aja samaran — atau biarin kosong, kami kasih nama acak.</p>
+
+    <label class="f" for="aliasInput">Nama samaran (opsional)</label>
+    <input type="text" id="aliasInput" maxlength="30" placeholder="mis. Anak Rantau, Kos Sebelah…" autocomplete="off">
+
+    <label class="f">Kategori</label>
+    <div class="chips" id="catChips" role="group" aria-label="Pilih kategori"></div>
+    <input type="hidden" id="catInput" value="Kamar &amp; Fasilitas">
+
+    <label class="f">Lagi ngerasain apa?</label>
+    <div class="chips" id="moodChips" role="group" aria-label="Pilih mood"></div>
+    <input type="hidden" id="moodInput" value="Kesel">
+
+    <label class="f" for="textInput">Isi sambatan</label>
+    <textarea id="textInput" maxlength="500" placeholder="Ceritain… temen sekamar ngorok nge-bass jam 2 pagi? air kos mati lagi? tulis aja di sini."></textarea>
+    <p class="error" id="formError" role="alert"></p>
+    <button class="btn" id="submitBtn" type="button">Kirim sambatan</button>
+  </section>
+
+  <div class="feedhead">
+    <h2>Feed sambatan</h2>
+    <span class="label" id="feedCount"></span>
+  </div>
+
+  <div class="card" style="padding:14px">
+    <label class="f" for="searchInput" style="margin-top:0">Cari sambatan</label>
+    <input type="search" id="searchInput" placeholder="Cari kata… mis. bocor, ngorok, telat" autocomplete="off">
+    <label class="f">Filter kategori</label>
+    <div class="chips" id="filterChips" role="group" aria-label="Filter kategori"></div>
+  </div>
+
+  <main id="feed" aria-live="polite"></main>
+  <div class="card empty" id="emptyState" hidden>
+    <span class="big">🫥</span>
+    Belum ada sambatan di sini.<br>Jadi yang pertama sambat — semua orang lagi nahan.
+  </div>
+
+  <footer>
+    Data prototype ini tersimpan di browser kamu saja (belum sync antar-HP).<br>
+    SambatKos v0.1 — folder <b>sambatkos/</b>, terpisah dari Colekin di root repo.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_POSTS = "sambatkos_posts_v1";
+  var LS_ALIAS = "sambatkos_alias";
+  var LS_REACTED = "sambatkos_reacted_v1";
+  var LS_MINE = "sambatkos_myids_v1";
+  var LS_THEME = "sambatkos_theme";
+
+  var CATS = ["Kamar & Fasilitas","Temen Sekamar","Ibu/Owner Kos","Makanan & Dapur","Uang & Bayar Kos","Lingkungan","Kangen Rumah","Lainnya"];
+  var MOODS = [
+    {name:"Kesel", emoji:"😡"},
+    {name:"Sedih", emoji:"🥲"},
+    {name:"Gerah", emoji:"😤"},
+    {name:"Ngakak", emoji:"😂"},
+    {name:"Kangen Rumah", emoji:"🏠"},
+    {name:"Lega", emoji:"😮‍💨"}
+  ];
+  var ALIASES = ["Anak Rantau","Kos Sebelah","Tetangga Kamar 04","Penyintas Lantai 3","Tim Dapur Umum","Anak Kos Senja","Penghuni Ujung Gang","Korban Air Mati"];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function moodEmoji(name){
+    for (var i=0;i<MOODS.length;i++) if (MOODS[i].name===name) return MOODS[i].emoji;
+    return "💬";
+  }
+  function relTime(ts){
+    var d = Date.now()-ts;
+    if (d < 60*1000) return "baru aja";
+    if (d < 3600*1000) return Math.max(1,Math.floor(d/60000)) + " mnt lalu";
+    if (d < 86400*1000) return Math.floor(d/3600000) + " jam lalu";
+    if (d < 172800*1000) return "kemarin";
+    var t = new Date(ts);
+    return t.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+  }
+  function loadJSON(key, fallback){
+    try { var v = JSON.parse(localStorage.getItem(key)); return (v===null||v===undefined)?fallback:v; }
+    catch(e){ return fallback; }
+  }
+  function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+  function seedPosts(){
+    var now = Date.now();
+    function p(alias,cat,mood,text,agoH,relates,replies){
+      return { id:uid()+alias, alias:alias, cat:cat, mood:mood, text:text, ts:now-agoH*3600000, relates:relates,
+               replies:(replies||[]).map(function(r){ return {id:uid()+r[0], alias:r[0], text:r[1], ts:now-agoH*3600000+600000}; }) };
+    }
+    return [
+      p("Anak Rantau","Kamar & Fasilitas","Kesel","Air kos mati lagi jam 9 pagi. Jam 9. Jam 9 PAGI. Mau mandi kuliah aja nggak bisa, mana kos sebelah airnya ngalir deras banget. Sambat ke owner cuma dijawab 'sabar ya kak' 🙂",3,24,
+        [["Tetangga Kamar 04","Sabar kak, lantai 3 sini juga mati dari subuh. Kita senasib 🙏"],["Tim Dapur Umum","Di gang sebelah ngalir kak, numpang wudhu di sana aja dulu"]]),
+      p("Penyintas Lantai 3","Temen Sekamar","Sedih","Temen sekamar ngoroknya bukan main. Jam 2 pagi kayak ada basshead di sebelah kasur. Udah pakai earplug masih tembus. Ada yang punya tips selain pindah kos??",7,41,
+        [["Anak Kos Senja","Tipsnya: rekam, putar balik besok paginya jam 5. Biar relate."]]),
+      p("Korban Air Mati","Lingkungan","Gerah","Kos baru pindah 2 minggu, atapnya bocor halus. Tiap hujan gerimis, lantai selalu ada genangan mini. Kata owner 'memang tipe bagus itu, adem'. ADem dari mana 😭",26,18,[]),
+      p("Anak Kos Senja","Kangen Rumah","Sedih","Baru ngeh pas masak indomie pakai telur: di rumah selalu ada yang masakin. Di kos, telur pecah di kresek dua minggu lalu masih belum dibuang. Kangen rumah berat banget malam ini.",32,57,
+        [["Penghuni Ujung Gang","Sama kaaak. Telur itu kita kubur bareng aja besok."]]),
+      p("Tim Dapur Umum","Makanan & Dapur","Ngakak","Ada yang ninggalin mi instan matang di panci dapur umum dari 3 hari lalu. Sekarang mi-nya udah punya kehidupan sendiri. OWNER MINTA DIKLARIFIKASI SIAPA PELAKUNYA",50,73,
+        [["Kos Sebelah","Itu bukan mi lagi kak, itu penghuni baru. Kasih nama aja."]])
+    ];
+  }
+
+  var posts = loadJSON(LS_POSTS, null);
+  if (!Array.isArray(posts)) { posts = seedPosts(); saveJSON(LS_POSTS, posts); }
+  var reacted = loadJSON(LS_REACTED, {});
+  var mine = loadJSON(LS_MINE, []);
+  var openComments = {};
+  var filterCat = "Semua";
+  var query = "";
+
+  /* chips: kategori form */
+  function buildChips(containerId, items, inputId, cls, renderLabel){
+    var box = $(containerId); box.innerHTML = "";
+    items.forEach(function(item, idx){
+      var name = renderLabel.value(item);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip " + cls;
+      b.textContent = renderLabel.label(item);
+      b.setAttribute("data-value", name);
+      if (idx===0) b.classList.add("active");
+      b.addEventListener("click", function(){
+        box.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
+        b.classList.add("active");
+        $(inputId).value = name;
+      });
+      box.appendChild(b);
+    });
+  }
+  buildChips("catChips", CATS, "catInput", "cat", {value:function(c){return c;}, label:function(c){return c;}});
+  buildChips("moodChips", MOODS, "moodInput", "", {value:function(m){return m.name;}, label:function(m){return m.emoji+" "+m.name;}});
+
+  function renderFilters(){
+    var box = $("filterChips"); box.innerHTML = "";
+    ["Semua"].concat(CATS).forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip cat" + (c===filterCat?" active":"");
+      b.textContent = c;
+      b.addEventListener("click", function(){ filterCat = c; renderFilters(); render(); });
+      box.appendChild(b);
+    });
+  }
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+
+  function visiblePosts(){
+    var q = query.trim().toLowerCase();
+    return posts.filter(function(p){
+      if (filterCat!=="Semua" && p.cat!==filterCat) return false;
+      if (!q) return true;
+      return (p.text+" "+p.alias+" "+p.cat+" "+p.mood).toLowerCase().indexOf(q) !== -1;
+    }).slice().sort(function(a,b){ return b.ts-a.ts; });
+  }
+
+  function renderStats(){
+    var relates = posts.reduce(function(s,p){ return s+(p.relates||0); },0);
+    var replies = posts.reduce(function(s,p){ return s+((p.replies||[]).length); },0);
+    $("statPosts").textContent = posts.length;
+    $("statRelates").textContent = relates;
+    $("statReplies").textContent = replies;
+  }
+
+  function render(){
+    renderStats();
+    var list = visiblePosts();
+    var feed = $("feed"); feed.innerHTML = "";
+    $("feedCount").textContent = list.length + " sambatan";
+    $("emptyState").hidden = list.length!==0;
+
+    list.forEach(function(p){
+      var card = document.createElement("article");
+      card.className = "card post";
+      var isMine = mine.indexOf(p.id) !== -1;
+      var inisial = (p.alias||"?").trim().charAt(0).toUpperCase() || "?";
+      var replies = p.replies||[];
+      var isOpen = !!openComments[p.id];
+
+      var commentsHtml = replies.map(function(r){
+        return '<div class="comment"><div class="avatar" aria-hidden="true">'+esc((r.alias||"?").trim().charAt(0).toUpperCase()||"?")+'</div>'+
+               '<div class="cbub"><div class="calias">'+esc(r.alias)+' · '+esc(relTime(r.ts))+'</div><div class="ctext">'+esc(r.text)+'</div></div></div>';
+      }).join("");
+      if (!replies.length) commentsHtml = '<p class="hint" style="margin:0">Belum ada sahutan. Sahut duluan, jangan cuma dibaca.</p>';
+
+      card.innerHTML =
+        '<div class="posthead">'+
+          '<div class="avatar" aria-hidden="true">'+esc(inisial)+'</div>'+
+          '<div class="postmeta"><div class="alias">'+esc(p.alias)+(isMine?' <span class="label">(kamu)</span>':'')+'</div>'+
+          '<div class="when">'+esc(relTime(p.ts))+'</div></div>'+
+          '<span><span class="pill catp">'+esc(p.cat)+'</span><span class="pill mood">'+esc(moodEmoji(p.mood))+" "+esc(p.mood)+'</span></span>'+
+        '</div>'+
+        '<div class="body">'+esc(p.text)+'</div>'+
+        '<div class="actions">'+
+          '<button type="button" class="actbtn relate'+(reacted[p.id]?" on":"")+'" data-id="'+esc(p.id)+'">❤️ Relate · '+(p.relates||0)+'</button>'+
+          '<button type="button" class="actbtn togglec" data-id="'+esc(p.id)+'">💬 Sahut · '+replies.length+'</button>'+
+          (isMine?'<button type="button" class="actbtn danger dele" data-id="'+esc(p.id)+'">Hapus</button>':'')+
+        '</div>'+
+        '<div class="comments" '+(isOpen?"":"hidden")+'>'+commentsHtml+
+          '<form class="commentform" data-id="'+esc(p.id)+'">'+
+            '<input type="text" class="ctextin" maxlength="300" placeholder="Sahut sebagai '+(p.alias==='Anak Rantau'?'Anak Rantau':'teman kos')+'…" aria-label="Isi sahutan">'+
+            '<button type="submit" class="send">Sahut</button>'+
+          '</form>'+
+        '</div>';
+
+      feed.appendChild(card);
+    });
+
+    feed.querySelectorAll(".relate").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-id");
+        var p = posts.find(function(x){ return x.id===id; });
+        if (!p) return;
+        if (reacted[id]) { p.relates = Math.max(0,(p.relates||0)-1); delete reacted[id]; }
+        else { p.relates = (p.relates||0)+1; reacted[id] = true; }
+        saveJSON(LS_POSTS, posts); saveJSON(LS_REACTED, reacted); render();
+      });
+    });
+    feed.querySelectorAll(".togglec").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-id");
+        openComments[id] = !openComments[id]; render();
+      });
+    });
+    feed.querySelectorAll(".dele").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-id");
+        if (!confirm("Hapus sambatan ini?")) return;
+        posts = posts.filter(function(x){ return x.id!==id; });
+        mine = mine.filter(function(x){ return x!==id; });
+        delete reacted[id]; delete openComments[id];
+        saveJSON(LS_POSTS, posts); saveJSON(LS_MINE, mine); saveJSON(LS_REACTED, reacted);
+        render(); toast("Sambatan dihapus. Lega lagi dikit.");
+      });
+    });
+    feed.querySelectorAll(".commentform").forEach(function(f){
+      f.addEventListener("submit", function(ev){
+        ev.preventDefault();
+        var id = f.getAttribute("data-id");
+        var inp = f.querySelector(".ctextin");
+        var text = (inp.value||"").trim();
+        if (!text){ inp.focus(); return; }
+        var p = posts.find(function(x){ return x.id===id; });
+        if (!p) return;
+        var alias = (localStorage.getItem(LS_ALIAS)||"").trim() || ALIASES[Math.floor(Math.random()*ALIASES.length)];
+        p.replies = p.replies||[];
+        p.replies.push({id:uid(), alias:alias, text:text, ts:Date.now()});
+        openComments[id] = true;
+        saveJSON(LS_POSTS, posts); render(); toast("Sahutan terkirim.");
+      });
+    });
+  }
+
+  $("submitBtn").addEventListener("click", function(){
+    var err = $("formError"); err.textContent = "";
+    var text = $("textInput").value.trim();
+    if (text.length < 8){ err.textContent = "Sambatannya kependekan — tulis minimal 8 karakter, curhatnya yang bener. 😅"; $("textInput").focus(); return; }
+    var alias = $("aliasInput").value.trim();
+    if (alias) localStorage.setItem(LS_ALIAS, alias);
+    else alias = ALIASES[Math.floor(Math.random()*ALIASES.length)];
+    var p = {
+      id: uid(), alias: alias, cat: $("catInput").value || "Lainnya",
+      mood: $("moodInput").value || "Kesel", text: text,
+      ts: Date.now(), relates: 0, replies: []
+    };
+    posts.unshift(p); mine.push(p.id);
+    saveJSON(LS_POSTS, posts); saveJSON(LS_MINE, mine);
+    $("textInput").value = "";
+    filterCat = "Semua"; query = ""; $("searchInput").value = "";
+    renderFilters(); render();
+    toast("Sambatan terkirim sebagai " + alias + ".");
+    window.scrollTo({top: document.body.scrollHeight, behavior:"smooth"});
+  });
+
+  $("searchInput").addEventListener("input", function(e){ query = e.target.value; render(); });
+  $("logoBtn").addEventListener("click", function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+
+  function applyTheme(preferDark){
+    if (preferDark) document.documentElement.setAttribute("data-theme","dark");
+    else document.documentElement.removeAttribute("data-theme");
+    $("themeBtn").textContent = preferDark ? "☀️" : "🌙";
+  }
+  var savedTheme = localStorage.getItem(LS_THEME);
+  var dark = savedTheme ? savedTheme==="dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  applyTheme(dark);
+  $("themeBtn").addEventListener("click", function(){
+    dark = !dark; applyTheme(dark); localStorage.setItem(LS_THEME, dark?"dark":"light");
+  });
+
+  var savedAlias = localStorage.getItem(LS_ALIAS);
+  if (savedAlias) $("aliasInput").value = savedAlias;
+
+  renderFilters();
+  render();
+})();
+</script>
+</body>
+</html>
